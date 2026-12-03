@@ -52,7 +52,24 @@ class UsageBudget:
         return math.ceil(size * ratio * 1.15) + 128
 
     @contextmanager
-    def answer(self, tokens, calls, token_limit, call_limit, wait=8):
+    def answer(self, tokens, calls, token_limit, call_limit, wait=20):
+        deadline = time.monotonic() + wait
+        while True:
+            attempt = self._answer_once(tokens, calls, token_limit, call_limit, wait=0)
+            try:
+                attempt.__enter__()
+                break
+            except UsageLimitError as exc:
+                if 'exceeds the configured' in str(exc) or time.monotonic() >= deadline:
+                    raise
+                time.sleep(min(.5, max(0, deadline - time.monotonic())))
+        try:
+            yield
+        finally:
+            attempt.__exit__(None, None, None)
+
+    @contextmanager
+    def _answer_once(self, tokens, calls, token_limit, call_limit, wait=0):
         owner = str(uuid.uuid4())
         deadline = time.monotonic() + wait
         while True:

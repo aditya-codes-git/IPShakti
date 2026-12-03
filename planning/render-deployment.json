@@ -1,0 +1,31 @@
+{
+  "url": "https://ipshakti.onrender.com",
+  "project_url": "https://dashboard.render.com/project/prj-dc8jnevf3r2c73f4hrh0",
+  "service_id": "srv-dc8jr3om7kps73djt0ag",
+  "compute_plan": "free",
+  "embedding_backend": "lexical",
+  "health": {
+    "status": "running",
+    "database_configured": true,
+    "generation_configured": true,
+    "embedding_pinned": true,
+    "corpus_release": "ipshakti-poc-2026-12-03-gemini-v1",
+    "embedding_backend": "lexical",
+    "note": "Configuration flags are not live readiness checks."
+  },
+  "catalog_documents": 6,
+  "chat_status": "answered",
+  "claims": 1,
+  "evidence_ids": ["patents-3-p-gemini-v1"],
+  "readiness": {
+    "ready": true,
+    "indexed_chunks": 17,
+    "model_loaded": false,
+    "embedding_ready": true,
+    "generation_live_tested": true,
+    "last_successful_answer_at": "2026-12-03T10:18:04.427005+00:00"
+  },
+  "deploy_commit": "c6b3af449a1766609ec639c19254c4ce56ac2c84",
+  "retrieval_note": "Render uses PostgreSQL full-text retrieval; Gemini query embeddings were rejected by provider location policy. Local hybrid BGE-M3 remains available.",
+  "development_retrieval": "11 of 11 expected passages in top six; 10 of 11 in top three"
+}

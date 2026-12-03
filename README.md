@@ -6,6 +6,8 @@ IPShakti is an Ayurveda intellectual-property and regulatory information assista
 
 ## Deployment profiles
 
+Public POC: [ipshakti.onrender.com](https://ipshakti.onrender.com) (free Render service).
+
 The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains the primary answer model and Gemini the answer fallback where available. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
 
 ## Implemented features

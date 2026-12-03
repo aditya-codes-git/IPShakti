@@ -17,7 +17,9 @@ class Settings(BaseSettings):
     nvidia_api_key: str = ''
     nvidia_model: str = 'nvidia/nemotron-3.5-lightning-30b-a3b'
     embedding_model: str = 'BAAI/bge-m3'
-    embedding_backend: Literal['local', 'gemini', 'lexical'] = 'local'
+    embedding_backend: Literal['local', 'gemini', 'lexical', 'cloudflare'] = 'local'
+    cloudflare_account_id: str = ''
+    cloudflare_api_token: str = ''
     embedding_revision: str = ''
     model_cache_dir: str = str(ROOT / 'data' / 'models')
     corpus_release: str = 'ipshakti-poc-2026-12-03'

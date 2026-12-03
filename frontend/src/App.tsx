@@ -211,6 +211,7 @@ export default function App() {
       const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
       if (!response.ok) throw new Error(response.status === 422 ? 'Please check your question and product details.' : 'The service could not complete the request. Please retry.');
       const answer: Answer = await response.json();
+      console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
       if (answer.status === 'clarification') setPendingQuestion(trimmed);
     } catch (error) {

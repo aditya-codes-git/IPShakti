@@ -10,6 +10,26 @@ Public POC: [ipshakti.onrender.com](https://ipshakti.onrender.com) (free Render 
 
 The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains primary; NVIDIA handles provider-capacity fallback. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
 
+## Cloudflare BGE-M3 integration
+
+An optional `cloudflare` embedding profile calls Cloudflare Workers AI directly from FastAPI using `@cf/baai/bge-m3`. The token stays on the backend; no extra Worker is needed. The deployed default remains text retrieval until the Cloudflare credentials and separate index are prepared and validated.
+
+Setup:
+
+1. Save `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in local `.env` (Workers AI inference permissions).
+2. Run `python scripts/prepare_cloudflare_index.py`. This embeds the 17 public passages, checks source hashes, creates separate `-cloudflare-v1` rows, preserves existing releases, and runs the 11 development retrieval cases. It updates the deployment manifest only if all cases pass.
+3. Configure the deployment profile with `EMBEDDING_BACKEND=cloudflare`, `EMBEDDING_MODEL=@cf/baai/bge-m3`, `EMBEDDING_REVISION=cloudflare-bge-m3-normalized-1024-v1`, and `CORPUS_RELEASE=ipshakti-poc-2026-12-03-cloudflare-v1`. Transfer the account ID and API token to private Render environment variables.
+
+The adapter validates 1,024 finite nonzero values and normalizes the vectors. Query and passage vectors must use the same Cloudflare profile; existing local BGE and Gemini vectors are never mixed with it. Cloudflare's hosted model revision is provider-managed, not a pinned local Hugging Face commit.
+
+If embedding fails (quota, HTTP error, timeout, missing configuration, or malformed vector), the request uses PostgreSQL text ranking over that same prepared release. A database failure is not hidden as an embedding failure. Groq generation, NVIDIA capacity fallback, and quote/support checks continue after retrieval. This path does not let the model invent evidence or browse the web.
+
+Verification:
+
+- Render logs: `retrieval_configuration`, `retrieval_complete ... mode=cloudflare_hybrid ... dimensions=1024`, or `retrieval_fallback ... reason=rate_limit_or_quota` followed by `mode=text_only`.
+- Browser Developer Tools > Console: `[IPShakti retrieval]` includes request ID, mode, model, dimensions, passage count, latency and fallback reason. This metadata comes from the backend; it contains no prompts, credentials, or vectors.
+- `/api/health` reports the configured embedding backend/model and whether Cloudflare credentials are present. It is a configuration check, not proof of successful inference. A request with `cloudflare_hybrid` proves that inference returned a validated vector and hybrid database retrieval completed.
+
 ## Implemented features
 
 ### Provider capacity handling

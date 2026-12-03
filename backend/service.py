@@ -1,5 +1,6 @@
 import logging
 import uuid
+import time
 from datetime import datetime, timezone
 import httpx
 
@@ -9,6 +10,7 @@ from .models import ChatRequest, ChatResponse, NextStep
 from .verification import verify
 
 logger = logging.getLogger(__name__)
+retrieval_logger = logging.getLogger('uvicorn.error')
 
 
 def is_capacity_error(exc):
@@ -41,7 +43,8 @@ class ChatService:
     def chat(self, request: ChatRequest) -> ChatResponse:
         classification = classify(request.facts)
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
-                    corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
+                    corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
+                    retrieval={'mode': 'not_run'})
         topic = route(request.question, request.jurisdiction)
         if topic == 'unsupported':
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
@@ -55,8 +58,30 @@ class ChatService:
         evidence = []
         try:
             query = request.question + ' ' + classification.category if needs_product_facts(request.question) else request.question
-            vector = self.embedder.encode([query])[0]
+            started = time.monotonic()
+            fallback_reason = None
+            try:
+                vector = self.embedder.encode([query])[0]
+            except Exception as exc:
+                if self.settings.embedding_backend != 'cloudflare':
+                    raise
+                vector = None
+                status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+                fallback_reason = ('rate_limit_or_quota' if status == 429 else
+                                   'timeout' if isinstance(exc, httpx.TimeoutException) else
+                                   'authentication' if status in (401, 403) else 'embedding_unavailable')
+                retrieval_logger.warning('retrieval_fallback request_id=%s provider=cloudflare model=%s reason=%s http_status=%s',
+                                         base['request_id'], self.settings.embedding_model, fallback_reason, status)
             evidence = self.repository.search(query, vector, request.jurisdiction, topic)
+            mode = ('text_only' if vector is None else
+                    'cloudflare_hybrid' if self.settings.embedding_backend == 'cloudflare' else 'local_hybrid')
+            base['retrieval'] = {'mode': mode, 'embedding_model': self.settings.embedding_model if vector is not None else None,
+                                 'dimensions': len(vector) if vector is not None else None,
+                                 'passages': len(evidence), 'fallback_reason': fallback_reason,
+                                 'latency_ms': round((time.monotonic() - started) * 1000)}
+            retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
+                                  base['request_id'], mode, base['retrieval']['embedding_model'],
+                                  base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
             if not evidence:
                 return ChatResponse(**base, status='abstained', message='No suitable evidence was retrieved for this question.',
                                     limitations=['The limited corpus cannot support an answer. Try a covered question or consult an IP facilitator.'])

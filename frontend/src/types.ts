@@ -15,6 +15,7 @@ export type Answer = {
   request_id: string;
   disclaimer: string;
   corpus_release: string;
+  retrieval?: { mode: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
 export type Turn = { id: number; question: string; answer?: Answer; error?: string; seconds?: number };
 export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string };

@@ -9,6 +9,45 @@ from .config import Settings
 HOSTED_MODEL = 'gemini-embedding-001'
 HOSTED_REVISION = 'gemini-embedding-001-1024-retrieval-v1'
 HOSTED_RELEASE = 'ipshakti-poc-2026-12-03-gemini-v1'
+CF_MODEL = '@cf/baai/bge-m3'
+CF_REVISION = 'cloudflare-bge-m3-normalized-1024-v1'
+CF_RELEASE = 'ipshakti-poc-2026-12-03-cloudflare-v1'
+
+
+class CloudflareEmbedder:
+    """Isolated Cloudflare index: never compare vectors across embedding profiles."""
+    def __init__(self, settings: Settings):
+        if (settings.embedding_model, settings.embedding_revision, settings.corpus_release) != (CF_MODEL, CF_REVISION, CF_RELEASE):
+            raise ValueError('Cloudflare embedding profile does not match the prepared index.')
+        self.settings = settings
+        self._model = None
+        self.ready = False
+
+    def encode(self, texts: list[str]) -> list[list[float]]:
+        self.ready = False
+        if not self.settings.cloudflare_account_id or not self.settings.cloudflare_api_token:
+            raise RuntimeError('Cloudflare embeddings are not configured.')
+        with httpx.Client(timeout=httpx.Timeout(12, connect=5)) as client:
+            response = client.post(
+                f'https://api.cloudflare.com/client/v4/accounts/{self.settings.cloudflare_account_id}/ai/run/{CF_MODEL}',
+                headers={'Authorization': f'Bearer {self.settings.cloudflare_api_token}'}, json={'text': texts})
+            response.raise_for_status()
+            body = response.json()
+        if body.get('success') is not True:
+            raise ValueError('Cloudflare rejected the embedding request.')
+        vectors = body.get('result', {}).get('data', [])
+        if not isinstance(vectors, list) or len(vectors) != len(texts):
+            raise ValueError('Invalid Cloudflare embedding count.')
+        normalized = []
+        for vector in vectors:
+            if not isinstance(vector, list) or len(vector) != 1024 or not all(type(v) in (int, float) and math.isfinite(v) for v in vector):
+                raise ValueError('Invalid Cloudflare embedding dimensions or values.')
+            norm = math.sqrt(sum(v * v for v in vector))
+            if norm == 0:
+                raise ValueError('Zero Cloudflare embedding.')
+            normalized.append([v / norm for v in vector])
+        self.ready = True
+        return normalized
 
 
 class HostedEmbedder:
@@ -47,6 +86,8 @@ class HostedEmbedder:
 
 
 def create_embedder(settings: Settings):
+    if settings.embedding_backend == 'cloudflare':
+        return CloudflareEmbedder(settings)
     if settings.embedding_backend == 'lexical':
         return LexicalRetriever()
     return HostedEmbedder(settings) if settings.embedding_backend == 'gemini' else Embedder(settings)

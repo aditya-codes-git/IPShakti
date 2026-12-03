@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import json
+import logging
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -18,6 +19,9 @@ def create_app(service=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        logging.getLogger('uvicorn.error').info('retrieval_configuration backend=%s model=%s release=%s cloudflare_configured=%s',
+            settings.embedding_backend, settings.embedding_model, settings.corpus_release,
+            bool(settings.cloudflare_account_id and settings.cloudflare_api_token))
         yield
         repository.close()
 
@@ -32,6 +36,8 @@ def create_app(service=None):
         return {'status': 'running', 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.gemini_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,
+                'embedding_model': settings.embedding_model,
+                'cloudflare_configured': bool(settings.cloudflare_account_id and settings.cloudflare_api_token),
                 'note': 'Configuration flags are not live readiness checks.'}
 
     @app.get('/api/readiness')

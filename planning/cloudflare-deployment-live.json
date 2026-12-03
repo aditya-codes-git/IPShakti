@@ -1,0 +1,24 @@
+{
+  "health": {
+    "status": "running",
+    "database_configured": true,
+    "generation_configured": true,
+    "embedding_pinned": true,
+    "corpus_release": "ipshakti-poc-2026-12-03-cloudflare-v1",
+    "embedding_backend": "cloudflare",
+    "embedding_model": "@cf/baai/bge-m3",
+    "cloudflare_configured": true,
+    "note": "Configuration flags are not live readiness checks."
+  },
+  "status": "answered",
+  "request_id": "1d27da0d-6301-4b4e-90b8-f58e947142ed",
+  "retrieval": {
+    "mode": "cloudflare_hybrid",
+    "embedding_model": "@cf/baai/bge-m3",
+    "dimensions": 1024,
+    "passages": 6,
+    "fallback_reason": null,
+    "latency_ms": 1556
+  },
+  "claims": 1
+}

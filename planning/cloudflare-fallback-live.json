@@ -1,0 +1,13 @@
+{
+  "test": "injected Cloudflare 429, real Supabase text retrieval and answer providers",
+  "status": "answered",
+  "retrieval": {
+    "mode": "text_only",
+    "embedding_model": null,
+    "dimensions": null,
+    "passages": 1,
+    "fallback_reason": "rate_limit_or_quota",
+    "latency_ms": 2328
+  },
+  "claims": 1
+}

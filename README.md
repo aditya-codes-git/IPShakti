@@ -8,11 +8,11 @@ IPShakti is an Ayurveda intellectual-property and regulatory information assista
 
 Public POC: [ipshakti.onrender.com](https://ipshakti.onrender.com) (free Render service).
 
-The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains primary; NVIDIA handles provider-capacity fallback. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
+The local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The free Render deployment now calls Cloudflare Workers AI BGE-M3 for normalized query vectors and combines pgvector similarity with PostgreSQL full-text ranking in Supabase. All 17 passages were regenerated through Cloudflare in a separate release. Cloudflare failures fall back to text ranking over that same release. Groq remains primary; NVIDIA handles answer-provider capacity fallback. See [deployment details](deployment/README.md). CPU/model-size measurements below describe the original local profile.
 
 ## Cloudflare BGE-M3 integration
 
-An optional `cloudflare` embedding profile calls Cloudflare Workers AI directly from FastAPI using `@cf/baai/bge-m3`. The token stays on the backend; no extra Worker is needed. The deployed default remains text retrieval until the Cloudflare credentials and separate index are prepared and validated.
+An optional `cloudflare` embedding profile calls Cloudflare Workers AI directly from FastAPI using `@cf/baai/bge-m3`. The token stays on the backend; no extra Worker is needed. The deployment uses the verified Cloudflare profile. All 11 development retrieval cases passed; this is not a held-out legal benchmark.
 
 Setup:
 
@@ -40,7 +40,7 @@ All retrieved passages (up to six) remain eligible; app-budget passage trimming 
 
 | Feature | Implementation |
 |---|---|
-| Real RAG | The local profile combines BGE-M3 pgvector search with PostgreSQL full-text search through reciprocal rank fusion. The free Render profile retrieves ranked source passages with PostgreSQL full-text search before generation. |
+| Real RAG | The local profile combines BGE-M3 pgvector search with PostgreSQL full-text search through reciprocal rank fusion. Render uses Cloudflare BGE-M3 vectors plus PostgreSQL full-text search, with text-only fallback. |
 | Scoped questions | Rule-based routing selects India/International and a supported topic before retrieval. Unsupported questions are withheld. |
 | Product clarification | Intended use, formulation basis and therapeutic claims support provisional product navigation. This does not establish regulatory eligibility or patentability. |
 | Groq answers and validation | Groq GPT-OSS 120B generates and separately checks an answer. NVIDIA Nemotron is the capacity fallback. Gemini answer fallback is disabled. |
@@ -73,7 +73,7 @@ flowchart TD
     J --> L[Word-by-word display and smooth follow scrolling]
 ~~~
 
-Retrieval filters active, technically checked sources by **topic, jurisdiction, corpus release and embedding revision before ranking**. The local hybrid profile applies a 0.35 cosine-similarity threshold to semantic candidates and fuses them with keyword matches. Render ranks keyword matches only. Ranking is not a legal confidence score.
+Retrieval filters active, technically checked sources by **topic, jurisdiction, corpus release and embedding revision before ranking**. The local hybrid profile applies a 0.35 cosine-similarity threshold to semantic candidates and fuses them with keyword matches. Render uses the same hybrid ranking with Cloudflare vectors; embedding failures use keyword ranking only. Ranking is not a legal confidence score.
 
 There is no cross-encoder reranker, live website search, automatic legal-source refresh or cross-jurisdiction fallback. Opening a full PDF does not add its contents to the index.
 

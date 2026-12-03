@@ -23,8 +23,7 @@ def create_app(service=None):
 
     app = FastAPI(title='IPShakti POC', version='0.1.0', lifespan=lifespan)
     app.state.chat_service = service or ChatService(
-        settings, repository, create_embedder(settings), Generator(settings),
-        fallback_generator=Generator(settings, provider='gemini') if settings.gemini_api_key else None)
+        settings, repository, create_embedder(settings), Generator(settings))
 
     @app.get('/api/health')
     def health():

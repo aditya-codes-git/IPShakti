@@ -7,6 +7,7 @@ from .classification import classify, needs_product_facts, route
 from .config import Settings
 from .models import ChatRequest, ChatResponse, NextStep
 from .verification import verify
+from .usage import UsageLimitError
 
 logger = logging.getLogger(__name__)
 
@@ -69,6 +70,8 @@ class ChatService:
                         break
                     logger.info('answer_fallback request_id=%s reason=verification_or_abstention', base['request_id'])
                 except Exception as exc:
+                    if isinstance(exc, UsageLimitError):
+                        raise
                     if not has_fallback:
                         raise
                     logger.info('answer_fallback request_id=%s reason=provider_failure exception_type=%s',
@@ -83,6 +86,10 @@ class ChatService:
                                 limitations=generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
                                 next_steps=PORTALS[topic], evidence_status='Partial · limited source snapshot')
         except Exception as exc:
+            if isinstance(exc, UsageLimitError):
+                return ChatResponse(**base, status='unavailable', evidence=evidence,
+                                    message='Shared API usage limit reached. Wait 60 seconds before retrying.',
+                                    limitations=['No generated answer is shown. The shared provider budget limits requests across all users.'])
             # Never log query text, API response bodies, DSNs, or exception messages containing secrets.
             status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
             provider_code = None

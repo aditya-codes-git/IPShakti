@@ -12,6 +12,12 @@ The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. 
 
 ## Implemented features
 
+### Shared API usage controls
+
+Runtime answers use Groq only; Gemini answer fallback is disabled. Each answer can make two Groq calls (generation and support checking). A process-wide rolling 60-second budget admits at most 6 calls and 6,000 estimated tokens, with one call in flight. Input is estimated from UTF-8 payload size; maximum output is reserved before sending, then reconciled with provider-reported token usage. Generation output is capped at 1,200 tokens and support output at 300. Support checks receive only cited passages. Calls rejected by the budget show a wait message; provider 429 responses trigger a 60-second cooldown. No automatic Groq retries spend extra calls.
+
+These controls cover one backend process, including all users of the single-worker Render service. They do not coordinate separate local servers, other apps using the same key, or multiple replicas. Input estimation is not an exact provider token counter, so this is not a guaranteed billing cap. Historical Gemini setup, evaluation scripts, and the optional embedding adapter remain in the repository; runtime answer fallback no longer invokes them.
+
 | Feature | Implementation |
 |---|---|
 | Real RAG | The local profile combines BGE-M3 pgvector search with PostgreSQL full-text search through reciprocal rank fusion. The free Render profile retrieves ranked source passages with PostgreSQL full-text search before generation. |

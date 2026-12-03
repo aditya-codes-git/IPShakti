@@ -1,6 +1,5 @@
 import logging
 import uuid
-from contextlib import ExitStack
 from datetime import datetime, timezone
 import httpx
 
@@ -8,10 +7,13 @@ from .classification import classify, needs_product_facts, route
 from .config import Settings
 from .models import ChatRequest, ChatResponse, NextStep
 from .verification import verify
-from .usage import UsageLimitError
-from .generation import Generator
 
 logger = logging.getLogger(__name__)
+
+
+def is_capacity_error(exc):
+    return isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (429, 503, 529)
+
 
 PORTALS = {
     'patent': [NextStep(label='IP India · official patent search entry point', url='https://www.ipindia.gov.in/pages/patents/learn/public-search'),
@@ -30,8 +32,9 @@ TOPIC_LIMITS = {
 
 
 class ChatService:
-    def __init__(self, settings: Settings, repository, embedder, generator, fallback_generator=None):
+    def __init__(self, settings: Settings, repository, embedder, generator, fallback_generator=None, fallback_only_capacity=False):
         self.settings, self.repository, self.embedder, self.generator = settings, repository, embedder, generator
+        self.fallback_only_capacity = fallback_only_capacity
         self.fallback_generator = fallback_generator
         self.last_successful_answer_at = None
 
@@ -50,7 +53,6 @@ class ChatService:
             return ChatResponse(**base, status='unavailable', message='The live answer pipeline is not configured yet.',
                                 limitations=['The database, pinned embedding model and an answer provider must be connected before source-backed answers are available.'])
         evidence = []
-        reservation = ExitStack()
         try:
             query = request.question + ' ' + classification.category if needs_product_facts(request.question) else request.question
             vector = self.embedder.encode([query])[0]
@@ -59,32 +61,21 @@ class ChatService:
                 return ChatResponse(**base, status='abstained', message='No suitable evidence was retrieved for this question.',
                                     limitations=['The limited corpus cannot support an answer. Try a covered question or consult an IP facilitator.'])
             providers = [self.generator] + ([self.fallback_generator] if self.fallback_generator is not None else [])
-            trimmed_evidence = False
-            if isinstance(self.generator, Generator):
-                while len(evidence) > 1 and self.generator.answer_estimate(request.question, request.facts, request.jurisdiction, evidence) > self.settings.groq_tokens_per_minute:
-                    evidence = evidence[:-1]
-                    trimmed_evidence = True
-            if isinstance(self.generator, Generator):
-                reservation.enter_context(self.generator.answer_budget(request.question, request.facts, request.jurisdiction, evidence))
             for index, generator in enumerate(providers):
                 has_fallback = index + 1 < len(providers)
                 try:
                     generated = generator.generate(request.question, request.facts, request.jurisdiction, evidence)
-                    if trimmed_evidence:
-                        generated.limitations.append('Only the highest-ranked retrieved passages were included to fit the shared API budget.')
                     if topic in TOPIC_LIMITS:
                         generated.limitations.append(TOPIC_LIMITS[topic])
                     claims, errors = verify(generated, evidence)
                     if claims and not generator.check_support(claims, evidence):
                         claims = []
                         errors.append('A separate model-assisted check could not establish support for every claim.')
-                    if claims or not has_fallback:
+                    if claims or not has_fallback or self.fallback_only_capacity:
                         break
                     logger.info('answer_fallback request_id=%s reason=verification_or_abstention', base['request_id'])
                 except Exception as exc:
-                    if isinstance(exc, UsageLimitError):
-                        raise
-                    if not has_fallback:
+                    if not has_fallback or (self.fallback_only_capacity and not is_capacity_error(exc)):
                         raise
                     logger.info('answer_fallback request_id=%s reason=provider_failure exception_type=%s',
                                 base['request_id'], type(exc).__name__)
@@ -98,10 +89,10 @@ class ChatService:
                                 limitations=generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
                                 next_steps=PORTALS[topic], evidence_status='Partial · limited source snapshot')
         except Exception as exc:
-            if isinstance(exc, UsageLimitError):
+            if is_capacity_error(exc):
                 return ChatResponse(**base, status='unavailable', evidence=evidence,
-                                    message=str(exc),
-                                    limitations=['No generated answer is shown. The shared provider budget limits requests across all users.'])
+                                    message='Model at capacity. Try again later.',
+                                    limitations=['No generated answer is shown because the answer providers could not complete the request.'])
             # Never log query text, API response bodies, DSNs, or exception messages containing secrets.
             status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
             provider_code = None
@@ -127,5 +118,3 @@ class ChatService:
                        if evidence else 'The evidence service could not complete this request.')
             return ChatResponse(**base, status='unavailable', message=message, evidence=evidence,
                                 limitations=['No generated legal answer is being shown. Retrieved passages alone do not establish how the law applies to your product. Retry shortly; use the request ID when reporting a problem.'])
-        finally:
-            reservation.close()

@@ -4,7 +4,6 @@ import time
 import httpx
 
 from .config import Settings
-from .usage import UsageBudget
 from .models import Evidence, GeneratedAnswer, ProductFacts, SupportCheck, VerifiedClaim
 
 SYSTEM = '''You are IPShakti, a narrowly scoped Ayurveda intellectual-property and regulatory information assistant.
@@ -30,12 +29,11 @@ Respond in English. Do not produce promotional or medical advice. Return JSON ma
 
 
 class Generator:
-    def __init__(self, settings: Settings, provider: str = 'groq', budget=None):
-        if provider not in ('groq', 'gemini'):
+    def __init__(self, settings: Settings, provider: str = 'groq'):
+        if provider not in ('groq', 'gemini', 'nvidia'):
             raise ValueError('Unknown answer provider.')
         self.settings = settings
         self.provider = provider
-        self.budget = budget or UsageBudget()
         self.last_model_version = None
         self.last_provider = None
 
@@ -47,6 +45,8 @@ class Generator:
             if not self.settings.groq_api_key:
                 raise ValueError('Groq is not configured.')
             return self._request_groq(system, packet, schema, output_tokens)
+        if self.provider == 'nvidia':
+            return self._request_nvidia(system, packet, schema, output_tokens)
         if not self.settings.gemini_api_key:
             raise ValueError('Gemini is not configured.')
         return self._request_gemini(system, packet, schema, output_tokens)
@@ -75,37 +75,13 @@ class Generator:
                        'name': 'ipshakti_response', 'strict': True, 'schema': strict_schema(schema)}}}
         return payload
 
-    def answer_estimate(self, question, facts, jurisdiction, evidence):
-        packet = {'question': question, 'user_reported_facts': facts.model_dump(),
-                  'jurisdiction': jurisdiction, 'evidence': [e.model_dump(exclude={'score'}) for e in evidence]}
-        payload = self._groq_payload(SYSTEM, packet, GeneratedAnswer.model_json_schema(), 1200)
-        # The second input contains cited evidence and the generated claims.
-        # Reserve an additional generation-output allowance for those claims.
-        return 2 * self.budget.estimate(payload) + 1200 + 1200 + 300 + 256
-
-    def answer_budget(self, question, facts, jurisdiction, evidence):
-        tokens = self.answer_estimate(question, facts, jurisdiction, evidence)
-        return self.budget.answer(tokens, 2, self.settings.groq_tokens_per_minute,
-                                  self.settings.groq_calls_per_minute)
-
     def _request_groq(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = self._groq_payload(system, packet, schema, output_tokens)
-        estimate = self.budget.estimate(payload) + output_tokens
-        # Direct diagnostic calls also require admission; service calls use their answer reservation.
-        from contextlib import nullcontext
-        context = (nullcontext() if self.budget.current.get() else
-                   self.budget.answer(estimate, 1, self.settings.groq_tokens_per_minute, self.settings.groq_calls_per_minute))
-        with context:
-            event = self.budget.charge(estimate)
-            with httpx.Client(timeout=httpx.Timeout(25, connect=10)) as client:
-                response = client.post('https://api.groq.com/openai/v1/chat/completions',
-                                       headers={'Authorization': f'Bearer {self.settings.groq_api_key}'}, json=payload)
-                try:
-                    data = response.json()
-                except ValueError:
-                    data = {}
-                self.budget.record(event, payload, data.get('usage'), response.headers, response.status_code)
-                response.raise_for_status()
+        with httpx.Client(timeout=httpx.Timeout(25, connect=10)) as client:
+            response = client.post('https://api.groq.com/openai/v1/chat/completions',
+                                   headers={'Authorization': f'Bearer {self.settings.groq_api_key}'}, json=payload)
+            response.raise_for_status()
+            data = response.json()
         choice = data.get('choices', [{}])[0]
         if choice.get('finish_reason') != 'stop' or not isinstance(choice.get('message', {}).get('content'), str):
             raise ValueError('Groq generation did not complete safely.')
@@ -115,6 +91,31 @@ class Generator:
         # separate support validation below remain mandatory for either provider.
         return {'candidates': [{'finishReason': 'STOP', 'content': {
             'parts': [{'text': choice['message']['content']}]}}]}
+
+    def _request_nvidia(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
+        if not self.settings.nvidia_api_key:
+            raise ValueError('NVIDIA is not configured.')
+        payload = {'model': self.settings.nvidia_model,
+                   'messages': [{'role': 'system', 'content': system + '\nReturn only JSON matching this schema: ' + json.dumps(schema)},
+                                {'role': 'user', 'content': json.dumps(packet)}],
+                   'temperature': 0, 'max_tokens': output_tokens, 'stream': False,
+                   'chat_template_kwargs': {'enable_thinking': False}}
+        with httpx.Client(timeout=httpx.Timeout(25, connect=10)) as client:
+            response = client.post('https://integrate.api.nvidia.com/v1/chat/completions',
+                                   headers={'Authorization': f'Bearer {self.settings.nvidia_api_key}'}, json=payload)
+            response.raise_for_status()
+            data = response.json()
+        choice = data.get('choices', [{}])[0]
+        content = choice.get('message', {}).get('content')
+        if choice.get('finish_reason') != 'stop' or not isinstance(content, str):
+            raise ValueError('NVIDIA generation did not complete safely.')
+        # Normalize optional Markdown fencing, then apply the same schema/quote checks.
+        content = content.strip()
+        if content.startswith('```json') and content.endswith('```'):
+            content = content[7:-3].strip()
+        self.last_provider = 'nvidia'
+        self.last_model_version = data.get('model')
+        return {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': content}]}}]}
 
     def _request_gemini(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = {'system_instruction': {'parts': [{'text': system}]},

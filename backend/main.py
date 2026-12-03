@@ -10,7 +10,6 @@ from .generation import Generator
 from .models import ChatRequest, ChatResponse
 from .repository import Repository
 from .service import ChatService
-from .usage import UsageBudget, usage_scope
 
 
 def create_app(service=None):
@@ -24,8 +23,9 @@ def create_app(service=None):
 
     app = FastAPI(title='IPShakti POC', version='0.1.0', lifespan=lifespan)
     app.state.chat_service = service or ChatService(
-        settings, repository, create_embedder(settings), Generator(settings, budget=UsageBudget(
-            pool=repository.pool if settings.database_url else None, scope=usage_scope(settings))))
+        settings, repository, create_embedder(settings), Generator(settings),
+        fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
+        fallback_only_capacity=True)
 
     @app.get('/api/health')
     def health():

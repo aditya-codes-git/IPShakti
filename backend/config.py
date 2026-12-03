@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     gemini_model: str = 'gemini-3.1-flash-lite'
     groq_api_key: str = ''
     groq_model: str = 'openai/gpt-oss-120b'
-    groq_calls_per_minute: int = 6
-    groq_tokens_per_minute: int = 6000
+    nvidia_api_key: str = ''
+    nvidia_model: str = 'nvidia/nemotron-3.5-lightning-30b-a3b'
     embedding_model: str = 'BAAI/bge-m3'
     embedding_backend: Literal['local', 'gemini', 'lexical'] = 'local'
     embedding_revision: str = ''

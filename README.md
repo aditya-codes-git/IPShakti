@@ -8,24 +8,22 @@ IPShakti is an Ayurveda intellectual-property and regulatory information assista
 
 Public POC: [ipshakti.onrender.com](https://ipshakti.onrender.com) (free Render service).
 
-The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains the primary answer model and Gemini the answer fallback where available. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
+The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains primary; NVIDIA handles provider-capacity fallback. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
 
 ## Implemented features
 
-### Shared API usage controls
+### Provider capacity handling
 
-Runtime answers use Groq only; Gemini answer fallback is disabled. Before generation, the backend reserves both calls (generation and support checking) against 6 calls and 6,000 tokens per rolling minute. Input estimates start from the complete JSON payload size with safety headroom and adapt to the last 30 provider-reported prompt-token/byte ratios. Output reserves use enforced maximums: 1,200 generation tokens and 300 support tokens. Actual total usage replaces estimated spend after each response. Missing usage or transport errors retain the conservative charge. Unused reservations are released after completion or abstention.
+The runtime has no app-level request/token rate cap, queue, answer reservation, or usage-ledger dependency. Groq is primary. On provider HTTP 429, 503 or 529, NVIDIA Nemotron 3.5 Lightning regenerates the full answer using the same retrieved evidence and performs its own support check. This also applies if Groq generation succeeds but its support call hits capacity. There is one attempt per provider, with no retry loop. Invalid citations, unsupported claims, authentication errors and bad requests do not trigger NVIDIA fallback. If the final provider reports capacity, the UI says **Model at capacity. Try again later.** Provider quotas and normal response-length/time limits still apply.
 
-The private Supabase table `ipshakti.provider_usage` coordinates updated local and deployed web servers using the same database, key and model. Row locks make admission atomic; no transaction stays open during inference. Only one answer runs at once; competing requests wait up to 20 seconds, including when the minute budget or provider budget is low. Requests proceed automatically if capacity returns within that time; otherwise they show the remaining wait. The usage window remains 60 seconds. Groq remaining-token, daily remaining-request and reset headers constrain admission; 429 honors Retry-After. Minute budgets, provider cooldown, oversized prompts and concurrency have distinct messages. Stale reservations expire after 120 seconds and retain uncertain spend for another minute. Restarting the app does not reset the ledger. No prompts, answers or raw keys are stored. Apply `database/usage.sql` before starting the updated app (`python -m scripts.apply_usage_schema`). Database failure prevents provider admission.
-
-If all six retrieved passages would exceed the complete answer budget, the lowest-ranked passages are removed until the estimate fits; the answer discloses this reduction. Citation and support checks remain mandatory. These are adaptive estimates, not exact model tokenization or a guaranteed billing cap. Other applications, old app versions and direct diagnostic scripts are not coordinated by this ledger. Historical Gemini setup, evaluation scripts and the optional embedding adapter remain in the repository; runtime answer fallback no longer invokes them.
+All retrieved passages (up to six) remain eligible; app-budget passage trimming is removed. Gemini is not an answer fallback. Set `NVIDIA_API_KEY` server-side; `NVIDIA_MODEL` defaults to `nvidia/nemotron-3.5-lightning-30b-a3b`. NVIDIA requests use its documented direct-answer mode and schema instructions; the same Pydantic, exact-quote, citation and separate support validation apply. The private historical usage table is retained but is no longer queried by the runtime.
 
 | Feature | Implementation |
 |---|---|
 | Real RAG | The local profile combines BGE-M3 pgvector search with PostgreSQL full-text search through reciprocal rank fusion. The free Render profile retrieves ranked source passages with PostgreSQL full-text search before generation. |
 | Scoped questions | Rule-based routing selects India/International and a supported topic before retrieval. Unsupported questions are withheld. |
 | Product clarification | Intended use, formulation basis and therapeutic claims support provisional product navigation. This does not establish regulatory eligibility or patentability. |
-| Groq answers and validation | Groq GPT-OSS 120B generates and separately checks an answer under a shared answer-level budget. Gemini answer fallback is disabled. |
+| Groq answers and validation | Groq GPT-OSS 120B generates and separately checks an answer. NVIDIA Nemotron is the capacity fallback. Gemini answer fallback is disabled. |
 | Citation safeguards | Claims require retrieved evidence IDs and exact supporting quotes. Invalid quotes, citations and legal pinpoints are rejected. A separate model call checks support. |
 | Inspectable sources | Citation chips open passages, source versions, dates, original URLs and answer notes. Complete PDF/original-page links appear beneath responses. |
 | Source catalog | Sources & coverage groups the active documents by authority and includes demonstration questions. |
@@ -47,9 +45,9 @@ flowchart TD
     E --> F[Groq generation]
     F --> G[Quote/citation validation + separate Groq support check]
     G -->|Accepted| J[Verified JSON response]
-    F -->|Provider/output failure| H[Gemini regeneration using the same evidence]
-    G -->|Rejected or abstained| H
-    H --> I[Same validation + separate Gemini support check]
+    F -->|Provider capacity| H[NVIDIA regeneration using the same evidence]
+    G -->|Rejected or abstained| K
+    H --> I[Same validation + separate NVIDIA support check]
     I -->|Accepted| J
     I -->|Rejected/unavailable| K[Withhold explanation; retain available evidence]
     J --> L[Word-by-word display and smooth follow scrolling]

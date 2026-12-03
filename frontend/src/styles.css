@@ -212,7 +212,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .source-meta dt { font-size: 12px; color: var(--subtle); margin-bottom: 5px; }
 .source-meta dd { font-size: 13px; margin: 0; line-height: 1.7; }
 .sheet-body blockquote { font-size: 16px; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; margin: 16px 0 26px; border-left: 2px solid var(--ring); padding: 6px 0 6px 19px; }
-.official-source-button { width: 100%; justify-content: space-between; margin-top: 25px; height: 44px; font-size: 14px; }
+.official-source-button { width: 100%; justify-content: space-between; margin-top: 25px; height: 44px; font-size: 14px; color: var(--primary-foreground); }
 .source-id { margin-top: 18px; font-size: 11px; line-height: 1.8; color: var(--subtle); overflow-wrap: anywhere; }
 .coverage-sources { display: grid; gap: 25px; margin: 3px 0 28px; }
 .coverage-sources>div { display: flex; align-items: flex-start; gap: 14px; }

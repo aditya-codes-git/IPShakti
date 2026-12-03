@@ -1,0 +1,176 @@
+{
+  "scope": "Public stored excerpts; real provider generation and support checks; mocked retrieval",
+  "forced_groq_timeout": false,
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "case": "patents-3-p",
+      "passed": true,
+      "provider": "groq",
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) defines a non\u2011patentable invention as one that is traditional knowledge or an aggregation or duplication of known properties of traditionally known components.",
+            "evidence_ids": [
+              "patents-3-p"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0
+          }
+        ],
+        "limitations": [
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India \u00b7 official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR \u00b7 TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "8868f631-b6ec-43ba-b4ee-92264f364c96",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "case": "fssai-aahara-b",
+      "passed": true,
+      "provider": "groq",
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "The FSSAI definition of \"Ayurveda Aahara\" excludes Ayurvedic drugs, proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E\u20111 of the Drug and Cosmetics Act, metal\u2011based Ayurvedic drugs or medicines, bhasma or pishti, and any other ingredients notified by the Authority, even when a product contains other botanical ingredients.",
+            "evidence_ids": [
+              "fssai-aahara-b"
+            ],
+            "supporting_quote": "does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fssai-aahara-b",
+            "title": "FSSAI \u00b7 Ayurveda Aahara order \u00b7 selected definition",
+            "locator": "Order paragraph (b) \u00b7 PDF page 1",
+            "text": "(b) Definition: \"Ayurveda Aahara\" means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under 'Schedule A' of these regulations including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahara but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time.",
+            "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+            "jurisdiction": "India",
+            "version": "Order dated 1 September 2025; paragraph (b) only; scanned page visually checked",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0
+          }
+        ],
+        "limitations": [
+          "FSSAI coverage is limited to the Ayurveda Aahara definition in the 1 September 2025 order. Recipes, eligibility, claims, labels and licensing requirements have not been checked.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI \u00b7 official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "51ad5bc6-eae7-4683-a066-c8b35e08adba",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "case": "pct-faq-1",
+      "passed": true,
+      "provider": "groq",
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "International",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "A PCT application does not result in a worldwide patent; patents are granted only by national or regional offices in the national phase.",
+            "evidence_ids": [
+              "pct-faq-1"
+            ],
+            "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "pct-faq-1",
+            "title": "WIPO PCT FAQs \u00b7 official explanatory guidance",
+            "locator": "FAQ 1 \u00b7 What is the PCT?",
+            "text": "The PCT is an international treaty currently comprising 159 Contracting States.[ 1 ] The PCT makes it possible to seek patent protection for an invention simultaneously in a large number of countries by filing a single \"international\" patent application instead of filing several separate national or regional patent applications. The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\".",
+            "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+            "jurisdiction": "International",
+            "version": "FAQ updated August 2026; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0
+          }
+        ],
+        "limitations": [
+          "The answer is based solely on the provided FAQ excerpt and does not cover any other aspects of PCT procedures.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "WIPO \u00b7 PCT legal texts and applicant guidance",
+            "url": "https://www.wipo.int/en/web/pct-system/texts/index"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "0d242f97-d9eb-4401-b7e9-ffee0238a66a",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

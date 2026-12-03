@@ -1,0 +1,125 @@
+{
+  "mode": "live_supabase_hybrid",
+  "dataset": "11 development questions, not held-out and not independently legally reviewed",
+  "passed": 11,
+  "total": 11,
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "corpus_release": "ipshakti-poc-2026-12-03",
+  "results": [
+    {
+      "question": "What does AYUSH mean by an Ayurvedic drug?",
+      "jurisdiction": "India",
+      "expected_parent": "ayush-3-a",
+      "top3": [
+        "ayush-3-a-1",
+        "ayush-3-h-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What does patent or proprietary medicine mean?",
+      "jurisdiction": "India",
+      "expected_parent": "ayush-3-h",
+      "top3": [
+        "ayush-3-h-1",
+        "ayush-3-a-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What is the FSSAI definition of Ayurveda Aahara?",
+      "jurisdiction": "India",
+      "expected_parent": "fssai-aahara-b",
+      "top3": [
+        "fssai-aahara-b-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Why was the Biological Diversity Act enacted?",
+      "jurisdiction": "India",
+      "expected_parent": "nba-faq-objectives",
+      "top3": [
+        "nba-faq-objectives-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can traditional knowledge be patented?",
+      "jurisdiction": "India",
+      "expected_parent": "patents-3-p",
+      "top3": [
+        "patents-3-p-1",
+        "patents-3-a-1",
+        "patents-3-i-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a mere admixture of known herbal ingredients be an invention?",
+      "jurisdiction": "India",
+      "expected_parent": "patents-3-e",
+      "top3": [
+        "patents-3-d-1",
+        "patents-3-p-1",
+        "patents-3-e-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a method of medicinal treatment of humans be patented?",
+      "jurisdiction": "India",
+      "expected_parent": "patents-3-i",
+      "top3": [
+        "patents-3-i-1",
+        "patents-3-j-1",
+        "patents-3-d-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Are plants and seeds patentable inventions?",
+      "jurisdiction": "India",
+      "expected_parent": "patents-3-j",
+      "top3": [
+        "patents-3-j-1",
+        "patents-3-a-1",
+        "patents-3-p-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What must an international PCT application contain?",
+      "jurisdiction": "International",
+      "expected_parent": "pct-article-3",
+      "top3": [
+        "pct-faq-1-1",
+        "pct-article-11-1",
+        "pct-article-3-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Is international preliminary examination a preliminary non-binding opinion?",
+      "jurisdiction": "International",
+      "expected_parent": "pct-article-33",
+      "top3": [
+        "pct-article-33-1",
+        "pct-article-11-1",
+        "pct-article-3-1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can each country prescribe its substantive conditions of patentability?",
+      "jurisdiction": "International",
+      "expected_parent": "pct-article-27",
+      "top3": [
+        "pct-faq-1-1",
+        "pct-article-4-1",
+        "pct-article-27-1"
+      ],
+      "passed": true
+    }
+  ]
+}

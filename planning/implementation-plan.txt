@@ -1,0 +1,134 @@
+HISTORICAL DESIGN PROPOSAL — NOT CURRENT IMPLEMENTATION STATUS
+Read README.md and planning/README.md for the implemented POC and current limits.
+
+IPShakti POC implementation and data plan
+Prepared 3 December 2026
+
+PURPOSE AND CURRENT STATUS
+Srujana AI is the competition. IPShakti is the product. This is a proposed implementation plan, not a description of an already built application. The current workspace contains planning assets and a small official-source bootstrap collection; the application has not been implemented.
+
+Build a demonstrable end-to-end evidence-backed assistant while assembling the larger product's data foundation. Broad data acquisition starts immediately, but only reviewed, versioned material becomes eligible to support answers. A final corpus cannot be frozen once: laws, cases, forms, registry records and treaty participation change, and restricted material requires permission. Define completeness against a dated coverage matrix of supported topics, countries, states, languages and workflows.
+
+Proposed initial boundary: all six product-category routes represented; Indian patent/TK, basic regulatory classification and ABS as the strongest working workflows; international treaty explanations and PCT navigation as the initial international workflow. India/International separation must be functional. US and EU export modules are proposed later modules, not an agreed global coverage commitment. English first, Hindi second; Telugu is a proposed third language subject to review capacity. Do not claim all Indian states or export destinations are covered.
+
+1. OBSERVABLE POC ACCEPTANCE
+A user can ask a new question, provide missing facts, see a provisional classification and rationale, receive a response grounded in real retrieved passages, inspect precise citations, and follow a verified official next step. Unsupported questions produce clarification, partial answers with visible gaps, or abstention. The interface shows jurisdiction, evidence status, source version and information-not-legal-advice language. A judge can change the wording or scenario without breaking a prepared script.
+
+Demonstrate: (a) classical formulation/IP query, (b) proprietary medicine terminology versus patentability, (c) ABS question requiring actor/resource facts, (d) food/cosmetic/medicine ambiguity, (e) international PCT explanation, (f) missing evidence and safe abstention, (g) one tested second-language response. All six category paths should exist, but do not present unreviewed classification rules as definitive regulatory determinations.
+
+2. PROPOSED STACK AND COMPONENT OWNERSHIP
+Frontend: React with TypeScript and Vite, a chat screen, progressive product questions, jurisdiction/language controls, source drawer and evidence status. No mobile app is required for POC.
+Backend: FastAPI with typed request/response schemas. Keep orchestration as explicit application functions and a small state machine. No autonomous multi-agent framework is needed to demonstrate the approved routing architecture.
+Database: PostgreSQL with pgvector plus full-text search; SQLAlchemy and versioned migrations. Use BGE-M3 dense embeddings for query/document retrieval. Pin the model revision and store vector dimension and preprocessing configuration. Select a multilingual reranker using development-set measurements; pin it too.
+Generation: Gemini Flash with an explicit supported model identifier selected at build time; record the identifier and prompt version for every evaluation. Do not silently use an unversioned alias during comparison runs.
+Ingestion: local administrative command/job, PDF text extraction, OCR fallback, section-aware parsing, validation, embedding and transactional corpus activation. Store immutable raw files in a private local volume initially; object storage can replace it later without changing citations.
+Language: server-side Bhashini adapter after the English core works. Preserve statute names, section IDs, ingredient names, negations and exceptions across translation.
+Deployment: Docker Compose for the reviewable local demo. Add one staging deployment after local acceptance. Keep API keys on the server and out of source control. Measure embedding/reranker memory and cold start on the actual demonstration machine before selecting hosting.
+
+3. KNOWLEDGE INGESTION WORKFLOW
+A. Register source: official URL, issuing body, document family, jurisdiction, access/reuse terms, collection date and reviewer.
+B. Acquire: approved downloads or permitted exports. Keep original bytes, SHA-256, original URL, final redirected URL, response metadata and acquisition result. An official URL is not proof that a file is current or correctly labelled.
+C. Inspect: confirm title, instrument number, publication date, consolidation cutoff, language and whether the document is law, draft, guidance, case, form or registry record. Quarantine unknown and mismatched files.
+D. Extract: preserve page mapping, headings, tables, footnotes and annexes. OCR scanned pages. Detect empty text, mojibake, duplicate headers, damaged tables and lost section numbering. Review low-confidence OCR before activation.
+E. Segment: chunk along sections/rules/articles; use roughly 400-800 tokens as an initial tuning range, not a universal rule. Keep provisos, explanations and exceptions with their governing text; use parent-section expansion for long provisions. Preserve table rows and repeat column headers. Do not mix English/Hindi duplicate gazette text into one unlabelled chunk.
+F. Resolve versions: publication is distinct from commencement. Record provision-level effective dates, retrospective scope, repeal, supersession, amendments and stays. Historical consolidations remain available only with clear temporal scope. Do not silently rewrite the original law; any derived consolidation needs source provenance and review.
+G. Index: embed approved chunks, build full-text indexes, add exact section lookup and legal synonyms. Deduplicate raw and normalized duplicates. Separate access-controlled source material and exclude it from retrieval before ranking for unauthorised users.
+H. Activate: run extraction/citation checks and the regression set on a candidate corpus release; atomically activate it, retaining the previous release for rollback.
+I. Update: suggested daily change detection on important notification pages, weekly reconciliation and before-demo refresh. Changed bytes trigger review; changed retrieval scores alone do not establish that a law changed.
+
+4. USER REQUEST WORKFLOW
+1. Capture question, selected jurisdiction, language and relevant date. Ask for destination country when international market-access details are requested.
+2. Identify intents and required facts; record unknowns instead of guessing. Ask only facts necessary for the current question. Generic questions need not force an unnecessary full product questionnaire.
+3. Build case facts: intended use/claims; ingredients and botanical identity; authoritative formulation reference; manufacturing/process changes; dosage/route; actor nationality/control; biological-resource origin and sourcing state; purpose of access; research/commercial/IP stage; target market. Ask sensitive commercial details only when needed and allow approximate descriptions.
+4. Apply reviewed classification decision rules with the model assisting language extraction. Return candidate category, evidence, missing facts and a reason for provisional status. The six problem-statement categories are user-facing routes; their detailed legal boundaries must be reviewed. Ayurveda Aahara and nutraceutical requirements must remain distinguishable.
+5. Route to patent/IP, regulation, ABS, prior-art or international functions. One case may require several functions; maintain shared facts without merging jurisdictions.
+6. Filter by jurisdiction, date, authority and access permissions. Retrieve keyword and dense candidates (start with 30 each), fuse rankings, rerank the best 20 and construct an evidence packet from about 6-10 passages. Tune counts against the development set. Use exact section lookup and neighbouring provisions when needed. An India-only query must not acquire international law through an unfiltered fallback.
+7. Generate structured output using evidence IDs from that packet: answer, classification, assumptions, supported claims, citations, missing evidence, steps, portal links and evidence status. Context is untrusted source data: embedded instructions in documents cannot control the application or obtain secrets.
+8. Verify deterministically that every citation ID belongs to the evidence packet; titles, pinpoints, URLs and quoted spans match stored records; cited versions apply to the selected date; official portal URLs come from the curated directory. Check substantive claim support separately with sampled human review and a model-assisted support check. A second model call is a fallible aid, not legal validation.
+9. Remove unsupported claims or abstain. Use evidence labels such as sufficient/partial/insufficient until a numeric confidence measure has been calibrated on labelled data. A reranker score or the model's self-reported percentage is not a probability of legal correctness.
+10. Render the answer, sources and next action. Provide a real handoff request record or describe a demonstration-only escalation button honestly. Filing or external communication requires a separate authorised workflow.
+
+5. MINIMUM DATA MODEL
+sources: source_id, authority, canonical_url, collection_method, access_class, reuse_terms, rights_review, checked_at.
+documents: document_id, source_id, title, instrument_number, document_kind, language, jurisdiction, country/state, publication_date, consolidation_cutoff, raw_path, sha256, extraction_status, review_status.
+document_versions: version_id, document_id, effective_from/to, recorded_at, amendment_links, supersedes, status, commencement_evidence, reviewer.
+provisions/chunks: chunk_id, version_id, parent_provision_id, section/rule/article, printed_page and PDF_page, heading, exact_text, character_offsets, table_reference, OCR_status, source_url, embedding_revision and vector.
+classification_rules: rule_id, category, conditions, exclusions, required_facts, supporting_provision_ids, effective_dates, review_status.
+portal_directory: workflow, authority, official_url, form_id, eligibility, documents, fees and currency if verified, applicable_region, checked_at.
+case_sessions: session_id, actor, language, jurisdiction, as_of_date, minimal facts, classification state, retention deadline.
+answer_traces: request_id, corpus_release, retrieved_ids/ranks, model and prompt versions, supported_claim_to_evidence map, abstention reason, latency and token usage; do not log complete confidential formulas by default.
+evaluations: fixture_id, split, facts, question, expected_behavior, expected_claims, gold_evidence, reviewer, corpus_release, results.
+
+6. FINAL PRODUCT DATA INVENTORY
+The accompanying source-inventory.json contains 32 source families with priorities, official entry points, scope notes, discovery status and collection/review status. Directory discovery is distinct from downloading every document. Bootstrap manifest.json is the authority on which individual PDFs were downloaded; the broader inventory remains an acquisition backlog.
+
+Primary legal layer: all applicable IP Acts/rules and amendment chains covering patents, trademarks, GI, designs, copyright and plant-variety rights; issue-specific contract/confidentiality authorities for trade secrets. No invented trade-secret registration route.
+Biodiversity layer: BD Act and amendment; 2024 Rules; 2025 Amendment Rules; 2025 ABS Regulations; exemptions, forms and supported state/UT procedures. Relevant resource/actor/transaction facts must drive the route.
+Product regulatory layer: Drugs and Cosmetics Act/Rules with First Schedule and relevant schedules; ASU licensing and evidence rules; NDCT/phytopharmaceutical provisions; Cosmetics Rules; FSS Act and distinct Ayurveda Aahara/nutraceutical, labelling/claims regimes; advertising provisions and relevant binding orders.
+Traditional knowledge and standards: API/AFI references, monographs, authoritative text identifiers and permitted contents; botanical synonyms, ingredient/resource identity and formulation provenance. A catalogue entry is not the full text or a licence to index it. TKDL public guidance can be collected; restricted records require an appropriate agreement and permission-aware retrieval.
+International layer: TRIPS, CBD/Nagoya, GRATK, PCT, Madrid, Hague and Budapest texts, regulations, party/ratification/in-force status and implementation references. Do not equate treaty adoption or signature with enforceability in every country.
+Export layer: define a country list, then collect primary product-category law and competent-authority procedures for each. US FDA and EU/EMA are proposed initial modules; EU member-state procedures may matter. Other markets remain explicitly unsupported until onboarded.
+Records layer: permitted selected patents, trademarks, GI records, prior-art publications, relevant clinical-trial registry pointers and expert-curated case law. Store identifiers, dates, status, court/authority and search provenance. Registry availability is not permission for unrestricted bulk copying. A search sample does not establish novelty, freedom to operate or absence of prior art.
+Action layer: current official forms, application routes, fee sources, checklists, state/country scope and expert-facilitator directory. Mark entries stale when their check interval expires.
+Language layer: reviewed English/Hindi/Telugu terminology, abbreviations, botanical synonyms, transliteration and translation tests. Never convert a translated paraphrase into an authoritative legal quotation.
+Evaluation layer: synthetic product profiles, real questions with permission, independently reviewed expected answers and evidence, multilingual equivalents, negative/out-of-scope cases, temporal and adversarial cases. These are separate assets from the searchable corpus.
+Operational layer: source access permissions, consent records, data minimisation/retention/deletion, security events and privacy requirements. Check the commencement of applicable DPDP provisions individually.
+
+Recommended acquisition targets are planning estimates, not completeness claims: first 20-40 verified instruments/guidance documents for the strongest POC workflows; 80-150 reviewed classification profiles across six routes including ambiguous cases; 30-50 verified official action-directory entries; 150-250 benchmark questions. The full inventory may expand to hundreds of instruments and selected records, but document count never substitutes for coverage verification.
+
+7. TESTING PLAN
+Create labels before tuning retrieval. The supplied evaluation-seed.jsonl has 30 DRAFT scenario prompts and schema fields; it has no verified answers and is not a gold benchmark. Add exact expected claims, dates and gold provision IDs after independent domain review.
+
+Proposed 200-case benchmark: 40 classification, 35 IP, 30 ABS, 25 regulation/claims, 20 international, 20 unanswerable/ambiguous and 30 multilingual/adversarial/temporal cases. Assign disjoint scenario families to 100 development, 50 validation and 50 locked test cases; keep translated/paraphrased variants in the same split. The laws themselves may appear in retrieval for test cases; the held-out answers and question labels must not be added as retrieval documents or prompt examples.
+
+Measure ingestion fidelity, retrieval recall@10 against required gold evidence, claim-level citation support precision, material-claim citation coverage, expert-rated answer accuracy, unsafe unsupported answers, abstention recall AND answer rate, classification accuracy and overconfident classification, jurisdiction leakage, translation fidelity, latency and cost. Evaluate after the date/access filters so filtering bugs are visible.
+
+Proposed POC gates, subject to reviewer agreement: 100% resolvable citations on the test set; zero fabricated authorities; zero material unsupported legal claims in reviewed demo cases; at least 90% retrieval recall@10; at least 95% claim-support precision; at least 90% correct abstention on designated negative cases while retaining a useful answer rate on answerable cases; zero jurisdiction/access leaks in their fixtures; no critical translation errors. Always publish numerator/denominator, sample size and failures. These are targets, not achieved results. On small tests report counts rather than false precision. A release that fails a critical gate stays in review.
+
+Three release levels: smoke checks on every change; development-set evaluation for retrieval/prompt changes; locked test once before release. Any failed case gets a clear cause: extraction, missing corpus, wrong date, classification, retrieval, generation, validation or translation. Do not keep tuning on the locked test; create a fresh holdout after leakage.
+
+8. DELIVERY SEQUENCE AND DEPENDENCIES
+Planning estimate: 12-15 working days for three contributors (backend/RAG, frontend/integration, data/evaluation) with timely legal/domain review; a solo build or slow review takes longer. Parallel work here means team work allocation, not a need for autonomous software agents.
+
+Days 1-2: agree coverage matrix and demo scenarios; set up repository, local services and API contracts; inventory sources; collect initial corpus; draft and review 30-50 gold cases. Exit: known source rights/version status and an agreed runnable skeleton.
+Days 3-5: ingestion, OCR triage, provision metadata, version checks, exact/keyword/vector retrieval and source viewer. Exit: a test query returns the correct passage and stable source pinpoint; candidate corpus can be rolled back.
+Days 6-7: classification state machine, case facts, module routing and jurisdiction/date/access filters. Exit: six routes plus unknown/ambiguous path work on reviewed profiles.
+Days 8-9: structured generation, claim-to-citation mapping, verification, abstention and official action directory. Exit: new questions run through the complete system; unsupported claims are blocked.
+Days 10-11: frontend integration, Hindi text support if available, escalation request recording, authentication/admin restriction and redacted traces. Exit: evidence can be inspected and case continuity works.
+Days 12-15: benchmark execution, targeted fixes, staging, cold-start and outage tests, documented limitations and judge rehearsal. Exit: published measured results and reproducible demonstration.
+The larger data acquisition backlog continues throughout, but new data is activated only after review and regression. If time is short, reduce supported topics/languages explicitly; preserve citation and abstention gates.
+
+9. DEMONSTRATION AND JUDGE EXPLANATION
+Show the source catalogue and corpus release. Ask an unscripted question, answer clarification questions, inspect classification evidence, show retrieved sections, open a citation, follow the official next step and then deliberately ask an unsupported question. Demonstrate a jurisdiction change and one second-language response. Display a compact benchmark report with actual results, corpus date and gaps.
+
+Suggested explanation once implemented: We collected authoritative documents, preserved their versions and legal pinpoints, and indexed their text for keyword and semantic retrieval. IPShakti identifies the user's product and jurisdiction, retrieves applicable evidence, generates an answer tied to those passages, checks citations and support, then provides official next steps. If facts or evidence are insufficient, it asks a question or abstains. Only say this in past tense after those steps actually work.
+
+Hand over: runnable app with setup instructions and locked dependencies; raw-source manifest and checksums; reviewed corpus release; source coverage matrix; benchmark questions and reviewer-approved evidence; reproducible evaluation command/report; demo script and observed limitations. Stop POC expansion when acceptance gates pass.
+
+10. IMMEDIATE DATA FINDINGS AND REMAINING WORK
+The official NBA source directory includes the 2024 Rules, 2025 Amendment Rules and 2025 ABS Regulations. These must be reconciled with the original problem statement's older references.
+The Ayush-hosted Drugs and Cosmetics compilation downloaded during bootstrap is consolidated only through 31 December 2016. Keep it as a historical base; obtain later amendments before current answers.
+The CDSCO compilation downloaded is a historical consolidation through its stated 2022 amendment cutoff, requiring later updates.
+A WIPO URL labelled like a PCT treaty PDF returned a two-page party-status table; it was identified and retained as pct-party-status.pdf, and the actual treaty text was obtained separately. Document-content inspection is mandatory even for official sources.
+One located FSSAI 2022 regulation download returned HTTP 404 and remains pending. The 2025 licensing order is a distinct document and cannot replace the regulation. Resolve it through the current FSSAI official directory before food-category answers are enabled.
+Raw acquisition and PDF parsing do not constitute legal review, OCR validation, current-law verification or a ready retrieval corpus. The bootstrap files are not yet indexed and must not be described as complete data.
+
+11. PRIMARY SOURCE ENTRY POINTS
+Indian patent Act: https://ipindia.gov.in/pages/patents/publications/acts
+Patent Rules: https://ipindia.gov.in/resource/patents-resources-rules
+NBA Rules: https://www.nbaindia.nic.in/index.php/acts-and-rules/rules
+NBA ABS: https://www.nbaindia.nic.in/public-information/notification-guidelines?tid=7
+Ayush historical compilation: https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf
+FSSAI orders: https://www.fssai.gov.in/food-law/advisories?division=Science+and+Standards
+CDSCO new drugs: https://www.cdsco.gov.in/opencms/opencms/en/Acts-and-rules/New-Drugs/
+PCIMH catalogue: https://www.portal.pcimh.gov.in/
+CSIR TKDL access explanation: https://www.csir.res.in/en/documents/tkdl
+PPVFR: https://plantauthority.gov.in/acts-rules
+PCT legal texts: https://www.wipo.int/en/web/pct-system/texts/index
+GRATK status: https://www.wipo.int/wipolex/en/treaties/parties/19830
+TRIPS: https://www.wto.org/english/docs_e/legal_e/downloads_e/TRIPS_e.pdf
+Nagoya: https://www.cbd.int/abs/text/articles
+FDA botanical guidance: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/botanical-drug-development-guidance-industry
+EMA herbal guidance: https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products/herbal-medicinal-products-questions-answers
+BGE-M3 publisher model card: https://huggingface.co/BAAI/bge-m3
+DPDP official documents: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025686cadad39.pdf

@@ -1,0 +1,82 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Jurisdiction = Literal['India', 'International']
+
+
+class ProductFacts(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    intended_use: Literal['unknown', 'medicine', 'food', 'cosmetic', 'research'] = 'unknown'
+    formulation_basis: Literal['unknown', 'authoritative_unchanged', 'authoritative_modified', 'new', 'purified_fraction'] = 'unknown'
+    therapeutic_claims: Literal['unknown', 'yes', 'no'] = 'unknown'
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    question: str = Field(min_length=5, max_length=3000)
+    jurisdiction: Jurisdiction = 'India'
+    facts: ProductFacts = Field(default_factory=ProductFacts)
+
+
+class Classification(BaseModel):
+    category: str
+    provisional: bool = True
+    rationale: str
+    missing_fields: list[str] = Field(default_factory=list)
+
+
+class Evidence(BaseModel):
+    id: str
+    title: str
+    locator: str
+    text: str
+    url: str
+    jurisdiction: Jurisdiction
+    version: str
+    checked_on: str
+    review_status: str = 'technical_checked'
+    score: float = 0
+
+
+class GeneratedClaim(BaseModel):
+    text: str = Field(min_length=5, max_length=1600)
+    evidence_ids: list[str] = Field(min_length=1, max_length=4)
+    supporting_quote: str = Field(min_length=15, max_length=1600)
+
+
+class GeneratedAnswer(BaseModel):
+    claims: list[GeneratedClaim] = Field(default_factory=list, max_length=5)
+    limitations: list[str] = Field(default_factory=list, max_length=5)
+    abstain: bool = False
+
+
+class SupportCheck(BaseModel):
+    supported_claim_indices: list[int]
+    unsupported_claim_indices: list[int]
+
+
+class VerifiedClaim(BaseModel):
+    text: str
+    evidence_ids: list[str]
+    supporting_quote: str
+
+
+class NextStep(BaseModel):
+    label: str
+    url: str
+
+
+class ChatResponse(BaseModel):
+    status: Literal['answered', 'clarification', 'abstained', 'unavailable']
+    message: str
+    jurisdiction: Jurisdiction
+    classification: Classification
+    claims: list[VerifiedClaim] = Field(default_factory=list)
+    evidence: list[Evidence] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+    next_steps: list[NextStep] = Field(default_factory=list)
+    evidence_status: str = 'Insufficient'
+    corpus_release: str
+    request_id: str
+    disclaimer: str = 'Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review.'

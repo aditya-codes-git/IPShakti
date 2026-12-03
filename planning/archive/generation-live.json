@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "reported_model_version": "gemini-3.1-flash-lite",
+  "test": "single live source-backed explanation; not a legal accuracy benchmark",
+  "citation_checks_passed": true,
+  "support_check_passed": true,
+  "errors": [],
+  "claims": [
+    {
+      "text": "Under Section 3(p) of the Patents Act, 1970, an invention is not considered patentable if it is, in effect, traditional knowledge, or if it constitutes an aggregation or duplication of the known properties of components that are traditionally known.",
+      "evidence_ids": [
+        "patents-3-p-1"
+      ],
+      "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+    }
+  ]
+}

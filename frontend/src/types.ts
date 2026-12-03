@@ -1,0 +1,21 @@
+export type Jurisdiction = 'India' | 'International';
+export type Theme = 'light' | 'dark';
+export type Facts = { intended_use: string; formulation_basis: string; therapeutic_claims: string };
+export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string };
+export type Answer = {
+  status: string;
+  message: string;
+  jurisdiction: string;
+  classification: { category: string; rationale: string; missing_fields: string[] };
+  claims: { text: string; evidence_ids: string[]; supporting_quote: string }[];
+  evidence: Evidence[];
+  limitations: string[];
+  next_steps: { label: string; url: string }[];
+  evidence_status: string;
+  request_id: string;
+  disclaimer: string;
+  corpus_release: string;
+};
+export type Turn = { id: number; question: string; answer?: Answer; error?: string; seconds?: number };
+export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string };
+export const emptyFacts: Facts = { intended_use: 'unknown', formulation_basis: 'unknown', therapeutic_claims: 'unknown' };

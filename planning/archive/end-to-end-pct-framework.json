@@ -1,0 +1,115 @@
+{
+  "scope": "Public synthetic development scenarios across five authorities; no independent legal accuracy certification",
+  "model": "gemini-3.1-flash-lite",
+  "reported_model_version": "gemini-3.1-flash-lite",
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "corpus_release": "ipshakti-poc-2026-12-03",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "name": "pct-framework",
+      "passed": false,
+      "seconds": 41.0,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "unavailable",
+        "message": "The answer model is temporarily unavailable. You can inspect the retrieved source passages below; no generated explanation is being shown.",
+        "jurisdiction": "International",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [
+          {
+            "id": "pct-faq-1-1",
+            "title": "WIPO PCT FAQs \u00b7 official explanatory guidance",
+            "locator": "FAQ 1 \u00b7 What is the PCT?",
+            "text": "The PCT is an international treaty currently comprising 159 Contracting States.[ 1 ] The PCT makes it possible to seek patent protection for an invention simultaneously in a large number of countries by filing a single \"international\" patent application instead of filing several separate national or regional patent applications. The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\".",
+            "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+            "jurisdiction": "International",
+            "version": "FAQ updated August 2026; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "pct-article-27-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 27",
+            "text": "Article 27 National Requirements (1) No national law shall require compliance with requirements relating to the form or contents of the international application different from or additional to those which are provided for in this Treaty and the Regulations. (2) The provisions of paragraph (1) neither affect the application of the provisions of Article 7(2) nor preclude any national law from requiring, once the processing of the international application has started in the designated Office, the furnishing: (i) when the applicant is a legal entity, of the name of an officer entitled to represent such legal entity, (ii) of documents not part of the international application but which constitute proof of allegations or statements made in that application, including the confirmation of the international application by the signature of the applicant when that application, as filed, was signed by his representative or agent. (3) Where the applicant, for the purposes of any designated State, is not qualified according to the national law of that State to file a national application because he is not the inventor, the international application may be rejected by the designated Office. (4) Where the national law provides, in respect of the form or contents of national applications, for requirements which, from the viewpoint of applicants, are more favorable than the requirements provided for by this Treaty and the Regulations in respect of i nternational applications, the national Office, the courts and any other competent organs of or acting for the designated State may apply the former requirements, instead of the latter requirements, to international applications, except where the applicant insists that the requirements provided for by this Treaty and the Regulations be applied to his international application. (5) Nothing in this Treaty and the Regulations is intended to be construed as prescribing anything that would limit the freedom of each Contracting State to prescribe such substantive conditions of patentability as it desires. In particular, any provision in this Treaty and the Regulations concerning the definition of prior art is exclusively for the purposes of the international procedure and, consequently, any Contracting State is free to apply, when determining the patentability of an invention claimed in an international application, the criteria of its national law in respect of prior art and other conditions of patentability not constituting requirements as to the form and contents of applications. (6) The national law may require that the applicant furnish evidence in respect of any substantive condition of patentability prescribed by such law. (7) Any receiving Office or, once the processing of the international application has started in the designated Office, that Office may apply the national law as far as it relates to any requirement that the applicant be represented by an agent having the right to represent applicants before the said Office and/or that the applicant have an address in the designated State for the purpose of receiving notifications. (8) Nothing in this Treaty and the Regulations is intended to be construed as limiting the freedom of any Contracting State to apply measures deemed necessary for the preservation of its national security or to limit, for the protection of the general economic interests of that State, the right of its own residents or nationals to file international applications.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0315136476426799
+          },
+          {
+            "id": "pct-article-3-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 3",
+            "text": "Article 3 The International Application (1) Applications for the protection of inventions in any of the Contracting States may be filed as international applications under this Treaty. (2) An international application shall contain, as specified in this Treaty and the Regulations, a request, a description, one or more claims, one or more drawings (where required), and an abstract. (3) The abstract merely serves the purpose of technical information and cannot be taken into account for any other purpose, particularly not for the purpose of interpreting the scope of the protection sought. (4) The international application shall: (i) be in a prescribed language; (ii) comply with the prescribed physical requirements; (iii) comply with the prescribed requirement of unity of invention; (iv) be subject to the payment of the prescribed fees.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0315136476426799
+          },
+          {
+            "id": "pct-article-4-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 4",
+            "text": "Article 4 The Request (1) The request shall contain: (i) a petition to the effect that the international application be processed according to this Treaty; (ii) the designation of the Contracting State or States in which protection for the invention is desired on the basis of the international application (\u201cdesignated States\u201d); if for any designated State a regional patent is available and the applicant wishes to obtain a regional patent rather than a national patent, the request shall so indicate; if, under a treaty concerning a regional patent, the applicant cannot limit his application to certain of the States party to that treaty, designation of one of those States and the indication of the wish to obtain the regional patent shall be treated as designation of all the States party to that treaty; if, under the national law of the designated State, the designation of that State has the effect of an application for a regional patent, the designation of the said State shall be treated as an indication of the wish to obtain the regional patent; (iii) the name of and other prescribed data concerning the applicant and the agent (if any); (iv) the title of the invention; (v) the name of and other prescribed data concerning the inventor where the national law of at least one of the designated States requires that these indications be furnished at the time of filing a national application. Otherwise, the said indications may be furnished either in the request or in separate notices addressed to each designated Office whose national law requires the furnishing of the said indications but allows that they be furnished at a time later than that of the filing of a national application. (2) Every designation shall be subject to the payment of the prescribed fee within the prescribed time limit. (3) Unless the applicant asks for any of the other kinds of protection referred to in Article 43, designation shall mean that the desired protection consists of the grant of a patent by or for the designated State. For the purposes of this paragraph, Article 2(ii) shall not apply. (4) Failure to indicate in the request the name and other prescribed data concerning the inventor shall have no consequence in any designated State whose national law requires the furnishing of the said indications but allows that they be furnished at a time later than that of the filing of a national application. Failure to furnish the said indications in a separate notice shall have no consequence in any designated State whose national law does not require the furnishing of the said indications.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03149801587301587
+          },
+          {
+            "id": "pct-article-1-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 1",
+            "text": "Article 1 Establishment of a Union (1) The States party to this Treaty (hereinafter called \u201cthe Contracting States\u201d) constitute a Union for cooperation in the filing, searching, and examination, of applications for the protection of inventions, and for rendering special technical services. The Union shall be known as the International Patent Cooperation Union. (2) No provision of this Treaty shall be interpreted as diminishing the rights under the Paris Convention for the Protection of Industrial Property of any national or resident of any country party to that Convention.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.031024531024531024
+          },
+          {
+            "id": "pct-article-11-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 11",
+            "text": "Article 11 Filing Date and Effects of the International Application (1) The receiving Office shall accord as the international filing date the date of receipt of the international application, provided that that Office has found that, at the time of receipt: (i) the applicant does not obviously lack, for reasons of residence or nationality, the right to file an international application with the receiving Office, (ii) the international application is in the prescribed language, (iii) the international application contains at least the following elements: (a) an indication that it is intended as an international application, (b) the designation of at least one Contracting State, (c) the name of the applicant, as prescribed, (d) a part which on the face of it appears to be a description, (e) a part which on the face of it appears to be a claim or claims. (2)(a) If the receiving Office finds that the international application did not, at the time of receipt, fulfill the requirements listed in paragraph (1), it shall, as provided in the Regulations, invite the applicant to file the required correction. (b) If the applicant complies with the invitation, as provided in the Regulations, the receiving Office shall accord as the international filing date the date of receipt of the required correction. (3) Subject to Article 64(4), any international application fulfilling the requirements listed in items (i) to (iii) of paragraph (1) and accorded an international filing date shall have the effect of a regular national application in each designated State as of the international fil ing date, which date shall be considered to be the actual filing date in each designated State. (4) Any international application fulfilling the requirements listed in items (i) to (iii) of paragraph (1) shall be equivalent to a regular national filing within the meaning of the Paris Convention for the Protection of Industrial Property.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03055037313432836
+          }
+        ],
+        "limitations": [
+          "No generated legal answer is being shown. Retrieved passages alone do not establish how the law applies to your product. Retry shortly; use the request ID when reporting a problem."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "2990854d-dfee-4f82-8a2e-cf96e883784b",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

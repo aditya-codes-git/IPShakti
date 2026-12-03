@@ -1,0 +1,121 @@
+{
+  "stage": "Stage 1",
+  "status": "complete_for_narrow_local_poc_scope",
+  "local_preview": "http://127.0.0.1:8000/",
+  "project_reference": "xommarllszldagpeeija",
+  "project_url": "https://xommarllszldagpeeija.supabase.co",
+  "model": {
+    "configured": "gemini-3.1-flash-lite",
+    "reported": "gemini-3.1-flash-lite",
+    "embedding": "BAAI/bge-m3",
+    "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "upstream_weights_checksum": "matched"
+  },
+  "corpus": {
+    "official_sources": 6,
+    "indexed_passages": 17,
+    "vector_dimensions": 1024,
+    "review_status": "technically checked source snapshot; independent legal review pending",
+    "scope": [
+      "Selected Indian Patents Act section 3 clauses",
+      "Selected PCT treaty articles",
+      "WIPO PCT FAQ 1 explanatory guidance",
+      "AYUSH selected drug definitions, compilation through December 2016",
+      "FSSAI Ayurveda Aahara definition, order dated 1 September 2025",
+      "NBA FAQ 2 biodiversity objectives"
+    ],
+    "distinct_authorities": 5
+  },
+  "checks": {
+    "frontend_production_build": "passed",
+    "focused_tests": {
+      "passed": 61,
+      "failed": 0,
+      "scope": "unit/source-integrity/behavior/provider-retry tests; simulated providers in unit tests"
+    },
+    "live_hybrid_retrieval": {
+      "passed": 11,
+      "total": 11,
+      "metric": "expected provision in top 3",
+      "dataset": "small development set; not held-out"
+    },
+    "live_end_to_end": {
+      "initial_passed": 9,
+      "total": 11,
+      "initial_report": "planning/archive/end-to-end-live.json",
+      "nba_retry": "passed with cited answer",
+      "pct_retry": "provider timeout; isolated generation/strict quote/support verification passed after prompt clarification",
+      "note": "Do not represent this as a clean 11/11 end-to-end run."
+    },
+    "database": {
+      "schema_applied": true,
+      "pgvector_version": "0.8.2",
+      "source_table_rls": true,
+      "chunk_table_rls": true,
+      "anonymous_schema_access": false,
+      "authenticated_browser_schema_access": false
+    },
+    "browser": {
+      "live_generated_answer": "passed",
+      "citation_source_drawer": "passed",
+      "official_source_link": "passed",
+      "console_errors": 0,
+      "desktop_mobile_smoke": "passed; final mobile brand/reset controls added and production-built"
+    },
+    "readiness": {
+      "note": "Runtime readiness resets on restart; corpus has 17 indexed passages. See live /api/readiness for current process state."
+    },
+    "observed_local_backend_memory_mib": 1790,
+    "public_deployment": "Stage 2; not_started"
+  },
+  "resolved_findings": [
+    "Database password corrected by user before successful schema setup",
+    "Newer Flash endpoints returned repeated 503 overload errors; selected explicitly verified 3.1 Flash-Lite",
+    "Short legal clauses needed Act/title context in document embeddings",
+    "Conversational keyword queries need broad lexical matching rather than requiring every word",
+    "PCT answer quote mismatch correctly blocked; added directly relevant official WIPO guidance and retested successfully"
+  ],
+  "known_limits": [
+    "Small development set and narrow corpus; independent legal accuracy review pending",
+    "All product categories are provisional navigation hints, not regulatory determinations",
+    "ABS, licensing, advertising, trademarks, fees, export approvals and voice/multilingual delivery are outside the active answer scope",
+    "Provider availability can vary; bounded retry and inspectable retrieved-source outage state implemented",
+    "Stage 2 requires hosting resource validation and public-access/rate-limit decisions"
+  ],
+  "pending_inputs": [],
+  "next_stage": "Deployment, deployed-environment testing and submission assets",
+  "source_expansion": {
+    "checked_on": "2026-12-03",
+    "authorities": [
+      "IP India",
+      "WIPO",
+      "Ministry of Ayush",
+      "FSSAI",
+      "National Biodiversity Authority"
+    ],
+    "new_authority_live_answers": "AYUSH, FSSAI and NBA passed; NBA needed retry after provider timeout",
+    "browser": "Five-authority catalog, FSSAI demo submission, dated source passage and link verified",
+    "demo_questions": "planning/poc-demo-questions.md",
+    "limits": "Definitions/objectives only for new authorities; no licensing, ABS decisions or eligibility advice."
+  },
+  "provider_fallback": {
+    "primary": "Groq / openai/gpt-oss-120b",
+    "fallback": "Gemini / gemini-3.1-flash-lite",
+    "trigger": "Any primary generation/support provider error, invalid output, abstention or failed quote/citation/support check",
+    "strategy": "Regenerate and verify a complete Gemini answer against the same retrieved evidence; no provider loop",
+    "strict_validation": "unchanged for both providers",
+    "live_primary": "3/3 Groq answers passed generation, exact quote and support checks on stored public excerpts",
+    "live_fallback": "Forced Groq timeout -> real Gemini answer passed; first Gemini attempt timed out, isolated retry passed",
+    "reports": [
+      "planning/groq-primary-live.json",
+      "planning/gemini-fallback-live.json"
+    ],
+    "local_server": "restarted with Groq primary"
+  },
+  "record_note": "Historical development checks, not a fresh runtime certification. See README.md and planning/README.md. Recent UI reveal and jurisdiction changes were compiled and left for manual testing.",
+  "cleanup": {
+    "scope": "Documentation, obsolete UI code, generated caches and abandoned download; no new product features",
+    "historical_reports": "planning/archive/",
+    "behavioral_tests_run": false
+  }
+}

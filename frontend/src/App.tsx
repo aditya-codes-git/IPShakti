@@ -1,0 +1,269 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { ChatAnswer } from '@/components/chat-answer';
+import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
+
+const examples = [
+  { label: 'Protect a formulation', detail: 'Start with your product context', question: 'Can I patent my herbal tonic made from an old Ayurvedic formulation?', Icon: ShieldCheck, jurisdiction: 'India' as Jurisdiction },
+  { label: 'Understand traditional knowledge', detail: 'Explore patent exclusions', question: 'What does Section 3(p) say about traditional knowledge and patents?', Icon: BookOpen, jurisdiction: 'India' as Jurisdiction },
+  { label: 'Explore international filing', detail: 'Understand the PCT framework', question: 'Does a PCT application give me a worldwide patent?', Icon: Globe2, jurisdiction: 'International' as Jurisdiction },
+];
+
+function IconButton({ label, onClick, children, className = '', disabled = false }: {
+  label: string; onClick: React.MouseEventHandler<HTMLButtonElement>; children: React.ReactNode; className?: string; disabled?: boolean;
+}) {
+  return <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={label} onClick={onClick} className={className} disabled={disabled}>{children}</Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>;
+}
+
+const authorityDemos: Record<string, { scope: string; question: string; jurisdiction: Jurisdiction }> = {
+  'IP India': { scope: 'Selected Section 3 patent exclusions.', question: 'What does Section 3(p) say about traditional knowledge and patents?', jurisdiction: 'India' },
+  'WIPO': { scope: 'Selected PCT articles and explanatory FAQ.', question: 'Does a PCT application give me a worldwide patent?', jurisdiction: 'International' },
+  'Ministry of Ayush': { scope: 'Drug definitions only. Compilation through December 2016.', question: 'What does AYUSH mean by an Ayurvedic drug?', jurisdiction: 'India' },
+  'FSSAI': { scope: 'Ayurveda Aahara definition and exclusions. Order dated 1 September 2025.', question: 'What is the FSSAI definition of Ayurveda Aahara, including its exclusions?', jurisdiction: 'India' },
+  'National Biodiversity Authority': { scope: 'Core biodiversity and benefit-sharing objectives. FAQ 2 only.', question: 'Why was the Biological Diversity Act enacted? Explain its core objectives.', jurisdiction: 'India' },
+};
+
+function SourceCoverage({ busy, onAsk }: { busy: boolean; onAsk: (question: string, jurisdiction: Jurisdiction) => void }) {
+  const [sources, setSources] = useState<{id: string; authority: string; title: string; url: string; version: string}[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { fetch('/api/sources').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => setSources(data.sources)).catch(() => setFailed(true)); }, []);
+  const authorities = [...new Set(sources?.map(s => s.authority))];
+  return <><p className="source-count">{sources ? `${authorities.length} official authorities · ${sources.length} source documents` : failed ? 'Source inventory unavailable. Please reload.' : 'Loading source inventory…'}</p><div className="coverage-sources">{authorities.map(authority => <div key={authority}><FileText size={20}/><span><strong>{authority}</strong><p>{authorityDemos[authority]?.scope}</p>{sources?.filter(s => s.authority === authority).map(s => <a className="catalog-link" key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" title={s.version}>{s.title}<ExternalLink size={12}/></a>)}{authorityDemos[authority] && <Button variant="outline" size="sm" disabled={busy} onClick={() => onAsk(authorityDemos[authority].question, authorityDemos[authority].jurisdiction)}>Try a question<ArrowRight size={14}/></Button>}</span></div>)}</div><div className="notice"><CircleHelp size={18}/><p>Selected dated excerpts, not complete regulatory coverage. ABS decisions, licensing, fees, export approvals and medical advice remain outside scope.</p></div></>;
+}
+
+export default function App() {
+  const [jurisdiction, setJurisdiction] = useState<Jurisdiction>('India');
+  const [facts, setFacts] = useState<Facts>(emptyFacts);
+  const [input, setInput] = useState('');
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [drawer, setDrawer] = useState<Evidence | null>(null);
+  const [sourceOpen, setSourceOpen] = useState(false);
+  const [sourceNotes, setSourceNotes] = useState<string[]>([]);
+  const [coverageOpen, setCoverageOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const [showJump, setShowJump] = useState(false);
+  const [composerTextHeight, setComposerTextHeight] = useState(49);
+  const [theme, setTheme] = useState<Theme>(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const viewport = useRef<HTMLDivElement>(null);
+  const conversationContent = useRef<HTMLDivElement>(null);
+  const followFrame = useRef<number | null>(null);
+  const programmaticScroll = useRef(false);
+  const previousScrollTop = useRef(0);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const sourceFocus = useRef<HTMLElement | null>(null);
+  const followLatest = useRef(true);
+  const themeTransitionRunning = useRef(false);
+  const nextId = useRef(0);
+  const reducedMotion = useReducedMotion();
+  const compact = turns.length > 0;
+  const chromeTransition = { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
+
+  useEffect(() => { fetch('/api/health').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(setHealth).catch(() => setHealth(null)); }, []);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0b0b' : '#ffffff');
+    try { localStorage.setItem('ipshakti-theme', theme); } catch { /* Storage may be disabled in a private browser. */ }
+  }, [theme]);
+
+  async function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+    if (themeTransitionRunning.current) return;
+    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    const commit = () => { flushSync(() => setTheme(next)); };
+    if (reducedMotion || !document.startViewTransition) { commit(); return; }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    themeTransitionRunning.current = true;
+    try {
+      const transition = document.startViewTransition(commit);
+      await transition.ready;
+      await document.documentElement.animate({
+        clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+      }, { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' }).finished;
+      await transition.finished;
+    } catch {
+      // Unsupported/interrupted transitions must still apply the user's choice.
+      commit();
+    } finally { themeTransitionRunning.current = false; }
+  }
+  useLayoutEffect(() => {
+    if (compact) queueFollow();
+  }, [turns, busy]);
+  useEffect(() => {
+    const content = conversationContent.current;
+    if (!content) return;
+    const observer = new ResizeObserver(() => {
+      if (followLatest.current) queueFollow();
+      else {
+        const element = viewport.current;
+        if (element) setShowJump(element.scrollHeight - element.scrollTop - element.clientHeight > 80);
+      }
+    });
+    observer.observe(content);
+    return () => {
+      observer.disconnect();
+      if (followFrame.current !== null) cancelAnimationFrame(followFrame.current);
+      followFrame.current = null;
+      programmaticScroll.current = false;
+    };
+  }, [compact, reducedMotion]);
+  useLayoutEffect(() => {
+    const element = inputRef.current;
+    if (element) {
+      element.style.height = '0px';
+      const height = Math.max(compact ? 27 : 49, Math.min(element.scrollHeight, 160));
+      element.style.height = `${height}px`;
+      setComposerTextHeight(height);
+    }
+  }, [input, compact]);
+
+  function settleChrome() {
+    if (compact && followLatest.current) queueFollow();
+  }
+
+  function queueFollow() {
+    if (!followLatest.current || followFrame.current !== null) return;
+    const tick = () => {
+      const element = viewport.current;
+      if (!element || !followLatest.current) {
+        followFrame.current = null;
+        programmaticScroll.current = false;
+        return;
+      }
+      const target = Math.max(0, element.scrollHeight - element.clientHeight);
+      const distance = target - element.scrollTop;
+      programmaticScroll.current = true;
+      element.scrollTop = reducedMotion || Math.abs(distance) < 2 ? target : element.scrollTop + Math.sign(distance) * Math.max(1, Math.abs(distance) * 0.22);
+      if (Math.abs(target - element.scrollTop) > 1) followFrame.current = requestAnimationFrame(tick);
+      else {
+        // Let the final programmatic scroll event run before re-enabling user-scroll detection.
+        followFrame.current = requestAnimationFrame(() => {
+          followFrame.current = null;
+          programmaticScroll.current = false;
+          if (followLatest.current) {
+            setShowJump(false);
+            const current = viewport.current;
+            if (current && current.scrollHeight - current.clientHeight - current.scrollTop > 1) queueFollow();
+          }
+        });
+      }
+    };
+    followFrame.current = requestAnimationFrame(tick);
+  }
+
+  function pauseFollowing() {
+    followLatest.current = false;
+    programmaticScroll.current = false;
+    if (followFrame.current !== null) cancelAnimationFrame(followFrame.current);
+    followFrame.current = null;
+    const element = viewport.current;
+    if (element) setShowJump(element.scrollHeight - element.scrollTop - element.clientHeight > 4);
+  }
+
+  function reset(next = jurisdiction) {
+    pauseFollowing();
+    setJurisdiction(next); setTurns([]); setFacts(emptyFacts); setPendingQuestion(null); setInput(''); setSourceOpen(false); setMobileMenuOpen(false);
+    followLatest.current = true; setShowJump(false); viewport.current?.scrollTo({ top: 0 });
+    inputRef.current?.focus({ preventScroll: true });
+  }
+
+  function scrollLatest() {
+    followLatest.current = true; setShowJump(false);
+    queueFollow();
+  }
+
+  function handleScroll() {
+    const element = viewport.current;
+    if (!element) return;
+    const nearBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 80;
+    const movingDown = element.scrollTop > previousScrollTop.current;
+    previousScrollTop.current = element.scrollTop;
+    if (!programmaticScroll.current) {
+      if (!nearBottom) followLatest.current = false;
+      else if (movingDown) followLatest.current = true;
+    }
+    setShowJump(!followLatest.current && !nearBottom);
+  }
+
+  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction) {
+    const trimmed = question.trim();
+    if (busy || trimmed.length < 5) return;
+    const id = ++nextId.current;
+    followLatest.current = true; setShowJump(false);
+    setTurns(previous => [...previous, { id, question: trimmed }]); setInput(''); setBusy(true); setPendingQuestion(null);
+    const started = performance.now();
+    const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
+    try {
+      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
+      if (!response.ok) throw new Error(response.status === 422 ? 'Please check your question and product details.' : 'The service could not complete the request. Please retry.');
+      const answer: Answer = await response.json();
+      setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
+      if (answer.status === 'clarification') setPendingQuestion(trimmed);
+    } catch (error) {
+      const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
+      setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, error: message } : turn));
+    } finally { clearTimeout(timer); setBusy(false); }
+  }
+
+  function chooseExample(example: typeof examples[number]) {
+    setJurisdiction(example.jurisdiction); setFacts(emptyFacts);
+    void ask(example.question, emptyFacts, example.jurisdiction);
+  }
+
+  function openSource(source: Evidence, notes: string[] = []) {
+    sourceFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setDrawer(source);
+    setSourceNotes(notes);
+    setSourceOpen(true);
+  }
+
+  const navigation = <>
+    <div className="sidebar-brand"><a className="brand" href="/" aria-label="IPShakti home"><span className="brand-mark"><Leaf size={22}/></span>IPShakti<span className="brand-dot">.</span></a><IconButton className="desktop-sidebar-toggle" label="Collapse sidebar" onClick={() => setSidebarOpen(false)}><PanelLeftClose size={18}/></IconButton></div>
+    <Button variant="outline" className="new-chat" disabled={busy} onClick={() => reset()}><MessageSquarePlus size={18}/>New conversation<span className="new-chat-shortcut">+</span></Button>
+    <div className="sidebar-scroll"><span className="section-label nav-label">Workspace</span><Button variant="ghost" className="nav-item active" onClick={() => { setMobileMenuOpen(false); inputRef.current?.focus({ preventScroll: true }); }}><MessageSquare size={18}/>Guidance assistant</Button><Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setCoverageOpen(true); }}><BookOpen size={18}/>Sources & coverage</Button>
+    </div>
+  </>;
+
+  return <div className={`app-shell ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
+    <motion.aside className="sidebar" aria-label="Workspace navigation" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : 0, flexBasis: sidebarOpen ? "var(--sidebar-width)" : 0 }} transition={chromeTransition}><motion.div className="sidebar-inner" initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -20 }} transition={chromeTransition}>{navigation}</motion.div></motion.aside>
+    <main className="main-panel">
+      <motion.header className="chat-header" initial={false} animate={{ height: compact ? 56 : 'var(--expanded-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
+      <div className="topbar">
+        <div className="topbar-title"><IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton>{!sidebarOpen && <IconButton label="Expand sidebar" className="desktop-expand" onClick={() => setSidebarOpen(true)}><Menu size={20}/></IconButton>}<div><h1>IPShakti<span className="title-suffix"> Assistant</span></h1><p aria-hidden={compact}>Ayurveda innovation guidance</p></div></div>
+        <div className="topbar-actions"><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>
+      </div>
+
+      </motion.header>
+      <div ref={viewport} className="conversation-scroll" data-testid="conversation-scroll" role="region" aria-label="Conversation" onScroll={handleScroll} onWheel={event => { if (event.deltaY < 0) pauseFollowing(); }} onTouchMove={pauseFollowing} onPointerDown={event => { if (event.target === event.currentTarget) pauseFollowing(); }} onKeyDown={event => { if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) pauseFollowing(); }} tabIndex={0}>
+        {turns.length === 0 ? <motion.section className="welcome" initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.25 }}>
+          <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
+          <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
+          <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} facts={facts} onFactsChange={setFacts} onContinue={() => void ask(turn.question, facts)} onSource={openSource} onRetry={() => void ask(turn.question)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
+      </div>
+      <footer className="composer-area">
+        <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
+        <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
+        <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>
+      </footer>
+    </main>
+
+    <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
+    <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>
+    <Sheet open={sourceOpen} onOpenChange={setSourceOpen}><SheetContent className="information-sheet source-sheet" onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Supporting source</span><SheetTitle>{drawer?.title ?? 'Supporting source'}</SheetTitle><SheetDescription>Review the original passage and its source before relying on the interpretation.</SheetDescription></SheetHeader>{drawer && <div className="sheet-body"><div className="source-badges"><Badge variant="secondary">{drawer.jurisdiction}</Badge><Badge variant="outline">{drawer.locator}</Badge></div><dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div></dl>{sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}<h3>Retrieved passage</h3><blockquote>{drawer.text}</blockquote><div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div><Button asChild className="official-source-button"><a href={drawer.url} target="_blank" rel="noopener noreferrer">Open official source<ExternalLink size={16}/></a></Button><p className="source-id">Evidence ID: {drawer.id}</p></div>}</SheetContent></Sheet>
+  </div>;
+}

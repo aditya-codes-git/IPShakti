@@ -1,0 +1,96 @@
+{
+  "scope": "Injected Gemini timeout; real Groq; public corpus excerpts; no live retrieval",
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "case": "patents-3-p",
+      "passed": true,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "errors": [],
+      "generated": {
+        "claims": [
+          {
+            "text": "Section\u202f3(p) of the Indian Patents Act states that an invention which is traditional knowledge or an aggregation or duplication of known properties of traditionally known components is not an invention.",
+            "evidence_ids": [
+              "patents-3-p"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "limitations": [],
+        "abstain": false
+      },
+      "claims": [
+        {
+          "text": "Section\u202f3(p) of the Indian Patents Act states that an invention which is traditional knowledge or an aggregation or duplication of known properties of traditionally known components is not an invention.",
+          "evidence_ids": [
+            "patents-3-p"
+          ],
+          "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+        }
+      ]
+    },
+    {
+      "case": "fssai-aahara-b",
+      "passed": true,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "errors": [],
+      "generated": {
+        "claims": [
+          {
+            "text": "The FSSAI defines \"Ayurveda Aahara\" as food prepared according to recipes, ingredients, or processes described in authoritative Ayurveda books listed in Schedule A, and may include other botanical ingredients consistent with the concept, but it excludes Ayurvedic drugs, proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E\u20111 of the Drug and Cosmetics Act, metals\u2011based Ayurvedic drugs or medicines, bhasma or pishti, and any other ingredients notified by the Authority.",
+            "evidence_ids": [
+              "fssai-aahara-b"
+            ],
+            "supporting_quote": "(b) Definition: \"Ayurveda Aahara\" means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under 'Schedule A' of these regulations including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahara but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          }
+        ],
+        "limitations": [],
+        "abstain": false
+      },
+      "claims": [
+        {
+          "text": "The FSSAI defines \"Ayurveda Aahara\" as food prepared according to recipes, ingredients, or processes described in authoritative Ayurveda books listed in Schedule A, and may include other botanical ingredients consistent with the concept, but it excludes Ayurvedic drugs, proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E\u20111 of the Drug and Cosmetics Act, metals\u2011based Ayurvedic drugs or medicines, bhasma or pishti, and any other ingredients notified by the Authority.",
+          "evidence_ids": [
+            "fssai-aahara-b"
+          ],
+          "supporting_quote": "(b) Definition: \"Ayurveda Aahara\" means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under 'Schedule A' of these regulations including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahara but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        }
+      ]
+    },
+    {
+      "case": "pct-faq-1",
+      "passed": true,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "errors": [],
+      "generated": {
+        "claims": [
+          {
+            "text": "A PCT application does not result in a worldwide patent; patents are granted only by national or regional offices in the national phase.",
+            "evidence_ids": [
+              "pct-faq-1"
+            ],
+            "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+          }
+        ],
+        "limitations": [
+          "The answer is based solely on the provided FAQ excerpt and does not cover any other aspects of PCT procedures."
+        ],
+        "abstain": false
+      },
+      "claims": [
+        {
+          "text": "A PCT application does not result in a worldwide patent; patents are granted only by national or regional offices in the national phase.",
+          "evidence_ids": [
+            "pct-faq-1"
+          ],
+          "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / '.env', extra='ignore')
+    database_url: str = ''
+    gemini_api_key: str = ''
+    gemini_model: str = 'gemini-3.1-flash-lite'
+    groq_api_key: str = ''
+    groq_model: str = 'openai/gpt-oss-120b'
+    embedding_model: str = 'BAAI/bge-m3'
+    embedding_revision: str = ''
+    model_cache_dir: str = str(ROOT / 'data' / 'models')
+    corpus_release: str = 'ipshakti-poc-2026-12-03'
+    port: int = 8000
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

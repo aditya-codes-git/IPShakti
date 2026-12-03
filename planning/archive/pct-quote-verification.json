@@ -1,0 +1,22 @@
+{
+  "scope": "Generation and verification using previously captured live Supabase PCT evidence; not a fresh full retrieval run",
+  "passed": true,
+  "errors": [],
+  "claims": [
+    {
+      "text": "A PCT application does not grant a worldwide patent; instead, it allows an applicant to seek patent protection simultaneously in multiple countries by filing a single international application.",
+      "evidence_ids": [
+        "pct-faq-1-1"
+      ],
+      "supporting_quote": "The PCT makes it possible to seek patent protection for an invention simultaneously in a large number of countries by filing a single \"international\" patent application"
+    },
+    {
+      "text": "The actual granting of patents remains under the authority of national or regional patent offices during the national phase of the process.",
+      "evidence_ids": [
+        "pct-faq-1-1"
+      ],
+      "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+    }
+  ],
+  "limitations": []
+}

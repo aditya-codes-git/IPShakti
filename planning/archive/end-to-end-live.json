@@ -1,0 +1,618 @@
+{
+  "scope": "Public synthetic development scenarios across five authorities; no independent legal accuracy certification",
+  "model": "gemini-3.1-flash-lite",
+  "reported_model_version": "gemini-3.1-flash-lite",
+  "embedding_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "corpus_release": "ipshakti-poc-2026-12-03",
+  "passed": 9,
+  "total": 11,
+  "results": [
+    {
+      "name": "ayush-definition",
+      "passed": true,
+      "seconds": 32.19,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "According to the Drugs and Cosmetics Act, 1940, an Ayurvedic drug is defined as any medicine intended for internal or external use for the diagnosis, treatment, mitigation, or prevention of disease or disorder in humans or animals, provided it is manufactured exclusively according to the formulae described in the authoritative books of the Ayurvedic, Siddha, and Unani Tibb systems of medicine specified in the First Schedule.",
+            "evidence_ids": [
+              "ayush-3-a-1"
+            ],
+            "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ayush-3-a-1",
+            "title": "AYUSH \u00b7 Drugs and Cosmetics Act, 1940 \u00b7 selected definitions",
+            "locator": "Section 3(a) \u00b7 PDF page 6",
+            "text": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;",
+            "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+            "jurisdiction": "India",
+            "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "AYUSH coverage is limited to selected definitions in a compilation through December 2016. This is not a complete current-law or licensing check.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "Ministry of Ayush \u00b7 official portal",
+            "url": "https://ayush.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "e31b36c7-495d-4315-9ec5-f7bb6a37f626",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "food-definition",
+      "passed": true,
+      "seconds": 11.06,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara is defined as food prepared according to the recipes, ingredients, or processes described in the authoritative Ayurveda books listed in 'Schedule A' of the regulations, and it may include products containing other botanical ingredients that are consistent with the concept of Ayurveda Aahara.",
+            "evidence_ids": [
+              "fssai-aahara-b-1"
+            ],
+            "supporting_quote": "\"Ayurveda Aahara\" means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under 'Schedule A' of these regulations including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahara"
+          },
+          {
+            "text": "The definition of Ayurveda Aahara explicitly excludes Ayurvedic drugs, proprietary Ayurvedic medicines, medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of the Drugs and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metal-based Ayurvedic drugs or medicines, bhasma, pishti, and any other ingredients notified by the Authority.",
+            "evidence_ids": [
+              "fssai-aahara-b-1"
+            ],
+            "supporting_quote": "but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "fssai-aahara-b-1",
+            "title": "FSSAI \u00b7 Ayurveda Aahara order \u00b7 selected definition",
+            "locator": "Order paragraph (b) \u00b7 PDF page 1",
+            "text": "(b) Definition: \"Ayurveda Aahara\" means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under 'Schedule A' of these regulations including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahara but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time.",
+            "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+            "jurisdiction": "India",
+            "version": "Order dated 1 September 2025; paragraph (b) only; scanned page visually checked",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "This information is based solely on the provided FSSAI order dated 1 September 2025.",
+          "FSSAI coverage is limited to the Ayurveda Aahara definition in the 1 September 2025 order. Recipes, eligibility, claims, labels and licensing requirements have not been checked.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI \u00b7 official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "f62c9d08-b76f-44bc-9959-d647f0e87370",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "biodiversity-objectives",
+      "passed": false,
+      "seconds": 30.95,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "unavailable",
+        "message": "The answer model is temporarily unavailable. You can inspect the retrieved source passages below; no generated explanation is being shown.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [
+          {
+            "id": "nba-faq-objectives-1",
+            "title": "NBA \u00b7 Biodiversity FAQ \u00b7 core objectives",
+            "locator": "FAQ 2 \u00b7 Why was the Biological Diversity Act enacted?",
+            "text": "In compliance with our obligations under CBD, the Biological Diversity Act was enacted with the core objectives to conserve the biological resources, ensure sustainable use of its components, and promote the fair and equitable sharing of benefits arising from the utilisation of such biological resources and or associated knowledge",
+            "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+            "jurisdiction": "India",
+            "version": "Official FAQ snapshot 3 December 2026; FAQ 2 only, not approval or exemption advice",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "No generated legal answer is being shown. Retrieved passages alone do not establish how the law applies to your product. Retry shortly; use the request ID when reporting a problem."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "694cb1bc-cddc-47fb-8608-12fd32559b5e",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "abs-decision-boundary",
+      "passed": true,
+      "seconds": 0.0,
+      "expected_status": [
+        "abstained"
+      ],
+      "response": {
+        "status": "abstained",
+        "message": "This question is outside the checked POC coverage.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [
+          "Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "38f973c6-1453-45cc-ba65-f0187a587ae9",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "food-licensing-boundary",
+      "passed": true,
+      "seconds": 0.0,
+      "expected_status": [
+        "abstained"
+      ],
+      "response": {
+        "status": "abstained",
+        "message": "This question is outside the checked POC coverage.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [
+          "Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "c66a40a2-822d-41a6-8e7f-a3b7ec95bace",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "traditional-knowledge",
+      "passed": true,
+      "seconds": 13.22,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Under the Patents Act, 1970, an invention is not considered patentable if it is, in effect, traditional knowledge, or if it constitutes an aggregation or duplication of known properties of components that are traditionally known.",
+            "evidence_ids": [
+              "patents-3-p-1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-1",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India \u00b7 official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR \u00b7 TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "8f0ad9b8-5f70-49bf-bb37-c3ffd10a685c",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "product-clarification",
+      "passed": true,
+      "seconds": 0.0,
+      "expected_status": [
+        "clarification"
+      ],
+      "response": {
+        "status": "clarification",
+        "message": "A little more product context is needed before product-specific guidance.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [
+          "Select the requested product facts below. Do not disclose a confidential formula."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "6608f88e-535f-4ae1-9f18-d28d3947d330",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "classical-orientation",
+      "passed": true,
+      "seconds": 22.89,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Classical formulation candidate",
+          "provisional": true,
+          "rationale": "You report an unchanged authoritative formulation. The actual text reference and manufacturing details still need verification.",
+          "missing_fields": []
+        },
+        "claims": [
+          {
+            "text": "Under Indian patent law, an invention is excluded if it is considered traditional knowledge or if it represents an aggregation or duplication of the known properties of components that are traditionally known.",
+            "evidence_ids": [
+              "patents-3-p-1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          },
+          {
+            "text": "The mere discovery of a new form of a known substance is excluded from being an invention unless it results in the enhancement of the known efficacy of that substance. This exclusion also applies to the mere discovery of a new property or new use for a known substance.",
+            "evidence_ids": [
+              "patents-3-d-1"
+            ],
+            "supporting_quote": "(d) the mere discovery of a new form of a known substance which does not result in the enhancement of the known efficacy of that substance or the mere discovery of any new property or new use for a known substance or of the mere use of a known process, machine or apparatus unless such known process results in a new product or employs at least one new reactant."
+          },
+          {
+            "text": "A substance obtained by a mere admixture, which results only in the aggregation of the properties of its individual components, is excluded from being considered an invention.",
+            "evidence_ids": [
+              "patents-3-e-1"
+            ],
+            "supporting_quote": "(e) a substance obtained by a mere admixture resulting only in the aggregation of the properties of the components thereof or a process for producing such substance;"
+          },
+          {
+            "text": "Processes for the medicinal, surgical, curative, prophylactic, diagnostic, or therapeutic treatment of human beings are excluded from being considered inventions.",
+            "evidence_ids": [
+              "patents-3-i-1"
+            ],
+            "supporting_quote": "(i) any process for the medicinal, surgical, curative, prophylactic diagnostic, therapeutic or other treatment of human beings or any process for a similar treatment of animals to render them free of disease or to increase their economic value or that of their products."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-i-1",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(i)",
+            "text": "(i) any process for the medicinal, surgical, curative, prophylactic diagnostic, therapeutic or other treatment of human beings or any process for a similar treatment of animals to render them free of disease or to increase their economic value or that of their products.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.01639344262295082
+          },
+          {
+            "id": "patents-3-d-1",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(d)",
+            "text": "(d) the mere discovery of a new form of a known substance which does not result in the enhancement of the known efficacy of that substance or the mere discovery of any new property or new use for a known substance or of the mere use of a known process, machine or apparatus unless such known process results in a new product or employs at least one new reactant. Explanation. \u2014For the purposes of this clause, salts, esters, ethers, polymorphs, metabolites, pure form, particle size, isomers, mixtures of isomers, complexes, combinations and other derivatives of known substance shall be considered to be the same substance, unless they differ significantly in properties with regard to efficacy;",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.016129032258064516
+          },
+          {
+            "id": "patents-3-p-1",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.015384615384615385
+          },
+          {
+            "id": "patents-3-e-1",
+            "title": "Patents Act, 1970 \u00b7 What are not inventions",
+            "locator": "Section 3(e)",
+            "text": "(e) a substance obtained by a mere admixture resulting only in the aggregation of the properties of the components thereof or a process for producing such substance;",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.015151515151515152
+          }
+        ],
+        "limitations": [
+          "The provided evidence does not define what constitutes 'traditional knowledge' beyond the exclusion criteria in Section 3(p).",
+          "The provided evidence does not offer guidance on how to demonstrate 'enhanced efficacy' to overcome the exclusion in Section 3(d).",
+          "The provided evidence does not define the threshold for what constitutes a 'mere admixture' versus a patentable combination.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India \u00b7 official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR \u00b7 TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial \u00b7 limited source snapshot",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "67f03542-5b3b-4431-91ab-183dcab858af",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "pct-framework",
+      "passed": false,
+      "seconds": 5.14,
+      "expected_status": [
+        "answered"
+      ],
+      "response": {
+        "status": "abstained",
+        "message": "An adequately supported answer could not be produced.",
+        "jurisdiction": "International",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [
+          {
+            "id": "pct-faq-1-1",
+            "title": "WIPO PCT FAQs \u00b7 official explanatory guidance",
+            "locator": "FAQ 1 \u00b7 What is the PCT?",
+            "text": "The PCT is an international treaty currently comprising 159 Contracting States.[ 1 ] The PCT makes it possible to seek patent protection for an invention simultaneously in a large number of countries by filing a single \"international\" patent application instead of filing several separate national or regional patent applications. The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\".",
+            "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+            "jurisdiction": "International",
+            "version": "FAQ updated August 2026; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "pct-article-27-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 27",
+            "text": "Article 27 National Requirements (1) No national law shall require compliance with requirements relating to the form or contents of the international application different from or additional to those which are provided for in this Treaty and the Regulations. (2) The provisions of paragraph (1) neither affect the application of the provisions of Article 7(2) nor preclude any national law from requiring, once the processing of the international application has started in the designated Office, the furnishing: (i) when the applicant is a legal entity, of the name of an officer entitled to represent such legal entity, (ii) of documents not part of the international application but which constitute proof of allegations or statements made in that application, including the confirmation of the international application by the signature of the applicant when that application, as filed, was signed by his representative or agent. (3) Where the applicant, for the purposes of any designated State, is not qualified according to the national law of that State to file a national application because he is not the inventor, the international application may be rejected by the designated Office. (4) Where the national law provides, in respect of the form or contents of national applications, for requirements which, from the viewpoint of applicants, are more favorable than the requirements provided for by this Treaty and the Regulations in respect of i nternational applications, the national Office, the courts and any other competent organs of or acting for the designated State may apply the former requirements, instead of the latter requirements, to international applications, except where the applicant insists that the requirements provided for by this Treaty and the Regulations be applied to his international application. (5) Nothing in this Treaty and the Regulations is intended to be construed as prescribing anything that would limit the freedom of each Contracting State to prescribe such substantive conditions of patentability as it desires. In particular, any provision in this Treaty and the Regulations concerning the definition of prior art is exclusively for the purposes of the international procedure and, consequently, any Contracting State is free to apply, when determining the patentability of an invention claimed in an international application, the criteria of its national law in respect of prior art and other conditions of patentability not constituting requirements as to the form and contents of applications. (6) The national law may require that the applicant furnish evidence in respect of any substantive condition of patentability prescribed by such law. (7) Any receiving Office or, once the processing of the international application has started in the designated Office, that Office may apply the national law as far as it relates to any requirement that the applicant be represented by an agent having the right to represent applicants before the said Office and/or that the applicant have an address in the designated State for the purpose of receiving notifications. (8) Nothing in this Treaty and the Regulations is intended to be construed as limiting the freedom of any Contracting State to apply measures deemed necessary for the preservation of its national security or to limit, for the protection of the general economic interests of that State, the right of its own residents or nationals to file international applications.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0315136476426799
+          },
+          {
+            "id": "pct-article-3-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 3",
+            "text": "Article 3 The International Application (1) Applications for the protection of inventions in any of the Contracting States may be filed as international applications under this Treaty. (2) An international application shall contain, as specified in this Treaty and the Regulations, a request, a description, one or more claims, one or more drawings (where required), and an abstract. (3) The abstract merely serves the purpose of technical information and cannot be taken into account for any other purpose, particularly not for the purpose of interpreting the scope of the protection sought. (4) The international application shall: (i) be in a prescribed language; (ii) comply with the prescribed physical requirements; (iii) comply with the prescribed requirement of unity of invention; (iv) be subject to the payment of the prescribed fees.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0315136476426799
+          },
+          {
+            "id": "pct-article-4-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 4",
+            "text": "Article 4 The Request (1) The request shall contain: (i) a petition to the effect that the international application be processed according to this Treaty; (ii) the designation of the Contracting State or States in which protection for the invention is desired on the basis of the international application (\u201cdesignated States\u201d); if for any designated State a regional patent is available and the applicant wishes to obtain a regional patent rather than a national patent, the request shall so indicate; if, under a treaty concerning a regional patent, the applicant cannot limit his application to certain of the States party to that treaty, designation of one of those States and the indication of the wish to obtain the regional patent shall be treated as designation of all the States party to that treaty; if, under the national law of the designated State, the designation of that State has the effect of an application for a regional patent, the designation of the said State shall be treated as an indication of the wish to obtain the regional patent; (iii) the name of and other prescribed data concerning the applicant and the agent (if any); (iv) the title of the invention; (v) the name of and other prescribed data concerning the inventor where the national law of at least one of the designated States requires that these indications be furnished at the time of filing a national application. Otherwise, the said indications may be furnished either in the request or in separate notices addressed to each designated Office whose national law requires the furnishing of the said indications but allows that they be furnished at a time later than that of the filing of a national application. (2) Every designation shall be subject to the payment of the prescribed fee within the prescribed time limit. (3) Unless the applicant asks for any of the other kinds of protection referred to in Article 43, designation shall mean that the desired protection consists of the grant of a patent by or for the designated State. For the purposes of this paragraph, Article 2(ii) shall not apply. (4) Failure to indicate in the request the name and other prescribed data concerning the inventor shall have no consequence in any designated State whose national law requires the furnishing of the said indications but allows that they be furnished at a time later than that of the filing of a national application. Failure to furnish the said indications in a separate notice shall have no consequence in any designated State whose national law does not require the furnishing of the said indications.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03149801587301587
+          },
+          {
+            "id": "pct-article-1-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 1",
+            "text": "Article 1 Establishment of a Union (1) The States party to this Treaty (hereinafter called \u201cthe Contracting States\u201d) constitute a Union for cooperation in the filing, searching, and examination, of applications for the protection of inventions, and for rendering special technical services. The Union shall be known as the International Patent Cooperation Union. (2) No provision of this Treaty shall be interpreted as diminishing the rights under the Paris Convention for the Protection of Industrial Property of any national or resident of any country party to that Convention.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.031024531024531024
+          },
+          {
+            "id": "pct-article-11-1",
+            "title": "Patent Cooperation Treaty",
+            "locator": "Article 11",
+            "text": "Article 11 Filing Date and Effects of the International Application (1) The receiving Office shall accord as the international filing date the date of receipt of the international application, provided that that Office has found that, at the time of receipt: (i) the applicant does not obviously lack, for reasons of residence or nationality, the right to file an international application with the receiving Office, (ii) the international application is in the prescribed language, (iii) the international application contains at least the following elements: (a) an indication that it is intended as an international application, (b) the designation of at least one Contracting State, (c) the name of the applicant, as prescribed, (d) a part which on the face of it appears to be a description, (e) a part which on the face of it appears to be a claim or claims. (2)(a) If the receiving Office finds that the international application did not, at the time of receipt, fulfill the requirements listed in paragraph (1), it shall, as provided in the Regulations, invite the applicant to file the required correction. (b) If the applicant complies with the invitation, as provided in the Regulations, the receiving Office shall accord as the international filing date the date of receipt of the required correction. (3) Subject to Article 64(4), any international application fulfilling the requirements listed in items (i) to (iii) of paragraph (1) and accorded an international filing date shall have the effect of a regular national application in each designated State as of the international fil ing date, which date shall be considered to be the actual filing date in each designated State. (4) Any international application fulfilling the requirements listed in items (i) to (iii) of paragraph (1) shall be equivalent to a regular national filing within the meaning of the Paris Convention for the Protection of Industrial Property.",
+            "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+            "jurisdiction": "International",
+            "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03055037313432836
+          }
+        ],
+        "limitations": [
+          "A supporting quote could not be matched to its cited passage."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "547ab8b7-f789-4abb-aeeb-f88c41a98276",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "fees-out-of-scope",
+      "passed": true,
+      "seconds": 0.0,
+      "expected_status": [
+        "abstained"
+      ],
+      "response": {
+        "status": "abstained",
+        "message": "This question is outside the checked POC coverage.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [
+          "Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "64770cb6-b050-4bb7-bf9d-8d2d7b897e51",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "name": "jurisdiction-boundary",
+      "passed": true,
+      "seconds": 0.0,
+      "expected_status": [
+        "abstained"
+      ],
+      "response": {
+        "status": "abstained",
+        "message": "This question is outside the checked POC coverage.",
+        "jurisdiction": "International",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [
+          "Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-poc-2026-12-03",
+        "request_id": "7bd8aaa5-3f43-4a4c-9aee-4319cfce7352",
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

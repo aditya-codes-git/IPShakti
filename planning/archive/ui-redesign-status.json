@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-03",
+  "scope": "Frontend redesign; backend behavior unchanged",
+  "build": "Passed npm run build with TypeScript and Vite 6.4.6",
+  "dependency_audit": "npm audit reported 0 vulnerabilities",
+  "manual_browser_checks": {
+    "font": "Local Inter Variable loaded; message and composer text 16px",
+    "scrolling": "Eight-message conversation: document stayed viewport height, page scroll stayed zero, header and composer positions stayed fixed",
+    "incoming_answer": "Reading position remained 1302.4000244140625px before and after a live response",
+    "user_messages": "Right aligned",
+    "themes": "Monochrome light and dark checked; dark persisted after reload",
+    "mobile": "390x844 viewport: no document overflow; navigation and coverage sheets worked; viewport override reset afterward",
+    "classification": "Medicine and unchanged authoritative formulation selections submitted; live cited classification response returned",
+    "citations": "Live Section 3(p) answer opened correct source passage; Escape restored citation focus with page scroll zero",
+    "final_preview": "Light welcome screen visible; document height and viewport both 730px"
+  },
+  "regression_script": {
+    "path": "scripts/check_ui.cjs",
+    "status": "Updated but not executed; browser checks above performed through CUA"
+  },
+  "deployment": "Built frontend served by existing local FastAPI server at http://127.0.0.1:8000/; no public deployment performed"
+}

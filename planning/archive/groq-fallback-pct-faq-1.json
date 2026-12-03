@@ -1,0 +1,38 @@
+{
+  "scope": "Injected Gemini timeout; real Groq; public corpus excerpts; no live retrieval",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "case": "pct-faq-1",
+      "passed": true,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "errors": [],
+      "generated": {
+        "claims": [
+          {
+            "text": "A PCT application does not result in a worldwide patent; patents are granted only by national or regional offices in the national phase.",
+            "evidence_ids": [
+              "pct-faq-1"
+            ],
+            "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+          }
+        ],
+        "limitations": [
+          "The answer is based solely on the provided FAQ excerpt and does not cover any other aspects of PCT procedures."
+        ],
+        "abstain": false
+      },
+      "claims": [
+        {
+          "text": "A PCT application does not result in a worldwide patent; patents are granted only by national or regional offices in the national phase.",
+          "evidence_ids": [
+            "pct-faq-1"
+          ],
+          "supporting_quote": "The granting of patents remains under the control of the national or regional patent Offices in what is called the \"national phase\"."
+        }
+      ]
+    }
+  ]
+}

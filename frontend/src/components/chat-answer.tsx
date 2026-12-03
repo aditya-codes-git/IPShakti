@@ -1,0 +1,83 @@
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, BookOpen, Check, Copy, ExternalLink, FileText, RotateCcw, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { ProductFacts } from '@/components/product-facts';
+import { useAnswerReveal } from '@/lib/use-answer-reveal';
+import type { Evidence, Facts, Turn } from '@/types';
+
+export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, onRetry, needsFacts, busy }: {
+  turn: Turn; facts: Facts; onFactsChange: (facts: Facts) => void; onContinue: () => void;
+  onSource: (source: Evidence, notes?: string[]) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
+}) {
+  const reducedMotion = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const answer = turn.answer;
+  const { count, finished } = useAnswerReveal(answer, reducedMotion);
+  const sectionReveal = {
+    hidden: { height: 0, opacity: 0, y: 6 },
+    visible: {
+      height: 'auto', opacity: 1, y: 0,
+      transition: { duration: reducedMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] as const },
+    },
+  };
+  // One full-document link per URL, even when several retrieved clauses cite it.
+  const documents = [...new Map((answer?.evidence ?? []).map(source => [source.url, source])).values()];
+
+  async function copyAnswer() {
+    if (!answer) return;
+    const text = [answer.message, ...answer.claims.map(claim => claim.text), ...answer.evidence.map(source => `${source.title}, ${source.locator}\n${source.url}`)].join('\n\n');
+    try { await navigator.clipboard.writeText(text); setCopied(true); setCopyError(false); }
+    catch { setCopyError(true); }
+  }
+
+  return <motion.section className="turn" initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
+    <div className="user-message" aria-label="Your message"><div className="user-bubble"><p>{turn.question}</p></div></div>
+    <article className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
+      <div className="assistant-heading"><span className="assistant-avatar"><Sparkles size={18}/></span><strong>IPShakti</strong>
+        {answer && <Badge variant="outline" className="answer-status">{!finished ? 'Writing response…' : ({ answered: 'Sources attached', clarification: 'More context needed', abstained: 'Outside current coverage', unavailable: 'Service unavailable' } as Record<string, string>)[answer.status]}</Badge>}
+      </div>
+      <div className="assistant-body">
+        {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
+          <p className={`answer-message ${count < answer.message.length ? 'is-writing' : ''}`}>{answer.message.slice(0, count)}</p>
+
+          {answer.claims.map((claim, index) => {
+            const start = answer.message.length + answer.claims.slice(0, index).reduce((sum, item) => sum + item.text.length, 0);
+            const visible = Math.max(0, Math.min(claim.text.length, count - start));
+            return visible > 0 && <div className="claim" key={index}><p className={visible < claim.text.length ? 'is-writing' : ''}>{claim.text.slice(0, visible)}</p>{visible === claim.text.length && <motion.div className="citation-chips" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.28 }} style={{ overflow: "hidden" }}>{claim.evidence_ids.map(id => {
+            const source = answer.evidence.find(item => item.id === id);
+            return source && <Button key={id} size="sm" variant="secondary" className="citation-button" onClick={() => onSource(source, answer.limitations)}><BookOpen size={13}/>{source.locator}<ArrowRight size={12}/></Button>;
+          })}</motion.div>}</div>;
+          })}
+          {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.16, delayChildren: reducedMotion ? 0 : 0.08 } } }}>
+            {answer.classification.category !== 'Not yet classified' && <motion.div className="response-reveal-section" variants={sectionReveal}><div className="classification"><span className="section-label">Provisional product route</span><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></div></motion.div>}
+            {answer.evidence.length > 0 && <>
+              <motion.section className="response-reveal-section" variants={sectionReveal} aria-label="Supporting sources"><div className="evidence-section"><div className="evidence-heading"><span><BookOpen size={16}/> {answer.evidence.length} supporting {answer.evidence.length === 1 ? 'source' : 'sources'}</span><span className="evidence-scope">Limited source snapshot</span></div></div></motion.section>
+              <div className="source-list">{answer.evidence.map(source => <motion.div className="response-reveal-section" variants={sectionReveal} key={source.id}><button className="source-card" onClick={() => onSource(source, answer.limitations)}><span className="source-icon"><BookOpen size={17}/></span><span className="source-copy"><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={16}/></button></motion.div>)}</div>
+              <motion.div className="response-reveal-section" variants={sectionReveal}><div className="complete-documents"><h3>Read complete documents</h3></div></motion.div>
+              {documents.map(source => {
+                const isPdf = /\.pdf(?:[?#]|$)/i.test(source.url);
+                return <motion.div className="response-reveal-section" variants={sectionReveal} key={source.url}><div className="complete-document"><span><FileText size={16}/>{source.title}</span><Button asChild variant="outline" size="sm"><a href={source.url} target="_blank" rel="noopener noreferrer" aria-label={`${isPdf ? 'Open full PDF' : 'Open original page'}: ${source.title} (opens in a new tab)`}>{isPdf ? 'Open full PDF' : 'Open original page'}<ExternalLink size={14}/></a></Button></div></motion.div>;
+              })}
+              <motion.p className="complete-documents-note response-reveal-section" variants={sectionReveal}>Opens the complete source in a new tab. Answers use only the selected passages shown above.</motion.p>
+            </>}
+            {answer.next_steps.length > 0 && <>
+              <motion.div className="response-reveal-section" variants={sectionReveal}><div className="next-steps"><span className="section-label">Official next steps</span></div></motion.div>
+              {answer.next_steps.map(step => <motion.div className="response-reveal-section" variants={sectionReveal} key={step.url}><a className="next-step-link" href={step.url} target="_blank" rel="noopener noreferrer">{step.label}<ExternalLink size={15}/></a></motion.div>)}
+            </>}
+            {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><ProductFacts facts={facts} onChange={onFactsChange} onSubmit={onContinue} busy={busy}/></motion.div>}
+            <motion.div className="response-reveal-section" variants={sectionReveal}><div className="answer-footer"><span>{answer.jurisdiction}<span className="meta-dot">·</span>{turn.seconds?.toFixed(1)}s</span><div className="answer-actions">
+              {answer.claims.length > 0 && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={copied ? 'Answer copied' : 'Copy answer'} onClick={() => void copyAnswer()}>{copied ? <Check size={16}/> : <Copy size={16}/>}</Button></TooltipTrigger><TooltipContent>{copied ? 'Copied' : 'Copy answer'}</TooltipContent></Tooltip>}
+              {answer.status === 'unavailable' && <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}><RotateCcw size={14}/>Retry</Button>}
+            </div></div></motion.div>
+          </motion.div>}
+          {copyError && <p className="copy-error" role="status">Clipboard unavailable. Select the answer text to copy it.</p>}
+        </> : <div className="thinking" role="status"><span className="thinking-dots"><i/><i/><i/></span>Checking context and sources…</div>}
+        {turn.error && <Button variant="outline" size="sm" disabled={busy} className="retry-button" onClick={onRetry}><RotateCcw size={14}/>Try again</Button>}
+      </div>
+    </article>
+  </motion.section>;
+}

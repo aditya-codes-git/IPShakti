@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -14,6 +15,7 @@ class Settings(BaseSettings):
     groq_api_key: str = ''
     groq_model: str = 'openai/gpt-oss-120b'
     embedding_model: str = 'BAAI/bge-m3'
+    embedding_backend: Literal['local', 'gemini'] = 'local'
     embedding_revision: str = ''
     model_cache_dir: str = str(ROOT / 'data' / 'models')
     corpus_release: str = 'ipshakti-poc-2026-12-03'

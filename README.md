@@ -4,11 +4,15 @@ IPShakti is an Ayurveda intellectual-property and regulatory information assista
 
 **Current coverage: five official authorities, six documents, and 17 indexed passages.** Complete source PDFs are available through links, but their full contents are **not** indexed. This demonstrates the evidence-to-answer pipeline; it is not a complete legal or regulatory service.
 
+## Deployment profiles
+
+The original local profile uses CPU BGE-M3. To honor the **free Render hosting** requirement, the deployment image uses hosted Gemini Embedding 001 and a separate, compatible 1,024-dimensional index of the same 17 passages. Groq remains the primary answer model and Gemini the answer fallback. Local .env/BGE data are preserved. See [deployment details](deployment/README.md) for index isolation, rollback and free-tier constraints. The CPU/model-size measurements below describe the original local profile, not the lightweight hosted runtime.
+
 ## Implemented features
 
 | Feature | Implementation |
 |---|---|
-| Real RAG | Local BGE-M3 embeddings search Supabase using pgvector cosine similarity and PostgreSQL full-text search. Reciprocal rank fusion combines the results. |
+| Real RAG | BGE-M3 locally, or Gemini embeddings in the free deployment, search Supabase using pgvector cosine similarity and PostgreSQL full-text search. Reciprocal rank fusion combines the results. |
 | Scoped questions | Rule-based routing selects India/International and a supported topic before retrieval. Unsupported questions are withheld. |
 | Product clarification | Intended use, formulation basis and therapeutic claims support provisional product navigation. This does not establish regulatory eligibility or patentability. |
 | Groq primary, Gemini fallback | Groq GPT-OSS 120B generates and separately checks an answer. On provider failure, invalid output, abstention or failed validation, Gemini regenerates and checks a fresh answer using the same evidence. |
@@ -27,7 +31,7 @@ Conversation turns stay in browser memory and disappear on reload. The backend r
 ~~~mermaid
 flowchart TD
     A[Question + jurisdiction + product facts] --> B[Scope and clarification checks]
-    B --> C[Local BGE-M3 query embedding]
+    B --> C[Profile-specific query embedding]
     C --> D[Supabase keyword + vector retrieval]
     D --> E[Up to six source passages]
     E --> F[Groq generation]
@@ -76,7 +80,7 @@ The catalog reads the local generated corpus manifest; chat evidence comes from 
 | Timeouts | Provider calls use a 25-second timeout and 10-second connect timeout. Gemini retries transient 502/503/504 once. Browser request timeout: 120 seconds. Multiple failures can exhaust it. |
 | Input | Questions are 5–3,000 characters; generation instructions are English-only. |
 | State/privacy | This app does not persist questions/formulas. Questions and retrieved evidence are sent to the external answer provider; browser-memory storage does not mean offline/private inference. |
-| Hosting | One local FastAPI process serves API and built frontend at http://127.0.0.1:8000. Public deployment has not been completed. |
+| Hosting | One local FastAPI process serves API and built frontend at http://127.0.0.1:8000. Deployment is in progress; see deployment/README.md for the free profile. |
 
 **Not implemented:** user authentication/JWT, rate limiting, saved conversations, Bhashini translation, voice/native mobile apps, expert messaging, registry/TKDL searches, application filing, fees/deadlines, medical advice, full licensing/ABS guidance, export-country modules, comprehensive legal updates or production monitoring.
 

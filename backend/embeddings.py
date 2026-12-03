@@ -1,7 +1,53 @@
 from threading import Lock
 from pathlib import Path
+import math
+
+import httpx
 
 from .config import Settings
+
+HOSTED_MODEL = 'gemini-embedding-001'
+HOSTED_REVISION = 'gemini-embedding-001-1024-retrieval-v1'
+HOSTED_RELEASE = 'ipshakti-poc-2026-12-03-gemini-v1'
+
+
+class HostedEmbedder:
+    """Low-memory deployment path; never mix these vectors with BGE-M3."""
+    def __init__(self, settings: Settings):
+        if (settings.embedding_model, settings.embedding_revision, settings.corpus_release) != (HOSTED_MODEL, HOSTED_REVISION, HOSTED_RELEASE):
+            raise ValueError('Hosted embedding model/revision/release do not match the prepared index.')
+        self.settings = settings
+        self._model = None
+        self.ready = False
+
+    def encode(self, texts: list[str]) -> list[list[float]]:
+        return self.embed(texts, 'RETRIEVAL_QUERY')
+
+    def embed(self, texts: list[str], task_type: str) -> list[list[float]]:
+        if not self.settings.gemini_api_key:
+            raise RuntimeError('Hosted embeddings need the Gemini API key.')
+        vectors = []
+        with httpx.Client(timeout=httpx.Timeout(25, connect=10)) as client:
+            for text in texts:
+                response = client.post(
+                    f'https://generativelanguage.googleapis.com/v1beta/models/{HOSTED_MODEL}:embedContent',
+                    headers={'x-goog-api-key': self.settings.gemini_api_key},
+                    json={'model': f'models/{HOSTED_MODEL}', 'content': {'parts': [{'text': text}]},
+                          'taskType': task_type, 'outputDimensionality': 1024})
+                response.raise_for_status()
+                vector = response.json().get('embedding', {}).get('values', [])
+                if len(vector) != 1024 or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in vector):
+                    raise ValueError('Invalid hosted embedding dimensions or values.')
+                norm = math.sqrt(sum(v * v for v in vector))
+                if norm == 0:
+                    raise ValueError('Zero hosted embedding.')
+                vectors.append([v / norm for v in vector])
+        self.ready = True
+        return vectors
+
+
+def create_embedder(settings: Settings):
+    return HostedEmbedder(settings) if settings.embedding_backend == 'gemini' else Embedder(settings)
 
 
 class Embedder:

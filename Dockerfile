@@ -13,23 +13,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TOKENIZERS_PARALLELISM=false \
     OMP_NUM_THREADS=1 \
     OPENBLAS_NUM_THREADS=1 \
-    MODEL_CACHE_DIR=/app/data/models \
-    EMBEDDING_MODEL=BAAI/bge-m3 \
-    EMBEDDING_REVISION=5617a9f61b028005a4858fdac845db406aefb181 \
-    CORPUS_RELEASE=ipshakti-poc-2026-12-03 \
+    EMBEDDING_BACKEND=gemini \
+    EMBEDDING_MODEL=gemini-embedding-001 \
+    EMBEDDING_REVISION=gemini-embedding-001-1024-retrieval-v1 \
+    CORPUS_RELEASE=ipshakti-poc-2026-12-03-gemini-v1 \
     GROQ_MODEL=openai/gpt-oss-120b \
     GEMINI_MODEL=gemini-3.1-flash-lite \
     PORT=10000
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
-COPY requirements.lock.txt ./
-RUN pip install torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu \
-    && pip install -r requirements.lock.txt
-# The immutable model snapshot is baked into the image, never downloaded at startup.
-# This step needs no database/API credentials and does not ingest or change Supabase.
-COPY scripts/download_model.py scripts/download_model.py
-RUN python scripts/download_model.py
+COPY deployment/requirements.txt requirements.txt
+RUN pip install -r requirements.txt
 COPY backend/ backend/
 COPY deployment/corpus.json data/processed/corpus.json
 COPY --from=frontend /web/dist frontend/dist/

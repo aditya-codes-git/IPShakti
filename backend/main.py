@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from .config import ROOT, get_settings
-from .embeddings import Embedder
+from .embeddings import create_embedder
 from .generation import Generator
 from .models import ChatRequest, ChatResponse
 from .repository import Repository
@@ -23,14 +23,15 @@ def create_app(service=None):
 
     app = FastAPI(title='IPShakti POC', version='0.1.0', lifespan=lifespan)
     app.state.chat_service = service or ChatService(
-        settings, repository, Embedder(settings), Generator(settings),
+        settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='gemini') if settings.gemini_api_key else None)
 
     @app.get('/api/health')
     def health():
         return {'status': 'running', 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.gemini_api_key), 'embedding_pinned': bool(settings.embedding_revision),
-                'corpus_release': settings.corpus_release, 'note': 'Configuration flags are not live readiness checks.'}
+                'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,
+                'note': 'Configuration flags are not live readiness checks.'}
 
     @app.get('/api/readiness')
     def readiness():
@@ -39,6 +40,7 @@ def create_app(service=None):
             service = app.state.chat_service
             return {'ready': count > 0 and bool(service.last_successful_answer_at),
                     'indexed_chunks': count, 'model_loaded': app.state.chat_service.embedder._model is not None,
+                    'embedding_ready': getattr(service.embedder, 'ready', service.embedder._model is not None),
                     'generation_live_tested': bool(service.last_successful_answer_at),
                     'last_successful_answer_at': service.last_successful_answer_at}
         except Exception:

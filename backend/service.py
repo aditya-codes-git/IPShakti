@@ -86,13 +86,24 @@ class ChatService:
             # Never log query text, API response bodies, DSNs, or exception messages containing secrets.
             status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
             provider_code = None
+            provider_reason = None
             if isinstance(exc, httpx.HTTPStatusError):
                 try:
-                    provider_code = exc.response.json().get('error', {}).get('status')
+                    provider_error = exc.response.json().get('error', {})
+                    provider_code = provider_error.get('status')
+                    provider_message = str(provider_error.get('message', '')).lower()
+                    if 'location' in provider_message or 'region' in provider_message or 'country' in provider_message:
+                        provider_reason = 'location'
+                    elif 'billing' in provider_message or 'payment' in provider_message:
+                        provider_reason = 'billing'
+                    elif 'quota' in provider_message or 'rate limit' in provider_message:
+                        provider_reason = 'quota'
+                    elif 'api key' in provider_message or 'permission' in provider_message:
+                        provider_reason = 'credentials'
                 except ValueError:
                     pass
-            logger.warning('answer_pipeline_failed request_id=%s exception_type=%s http_status=%s provider_code=%s',
-                           base['request_id'], type(exc).__name__, status, provider_code)
+            logger.warning('answer_pipeline_failed request_id=%s exception_type=%s http_status=%s provider_code=%s provider_reason=%s',
+                           base['request_id'], type(exc).__name__, status, provider_code, provider_reason)
             message = ('The answer model is temporarily unavailable. You can inspect the retrieved source passages below; no generated explanation is being shown.'
                        if evidence else 'The evidence service could not complete this request.')
             return ChatResponse(**base, status='unavailable', message=message, evidence=evidence,

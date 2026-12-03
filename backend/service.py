@@ -1,5 +1,6 @@
 import logging
 import uuid
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import httpx
 
@@ -8,6 +9,7 @@ from .config import Settings
 from .models import ChatRequest, ChatResponse, NextStep
 from .verification import verify
 from .usage import UsageLimitError
+from .generation import Generator
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +50,7 @@ class ChatService:
             return ChatResponse(**base, status='unavailable', message='The live answer pipeline is not configured yet.',
                                 limitations=['The database, pinned embedding model and an answer provider must be connected before source-backed answers are available.'])
         evidence = []
+        reservation = ExitStack()
         try:
             query = request.question + ' ' + classification.category if needs_product_facts(request.question) else request.question
             vector = self.embedder.encode([query])[0]
@@ -56,10 +59,19 @@ class ChatService:
                 return ChatResponse(**base, status='abstained', message='No suitable evidence was retrieved for this question.',
                                     limitations=['The limited corpus cannot support an answer. Try a covered question or consult an IP facilitator.'])
             providers = [self.generator] + ([self.fallback_generator] if self.fallback_generator is not None else [])
+            trimmed_evidence = False
+            if isinstance(self.generator, Generator):
+                while len(evidence) > 1 and self.generator.answer_estimate(request.question, request.facts, request.jurisdiction, evidence) > self.settings.groq_tokens_per_minute:
+                    evidence = evidence[:-1]
+                    trimmed_evidence = True
+            if isinstance(self.generator, Generator):
+                reservation.enter_context(self.generator.answer_budget(request.question, request.facts, request.jurisdiction, evidence))
             for index, generator in enumerate(providers):
                 has_fallback = index + 1 < len(providers)
                 try:
                     generated = generator.generate(request.question, request.facts, request.jurisdiction, evidence)
+                    if trimmed_evidence:
+                        generated.limitations.append('Only the highest-ranked retrieved passages were included to fit the shared API budget.')
                     if topic in TOPIC_LIMITS:
                         generated.limitations.append(TOPIC_LIMITS[topic])
                     claims, errors = verify(generated, evidence)
@@ -88,7 +100,7 @@ class ChatService:
         except Exception as exc:
             if isinstance(exc, UsageLimitError):
                 return ChatResponse(**base, status='unavailable', evidence=evidence,
-                                    message='Shared API usage limit reached. Wait 60 seconds before retrying.',
+                                    message=str(exc),
                                     limitations=['No generated answer is shown. The shared provider budget limits requests across all users.'])
             # Never log query text, API response bodies, DSNs, or exception messages containing secrets.
             status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
@@ -115,3 +127,5 @@ class ChatService:
                        if evidence else 'The evidence service could not complete this request.')
             return ChatResponse(**base, status='unavailable', message=message, evidence=evidence,
                                 limitations=['No generated legal answer is being shown. Retrieved passages alone do not establish how the law applies to your product. Retry shortly; use the request ID when reporting a problem.'])
+        finally:
+            reservation.close()

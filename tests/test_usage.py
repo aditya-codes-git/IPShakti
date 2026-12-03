@@ -1,39 +1,76 @@
 import pytest
+from backend.usage import UsageBudget, UsageLimitError, duration
 
-from backend.usage import UsageBudget, UsageLimitError
-
-
-def test_shared_calls_expire_and_concurrent_calls_are_blocked():
-    now = [0]
-    budget = UsageBudget(clock=lambda: now[0])
-    with budget.admit('', 10, 1, 1000):
-        with pytest.raises(UsageLimitError):
-            with budget.admit('', 10, 1, 1000):
-                pass
-    with pytest.raises(UsageLimitError):
-        with budget.admit('', 10, 1, 1000):
-            pass
-    now[0] = 60
-    with budget.admit('', 10, 1, 1000):
-        pass
-
-
-def test_output_reserved_and_actual_usage_reconciled():
+def test_answer_reserves_both_calls_and_releases_unused_budget():
     budget = UsageBudget()
-    with budget.admit('', 500, 6, 1000) as entry:
-        budget.record(entry, {'total_tokens': 900})
-    with pytest.raises(UsageLimitError):
-        with budget.admit('', 1, 6, 1000):
+    with budget.answer(900, 2, 1000, 6, wait=0):
+        event = budget.charge(500)
+        budget.record(event, {}, {'total_tokens': 100}, {}, 200)
+        event = budget.charge(400)
+        budget.record(event, {}, {'total_tokens': 100}, {}, 200)
+    assert sum(e['tokens'] for e in budget.memory['events']) == 200
+    with budget.answer(700, 2, 1000, 6, wait=0):
+        pass
+
+def test_busy_is_distinct_from_token_exhaustion():
+    budget = UsageBudget()
+    with budget.answer(100, 2, 1000, 6, wait=0):
+        with pytest.raises(UsageLimitError, match='Another answer'):
+            with budget.answer(100, 2, 1000, 6, wait=0):
+                pass
+    with pytest.raises(UsageLimitError, match='exceeds'):
+        with budget.answer(1001, 2, 1000, 6, wait=0):
             pass
 
-
-def test_provider_cooldown_blocks_even_with_budget_remaining():
+def test_headers_and_actual_usage_update_limits_and_estimator():
     now = [0]
     budget = UsageBudget(clock=lambda: now[0])
-    budget.cooldown()
-    with pytest.raises(UsageLimitError):
-        with budget.admit('', 1, 6, 6000):
+    before = budget.estimate({'text': 'hello'})
+    with budget.answer(1000, 2, 6000, 6):
+        event = budget.charge(500)
+        budget.record(event, {'text': 'hello'}, {'total_tokens': 300, 'prompt_tokens': 200}, {
+            'x-ratelimit-remaining-tokens': '100', 'x-ratelimit-reset-tokens': '1m2.5s',
+            'x-ratelimit-remaining-requests': '999', 'x-ratelimit-reset-requests': '2h'}, 200)
+    assert budget.estimate({'text': 'hello'}) > before
+    with pytest.raises(UsageLimitError, match='Provider tokens'):
+        with budget.answer(200, 2, 6000, 6):
             pass
-    now[0] = 60
-    with budget.admit('', 1, 6, 6000):
+    now[0] = 63
+    with budget.answer(200, 2, 6000, 6):
         pass
+
+def test_429_honors_retry_after_and_missing_usage_keeps_reservation():
+    now = [0]
+    budget = UsageBudget(clock=lambda: now[0])
+    with budget.answer(1000, 2, 6000, 6):
+        event = budget.charge(500)
+        budget.record(event, {}, None, {'retry-after': '7'}, 429)
+    assert budget.memory['events'][0]['tokens'] == 500
+    with pytest.raises(UsageLimitError, match='cooldown'):
+        with budget.answer(200, 2, 6000, 6):
+            pass
+    now[0] = 8
+    with budget.answer(200, 2, 6000, 6):
+        pass
+
+def test_call_count_and_crashed_reservation_expiry():
+    now = [0]
+    budget = UsageBudget(clock=lambda: now[0])
+    with budget.answer(1000, 2, 6000, 2):
+        budget.charge(100)
+        budget.charge(100)
+    with pytest.raises(UsageLimitError, match='minute budget'):
+        with budget.answer(100, 2, 6000, 2):
+            pass
+    now[0] = 61
+    with budget.answer(100, 2, 6000, 2):
+        pass
+    budget.memory['active'] = {'owner': 'dead', 'expires': 60, 'tokens': 6000, 'calls': 2}
+    with pytest.raises(UsageLimitError, match='minute budget'):
+        with budget.answer(100, 2, 6000, 2):
+            pass
+
+def test_durations():
+    assert duration('1h2m3.5s') == 3723.5
+    assert duration('500ms') == .5
+    assert duration('invalid') == 60

@@ -33,7 +33,9 @@ class Repository:
             return conn.execute('select count(*) as n from ipshakti.chunks where release = %s and embedding_revision = %s',
                                 (self.settings.corpus_release, self.settings.embedding_revision)).fetchone()['n']
 
-    def search(self, question: str, vector: list[float], jurisdiction: str, topic: str) -> list[Evidence]:
+    def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str) -> list[Evidence]:
+        if vector is None:
+            return self.search_lexical(question, jurisdiction, topic)
         # Both candidate searches share the same permission/version/jurisdiction boundary.
         sql = '''
         with query_terms as (
@@ -66,4 +68,25 @@ class Repository:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
                                      'topic': topic, 'release': self.settings.corpus_release,
                                      'revision': self.settings.embedding_revision}).fetchall()
+        return [Evidence(**r) for r in rows]
+
+    def search_lexical(self, question: str, jurisdiction: str, topic: str) -> list[Evidence]:
+        sql = '''
+        with terms as (
+          select replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery as query
+        )
+        select c.id, s.title, c.locator, c.content as text, s.url, s.jurisdiction,
+          s.version, s.checked_on::text, s.review_status,
+          ts_rank_cd(c.fts, terms.query, 2) as score
+        from ipshakti.chunks c join ipshakti.sources s on s.id = c.source_id cross join terms
+        where c.release = %(release)s and c.embedding_revision = %(revision)s
+          and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
+          and s.review_status = 'technical_checked' and s.active
+          and c.fts @@ terms.query
+        order by score desc, c.id limit 6
+        '''
+        with self.pool.connection() as conn:
+            rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
+                                      'release': self.settings.corpus_release,
+                                      'revision': self.settings.embedding_revision}).fetchall()
         return [Evidence(**r) for r in rows]

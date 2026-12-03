@@ -1,10 +1,10 @@
 # Free Render deployment
 
-The Docker image builds the same React UI and FastAPI API but omits PyTorch and local BGE-M3 weights to fit a free 512 MB web service. It uses Gemini gemini-embedding-001 for normalized 1,024-dimensional query embeddings. Groq remains the primary answer model; Gemini remains the answer fallback.
+The Docker image builds the same React UI and FastAPI API but omits PyTorch and local BGE-M3 weights to fit a free 512 MB web service. The Render instance uses PostgreSQL full-text ranking over the 17 reviewed passages because the hosted Gemini embedding API returns a location restriction from Render. This is still retrieval-augmented generation, but the public deployment does not use vector similarity at query time. Local development retains hybrid keyword and BGE-M3 vector retrieval. Groq remains the primary answer model; Gemini remains the answer fallback where available.
 
 ## Separate index and rollback
 
-Hosted vectors use release ipshakti-poc-2026-12-03-gemini-v1 and revision gemini-embedding-001-1024-retrieval-v1. They are never compared with BGE-M3 vectors. scripts/prepare_hosted_index.py embeds the same 17 public passages with RETRIEVAL_DOCUMENT, creates separate chunk IDs, checks the existing source hashes, preserves the original BGE release and runs the 11 development retrieval cases.
+The Render text search uses the separately prepared release ipshakti-poc-2026-12-03-gemini-v1 and revision gemini-embedding-001-1024-retrieval-v1. Its stored vectors are not queried by this deployment. They are never compared with BGE-M3 vectors. scripts/prepare_hosted_index.py embedded the same 17 public passages with RETRIEVAL_DOCUMENT, created separate chunk IDs, checked the existing source hashes, preserved the original BGE release and ran the 11 development hybrid retrieval cases. Free-host text retrieval finds the expected passage within the six returned results for all 11 development questions; 10 appear in the first three. This small development set is not a legal quality benchmark.
 
 Local .env and the default local embedding profile remain unchanged. The deployment corpus snapshot has the hosted release. Reverting to BGE requires selecting the original profile and a host with enough RAM; do not merely change the model name against the hosted index.
 
@@ -16,4 +16,4 @@ The app binds 0.0.0.0:$PORT with one worker. /api/health checks process/configur
 
 ## Free-tier constraints
 
-Free Render compute can sleep after 15 idle minutes and shares monthly free instance hours/build/bandwidth quotas with other services. Gemini embedding quotas apply to every retrieval query, in addition to answer-provider limits. Free-tier pricing availability does not prove the account has unlimited free usage. No paid service, disk or new database is required for this profile.
+Free Render compute can sleep after 15 idle minutes and shares monthly free instance hours/build/bandwidth quotas with other services. Groq answer-provider limits still apply; the Gemini answer fallback may face the same location restriction. Free-tier pricing availability does not prove the account has unlimited free usage. No paid service, disk or new database is required for this profile.

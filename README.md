@@ -6,13 +6,13 @@ IPShakti is an Ayurveda intellectual-property and regulatory information assista
 
 ## Deployment profiles
 
-The original local profile uses CPU BGE-M3. To honor the **free Render hosting** requirement, the deployment image uses hosted Gemini Embedding 001 and a separate, compatible 1,024-dimensional index of the same 17 passages. Groq remains the primary answer model and Gemini the answer fallback. Local .env/BGE data are preserved. See [deployment details](deployment/README.md) for index isolation, rollback and free-tier constraints. The CPU/model-size measurements below describe the original local profile, not the lightweight hosted runtime.
+The original local profile uses CPU BGE-M3 and hybrid keyword/vector retrieval. The **free Render deployment** uses PostgreSQL full-text retrieval over the same 17 passages: Gemini's hosted embedding API rejects calls from the deployed service's location. Its separately prepared index remains isolated from the local BGE release, but the deployed request path does not query those vectors. Groq remains the primary answer model and Gemini the answer fallback where available. Local .env/BGE data are preserved. See [deployment details](deployment/README.md). The CPU/model-size measurements below describe the original local profile.
 
 ## Implemented features
 
 | Feature | Implementation |
 |---|---|
-| Real RAG | BGE-M3 locally, or Gemini embeddings in the free deployment, search Supabase using pgvector cosine similarity and PostgreSQL full-text search. Reciprocal rank fusion combines the results. |
+| Real RAG | The local profile combines BGE-M3 pgvector search with PostgreSQL full-text search through reciprocal rank fusion. The free Render profile retrieves ranked source passages with PostgreSQL full-text search before generation. |
 | Scoped questions | Rule-based routing selects India/International and a supported topic before retrieval. Unsupported questions are withheld. |
 | Product clarification | Intended use, formulation basis and therapeutic claims support provisional product navigation. This does not establish regulatory eligibility or patentability. |
 | Groq primary, Gemini fallback | Groq GPT-OSS 120B generates and separately checks an answer. On provider failure, invalid output, abstention or failed validation, Gemini regenerates and checks a fresh answer using the same evidence. |
@@ -31,8 +31,8 @@ Conversation turns stay in browser memory and disappear on reload. The backend r
 ~~~mermaid
 flowchart TD
     A[Question + jurisdiction + product facts] --> B[Scope and clarification checks]
-    B --> C[Profile-specific query embedding]
-    C --> D[Supabase keyword + vector retrieval]
+    B --> C[Profile-specific retrieval]
+    C --> D[Supabase full-text search; local profile also uses BGE vectors]
     D --> E[Up to six source passages]
     E --> F[Groq generation]
     F --> G[Quote/citation validation + separate Groq support check]
@@ -45,7 +45,7 @@ flowchart TD
     J --> L[Word-by-word display and smooth follow scrolling]
 ~~~
 
-Retrieval filters active, technically checked sources by **topic, jurisdiction, corpus release and embedding revision before ranking**. Semantic candidates use a 0.35 cosine-similarity threshold; keyword matches form a separate candidate list. Ranking is not a legal confidence score.
+Retrieval filters active, technically checked sources by **topic, jurisdiction, corpus release and embedding revision before ranking**. The local hybrid profile applies a 0.35 cosine-similarity threshold to semantic candidates and fuses them with keyword matches. Render ranks keyword matches only. Ranking is not a legal confidence score.
 
 There is no cross-encoder reranker, live website search, automatic legal-source refresh or cross-jurisdiction fallback. Opening a full PDF does not add its contents to the index.
 

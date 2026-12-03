@@ -47,7 +47,18 @@ class HostedEmbedder:
 
 
 def create_embedder(settings: Settings):
+    if settings.embedding_backend == 'lexical':
+        return LexicalRetriever()
     return HostedEmbedder(settings) if settings.embedding_backend == 'gemini' else Embedder(settings)
+
+
+class LexicalRetriever:
+    """Free-host retrieval uses PostgreSQL text ranking without a runtime model."""
+    _model = None
+    ready = True
+
+    def encode(self, texts: list[str]) -> list[None]:
+        return [None for _ in texts]
 
 
 class Embedder:

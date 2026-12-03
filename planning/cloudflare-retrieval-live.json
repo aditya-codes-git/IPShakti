@@ -1,0 +1,114 @@
+{
+  "release": "ipshakti-poc-2026-12-03-cloudflare-v1",
+  "revision": "cloudflare-bge-m3-normalized-1024-v1",
+  "passages": 17,
+  "preserved_original_passages": 17,
+  "passed": 11,
+  "total": 11,
+  "results": [
+    {
+      "question": "What does AYUSH mean by an Ayurvedic drug?",
+      "expected": "ayush-3-a",
+      "top3": [
+        "ayush-3-a-cloudflare-v1",
+        "ayush-3-h-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What does patent or proprietary medicine mean?",
+      "expected": "ayush-3-h",
+      "top3": [
+        "ayush-3-h-cloudflare-v1",
+        "ayush-3-a-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What is the FSSAI definition of Ayurveda Aahara?",
+      "expected": "fssai-aahara-b",
+      "top3": [
+        "fssai-aahara-b-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Why was the Biological Diversity Act enacted?",
+      "expected": "nba-faq-objectives",
+      "top3": [
+        "nba-faq-objectives-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can traditional knowledge be patented?",
+      "expected": "patents-3-p",
+      "top3": [
+        "patents-3-p-cloudflare-v1",
+        "patents-3-a-cloudflare-v1",
+        "patents-3-i-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a mere admixture of known herbal ingredients be an invention?",
+      "expected": "patents-3-e",
+      "top3": [
+        "patents-3-d-cloudflare-v1",
+        "patents-3-p-cloudflare-v1",
+        "patents-3-e-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a method of medicinal treatment of humans be patented?",
+      "expected": "patents-3-i",
+      "top3": [
+        "patents-3-i-cloudflare-v1",
+        "patents-3-j-cloudflare-v1",
+        "patents-3-d-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Are plants and seeds patentable inventions?",
+      "expected": "patents-3-j",
+      "top3": [
+        "patents-3-j-cloudflare-v1",
+        "patents-3-a-cloudflare-v1",
+        "patents-3-p-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What must an international PCT application contain?",
+      "expected": "pct-article-3",
+      "top3": [
+        "pct-faq-1-cloudflare-v1",
+        "pct-article-11-cloudflare-v1",
+        "pct-article-3-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Is international preliminary examination a preliminary non-binding opinion?",
+      "expected": "pct-article-33",
+      "top3": [
+        "pct-article-33-cloudflare-v1",
+        "pct-article-11-cloudflare-v1",
+        "pct-article-3-cloudflare-v1"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can each country prescribe its substantive conditions of patentability?",
+      "expected": "pct-article-27",
+      "top3": [
+        "pct-faq-1-cloudflare-v1",
+        "pct-article-4-cloudflare-v1",
+        "pct-article-27-cloudflare-v1"
+      ],
+      "passed": true
+    }
+  ]
+}

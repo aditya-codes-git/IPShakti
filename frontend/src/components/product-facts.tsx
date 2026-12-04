@@ -4,12 +4,12 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Facts } from '@/types';
 
-export function ProductFacts({ facts, onChange, onSubmit, busy }: {
-  facts: Facts; onChange: (facts: Facts) => void; onSubmit: () => void; busy: boolean;
+export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true }: {
+  facts: Facts; onChange: (facts: Facts) => void; onSubmit: () => void; busy: boolean; showIntro?: boolean;
 }) {
   return <form className="facts-form" onSubmit={event => { event.preventDefault(); onSubmit(); }}>
-    <h3>A little context goes a long way</h3>
-    <p>Share general product details so we can select a provisional route.</p>
+    {showIntro && <><h3>A little context goes a long way</h3>
+    <p>Share general product details so we can select a provisional route.</p></>}
     <div className="fact-field">
       <Label htmlFor="intended-use">Intended use</Label>
       <Select value={facts.intended_use} onValueChange={value => onChange({ ...facts, intended_use: value })}>

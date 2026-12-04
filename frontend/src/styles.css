@@ -180,6 +180,21 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .facts-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 23px; }
 .facts-footer>span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--subtle); }
 .facts-footer button { height: 40px; }
+.question-overlay { position: fixed; inset: 0; z-index: 50; background: #0008; backdrop-filter: blur(3px); }
+.question-dialog { position: fixed; top: 50%; left: 50%; z-index: 50; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; border: 1px solid var(--border); border-radius: 20px; padding: 26px; background: var(--background); color: var(--foreground); box-shadow: 0 24px 80px #0003; }
+.question-dialog-heading { display: flex; align-items: flex-start; gap: 12px; }
+.question-dialog-heading>div { flex: 1; min-width: 0; }
+.question-dialog-heading h2 { margin: 0 0 7px; font-size: 21px; font-weight: 600; letter-spacing: -.4px; }
+.question-dialog-heading p { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
+.question-dialog-icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 12px; }
+.question-dialog .facts-form { border: 0; padding: 0; margin: 24px 0 0; }
+.question-later { width: 100%; margin-top: 12px; color: var(--muted-foreground); }
+.question-overlay[data-state=open] { animation: question-fade .2s ease-out; }
+.question-dialog[data-state=open] { animation: question-appear .25s cubic-bezier(.22,1,.36,1); }
+@keyframes question-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes question-appear { from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (max-width: 600px) { .question-dialog { padding: 22px 18px; } .question-dialog-heading h2 { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .question-overlay[data-state=open], .question-dialog[data-state=open] { animation: none; } }
 .composer-area { width: min(100%, 900px); position: relative; flex: 0 0 auto; min-width: 0; margin: 0 auto; padding: 12px 32px 18px; background: var(--background); }
 .composer { border: 1px solid var(--border); border-radius: 18px; padding: 17px 17px 12px; background: var(--background); box-shadow: 0 4px 24px #00000005; transition: border-color .15s; }
 .composer:focus-within { border-color: var(--ring); }

@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, BookOpen, Check, Copy, ExternalLink, FileText, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { ProductFacts } from '@/components/product-facts';
+import { ClarificationDialog } from '@/components/clarification-dialog';
 import { useAnswerReveal } from '@/lib/use-answer-reveal';
 import type { Evidence, Facts, Turn } from '@/types';
 
@@ -17,6 +17,11 @@ export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, o
   const [copyError, setCopyError] = useState(false);
   const answer = turn.answer;
   const { count, finished } = useAnswerReveal(answer, reducedMotion);
+  const [questionsOpen, setQuestionsOpen] = useState(false);
+  useEffect(() => {
+    if (needsFacts && finished) setQuestionsOpen(true);
+    if (!needsFacts) setQuestionsOpen(false);
+  }, [needsFacts, finished, answer?.request_id]);
   const sectionReveal = {
     hidden: { height: 0, opacity: 0, y: 6 },
     visible: {
@@ -68,7 +73,7 @@ export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, o
               <motion.div className="response-reveal-section" variants={sectionReveal}><div className="next-steps"><span className="section-label">Official next steps</span></div></motion.div>
               {answer.next_steps.map(step => <motion.div className="response-reveal-section" variants={sectionReveal} key={step.url}><a className="next-step-link" href={step.url} target="_blank" rel="noopener noreferrer">{step.label}<ExternalLink size={15}/></a></motion.div>)}
             </>}
-            {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><ProductFacts facts={facts} onChange={onFactsChange} onSubmit={onContinue} busy={busy}/></motion.div>}
+            {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><Button variant="outline" disabled={busy} onClick={() => setQuestionsOpen(true)}>Answer product questions<ArrowRight size={16}/></Button></motion.div>}
             <motion.div className="response-reveal-section" variants={sectionReveal}><div className="answer-footer"><span>{answer.jurisdiction}<span className="meta-dot">·</span>{turn.seconds?.toFixed(1)}s</span><div className="answer-actions">
               {answer.claims.length > 0 && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={copied ? 'Answer copied' : 'Copy answer'} onClick={() => void copyAnswer()}>{copied ? <Check size={16}/> : <Copy size={16}/>}</Button></TooltipTrigger><TooltipContent>{copied ? 'Copied' : 'Copy answer'}</TooltipContent></Tooltip>}
               {answer.status === 'unavailable' && <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}><RotateCcw size={14}/>Retry</Button>}
@@ -79,5 +84,6 @@ export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, o
         {turn.error && <Button variant="outline" size="sm" disabled={busy} className="retry-button" onClick={onRetry}><RotateCcw size={14}/>Try again</Button>}
       </div>
     </article>
+    <ClarificationDialog open={questionsOpen && needsFacts} onOpenChange={setQuestionsOpen} facts={facts} onChange={onFactsChange} onSubmit={onContinue} busy={busy}/>
   </motion.section>;
 }

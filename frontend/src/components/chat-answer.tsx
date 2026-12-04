@@ -38,7 +38,7 @@ export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, o
     <div className="user-message" aria-label="Your message"><div className="user-bubble"><p>{turn.question}</p></div></div>
     <article className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
       <div className="assistant-heading"><span className="assistant-avatar"><Sparkles size={18}/></span><strong>IPShakti</strong>
-        {answer && <Badge variant="outline" className="answer-status">{!finished ? 'Writing response…' : ({ answered: 'Sources attached', clarification: 'More context needed', abstained: 'Outside current coverage', unavailable: 'Service unavailable' } as Record<string, string>)[answer.status]}</Badge>}
+        {answer && <Badge variant="outline" className="answer-status">{!finished ? 'Writing response…' : ({ answered: 'Sources attached', clarification: 'More context needed', abstained: 'Answer withheld', unavailable: 'Service unavailable' } as Record<string, string>)[answer.status]}</Badge>}
       </div>
       <div className="assistant-body">
         {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
@@ -55,7 +55,7 @@ export function ChatAnswer({ turn, facts, onFactsChange, onContinue, onSource, o
           {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.16, delayChildren: reducedMotion ? 0 : 0.08 } } }}>
             {answer.classification.category !== 'Not yet classified' && <motion.div className="response-reveal-section" variants={sectionReveal}><div className="classification"><span className="section-label">Provisional product route</span><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></div></motion.div>}
             {answer.evidence.length > 0 && <>
-              <motion.section className="response-reveal-section" variants={sectionReveal} aria-label="Supporting sources"><div className="evidence-section"><div className="evidence-heading"><span><BookOpen size={16}/> {answer.evidence.length} supporting {answer.evidence.length === 1 ? 'source' : 'sources'}</span><span className="evidence-scope">Limited source snapshot</span></div></div></motion.section>
+              <motion.section className="response-reveal-section" variants={sectionReveal} aria-label={answer.status === 'answered' ? 'Supporting sources' : 'Retrieved sources'}><div className="evidence-section"><div className="evidence-heading"><span><BookOpen size={16}/> {answer.evidence.length} {answer.status === 'answered' ? 'supporting' : 'retrieved'} {answer.evidence.length === 1 ? 'source' : 'sources'}</span><span className="evidence-scope">Limited source snapshot</span></div></div></motion.section>
               <div className="source-list">{answer.evidence.map(source => <motion.div className="response-reveal-section" variants={sectionReveal} key={source.id}><button className="source-card" onClick={() => onSource(source, answer.limitations)}><span className="source-icon"><BookOpen size={17}/></span><span className="source-copy"><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={16}/></button></motion.div>)}</div>
               <motion.div className="response-reveal-section" variants={sectionReveal}><div className="complete-documents"><h3>Read complete documents</h3></div></motion.div>
               {documents.map(source => {

@@ -180,21 +180,20 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .facts-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 23px; }
 .facts-footer>span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--subtle); }
 .facts-footer button { height: 40px; }
-.question-overlay { position: fixed; inset: 0; z-index: 50; background: #0008; backdrop-filter: blur(3px); }
-.question-dialog { position: fixed; top: 50%; left: 50%; z-index: 50; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; border: 1px solid var(--border); border-radius: 20px; padding: 26px; background: var(--background); color: var(--foreground); box-shadow: 0 24px 80px #0003; }
-.question-dialog-heading { display: flex; align-items: flex-start; gap: 12px; }
-.question-dialog-heading>div { flex: 1; min-width: 0; }
-.question-dialog-heading h2 { margin: 0 0 7px; font-size: 21px; font-weight: 600; letter-spacing: -.4px; }
-.question-dialog-heading p { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
-.question-dialog-icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 12px; }
-.question-dialog .facts-form { border: 0; padding: 0; margin: 24px 0 0; }
-.question-later { width: 100%; margin-top: 12px; color: var(--muted-foreground); }
-.question-overlay[data-state=open] { animation: question-fade .2s ease-out; }
-.question-dialog[data-state=open] { animation: question-appear .25s cubic-bezier(.22,1,.36,1); }
-@keyframes question-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes question-appear { from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-@media (max-width: 600px) { .question-dialog { padding: 22px 18px; } .question-dialog-heading h2 { font-size: 19px; } }
-@media (prefers-reduced-motion: reduce) { .question-overlay[data-state=open], .question-dialog[data-state=open] { animation: none; } }
+.question-panel-clip { overflow: hidden; }
+.question-panel { margin-bottom: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--background); color: var(--foreground); box-shadow: 0 -6px 30px #00000008; }
+.question-panel-heading { display: flex; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
+.question-panel-heading>div { flex: 1; min-width: 0; }
+.question-panel-heading h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.question-panel-heading p { margin: 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
+.question-panel-body { max-height: 38dvh; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px; }
+.question-panel .facts-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 0; padding: 0; margin: 0; }
+.question-panel .fact-field { margin: 0; min-width: 0; }
+.question-panel .fact-field label { min-height: 36px; display: flex; align-items: flex-start; font-size: 13px; }
+.question-panel .fact-field button { min-width: 0; width: 100%; font-size: 13px; }
+.question-panel [data-slot=select-value] { min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; }
+.question-panel .facts-footer { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 700px) { .question-panel .facts-form { grid-template-columns: 1fr; gap: 12px; } .question-panel .fact-field label { min-height: 0; } .question-panel-heading { padding: 12px 14px; } .question-panel-body { padding: 12px 14px; } }
 .composer-area { width: min(100%, 900px); position: relative; flex: 0 0 auto; min-width: 0; margin: 0 auto; padding: 12px 32px 18px; background: var(--background); }
 .composer { border: 1px solid var(--border); border-radius: 18px; padding: 17px 17px 12px; background: var(--background); box-shadow: 0 4px 24px #00000005; transition: border-color .15s; }
 .composer:focus-within { border-color: var(--ring); }

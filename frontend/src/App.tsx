@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ChatAnswer } from '@/components/chat-answer';
+import { ClarificationPanel } from '@/components/clarification-panel';
 import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
 
 const examples = [
@@ -53,6 +54,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const [questionsOpen, setQuestionsOpen] = useState(false);
+  const pendingTurn = turns[turns.length - 1];
   const [showJump, setShowJump] = useState(false);
   const [composerTextHeight, setComposerTextHeight] = useState(49);
   const [theme, setTheme] = useState<Theme>(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -176,7 +179,7 @@ export default function App() {
 
   function reset(next = jurisdiction) {
     pauseFollowing();
-    setJurisdiction(next); setTurns([]); setFacts(emptyFacts); setPendingQuestion(null); setInput(''); setSourceOpen(false); setMobileMenuOpen(false);
+    setJurisdiction(next); setTurns([]); setFacts(emptyFacts); setPendingQuestion(null); setQuestionsOpen(false); setInput(''); setSourceOpen(false); setMobileMenuOpen(false);
     followLatest.current = true; setShowJump(false); viewport.current?.scrollTo({ top: 0 });
     inputRef.current?.focus({ preventScroll: true });
   }
@@ -207,7 +210,7 @@ export default function App() {
     setTurns(previous => existingTurnId === undefined
       ? [...previous, { id, question: trimmed }]
       : previous.map(turn => turn.id === id ? { id, question: trimmed } : turn));
-    setInput(''); setBusy(true); setPendingQuestion(null);
+    setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
     try {
@@ -216,7 +219,7 @@ export default function App() {
       const answer: Answer = await response.json();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
-      if (answer.status === 'clarification') setPendingQuestion(trimmed);
+      if (answer.status === 'clarification') { setPendingQuestion(trimmed); setQuestionsOpen(true); }
     } catch (error) {
       const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, error: message } : turn));
@@ -257,9 +260,10 @@ export default function App() {
           <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
           <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
           <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
-        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} facts={facts} onFactsChange={setFacts} onContinue={() => void ask(turn.question, facts, jurisdiction, turn.id)} onSource={openSource} onRetry={() => void ask(turn.question, facts, jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, facts, jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
       </div>
       <footer className="composer-area">
+        <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" facts={facts} onChange={setFacts} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id); }}/>}</AnimatePresence>
         <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
         <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
         <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>

@@ -28,6 +28,8 @@ def test_groq_is_primary_and_keeps_credentials_isolated(monkeypatch):
     assert schema['schema']['additionalProperties'] is False
     assert set(schema['schema']['required']) == set(schema['schema']['properties'])
     assert schema['schema']['$defs']['GeneratedClaim']['additionalProperties'] is False
+    assert schema['schema']['properties']['claims']['maxItems'] == 5
+    assert schema['schema']['$defs']['GeneratedClaim']['properties']['evidence_ids']['maxItems'] == 4
     GeneratedAnswer.model_validate_json(data['candidates'][0]['content']['parts'][0]['text'])
     assert generator.last_provider == 'groq'
 

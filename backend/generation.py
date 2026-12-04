@@ -69,7 +69,7 @@ class Generator:
             if not isinstance(value, dict):
                 return value
             result = {k: strict_schema(v) for k, v in value.items()
-                      if k not in ('default', 'title', 'minLength', 'maxLength', 'minItems', 'maxItems')}
+                      if k not in ('default', 'title', 'minLength', 'maxLength')}
             if result.get('type') == 'object':
                 result['additionalProperties'] = False
                 result['required'] = list(result.get('properties', {}))

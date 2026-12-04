@@ -199,12 +199,15 @@ export default function App() {
     setShowJump(!followLatest.current && !nearBottom);
   }
 
-  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction) {
+  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: number) {
     const trimmed = question.trim();
     if (busy || trimmed.length < 5) return;
-    const id = ++nextId.current;
+    const id = existingTurnId ?? ++nextId.current;
     followLatest.current = true; setShowJump(false);
-    setTurns(previous => [...previous, { id, question: trimmed }]); setInput(''); setBusy(true); setPendingQuestion(null);
+    setTurns(previous => existingTurnId === undefined
+      ? [...previous, { id, question: trimmed }]
+      : previous.map(turn => turn.id === id ? { id, question: trimmed } : turn));
+    setInput(''); setBusy(true); setPendingQuestion(null);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
     try {
@@ -254,7 +257,7 @@ export default function App() {
           <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
           <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
           <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
-        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} facts={facts} onFactsChange={setFacts} onContinue={() => void ask(turn.question, facts)} onSource={openSource} onRetry={() => void ask(turn.question)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} facts={facts} onFactsChange={setFacts} onContinue={() => void ask(turn.question, facts, jurisdiction, turn.id)} onSource={openSource} onRetry={() => void ask(turn.question, facts, jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
       </div>
       <footer className="composer-area">
         <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>

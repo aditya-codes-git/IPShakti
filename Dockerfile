@@ -16,7 +16,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     EMBEDDING_BACKEND=cloudflare \
     EMBEDDING_MODEL=@cf/baai/bge-m3 \
     EMBEDDING_REVISION=cloudflare-bge-m3-normalized-1024-v1 \
-    CORPUS_RELEASE=ipshakti-poc-2026-12-03-cloudflare-v1 \
+    CORPUS_RELEASE=ipshakti-phase1-2026-12-07-cloudflare-v1 \
     GROQ_MODEL=openai/gpt-oss-120b \
     GEMINI_MODEL=gemini-3.1-flash-lite \
     PORT=10000
@@ -25,6 +25,7 @@ COPY deployment/requirements.txt requirements.txt
 RUN pip install -r requirements.txt
 COPY backend/ backend/
 COPY deployment/corpus.json data/processed/corpus.json
+COPY deployment/phase1-corpus.json deployment/phase1-corpus.json
 COPY --from=frontend /web/dist frontend/dist/
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
 USER appuser

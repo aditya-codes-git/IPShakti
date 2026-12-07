@@ -8,6 +8,7 @@ node_modules/
 frontend/dist/
 data/models/
 data/processed/
+data/phase1/raw/
 tmp/
 *.log
 *.py[cod]

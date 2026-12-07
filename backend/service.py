@@ -4,7 +4,8 @@ import time
 from datetime import datetime, timezone
 import httpx
 
-from .classification import classify, needs_product_facts, route
+from .classification import classify, needs_product_facts, route_topics
+from .corpus_profiles import PHASE1_RELEASE, PHASE1_LIMITS
 from .config import Settings
 from .models import ChatRequest, ChatResponse, NextStep
 from .verification import verify
@@ -45,10 +46,12 @@ class ChatService:
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
-        topic = route(request.question, request.jurisdiction)
-        if topic == 'unsupported':
+        expanded = self.settings.corpus_release == PHASE1_RELEASE
+        topics = route_topics(request.question, request.jurisdiction, expanded)
+        if not topics:
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
-                                limitations=['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.'])
+                                limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
+                                ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
         if needs_product_facts(request.question) and classification.missing_fields:
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
@@ -72,13 +75,27 @@ class ChatService:
                                    'authentication' if status in (401, 403) else 'embedding_unavailable')
                 retrieval_logger.warning('retrieval_fallback request_id=%s provider=cloudflare model=%s reason=%s http_status=%s',
                                          base['request_id'], self.settings.embedding_model, fallback_reason, status)
-            evidence = self.repository.search(query, vector, request.jurisdiction, topic)
+            groups = [self.repository.search(query, vector,
+                      'International' if expanded and topic == 'pct' else request.jurisdiction, topic)
+                      for topic in topics]
+            # Reserve evidence space for each requested topic. SQL RRF ranks within each topic.
+            evidence = []
+            seen = set()
+            for rank in range(6):
+                for group in groups:
+                    if rank < len(group) and group[rank].id not in seen:
+                        evidence.append(group[rank])
+                        seen.add(group[rank].id)
+                    if len(evidence) == 6:
+                        break
+                if len(evidence) == 6:
+                    break
             mode = ('text_only' if vector is None else
                     'cloudflare_hybrid' if self.settings.embedding_backend == 'cloudflare' else 'local_hybrid')
             base['retrieval'] = {'mode': mode, 'embedding_model': self.settings.embedding_model if vector is not None else None,
                                  'dimensions': len(vector) if vector is not None else None,
                                  'passages': len(evidence), 'fallback_reason': fallback_reason,
-                                 'latency_ms': round((time.monotonic() - started) * 1000)}
+                                 'latency_ms': round((time.monotonic() - started) * 1000), 'topics': topics}
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
@@ -90,8 +107,10 @@ class ChatService:
                 has_fallback = index + 1 < len(providers)
                 try:
                     generated = generator.generate(request.question, request.facts, request.jurisdiction, evidence)
-                    if topic in TOPIC_LIMITS:
-                        generated.limitations.append(TOPIC_LIMITS[topic])
+                    limits = PHASE1_LIMITS if expanded else TOPIC_LIMITS
+                    for topic in topics:
+                        if topic in limits:
+                            generated.limitations.append(limits[topic])
                     claims, errors = verify(generated, evidence)
                     if claims and not generator.check_support(claims, evidence):
                         claims = []
@@ -112,7 +131,8 @@ class ChatService:
             return ChatResponse(**base, status='answered', message='Source-backed orientation for your selected jurisdiction.',
                                 claims=claims, evidence=[e for e in evidence if e.id in used],
                                 limitations=generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
-                                next_steps=PORTALS[topic], evidence_status='Partial · limited source snapshot')
+                                next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
+                                evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:
             if is_capacity_error(exc):
                 return ChatResponse(**base, status='unavailable', evidence=evidence,

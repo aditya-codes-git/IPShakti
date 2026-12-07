@@ -11,6 +11,7 @@ from .generation import Generator
 from .models import ChatRequest, ChatResponse
 from .repository import Repository
 from .service import ChatService
+from .corpus_profiles import PHASE1_RELEASE
 
 
 def create_app(service=None):
@@ -59,9 +60,13 @@ def create_app(service=None):
 
     @app.get('/api/sources')
     def sources():
-        corpus = json.loads((ROOT / 'data/processed/corpus.json').read_text(encoding='utf-8'))
+        corpus_path = ROOT / ('deployment/phase1-corpus.json' if settings.corpus_release == PHASE1_RELEASE else 'data/processed/corpus.json')
+        corpus = json.loads(corpus_path.read_text(encoding='utf-8'))
+        if corpus['release'] != settings.corpus_release:
+            return {'release': settings.corpus_release, 'sources': [], 'error': 'Source manifest does not match selected release.'}
         # Publish provenance, never embeddings or connection configuration.
-        return {'release': corpus['release'], 'sources': [
+        return {'release': corpus['release'], 'indexed_passages': len(corpus['chunks']),
+                'coverage': corpus.get('scope') if settings.corpus_release == PHASE1_RELEASE else None, 'sources': [
             {key: source[key] for key in ('id', 'authority', 'title', 'url', 'version', 'topic')}
             for source in corpus['sources'] if source['active']]}
 

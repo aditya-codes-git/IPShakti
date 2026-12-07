@@ -4,8 +4,12 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 **[Open live demo](https://ipshakti.onrender.com)** · [Setup guide](docs/setup.md) · [Deployment](deployment/README.md) · [Demo questions](planning/poc-demo-questions.md)
 
-> **Current scope: 5 authorities · 6 documents · 17 indexed passages.**
+> **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
+
+**Phase 1 data expansion:** [collection inventory](planning/phase1-summary.md) · [collection commands and release gates](docs/phase1-data.md). The bulk collection contains 6,453 candidate passages. Only the screened 342-passage subset is selected by the current release.
+
+**Phase 1 release:** [setup, checks and rollback](docs/phase1-release.md). Selected locally and as the Docker deployment default. It covers 12 distinct source URLs in 13 scoped records. Restart an already-running local backend to load the new settings.
 
 ## What works
 
@@ -56,7 +60,7 @@ flowchart TD
 
 **Each embedding profile has its own index. Never mix Cloudflare, local BGE, or historical Gemini vectors.**
 
-## Sources and coverage
+## Original POC sources and coverage
 
 | Authority | Indexed content | Passages |
 |---|---|---:|
@@ -68,6 +72,8 @@ flowchart TD
 | **Total** | **6 documents, selected excerpts** | **17** |
 
 Snapshot prepared **3 December 2026**. Extraction/provenance checks are not independent legal review or complete amendment coverage.
+
+The **7 December Phase 1 release** retains these passages and expands to 207 patent, 75 PCT, 2 AYUSH, 15 FSSAI and 43 biodiversity passages. See [the release guide](docs/phase1-release.md) for the added documents, historical cutoffs and exclusions.
 
 ## Run locally with Cloudflare
 
@@ -93,7 +99,7 @@ CLOUDFLARE_API_TOKEN=your_workers_ai_token
 EMBEDDING_BACKEND=cloudflare
 EMBEDDING_MODEL=@cf/baai/bge-m3
 EMBEDDING_REVISION=cloudflare-bge-m3-normalized-1024-v1
-CORPUS_RELEASE=ipshakti-poc-2026-12-03-cloudflare-v1
+CORPUS_RELEASE=ipshakti-phase1-2026-12-07-cloudflare-v1
 ```
 
 ```powershell

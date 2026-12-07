@@ -1,0 +1,9 @@
+{
+  "release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "local_environment_selected": true,
+  "selected_at": "2026-12-07T05:45:23.012280+00:00",
+  "render_changed": false,
+  "restart_required": true,
+  "passages": 342,
+  "rollback": "Restore .env.before-phase1 to .env and restart the backend. No database deletion is needed."
+}

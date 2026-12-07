@@ -1,0 +1,677 @@
+{
+  "release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "checked_at": "2026-12-07T05:44:44.162762+00:00",
+  "tested_from": "local Python process using real Cloudflare and Supabase; not Render production",
+  "retrieval_passed": 25,
+  "retrieval_total": 25,
+  "results": [
+    {
+      "question": "What does AYUSH mean by an Ayurvedic drug?",
+      "expected": "ayush-3-a",
+      "top6": [
+        "ayush-3-a-phase1-v1",
+        "ayush-3-h-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "ayush-3-a-phase1-v1",
+        "ayush-3-h-phase1-v1"
+      ]
+    },
+    {
+      "question": "What does patent or proprietary medicine mean?",
+      "expected": "ayush-3-h",
+      "top6": [
+        "ayush-3-h-phase1-v1",
+        "ayush-3-a-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "ayush-3-h-phase1-v1",
+        "ayush-3-a-phase1-v1"
+      ]
+    },
+    {
+      "question": "What is the FSSAI definition of Ayurveda Aahara?",
+      "expected": "fssai-aahara-b",
+      "top6": [
+        "fssai-aahara-b-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-1-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "fssai-aahara-b-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Why was the Biological Diversity Act enacted?",
+      "expected": "nba-faq-objectives",
+      "top6": [
+        "nba-faq-objectives-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-2-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-1-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-2-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-1-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-11-2-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "nba-faq-objectives-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-1-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-1-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-2-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-18-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-17-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Can traditional knowledge be patented?",
+      "expected": "patents-3-p",
+      "top6": [
+        "patents-3-p-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-83-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-64-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-64-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "patents-3-p-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-114-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-64-2-phase1-v1"
+      ]
+    },
+    {
+      "question": "Can a mere admixture of known herbal ingredients be an invention?",
+      "expected": "patents-3-e",
+      "top6": [
+        "patents-3-d-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-4-phase1-v1",
+        "patents-3-e-phase1-v1",
+        "patents-3-p-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-3-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "patents-3-d-phase1-v1",
+        "patents-3-e-phase1-v1",
+        "patents-3-p-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-4-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-3-phase1-v1"
+      ]
+    },
+    {
+      "question": "Can a method of medicinal treatment of humans be patented?",
+      "expected": "patents-3-i",
+      "top6": [
+        "patents-3-i-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "patents-3-i-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-5-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-3-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Are plants and seeds patentable inventions?",
+      "expected": "patents-3-j",
+      "top6": [
+        "patents-3-j-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-102-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-100-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "patents-3-j-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-3-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-4-phase1-v1"
+      ]
+    },
+    {
+      "question": "What must an international PCT application contain?",
+      "expected": "pct-article-3",
+      "top6": [
+        "pct-faq-1-phase1-v1",
+        "pct-article-3-phase1-v1",
+        "phase1-pct-treaty-screened-v1-21-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-14-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-35-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-31-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-52-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-35-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-8-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-14-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-20-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Is international preliminary examination a preliminary non-binding opinion?",
+      "expected": "pct-article-33",
+      "top6": [
+        "pct-article-33-phase1-v1",
+        "phase1-pct-treaty-screened-v1-32-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-38-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-35-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-34-2-phase1-v1",
+        "phase1-pct-treaty-screened-v1-31-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-pct-treaty-screened-v1-32-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-38-1-phase1-v1",
+        "pct-article-33-phase1-v1",
+        "phase1-pct-treaty-screened-v1-35-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-42-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-36-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Can each country prescribe its substantive conditions of patentability?",
+      "expected": "pct-article-27",
+      "top6": [
+        "pct-faq-1-phase1-v1",
+        "pct-article-27-phase1-v1",
+        "pct-article-4-phase1-v1",
+        "phase1-pct-treaty-screened-v1-45-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-43-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-64-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-45-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-2-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-46-1-phase1-v1",
+        "pct-article-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-43-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Who is entitled to apply for a patent?",
+      "expected": "-6-",
+      "top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-6-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-69-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-91-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-134-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-110-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-153-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-139-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-134-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-120-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-6-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-69-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-39-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "What must a complete patent specification disclose?",
+      "expected": "-10-",
+      "top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-9-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-11-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-13-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-10-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-64-2-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-9-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-18-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-11-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-16-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-33-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-13-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "What is an inventive step under the Patents Act?",
+      "expected": "-2-",
+      "top6": [
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-2-1-phase1-v1",
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-2-2-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-56-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-64-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-38-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-62-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-56-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-2-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-86-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "What rights does a patent give its owner?",
+      "expected": "-48-",
+      "top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-48-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-50-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-109-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-62-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-134-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-127-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-dccb9293854ca3107c1b-screened-v1-75-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-48-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-50-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-134-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-109-1-phase1-v1",
+        "phase1-dccb9293854ca3107c1b-screened-v1-157-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "What should Ayurveda Aahara labels say about dietary use?",
+      "expected": "-13-",
+      "top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-14-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-14-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Can Ayurveda Aahara labels claim to cure human disease?",
+      "expected": "-8-",
+      "top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-14-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "What does the Ayurveda Aahara regulation say about adding vitamins and natural vitamins?",
+      "expected": "-3-",
+      "top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+        "fssai-aahara-b-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Which packaging regulations does Ayurveda Aahara refer to?",
+      "expected": "-6-",
+      "top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Who maintains records and issues certificates of origin for cultivated medicinal plants?",
+      "expected": "amendment-rules-2025-screened-v1-19-",
+      "top6": [
+        "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-11-2-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-11-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-10-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-13-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-9-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-11-2-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-9-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-14-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-12-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-13-2-phase1-v1"
+      ]
+    },
+    {
+      "question": "What procedure does Rule 16 set out before grant of intellectual property rights?",
+      "expected": "nba-rules-2024-screened-v1-16-",
+      "top6": [
+        "phase1-nba-rules-2024-screened-v1-16-2-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-16-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-8-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-7-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-9-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-18-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-nba-rules-2024-screened-v1-16-2-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-8-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-16-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-9-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-1-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-17-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "How does an applicant report compliance with ABS approval conditions?",
+      "expected": "abs-regulations-2025-screened-v1-14-",
+      "top6": [
+        "phase1-nba-abs-regulations-2025-screened-v1-14-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-13-2-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-13-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-17-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-16-3-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-15-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-nba-abs-regulations-2025-screened-v1-14-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-17-1-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-13-2-phase1-v1",
+        "nba-faq-objectives-phase1-v1",
+        "phase1-nba-rules-2024-screened-v1-12-1-phase1-v1",
+        "phase1-nba-abs-regulations-2025-screened-v1-13-1-phase1-v1"
+      ]
+    },
+    {
+      "question": "Who may file an international application under PCT Article 9?",
+      "expected": "-9-",
+      "top6": [
+        "phase1-pct-treaty-screened-v1-9-1-phase1-v1",
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-45-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-2-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-31-1-phase1-v1",
+        "pct-article-3-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-9-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-60-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-45-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-2-2-phase1-v1",
+        "phase1-pct-treaty-screened-v1-53-2-phase1-v1"
+      ]
+    },
+    {
+      "question": "What must the description disclose under PCT Article 5?",
+      "expected": "-5-",
+      "top6": [
+        "phase1-pct-treaty-screened-v1-5-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-6-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-41-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-28-1-phase1-v1",
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-64-2-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-pct-treaty-screened-v1-5-1-phase1-v1",
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-6-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-28-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-41-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-64-2-phase1-v1"
+      ]
+    },
+    {
+      "question": "How must claims define the protection sought under PCT Article 6?",
+      "expected": "-6-",
+      "top6": [
+        "phase1-pct-treaty-screened-v1-6-1-phase1-v1",
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-8-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-44-1-phase1-v1",
+        "pct-article-3-phase1-v1",
+        "pct-article-1-phase1-v1"
+      ],
+      "top3_passed": true,
+      "lexical_top6": [
+        "phase1-pct-treaty-screened-v1-6-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-8-1-phase1-v1",
+        "pct-faq-1-phase1-v1",
+        "phase1-pct-treaty-screened-v1-44-1-phase1-v1",
+        "pct-article-33-phase1-v1",
+        "pct-article-3-phase1-v1"
+      ]
+    }
+  ],
+  "fresh_cloudflare_dimensions": 1024,
+  "fresh_cloudflare_retrieved": 6,
+  "quota_fallback": {
+    "mode": "text_only",
+    "passages": 1,
+    "status": "answered",
+    "note": "Injected Cloudflare 429; real PostgreSQL search; mocked answer/support provider."
+  },
+  "rrf_independently_matched": true,
+  "database_releases": [
+    [
+      "ipshakti-phase1-2026-12-07-cloudflare-v1",
+      342,
+      1024,
+      1024
+    ],
+    [
+      "ipshakti-poc-2026-12-03",
+      17,
+      1024,
+      1024
+    ],
+    [
+      "ipshakti-poc-2026-12-03-cloudflare-v1",
+      17,
+      1024,
+      1024
+    ],
+    [
+      "ipshakti-poc-2026-12-03-gemini-v1",
+      17,
+      1024,
+      1024
+    ]
+  ],
+  "vector_norm_range": [
+    0.999999993151224,
+    1.00000001095402
+  ],
+  "database_bytes": 15242931,
+  "answer_tests": [
+    {
+      "question": "What should Ayurveda Aahara labels say about dietary use?",
+      "status": "answered",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 1109,
+        "topics": [
+          "food"
+        ]
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara labels must include an advisory warning “ONLY FOR DIETARY USE” prominently.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "supporting_quote": "an advisory warning ‘ONLY FOR DIETARY USE’ prominently written"
+        },
+        {
+          "text": "Labels must state that the Ayurveda Aahara is not a substitute for a varied diet.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "supporting_quote": "a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet"
+        },
+        {
+          "text": "Labels must include a warning that the product is for oral consumption only and not for parenteral use.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "supporting_quote": "a warning that the product is for oral consumption only and not for parenteral use"
+        },
+        {
+          "text": "Labels must specify the intended purpose, target consumer group, and recommended duration of use.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "supporting_quote": "Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use"
+        },
+        {
+          "text": "Labels must not claim that the Ayurveda Aahara prevents, treats, or cures any human disease.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+          ],
+          "supporting_quote": "The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease"
+        }
+      ],
+      "limitations": [
+        "The evidence does not provide the exact font size, placement, or colour requirements for the dietary use statements.",
+        "The evidence does not address any additional labelling requirements that may be imposed by other related regulations.",
+        "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ],
+      "provider": "groq"
+    },
+    {
+      "question": "Who may file a PCT international application under Article 9?",
+      "status": "answered",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 1328,
+        "topics": [
+          "pct"
+        ]
+      },
+      "claims": [
+        {
+          "text": "Any resident or national of a Contracting State may file an international application under the PCT.",
+          "evidence_ids": [
+            "phase1-pct-treaty-screened-v1-9-1-phase1-v1"
+          ],
+          "supporting_quote": "Article 9 The Applicant (1) Any resident or national of a Contracting State may file an international application."
+        }
+      ],
+      "limitations": [
+        "The evidence does not specify who may file on behalf of a corporate entity or through a legal representative.",
+        "The quoted provision applies only to residents or nationals of Contracting States and does not address filing by non-resident non-nationals unless permitted by the Assembly under paragraph (2).",
+        "Jurisdiction-specific national-phase requirements, fees, and deadlines are not covered by this evidence and need separate verification.",
+        "PCT treaty modified October 2001 and official FAQ snapshot December 2026. National phase requirements, current fees and country-specific deadlines need separate verification.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ],
+      "provider": "nvidia"
+    },
+    {
+      "question": "What is a certificate of origin for cultivated medicinal plants?",
+      "status": "answered",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 1594,
+        "topics": [
+          "biodiversity"
+        ]
+      },
+      "claims": [
+        {
+          "text": "A certificate of origin for cultivated medicinal plants is generated in Form 12 on the web portal based on entries in Form 11 books maintained by the Biodiversity Management Committee.",
+          "evidence_ids": [
+            "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1"
+          ],
+          "supporting_quote": "On the basis of the entries made in the books maintained under sub -rule (1), the certificate of origin shall be generated in the web portal in the Form ‘12’."
+        }
+      ],
+      "limitations": [
+        "The procedure described applies only to cultivated medicinal plants and requires maintenance of books in Form 11 by the Biodiversity Management Committee; the evidence does not describe the content or eligibility criteria for Form 11 or Form 12 beyond the generation step.",
+        "The rule is effective 1 November 2025; earlier or later versions may differ.",
+        "The evidence is a substituted Rule 19 from the 2025 Amendment and does not represent a complete Act consolidation or approval determination.",
+        "Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ],
+      "provider": "nvidia"
+    }
+  ],
+  "fresh_document_vector_cosines": [
+    0.9999949054101821,
+    0.9999983169781038,
+    0.9999990415345931
+  ],
+  "legal_accuracy": "Development checks only; no independent legal or held-out benchmark approval."
+}

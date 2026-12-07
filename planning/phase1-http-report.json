@@ -1,0 +1,27 @@
+{
+  "tested_from": "fresh temporary local HTTP server, with real Cloudflare/Supabase/answer providers; not Render",
+  "release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "source_records": 13,
+  "passages": 342,
+  "answer_status": "answered",
+  "retrieval": {
+    "mode": "cloudflare_hybrid",
+    "embedding_model": "@cf/baai/bge-m3",
+    "dimensions": 1024,
+    "passages": 6,
+    "fallback_reason": null,
+    "latency_ms": 2641,
+    "topics": [
+      "food"
+    ]
+  },
+  "readiness": {
+    "ready": true,
+    "indexed_chunks": 342,
+    "model_loaded": false,
+    "embedding_ready": true,
+    "generation_live_tested": true,
+    "last_successful_answer_at": "2026-12-07T05:45:44.089379+00:00"
+  },
+  "temporary_backend_stopped_after_check": true
+}

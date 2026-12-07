@@ -1,0 +1,12 @@
+{
+  "release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "passages": 342,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "existing_passages_preserved": 51,
+  "screened_input_sha256": "ac04c27a08cf0cebbe35696231c1608ede46409dda20869975746b0fa342c434",
+  "status": "loaded_not_selected",
+  "database_bytes_before": 11982515
+}

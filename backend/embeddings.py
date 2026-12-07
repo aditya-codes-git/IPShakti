@@ -5,6 +5,7 @@ import math
 import httpx
 
 from .config import Settings
+from .corpus_profiles import PHASE1_RELEASE
 
 HOSTED_MODEL = 'gemini-embedding-001'
 HOSTED_REVISION = 'gemini-embedding-001-1024-retrieval-v1'
@@ -17,7 +18,8 @@ CF_RELEASE = 'ipshakti-poc-2026-12-03-cloudflare-v1'
 class CloudflareEmbedder:
     """Isolated Cloudflare index: never compare vectors across embedding profiles."""
     def __init__(self, settings: Settings):
-        if (settings.embedding_model, settings.embedding_revision, settings.corpus_release) != (CF_MODEL, CF_REVISION, CF_RELEASE):
+        if ((settings.embedding_model, settings.embedding_revision) != (CF_MODEL, CF_REVISION)
+                or settings.corpus_release not in (CF_RELEASE, PHASE1_RELEASE)):
             raise ValueError('Cloudflare embedding profile does not match the prepared index.')
         self.settings = settings
         self._model = None

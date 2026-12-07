@@ -6,6 +6,26 @@ from psycopg_pool import ConnectionPool
 
 from .config import Settings
 from .models import Evidence
+from .corpus_profiles import PHASE1_RELEASE
+
+
+def query_terms_sql(expanded):
+    if not expanded:
+        return "select replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery as query"
+    # Domain words appear throughout a larger corpus. Discard lexemes present in
+    # more than 40% of the eligible passages when informative query terms remain.
+    # PostgreSQL parses/stems the input; quote_literal safely builds lexeme queries.
+    return '''with parsed as (
+        select unnest(tsvector_to_array(to_tsvector('english', %(q)s))) as term
+      ), frequency as (
+        select term, (select count(*) from eligible where fts @@ quote_literal(term)::tsquery) as n
+        from parsed
+      ), informative as (
+        select term from frequency where n > 0 and n <= (select count(*) * 0.4 from eligible)
+          and term not in ('say','must','explain','mean','state','give')
+      )
+      select coalesce((select string_agg(quote_literal(term), ' | ' order by term)::tsquery from informative),
+        replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery) as query'''
 
 
 class Repository:
@@ -38,17 +58,13 @@ class Repository:
             return self.search_lexical(question, jurisdiction, topic)
         # Both candidate searches share the same permission/version/jurisdiction boundary.
         sql = '''
-        with query_terms as (
-          -- Conversational questions contain words absent from the law. OR the escaped,
-          -- PostgreSQL-parsed lexemes; never concatenate raw user text into SQL/tsquery.
-          select replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery as query
-        ), eligible as materialized (
+        with eligible as materialized (
           select c.*, s.title, s.url, s.version, s.checked_on, s.jurisdiction, s.review_status
           from ipshakti.chunks c join ipshakti.sources s on s.id = c.source_id
           where c.release = %(release)s and c.embedding_revision = %(revision)s
             and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
             and s.review_status = 'technical_checked' and s.active
-        ), keywords as (
+        ), query_terms as (QUERY_TERMS), keywords as (
           select id, row_number() over(order by ts_rank_cd(fts, query_terms.query, 2) desc, id) as rank
           from eligible cross join query_terms where fts @@ query_terms.query order by rank, id limit 30
         ), semantic as (
@@ -64,6 +80,7 @@ class Repository:
           e.version, e.checked_on::text, e.review_status, f.score
         from fused f join eligible e on e.id=f.id order by f.score desc, e.id limit 6
         '''
+        sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
                                      'topic': topic, 'release': self.settings.corpus_release,
@@ -72,19 +89,19 @@ class Repository:
 
     def search_lexical(self, question: str, jurisdiction: str, topic: str) -> list[Evidence]:
         sql = '''
-        with terms as (
-          select replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery as query
-        )
-        select c.id, s.title, c.locator, c.content as text, s.url, s.jurisdiction,
-          s.version, s.checked_on::text, s.review_status,
-          ts_rank_cd(c.fts, terms.query, 2) as score
-        from ipshakti.chunks c join ipshakti.sources s on s.id = c.source_id cross join terms
-        where c.release = %(release)s and c.embedding_revision = %(revision)s
-          and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
-          and s.review_status = 'technical_checked' and s.active
-          and c.fts @@ terms.query
-        order by score desc, c.id limit 6
+        with eligible as materialized (
+          select c.*,s.title,s.url,s.jurisdiction,s.version,s.checked_on,s.review_status
+          from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
+          where c.release = %(release)s and c.embedding_revision = %(revision)s
+            and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
+            and s.review_status = 'technical_checked' and s.active
+        ), query_terms as (QUERY_TERMS)
+        select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
+          e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
+        from eligible e cross join query_terms where e.fts @@ query_terms.query
+        order by score desc,e.id limit 6
         '''
+        sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
                                       'release': self.settings.corpus_release,

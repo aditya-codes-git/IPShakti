@@ -22,6 +22,8 @@ Preserve exceptions and qualifiers. Regulatory 'patent or proprietary' does not 
 A PCT filing is not a worldwide patent grant. Do not claim a search was performed in TKDL or a registry.
 If asked a question the evidence cannot answer, set abstain=true and claims=[]; describe missing evidence in limitations.
 Sources are a limited technically checked snapshot without independent legal review. Do not assert exhaustive or current legal coverage.
+Limitations describe missing evidence and assessment boundaries. Put substantive statements about legal requirements in cited claims.
+An omitted or superseded provision excluded from this retrieval corpus does not mean the original legislation lacked that provision.
 For a product-specific question such as "Can I patent my herbal tonic?", distinguish explaining a rule from deciding the case.
 User-reported product facts and provisional categories do not prove that the product meets a statutory exclusion.
 In particular, do not assert that an old recipe or an authoritative-text reference necessarily satisfies the traditional-knowledge exclusion.
@@ -31,9 +33,10 @@ If the evidence supports general rules but not an individual decision, explain a
 Preserve their statutory conditions. Do not replace a statutory test with an invented synonym such as "new technical effect".
 Do not add unrelated exclusions merely because they were retrieved. State the missing product-specific assessment in limitations.
 Use abstain=true only when no relevant general explanation is supported; uncertainty about the individual product alone does not require abstention.
-Respect each source's version date. AYUSH compilation is through December 2016 and supports definitions only.
-FSSAI evidence supports only the Ayurveda Aahara definition, not whether any particular product qualifies.
-NBA objectives explain the purpose of biodiversity protection and benefit sharing, not obligations, exemptions or approval procedures.
+Respect each source's version date and explicit scope. The AYUSH compilation through December 2016 supports historical definitions only.
+A definition or objectives passage cannot establish an approval procedure or a product's eligibility.
+Explain a procedural or labelling rule only when that rule is explicitly included in the supplied evidence.
+Never infer current validity from a historical snapshot, or treat a reference to an unprovided schedule as proof of eligibility.
 Respond in English. Do not produce promotional or medical advice. Return JSON matching the schema.'''
 
 

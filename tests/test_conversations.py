@@ -1,0 +1,174 @@
+"""Real PostgreSQL persistence/isolation checks use an explicit opt-in and rollback all test data."""
+import os
+from contextlib import contextmanager
+from types import SimpleNamespace
+from unittest.mock import Mock
+from uuid import uuid4
+
+import pytest
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
+
+from backend.auth import AuthUser, require_user
+from backend.config import Settings
+from backend.conversations import ChatStore, CreateConversation, SavedTurnRequest, conversation_router
+from backend.models import ChatResponse, Classification
+
+
+@pytest.fixture
+def db_store():
+    if os.environ.get('IPShakti_TEST_DATABASE') != '1':
+        pytest.skip('Set IPShakti_TEST_DATABASE=1 for rollback-only database checks.')
+    import psycopg
+    from psycopg.rows import dict_row
+    conn = psycopg.connect(Settings().database_url, sslmode='require', connect_timeout=12, row_factory=dict_row)
+    users = [uuid4(), uuid4()]
+    try:
+        for user in users:
+            conn.execute("insert into auth.users(id,aud,role) values (%s,'authenticated','authenticated')", (user,))
+
+        @contextmanager
+        def connection():
+            with conn.transaction():
+                yield conn
+
+        yield ChatStore(SimpleNamespace(pool=SimpleNamespace(connection=connection))), conn, users
+    finally:
+        conn.rollback(); conn.close()
+
+
+def request():
+    return CreateConversation(conversation_id=uuid4(), id=uuid4(), question='What does Section 3(p) say about traditional knowledge?')
+
+
+def response():
+    return ChatResponse(status='answered', message='Source-backed explanation.', jurisdiction='India',
+                        classification=Classification(category='Not yet classified', rationale='General explanation'),
+                        corpus_release='test-release', request_id='saved-response')
+
+
+def test_missing_auth_blocks_all_history_routes():
+    store = Mock()
+    app = FastAPI(); app.include_router(conversation_router(store, Mock(), Settings(_env_file=None)))
+    with TestClient(app) as client:
+        path = '/api/conversations/' + str(uuid4())
+        for method, url in [('get','/api/conversations'),('post','/api/conversations'),('get',path),('delete',path),('post',path+'/turns')]:
+            assert getattr(client, method)(url).status_code == 401
+    assert not store.mock_calls
+
+
+def test_create_is_atomic_idempotent_and_private(db_store):
+    store, _, (owner, stranger) = db_store
+    payload = request(); row, created = store.create(owner, payload)
+    assert created and row['id'] == payload.conversation_id
+    assert store.get(owner, payload.conversation_id)['turns'][0]['question'] == payload.question
+    assert store.list(stranger)['conversations'] == []
+    assert store.create(owner, payload)[1] is False
+    assert len(store.get(owner, payload.conversation_id)['turns']) == 1
+    for action in [lambda: store.get(stranger, payload.conversation_id), lambda: store.create(stranger, payload),
+                   lambda: store.delete(stranger, payload.conversation_id), lambda: store.start(stranger, payload.conversation_id, payload)]:
+        with pytest.raises(HTTPException) as exc: action()
+        assert exc.value.status_code == 404
+
+
+def test_saved_answer_roundtrip_and_duplicate_cache(db_store):
+    store, _, (owner, _) = db_store
+    payload = request(); store.create(owner, payload)
+    attempt, cached = store.start(owner, payload.conversation_id, payload)
+    assert cached is None
+    with pytest.raises(HTTPException) as exc: store.start(owner, payload.conversation_id, payload)
+    assert exc.value.status_code == 409
+    body = response().model_dump(mode='json')
+    store.finish(owner, payload.conversation_id, payload.id, attempt, body, 1.2)
+    saved = store.get(owner, payload.conversation_id)['turns'][0]
+    assert saved['answer'] == body and saved['seconds'] == 1.2
+    assert store.start(owner, payload.conversation_id, payload) == (None, body)
+
+
+def test_clarification_updates_existing_turn_and_keeps_order(db_store):
+    store, _, (owner, _) = db_store
+    payload = request(); store.create(owner, payload)
+    attempt, _ = store.start(owner, payload.conversation_id, payload)
+    body = response().model_copy(update={'status':'clarification'}).model_dump(mode='json')
+    store.finish(owner, payload.conversation_id, payload.id, attempt, body, .2)
+    revised = payload.model_copy(update={'facts': payload.facts.model_copy(update={'intended_use':'medicine'})})
+    second, cached = store.start(owner, payload.conversation_id, revised)
+    assert second != attempt and cached is None
+    store.finish(owner, payload.conversation_id, payload.id, second, response().model_dump(mode='json'), .3)
+    followup = SavedTurnRequest(id=uuid4(), question='Explain traditional knowledge exclusions')
+    third, _ = store.start(owner, payload.conversation_id, followup)
+    store.finish(owner, payload.conversation_id, followup.id, third, response().model_dump(mode='json'), .4)
+    turns = store.get(owner, payload.conversation_id)['turns']
+    assert [t['id'] for t in turns] == [payload.id, followup.id]
+    assert turns[0]['facts']['intended_use'] == 'medicine'
+
+
+def test_retry_failure_stale_attempt_and_other_owner_finish(db_store):
+    store, _, (owner, stranger) = db_store
+    payload = request(); store.create(owner, payload)
+    old, _ = store.start(owner, payload.conversation_id, payload)
+    store.finish(owner, payload.conversation_id, payload.id, old, None, .2, 'Interrupted')
+    new, _ = store.start(owner, payload.conversation_id, payload)
+    body = response().model_dump(mode='json')
+    store.finish(stranger, payload.conversation_id, payload.id, new, body, .2)
+    store.finish(owner, payload.conversation_id, payload.id, old, body, .2)
+    assert store.get(owner, payload.conversation_id)['turns'][0]['answer'] is None
+    store.finish(owner, payload.conversation_id, payload.id, new, body, .2)
+    assert store.get(owner, payload.conversation_id)['turns'][0]['answer'] == body
+
+
+def test_title_success_failure_and_delete_cascade(db_store):
+    store, conn, (owner, _) = db_store
+    payload = request(); store.create(owner, payload)
+    generator = Mock(); generator._request_nvidia.return_value = {'candidates':[{'content':{'parts':[{'text':'{"title":"Traditional Knowledge Patent Rules"}'}]}}]}
+    store.title(owner, payload.conversation_id, payload.question, generator)
+    assert store.get(owner, payload.conversation_id)['title'] == 'Traditional Knowledge Patent Rules'
+    assert store.get(owner, payload.conversation_id)['title_status'] == 'ready'
+    other = request(); store.create(owner, other)
+    generator._request_nvidia.side_effect = TimeoutError('private provider detail')
+    store.title(owner, other.conversation_id, other.question, generator)
+    assert store.get(owner, other.conversation_id)['title_status'] == 'fallback'
+    assert 'private provider' not in store.get(owner, other.conversation_id)['title']
+    store.delete(owner, payload.conversation_id)
+    assert conn.execute('select count(*) as n from ipshakti.chat_turns where conversation_id=%s', (payload.conversation_id,)).fetchone()['n'] == 0
+
+
+def test_history_api_returns_only_verified_server_answers(db_store, monkeypatch):
+    store, _, (owner, stranger) = db_store
+    monkeypatch.setattr(store, 'title', Mock())
+    pipeline = Mock(); pipeline.chat.return_value = response()
+    app = FastAPI(); app.include_router(conversation_router(store, pipeline, Settings(_env_file=None)))
+    app.dependency_overrides[require_user] = lambda: AuthUser(id=owner)
+    payload = request(); base = '/api/conversations'
+    with TestClient(app) as client:
+        assert client.post(base, json=payload.model_dump(mode='json')).status_code == 201
+        assert client.post(base, json=payload.model_dump(mode='json')).status_code == 201
+        assert store.title.call_count == 1
+        body = payload.model_dump(mode='json', exclude={'conversation_id'})
+        path = base+'/'+str(payload.conversation_id)
+        assert client.post(path+'/turns', json={**body,'answer':{'fake':True}}).status_code == 422
+        assert client.post(path+'/turns', json=body).json()['request_id'] == 'saved-response'
+        assert client.post(path+'/turns', json=body).json()['request_id'] == 'saved-response'
+        assert pipeline.chat.call_count == 1
+        saved = client.get(path)
+        assert saved.json()['turns'][0]['answer']['request_id'] == 'saved-response'
+        assert saved.headers['cache-control'] == 'private, no-store'
+        app.dependency_overrides[require_user] = lambda: AuthUser(id=stranger)
+        assert client.get(path).status_code == 404
+        assert client.delete(path).status_code == 404
+
+
+def test_rls_still_isolates_when_read_grants_are_temporarily_added(db_store):
+    store, conn, (owner, stranger) = db_store
+    payload = request(); store.create(owner, payload)
+    # All grants and session changes below are inside this test's rolled-back transaction.
+    conn.execute('grant usage on schema ipshakti to authenticated')
+    conn.execute('grant select on ipshakti.conversations,ipshakti.chat_turns to authenticated')
+    conn.execute('set local role authenticated')
+    conn.execute("select set_config('request.jwt.claim.sub',%s,true)", (str(stranger),))
+    assert conn.execute('select count(*) as n from ipshakti.conversations').fetchone()['n'] == 0
+    assert conn.execute('select count(*) as n from ipshakti.chat_turns').fetchone()['n'] == 0
+    conn.execute("select set_config('request.jwt.claim.sub',%s,true)", (str(owner),))
+    assert conn.execute('select count(*) as n from ipshakti.conversations').fetchone()['n'] == 1
+    assert conn.execute('select count(*) as n from ipshakti.chat_turns').fetchone()['n'] == 1
+    conn.execute('reset role')

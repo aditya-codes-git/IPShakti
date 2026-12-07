@@ -407,3 +407,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .account-footer { border-top:1px solid var(--border); padding:18px 0 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
 .account-footer > span { overflow:hidden; text-overflow:ellipsis; flex:1; font-size:13px; color:var(--muted-foreground); }
 .account-footer > p { font-size:12px; width:100%; }
+
+.history-label { display:block; margin-top:26px; }
+.saved-chat { display:flex; align-items:center; border-radius:9px; margin:3px 0; transition:background .18s ease; }
+.saved-chat:hover,.saved-chat.selected { background:var(--hover); }
+.saved-chat-open { display:flex; align-items:center; gap:9px; flex:1; min-width:0; padding:11px 9px; text-align:left; font-size:13px; }
+.saved-chat-open > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+.saved-chat-open svg { flex-shrink:0; color:var(--muted-foreground); }
+.saved-chat-open small { font-size:10px; color:var(--muted-foreground); }
+.saved-chat-delete { padding:10px 7px; color:var(--muted-foreground); opacity:0; transition:opacity .18s; }
+.saved-chat:hover .saved-chat-delete,.saved-chat:focus-within .saved-chat-delete { opacity:1; }
+.saved-chat button:disabled { opacity:.5; cursor:default; }
+.history-note { color:var(--muted-foreground); font-size:12px; padding:8px 12px; text-align:left; }
+.history-notice { color:var(--muted-foreground); text-align:center; font-size:13px; padding:6px 10px; }
+@media (hover:none) { .saved-chat-delete { opacity:1; } }

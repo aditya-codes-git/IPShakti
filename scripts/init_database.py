@@ -14,6 +14,7 @@ from backend.config import Settings
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--project-ref', required=True, help='Reference of the user-selected new IPShakti project')
+    parser.add_argument('--chat-history', action='store_true', help='Add private account-owned chat tables only')
     args = parser.parse_args()
     settings = Settings()
     if not settings.database_url:
@@ -28,7 +29,7 @@ def main():
         with psycopg.connect(settings.database_url, sslmode='require', connect_timeout=15) as conn:
             existing = conn.execute("select table_schema, table_name from information_schema.tables where table_schema='ipshakti'").fetchall()
             print(f'Inspected target project: {len(existing)} existing IPShakti tables.', flush=True)
-            conn.execute((ROOT / 'database' / 'schema.sql').read_text(encoding='utf-8'))
+            conn.execute((ROOT / 'database' / ('chat_history.sql' if args.chat_history else 'schema.sql')).read_text(encoding='utf-8'))
             vector_version = conn.execute("select extversion from pg_extension where extname='vector'").fetchone()[0]
             print(f'Private schema applied. pgvector {vector_version}; transaction committed on successful exit.')
     except Exception as exc:

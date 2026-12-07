@@ -38,7 +38,7 @@ The app always requests a redirect to its current origin plus `/`. The productio
 4. FastAPI checks the session with Supabase. Missing/invalid sessions return **401**; auth outages return **503**, without calling the answer pipeline.
 5. Valid requests use the existing retrieval and answer pipeline unchanged.
 
-Public health/readiness and source metadata remain public. No database tables or RLS policies are changed. This feature does **not** save chats or sync them across devices. Refresh/sign-out clears the conversation. Browser session storage contains auth tokens, never passwords; do not share tokens or log them.
+Public health/readiness and source metadata remain public. The separate [chat history feature](chat-history.md) now stores conversations per account across refreshes and devices. Sign-out clears the displayed state, while saved chats remain in the account. Browser session storage contains auth tokens, never passwords; do not share tokens or log them.
 
 ## Evidence and remaining user checks
 

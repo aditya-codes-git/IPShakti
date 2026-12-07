@@ -15,7 +15,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const answer = turn.answer;
-  const { count, finished } = useAnswerReveal(answer, reducedMotion);
+  const { count, finished } = useAnswerReveal(answer, turn.restored ? true : reducedMotion);
   const sectionReveal = {
     hidden: { height: 0, opacity: 0, y: 6 },
     visible: {

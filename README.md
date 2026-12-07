@@ -18,6 +18,7 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Feature | What you can do |
 |---|---|
 | Accounts | Google sign-in, email signup/login, email confirmation, password reset and sign-out. |
+| Saved chats | Account-owned conversations, immediate sidebar entries, Nemotron titles, restore and delete. |
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
 | Automatic fallbacks | Use text search if Cloudflare fails; use NVIDIA if Groq hits capacity. |
@@ -142,7 +143,7 @@ Logs include request ID, passage count and latency. **No prompts, API keys or ve
 - **Small corpus:** 17 passages; FSSAI and NBA each have only one passage.
 - **Limited guidance:** no licensing/ABS decisions, fees, deadlines, export approvals or medical advice.
 - **No live research:** no web search, registry/TKDL search, reranker or automatic legal updates.
-- **No saved chats:** authentication is implemented; turns still live in browser memory and disappear on reload or sign-out.
+- **Saved chat history:** prompts, product facts and verified responses persist privately in Supabase. See [chat storage](docs/chat-history.md).
 - **No conversation memory:** backend receives the current question and product facts only.
 - **Display animation, not token streaming:** the browser reveals an already generated, verified response.
 - **External processing:** questions/evidence go to model providers; Cloudflare receives text for embeddings.
@@ -176,6 +177,9 @@ npm run build --prefix frontend
 | `POST /api/chat` | Ask a scoped question; requires a Supabase bearer session |
 | `GET /api/auth/config` | Public project URL and publishable key only |
 | `GET /api/auth/me` | Verify the current session server-side |
+| `GET/POST /api/conversations` | List or create the signed-in user's chats |
+| `GET/DELETE /api/conversations/{id}` | Restore or delete an owned chat |
+| `POST /api/conversations/{id}/turns` | Save a prompt, generate and save the verified response |
 | `GET /api/sources` | Read source metadata |
 | `GET /api/health` | Check configuration; not proof of live inference |
 | `GET /api/readiness` | Inspect indexed count and this process's successful-answer state |
@@ -183,5 +187,7 @@ npm run build --prefix frontend
 **Recorded checks:** 70 focused tests passed; frontend built; 11/11 Cloudflare retrieval cases passed. Live hybrid retrieval and an injected-quota text fallback both returned cited answers. These are development snapshots, not legal accuracy or uptime guarantees.
 
 **Authentication:** [setup and verification](docs/auth.md). The auth change passed all **146 backend tests** and the frontend production build. Real Google login and confirmation/reset email delivery require user verification; they are not covered by these tests.
+
+**Chat history:** **154 tests passed**, including rollback-only Supabase persistence/ownership/RLS checks. A real NVIDIA title-generation request passed. No personal account browser session was used for these checks.
 
 [Cloudflare retrieval report](planning/cloudflare-retrieval-live.json) · [Live deployment check](planning/cloudflare-deployment-live.json) · [Fallback check](planning/cloudflare-fallback-live.json) · [Data documentation](data/README.md)

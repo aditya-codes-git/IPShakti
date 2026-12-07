@@ -132,6 +132,6 @@ function AuthScreen({ client, recovery, initialError, onRecovered }: { client: S
       <Button className="auth-wide" type="submit" disabled={busy}>{busy && <LoaderCircle size={17} className="spin"/>}{recovery ? 'Save password' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send reset link' : 'Sign in'}</Button>
     </form>
     {recovery ? <Button variant="ghost" className="auth-wide" disabled={busy} onClick={() => void client.auth.signOut({ scope: 'local' })}>Cancel and sign out</Button> : <div className="auth-links">{mode === 'login' && <button disabled={busy} onClick={() => switchMode('forgot')}>Forgot password?</button>}<button disabled={busy} onClick={() => switchMode(mode === 'login' ? 'signup' : 'login')}>{mode === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in'}</button></div>}
-    <p className="auth-footnote">Chat history isn’t saved yet. Refreshing or signing out clears the conversation.</p>
+    <p className="auth-footnote">Your chats are saved privately to your account.</p>
   </AuthLayout>;
 }

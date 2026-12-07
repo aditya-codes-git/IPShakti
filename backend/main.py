@@ -13,6 +13,7 @@ from .repository import Repository
 from .service import ChatService
 from .corpus_profiles import PHASE1_RELEASE
 from .auth import AuthUser, public_auth_config, require_user
+from .conversations import ChatStore, conversation_router
 
 
 def create_app(service=None):
@@ -32,6 +33,7 @@ def create_app(service=None):
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
         fallback_only_capacity=True)
+    app.include_router(conversation_router(ChatStore(repository), app.state.chat_service, settings))
 
     @app.get('/api/health')
     def health():

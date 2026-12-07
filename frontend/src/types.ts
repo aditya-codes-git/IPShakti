@@ -17,6 +17,6 @@ export type Answer = {
   corpus_release: string;
   retrieval?: { mode: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
-export type Turn = { id: number; question: string; answer?: Answer; error?: string; seconds?: number };
+export type Turn = { id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction };
 export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string };
 export const emptyFacts: Facts = { intended_use: 'unknown', formulation_basis: 'unknown', therapeutic_claims: 'unknown' };

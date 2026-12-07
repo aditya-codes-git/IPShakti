@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,6 +12,7 @@ import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
 import { useAuth } from './auth';
+import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat-history';
 
 const examples = [
   { label: 'Protect a formulation', detail: 'Start with your product context', question: 'Can I patent my herbal tonic made from an old Ayurvedic formulation?', Icon: ShieldCheck, jurisdiction: 'India' as Jurisdiction },
@@ -44,6 +45,14 @@ function SourceCoverage({ busy, onAsk }: { busy: boolean; onAsk: (question: stri
 
 export default function App() {
   const { client: authClient, session } = useAuth();
+  const history = useChatHistory(authClient);
+  const [activeChat, setActiveChat] = useState<string | null>(null);
+  const activeChatRef = useRef<string | null>(null);
+  const chatLoadVersion = useRef(0);
+  const createdChats = useRef(new Set<string>());
+  const firstMessages = useRef(new Map<string, object>());
+  const [historyNotice, setHistoryNotice] = useState('');
+  const [resumePending, setResumePending] = useState(false);
   const [signOutError, setSignOutError] = useState('');
   const requestController = useRef<AbortController | null>(null);
   useEffect(() => () => requestController.current?.abort(), []);
@@ -79,10 +88,67 @@ export default function App() {
   const sourceFocus = useRef<HTMLElement | null>(null);
   const followLatest = useRef(true);
   const themeTransitionRunning = useRef(false);
-  const nextId = useRef(0);
   const reducedMotion = useReducedMotion();
   const compact = turns.length > 0;
   const chromeTransition = { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
+
+  function selectChat(id: string | null) {
+    activeChatRef.current = id; setActiveChat(id);
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set('chat', id); else url.searchParams.delete('chat');
+    window.history.replaceState(null, '', url);
+  }
+  function restoreChat(detail: SavedChatDetail) {
+    setTurns(detail.turns.map(turn => ({ id: turn.id, question: turn.question, answer: turn.answer ?? undefined,
+      seconds: turn.seconds ?? undefined, facts: turn.facts, jurisdiction: turn.jurisdiction, restored: true,
+      error: turn.error ?? (!turn.answer ? (turn.status === 'generating' && turn.recent ? 'This response is still being generated…' : 'This response was interrupted. Please retry.') : undefined) })));
+    const last = detail.turns.at(-1);
+    setFacts(last?.facts ?? emptyFacts); setJurisdiction(last?.jurisdiction ?? 'India');
+    setPendingQuestion(last?.answer?.status === 'clarification' ? last.question : null);
+    setResumePending(detail.turns.some(turn => turn.status === 'generating' && turn.recent));
+  }
+  async function openChat(id: string) {
+    if (busy) return;
+    const version = ++chatLoadVersion.current;
+    setBusy(true); setHistoryNotice(''); setMobileMenuOpen(false); setQuestionsOpen(false);
+    try {
+      const detail = await history.api<SavedChatDetail>(`/api/conversations/${encodeURIComponent(id)}`);
+      if (version !== chatLoadVersion.current) return;
+      pauseFollowing(); selectChat(id); createdChats.current.add(id); setInput(''); restoreChat(detail);
+      setShowJump(false); followLatest.current = false;
+      requestAnimationFrame(() => viewport.current?.scrollTo({ top: 0 }));
+    } catch (error) { setHistoryNotice(error instanceof Error ? error.message : 'Could not open this chat.'); }
+    finally { if (version === chatLoadVersion.current) setBusy(false); }
+  }
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('chat');
+    if (id && /^[0-9a-f-]{36}$/i.test(id)) void openChat(id);
+    // Restore once per account mount. Selection is handled by openChat.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!resumePending || !activeChat) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    async function check() {
+      try {
+        const detail = await history.api<SavedChatDetail>(`/api/conversations/${activeChat}`);
+        if (!stopped && activeChatRef.current === activeChat) restoreChat(detail);
+      } catch { if (!stopped) setResumePending(false); }
+      if (!stopped) timer = setTimeout(() => void check(), 3000);
+    }
+    timer = setTimeout(() => void check(), 2000);
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [resumePending, activeChat, history.api]);
+  async function deleteChat(chat: SavedChat) {
+    if (busy || !window.confirm(`Delete “${chat.title}”? This removes the saved conversation.`)) return;
+    setBusy(true);
+    try {
+      await history.api(`/api/conversations/${chat.id}`, { method: 'DELETE' });
+      history.remove(chat.id); if (activeChatRef.current === chat.id) reset();
+    } catch (error) { setHistoryNotice(error instanceof Error ? error.message : 'Could not delete this chat.'); }
+    finally { setBusy(false); }
+  }
 
   useEffect(() => { fetch('/api/health').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(setHealth).catch(() => setHealth(null)); }, []);
   useLayoutEffect(() => {
@@ -189,6 +255,8 @@ export default function App() {
   }
 
   function reset(next = jurisdiction) {
+    chatLoadVersion.current++;
+    selectChat(null); setResumePending(false); setHistoryNotice('');
     pauseFollowing();
     setJurisdiction(next); setTurns([]); setFacts(emptyFacts); setPendingQuestion(null); setQuestionsOpen(false); setInput(''); setSourceOpen(false); setMobileMenuOpen(false);
     followLatest.current = true; setShowJump(false); viewport.current?.scrollTo({ top: 0 });
@@ -213,29 +281,36 @@ export default function App() {
     setShowJump(!followLatest.current && !nearBottom);
   }
 
-  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: number) {
+  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: string) {
     const trimmed = question.trim();
-    if (busy || trimmed.length < 5) return;
-    const id = existingTurnId ?? ++nextId.current;
+    if (busy || (resumePending && activeChatRef.current) || trimmed.length < 5) return;
+    const id = existingTurnId ?? crypto.randomUUID();
+    const conversationId = activeChatRef.current ?? crypto.randomUUID();
+    if (!activeChatRef.current) {
+      selectChat(conversationId);
+      firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts });
+      history.upsert({ id: conversationId, title: trimmed.replace(/\s+/g, ' ').slice(0, 80), title_status: 'pending', updated_at: new Date().toISOString(), local: true });
+    }
     followLatest.current = true; setShowJump(false);
     setTurns(previous => existingTurnId === undefined
-      ? [...previous, { id, question: trimmed }]
-      : previous.map(turn => turn.id === id ? { id, question: trimmed } : turn));
+      ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction }]
+      : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction } : turn));
     setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
     requestController.current = controller;
     try {
-      const { data, error } = await authClient.auth.getSession();
-      if (error || !data.session) { await signOut(); throw new Error('Your session expired. Please sign in again.'); }
-      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${data.session.access_token}` }, body: JSON.stringify({ question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
-      if (response.status === 401) { await signOut(); throw new Error('Your session expired. Please sign in again.'); }
-      if (!response.ok) throw new Error(response.status === 422 ? 'Please check your question and product details.' : 'The service could not complete the request. Please retry.');
-      const answer: Answer = await response.json();
+      if (!createdChats.current.has(conversationId)) {
+        const chat = await history.api<SavedChat>('/api/conversations', { method: 'POST', body: JSON.stringify(firstMessages.current.get(conversationId)), signal: controller.signal });
+        createdChats.current.add(conversationId); firstMessages.current.delete(conversationId); history.upsert(chat);
+      }
+      const answer = await history.api<Answer>(`/api/conversations/${conversationId}/turns`, { method: 'POST', body: JSON.stringify({ id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
+      setHistoryNotice(''); void history.refresh();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
       if (answer.status === 'clarification') { setPendingQuestion(trimmed); setQuestionsOpen(true); }
     } catch (error) {
+      if (!createdChats.current.has(conversationId)) setHistoryNotice('This chat hasn’t been saved. Retry the message to save it.');
       const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, error: message } : turn));
     } finally { clearTimeout(timer); requestController.current = null; setBusy(false); }
@@ -257,6 +332,12 @@ export default function App() {
     <div className="sidebar-brand"><a className="brand" href="/" aria-label="IPShakti home"><span className="brand-mark"><Leaf size={22}/></span>IPShakti<span className="brand-dot">.</span></a><IconButton className="desktop-sidebar-toggle" label="Collapse sidebar" onClick={() => setSidebarOpen(false)}><PanelLeftClose size={18}/></IconButton></div>
     <Button variant="outline" className="new-chat" disabled={busy} onClick={() => reset()}><MessageSquarePlus size={18}/>New conversation<span className="new-chat-shortcut">+</span></Button>
     <div className="sidebar-scroll"><span className="section-label nav-label">Workspace</span><Button variant="ghost" className="nav-item active" onClick={() => { setMobileMenuOpen(false); inputRef.current?.focus({ preventScroll: true }); }}><MessageSquare size={18}/>Guidance assistant</Button><Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setCoverageOpen(true); }}><BookOpen size={18}/>Sources & coverage</Button>
+    <span className="section-label nav-label history-label">Your chats</span>
+    {history.loading && <p className="history-note">Loading chats…</p>}
+    {history.error && <button className="history-note" onClick={() => void history.refresh()}>{history.error}</button>}
+    {history.chats.map(chat => <div className={`saved-chat ${activeChat === chat.id ? 'selected' : ''}`} key={chat.id}><button className="saved-chat-open" disabled={busy} onClick={() => void openChat(chat.id)} title={chat.title} aria-current={activeChat === chat.id ? 'page' : undefined}><MessageSquare size={15}/><span>{chat.title}</span>{chat.local && <small>Unsaved</small>}{!chat.local && chat.title_status === 'pending' && <LoaderCircle size={12} className="spin"/>}</button><button className="saved-chat-delete" disabled={busy || chat.local} onClick={() => void deleteChat(chat)} aria-label={`Delete ${chat.title}`}><Trash2 size={14}/></button></div>)}
+    {!history.loading && !history.error && history.chats.length === 0 && <p className="history-note">Your chats will appear here.</p>}
+    {history.hasMore && <Button variant="ghost" size="sm" onClick={() => void history.refresh(history.chats.filter(chat => !chat.local).length)}>Load more</Button>}
     </div>
     <div className="account-footer"><span title={session.user.email}>{session.user.email ?? 'Signed in'}</span><Button variant="outline" size="sm" onClick={() => void signOut()}>Sign out</Button>{signOutError && <p role="alert">{signOutError}</p>}</div>
   </>;
@@ -276,12 +357,14 @@ export default function App() {
           <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
           <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
           <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
-        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, facts, jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy}/>)}</div>}
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending}/>)}</div>}
       </div>
       <footer className="composer-area">
+        {historyNotice && <p className="history-notice" role="alert">{historyNotice}</p>}
+        {resumePending && <p className="history-notice" role="status">Finishing the saved response…</p>}
         <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" facts={facts} onChange={setFacts} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id); }}/>}</AnimatePresence>
         <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
-        <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
+        <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy || resumePending} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
         <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>
       </footer>
     </main>

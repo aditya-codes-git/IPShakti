@@ -11,6 +11,8 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 **Phase 1 release:** [setup, checks and rollback](docs/phase1-release.md). Selected locally and as the Docker deployment default. It covers 12 distinct source URLs in 13 scoped records. Restart an already-running local backend to load the new settings.
 
+**Live verification:** [production report](planning/phase1-production-report.json). Render serves the 342-passage release; three live answer checks used Cloudflare hybrid retrieval and readiness passed.
+
 ## What works
 
 | Feature | What you can do |

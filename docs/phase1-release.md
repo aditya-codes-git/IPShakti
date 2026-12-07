@@ -4,7 +4,7 @@ Release: `ipshakti-phase1-2026-12-07-cloudflare-v1`.
 
 The collection contains 6,453 candidate passages. The first screened release contains **342 passages in 13 scoped source records**, representing **12 distinct source URLs**. It uses the same Cloudflare BGE-M3 embedding profile as the deployed POC. Its activation is separate from collection and ingestion.
 
-**Release status, 7 December 2026:** embedded and loaded in Supabase; selected in local `.env`; fresh HTTP smoke check passed. Restart any existing local backend process. The Docker deployment default now selects this release; actual Render rollout must be checked after deployment.
+**Verified production status, 7 December 2026:** deployed at [ipshakti.onrender.com](https://ipshakti.onrender.com). Render deploy `dep-dcb4svnlk1mc73cbf2s0` runs application commit `a928f46c14717441cdeb3bcd2d6ddb543b3f92ea`. Live health/source endpoints identify this release, readiness confirms 342 passages, and three live chat requests answered using Cloudflare hybrid retrieval with 1,024-dimensional embeddings. Matching Render runtime logs confirm the actual retrieval path. See [the production report](../planning/phase1-production-report.json).
 
 | Check | Result |
 | --- | --- |
@@ -15,6 +15,7 @@ The collection contains 6,453 candidate passages. The first screened release con
 | Cloudflare quota fallback | Injected 429 used real PostgreSQL text search; answer provider mocked for this failure test |
 | Real answer examples | FSSAI, PCT and amended NBA Rule 19 answered with citation/support checks; final run used Groq and NVIDIA |
 | Fresh HTTP backend | Correct release, 342 passages, source inventory, hybrid answer and readiness passed |
+| Live Render HTTP checks | FSSAI dietary labelling, PCT Article 9 and cultivated medicinal plant certificates all answered using Cloudflare hybrid retrieval; readiness passed |
 | Supabase database size | About 15.2 MB after indexing, using `pg_database_size`; dashboard quota accounting can differ |
 
 Earlier checks caught and corrected keyword-ranking regressions and a straight/curly quote mismatch. One earlier provider schema failure withheld an answer; a subsequent direct check and final examples passed. These samples do not establish a production reliability rate.
@@ -76,6 +77,8 @@ To roll back, restore `.env.before-phase1` to `.env` and restart. Both database 
 
 The data-preparation scripts do not change Render or push Git commits. Docker includes both manifests and selects the Phase 1 release by default. Deploy the updated Git commit, then verify actual Render chat logs and `/api/sources`. Existing Render environment-variable overrides take precedence over Docker defaults.
 
+For this rollout, Render's `CORPUS_RELEASE` was explicitly set to the Phase 1 release with a merge operation. Existing API keys and database credentials were preserved. Compute remains on the free plan.
+
 For a production data rollback on the new code, set `CORPUS_RELEASE=ipshakti-poc-2026-12-03-cloudflare-v1` and redeploy, keeping the existing Cloudflare model and revision. This restores the original routing and retrieval profile without deleting either index.
 
 ## Evidence
@@ -86,5 +89,6 @@ For a production data rollback on the new code, set `CORPUS_RELEASE=ipshakti-poc
 | `planning/phase1-index-report.json` | Supabase row count, dimensions and preservation of existing rows |
 | `planning/phase1-evaluation-report.json` | Live local-to-cloud retrieval, independent RRF recomputation, injected quota fallback, vector norms and live answer examples |
 | `planning/phase1-activation-report.json` | Whether the local environment was selected; restart and rollback information |
+| `planning/phase1-production-report.json` | Actual Render release, source counts, three live chat request IDs, hybrid modes and readiness |
 
 These are development checks, not an independent legal accuracy benchmark. Free-provider capacity, malformed model output and support-check failures can still withhold an answer. The reports distinguish real provider calls from injected failures and mocked generation.

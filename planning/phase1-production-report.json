@@ -1,0 +1,115 @@
+{
+  "url": "https://ipshakti.onrender.com",
+  "expected_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "checked_at": "2026-12-07T06:14:29.547382+00:00",
+  "commit": "a928f46c14717441cdeb3bcd2d6ddb543b3f92ea",
+  "health": {
+    "status": "running",
+    "database_configured": true,
+    "generation_configured": true,
+    "embedding_pinned": true,
+    "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "embedding_backend": "cloudflare",
+    "embedding_model": "@cf/baai/bge-m3",
+    "cloudflare_configured": true,
+    "note": "Configuration flags are not live readiness checks."
+  },
+  "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "indexed_passages": 342,
+  "source_records": 13,
+  "distinct_documents": 12,
+  "answers": [
+    {
+      "question": "What should Ayurveda Aahara labels say about dietary use?",
+      "status": "answered",
+      "request_id": "21f41a86-f944-4360-a10a-5fd7b307f5d0",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 1755,
+        "topics": [
+          "food"
+        ]
+      },
+      "claim_count": 4,
+      "evidence_ids": [
+        "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+        "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+      ],
+      "limitations": [
+        "The evidence does not specify the exact font size, placement, or colour requirements for the dietary‑use warning.",
+        "Other label elements such as intended purpose, target consumer group, and recommended duration of use are required by Regulation 13 but are not detailed in the provided excerpts.",
+        "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ]
+    },
+    {
+      "question": "Who may file a PCT international application under Article 9?",
+      "status": "answered",
+      "request_id": "d338a916-9844-40ab-b455-0160c47b5d7d",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 867,
+        "topics": [
+          "pct"
+        ]
+      },
+      "claim_count": 1,
+      "evidence_ids": [
+        "phase1-pct-treaty-screened-v1-9-1-phase1-v1"
+      ],
+      "limitations": [
+        "The evidence does not address who may file on behalf of non-resident or non-national applicants beyond the Assembly's authority under paragraph (2).",
+        "Jurisdiction-specific national-phase requirements, fees, and deadlines are not covered by this evidence and need separate verification.",
+        "PCT treaty modified October 2001 and official FAQ snapshot December 2026. National phase requirements, current fees and country-specific deadlines need separate verification.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ]
+    },
+    {
+      "question": "What is a certificate of origin for cultivated medicinal plants?",
+      "status": "answered",
+      "request_id": "546ee544-0588-48ee-8c22-f122c7325304",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 1134,
+        "topics": [
+          "biodiversity"
+        ]
+      },
+      "claim_count": 1,
+      "evidence_ids": [
+        "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1"
+      ],
+      "limitations": [
+        "The evidence describes the procedural steps for obtaining a certificate of origin under the 2025 Amendment Rules but does not define the substantive content or legal criteria of the certificate itself.",
+        "The quoted provision is substituted Rule 19 effective 1 November 2025; the earlier Rule 19 in the 2024 Rules is excluded from this retrieval and its text is not provided.",
+        "The evidence does not specify the fee amount, application form details beyond Form 11A, or the evidentiary standards for the certificate's issuance.",
+        "No assessment of the user's specific product or formulation is provided; the rules apply to cultivated medicinal plants generally.",
+        "Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+        "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+      ]
+    }
+  ],
+  "readiness": {
+    "ready": true,
+    "indexed_chunks": 342,
+    "model_loaded": false,
+    "embedding_ready": true,
+    "generation_live_tested": true,
+    "last_successful_answer_at": "2026-12-07T06:14:44.083990+00:00"
+  },
+  "render_deploy_id": "dep-dcb4svnlk1mc73cbf2s0",
+  "render_status": "live",
+  "render_logs_confirmed": "Cloudflare BGE-M3, 1024 dimensions and cloudflare_hybrid mode for all three recorded request IDs"
+}

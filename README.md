@@ -18,6 +18,7 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Feature | What you can do |
 |---|---|
 | Accounts | Google sign-in, email signup/login, email confirmation, password reset and sign-out. |
+| Account settings | Edit profile/email/password, save preferences, manage sessions, export chats and clear history. |
 | Saved chats | Account-owned conversations, immediate sidebar entries, Nemotron titles, restore and delete. |
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
@@ -178,6 +179,8 @@ npm run build --prefix frontend
 | `GET /api/auth/config` | Public project URL and publishable key only |
 | `GET /api/auth/me` | Verify the current session server-side |
 | `GET/POST /api/conversations` | List or create the signed-in user's chats |
+| `DELETE /api/conversations` | Clear owned chats with explicit typed confirmation |
+| `GET /api/conversations/export` | Stream the signed-in user's chat export as JSON |
 | `GET/DELETE /api/conversations/{id}` | Restore or delete an owned chat |
 | `POST /api/conversations/{id}/turns` | Save a prompt, generate and save the verified response |
 | `GET /api/sources` | Read source metadata |
@@ -189,5 +192,7 @@ npm run build --prefix frontend
 **Authentication:** [setup and verification](docs/auth.md). The auth change passed all **146 backend tests** and the frontend production build. Real Google login and confirmation/reset email delivery require user verification; they are not covered by these tests.
 
 **Chat history:** **154 tests passed**, including rollback-only Supabase persistence/ownership/RLS checks. A real NVIDIA title-generation request passed. No personal account browser session was used for these checks.
+
+**Account controls:** [features and verification](docs/account-settings.md). No additional provider credentials or database schema changes are required.
 
 [Cloudflare retrieval report](planning/cloudflare-retrieval-live.json) · [Live deployment check](planning/cloudflare-deployment-live.json) · [Fallback check](planning/cloudflare-fallback-live.json) · [Data documentation](data/README.md)

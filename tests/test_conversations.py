@@ -52,7 +52,8 @@ def test_missing_auth_blocks_all_history_routes():
     app = FastAPI(); app.include_router(conversation_router(store, Mock(), Settings(_env_file=None)))
     with TestClient(app) as client:
         path = '/api/conversations/' + str(uuid4())
-        for method, url in [('get','/api/conversations'),('post','/api/conversations'),('get',path),('delete',path),('post',path+'/turns')]:
+        for method, url in [('get','/api/conversations'),('post','/api/conversations'),('delete','/api/conversations'),
+                            ('get','/api/conversations/export'),('get',path),('delete',path),('post',path+'/turns')]:
             assert getattr(client, method)(url).status_code == 401
     assert not store.mock_calls
 
@@ -172,3 +173,56 @@ def test_rls_still_isolates_when_read_grants_are_temporarily_added(db_store):
     assert conn.execute('select count(*) as n from ipshakti.conversations').fetchone()['n'] == 1
     assert conn.execute('select count(*) as n from ipshakti.chat_turns').fetchone()['n'] == 1
     conn.execute('reset role')
+
+
+def test_export_is_owned_complete_and_json_safe(db_store):
+    import json
+    store, _, (owner, stranger) = db_store
+    first = request(); store.create(owner, first)
+    second = request(); store.create(owner, second)
+    hidden = request(); store.create(stranger, hidden)
+    attempt, _ = store.start(owner, first.conversation_id, first)
+    saved = response().model_copy(update={'message': 'Quotes " and Unicode: औषधी'}).model_dump(mode='json')
+    store.finish(owner, first.conversation_id, first.id, attempt, saved, 1.0)
+    following = SavedTurnRequest(id=uuid4(), question='Follow up with source details')
+    attempt, _ = store.start(owner, first.conversation_id, following)
+    store.finish(owner, first.conversation_id, following.id, attempt, response().model_dump(mode='json'), .5)
+    exported = json.loads(''.join(store.export(owner)))
+    assert exported['version'] == 1
+    assert {chat['id'] for chat in exported['conversations']} == {str(first.conversation_id), str(second.conversation_id)}
+    chat = next(chat for chat in exported['conversations'] if chat['id'] == str(first.conversation_id))
+    assert [turn['id'] for turn in chat['turns']] == [str(first.id), str(following.id)]
+    assert chat['turns'][0]['answer'] == saved
+    assert str(hidden.conversation_id) not in json.dumps(exported)
+    assert json.loads(''.join(store.export(uuid4())))['conversations'] == []
+
+
+def test_clear_history_only_deletes_owner_and_cascades(db_store):
+    store, conn, (owner, stranger) = db_store
+    owned = request(); other = request()
+    store.create(owner, owned); store.create(stranger, other)
+    assert store.clear(owner) == {'deleted': 1}
+    assert store.list(owner)['conversations'] == []
+    assert len(store.list(stranger)['conversations']) == 1
+    assert conn.execute('select count(*) as n from ipshakti.chat_turns where conversation_id=%s', (owned.conversation_id,)).fetchone()['n'] == 0
+
+
+def test_data_control_routes_require_confirmation_and_remain_private(db_store, monkeypatch):
+    store, _, (owner, stranger) = db_store
+    monkeypatch.setattr(store, 'title', Mock())
+    owned = request(); other = request()
+    store.create(owner, owned); store.create(stranger, other)
+    app = FastAPI(); app.include_router(conversation_router(store, Mock(), Settings(_env_file=None)))
+    app.dependency_overrides[require_user] = lambda: AuthUser(id=owner)
+    with TestClient(app) as client:
+        base = '/api/conversations'
+        exported = client.get(base+'/export')
+        assert exported.status_code == 200
+        assert exported.headers['cache-control'] == 'private, no-store'
+        assert 'attachment' in exported.headers['content-disposition']
+        assert [chat['id'] for chat in exported.json()['conversations']] == [str(owned.conversation_id)]
+        for body in [{}, {'confirmation':'delete'}, {'confirmation':'DELETE ALL CHATS','user_id':str(stranger)}]:
+            assert client.request('DELETE',base,json=body).status_code == 422
+        assert len(store.list(owner)['conversations']) == 1
+        assert client.request('DELETE',base,json={'confirmation':'DELETE ALL CHATS'}).json() == {'deleted':1}
+        assert len(store.list(stranger)['conversations']) == 1

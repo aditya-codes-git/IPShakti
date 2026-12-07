@@ -1,11 +1,16 @@
 """Private account-owned chat persistence; stored answers are written by the server only."""
 import json
 import logging
+from datetime import datetime, timezone
 from time import perf_counter
+from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import StreamingResponse
 from psycopg.types.json import Jsonb
+from pydantic import BaseModel, ConfigDict
 
 from .auth import AuthUser, require_user
 from .generation import Generator
@@ -20,6 +25,11 @@ class SavedTurnRequest(ChatRequest):
 
 class CreateConversation(SavedTurnRequest):
     conversation_id: UUID
+
+
+class ClearHistoryRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    confirmation: Literal['DELETE ALL CHATS']
 
 
 def prompt_title(question):
@@ -77,6 +87,40 @@ class ChatStore:
             if not conn.execute('delete from ipshakti.conversations where id=%s and user_id=%s returning id',
                                 (conversation_id, user_id)).fetchone():
                 raise HTTPException(404, 'Conversation not found.')
+
+    def clear(self, user_id):
+        with self.repository.pool.connection() as conn:
+            result = conn.execute('delete from ipshakti.conversations where user_id=%s', (user_id,))
+            return {'deleted': result.rowcount}
+
+    def export(self, user_id):
+        # A server-side cursor streams one owned turn at a time, without loading
+        # all saved answers into Render's limited RAM. One query gives a consistent snapshot.
+        encode = lambda value: json.dumps(jsonable_encoder(value), ensure_ascii=False)
+        with self.repository.pool.connection() as conn:
+            with conn.cursor(name='chat_export_' + uuid4().hex) as cursor:
+                cursor.execute('''select c.id,c.title,c.created_at,c.updated_at,t.id as turn_id,
+                  t.question,t.jurisdiction,t.facts,t.answer,t.error,t.seconds,t.status
+                  from ipshakti.conversations c left join ipshakti.chat_turns t on t.conversation_id=c.id
+                  where c.user_id=%s order by c.created_at,c.id,t.sequence''', (user_id,))
+                yield '{"version":1,"exported_at":' + encode(datetime.now(timezone.utc)) + ',"conversations":['
+                previous = None
+                has_turn = False
+                for row in cursor:
+                    if row['id'] != previous:
+                        if previous is not None:
+                            yield ']},'
+                        yield encode({key: row[key] for key in ('id','title','created_at','updated_at')})[:-1] + ',"turns":['
+                        previous = row['id']; has_turn = False
+                    if row['turn_id']:
+                        if has_turn:
+                            yield ','
+                        yield encode({'id': row['turn_id'], **{key: row[key] for key in
+                            ('question','jurisdiction','facts','answer','error','seconds','status')}})
+                        has_turn = True
+                if previous is not None:
+                    yield ']}'
+                yield ']}'
 
     def start(self, user_id, conversation_id, request):
         attempt = uuid4()
@@ -149,6 +193,15 @@ def conversation_router(store, service, settings):
         if created:
             background_tasks.add_task(store.title, user.id, request.conversation_id, request.question, Generator(settings, provider='nvidia'))
         return row
+
+    @router.delete('')
+    def clear(request: ClearHistoryRequest, user: AuthUser = Depends(require_user)):
+        return store.clear(user.id)
+
+    @router.get('/export')
+    def export(user: AuthUser = Depends(require_user)):
+        return StreamingResponse(store.export(user.id), media_type='application/json', headers={
+            'Cache-Control': 'private, no-store', 'Content-Disposition': 'attachment; filename="ipshakti-chats.json"'})
 
     @router.get('/{conversation_id}')
     def detail(conversation_id: UUID, user: AuthUser = Depends(require_user)):

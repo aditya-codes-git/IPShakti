@@ -11,6 +11,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { DeleteChatDialog } from '@/components/delete-chat-dialog';
+import { AccountMenu } from '@/components/account-menu';
+import { AccountSettings } from '@/components/account-settings';
 import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
 import { useAuth } from './auth';
 import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat-history';
@@ -58,15 +60,15 @@ export default function App() {
   const [deleteError, setDeleteError] = useState('');
   const deleteFocus = useRef<HTMLElement | null>(null);
   const [resumePending, setResumePending] = useState(false);
-  const [signOutError, setSignOutError] = useState('');
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [chatTextSize, setChatTextSize] = useState(() => [16, 18, 20].includes(session.user.user_metadata.preferences?.text_size) ? session.user.user_metadata.preferences.text_size as number : 16);
   const requestController = useRef<AbortController | null>(null);
   useEffect(() => () => requestController.current?.abort(), []);
   async function signOut() {
-    setSignOutError('');
     const { error } = await authClient.auth.signOut({ scope: 'local' });
-    if (error) setSignOutError('Could not sign out. Please retry.');
+    if (error) throw error;
   }
-  const [jurisdiction, setJurisdiction] = useState<Jurisdiction>('India');
+  const [jurisdiction, setJurisdiction] = useState<Jurisdiction>(session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India');
   const [facts, setFacts] = useState<Facts>(emptyFacts);
   const [input, setInput] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -83,7 +85,7 @@ export default function App() {
   const pendingTurn = turns[turns.length - 1];
   const [showJump, setShowJump] = useState(false);
   const [composerTextHeight, setComposerTextHeight] = useState(49);
-  const [theme, setTheme] = useState<Theme>(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const [theme, setTheme] = useState<Theme>(() => ['light','dark'].includes(session.user.user_metadata.preferences?.theme) ? session.user.user_metadata.preferences.theme as Theme : document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const viewport = useRef<HTMLDivElement>(null);
   const conversationContent = useRef<HTMLDivElement>(null);
   const followFrame = useRef<number | null>(null);
@@ -96,6 +98,15 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const compact = turns.length > 0;
   const chromeTransition = { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
+  useLayoutEffect(() => { document.documentElement.style.setProperty('--chat-text-size', `${chatTextSize}px`); }, [chatTextSize]);
+  async function clearHistory() {
+    if (busy) throw new Error('Wait for the current request to finish.');
+    setBusy(true);
+    try {
+      await history.api('/api/conversations', { method: 'DELETE', body: JSON.stringify({ confirmation: 'DELETE ALL CHATS' }) });
+      history.clear(); firstMessages.current.clear(); createdChats.current.clear(); reset();
+    } finally { setBusy(false); }
+  }
 
   function selectChat(id: string | null) {
     activeChatRef.current = id; setActiveChat(id);
@@ -260,7 +271,7 @@ export default function App() {
     if (element) setShowJump(element.scrollHeight - element.scrollTop - element.clientHeight > 4);
   }
 
-  function reset(next = jurisdiction) {
+  function reset(next: Jurisdiction = session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India') {
     chatLoadVersion.current++;
     selectChat(null); setResumePending(false); setHistoryNotice('');
     pauseFollowing();
@@ -345,7 +356,7 @@ export default function App() {
     {!history.loading && !history.error && history.chats.length === 0 && <p className="history-note">Your chats will appear here.</p>}
     {history.hasMore && <Button variant="ghost" size="sm" onClick={() => void history.refresh(history.chats.filter(chat => !chat.local).length)}>Load more</Button>}
     </div>
-    <div className="account-footer"><span title={session.user.email}>{session.user.email ?? 'Signed in'}</span><Button variant="outline" size="sm" onClick={() => void signOut()}>Sign out</Button>{signOutError && <p role="alert">{signOutError}</p>}</div>
+    <div className="account-footer"><AccountMenu user={session.user} onSettings={() => { setMobileMenuOpen(false); setSettingsOpen(true); }} onSignOut={signOut}/></div>
   </>;
 
   return <div className={`app-shell ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
@@ -376,6 +387,7 @@ export default function App() {
     </main>
 
     <DeleteChatDialog title={pendingDelete?.title ?? null} busy={deleting} error={deleteError} onCancel={() => setPendingDelete(null)} onDelete={() => { if (pendingDelete) void deleteChat(pendingDelete); }} onReturnFocus={() => { const target = deleteFocus.current; if (target?.isConnected) target.focus(); else inputRef.current?.focus({ preventScroll: true }); }}/>
+    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} onClearHistory={clearHistory} chatBusy={busy}/>
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>

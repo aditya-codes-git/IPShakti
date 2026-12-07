@@ -10,6 +10,7 @@
 | Retry / clarification | Same message ID updates the existing turn. Completed identical requests return their saved answer. A new fact selection can regenerate that turn. |
 | Interrupted response | Saved prompt remains. Recently running responses are polled; abandoned requests become retryable after three minutes. |
 | Delete | Removes the owned conversation and all its turns after confirmation. |
+| Data controls | Account settings exports owned history or clears it with typed confirmation. See [account settings](account-settings.md). |
 | Across devices | The same signed-in account can load saved chats; the sidebar loads on sign-in, with pagination. No realtime cross-device subscription. |
 
 ## Storage and security

@@ -17,6 +17,7 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 | Feature | What you can do |
 |---|---|
+| Accounts | Google sign-in, email signup/login, email confirmation, password reset and sign-out. |
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
 | Automatic fallbacks | Use text search if Cloudflare fails; use NVIDIA if Groq hits capacity. |
@@ -94,6 +95,8 @@ Create `.env` from `.env.example` **only if `.env` does not already exist**. Set
 
 ```dotenv
 DATABASE_URL=your_team_database_connection
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 GROQ_API_KEY=your_groq_key
 NVIDIA_API_KEY=your_nvidia_key
 CLOUDFLARE_ACCOUNT_ID=your_account_id
@@ -139,7 +142,7 @@ Logs include request ID, passage count and latency. **No prompts, API keys or ve
 - **Small corpus:** 17 passages; FSSAI and NBA each have only one passage.
 - **Limited guidance:** no licensing/ABS decisions, fees, deadlines, export approvals or medical advice.
 - **No live research:** no web search, registry/TKDL search, reranker or automatic legal updates.
-- **No saved chats or authentication:** turns live in browser memory and disappear on reload.
+- **No saved chats:** authentication is implemented; turns still live in browser memory and disappear on reload or sign-out.
 - **No conversation memory:** backend receives the current question and product facts only.
 - **Display animation, not token streaming:** the browser reveals an already generated, verified response.
 - **External processing:** questions/evidence go to model providers; Cloudflare receives text for embeddings.
@@ -170,11 +173,15 @@ npm run build --prefix frontend
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /api/chat` | Ask a scoped question |
+| `POST /api/chat` | Ask a scoped question; requires a Supabase bearer session |
+| `GET /api/auth/config` | Public project URL and publishable key only |
+| `GET /api/auth/me` | Verify the current session server-side |
 | `GET /api/sources` | Read source metadata |
 | `GET /api/health` | Check configuration; not proof of live inference |
 | `GET /api/readiness` | Inspect indexed count and this process's successful-answer state |
 
 **Recorded checks:** 70 focused tests passed; frontend built; 11/11 Cloudflare retrieval cases passed. Live hybrid retrieval and an injected-quota text fallback both returned cited answers. These are development snapshots, not legal accuracy or uptime guarantees.
+
+**Authentication:** [setup and verification](docs/auth.md). The auth change passed all **146 backend tests** and the frontend production build. Real Google login and confirmation/reset email delivery require user verification; they are not covered by these tests.
 
 [Cloudflare retrieval report](planning/cloudflare-retrieval-live.json) · [Live deployment check](planning/cloudflare-deployment-live.json) · [Fallback check](planning/cloudflare-fallback-live.json) · [Data documentation](data/README.md)

@@ -382,3 +382,28 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .chat-started .topbar-title { max-width: none; }
 @media(max-width:880px) {.chat-header { --expanded-header-height: 74px; } }
 @media(max-width:600px) {.chat-header { --expanded-header-height: 68px; } }
+
+/* Authentication uses the same Inter and monochrome tokens as the chat. */
+.auth-page { height:100dvh; overflow:auto; display:flex; padding:40px 20px; background:var(--background); }
+.auth-card { width:100%; max-width:420px; margin:auto; }
+.auth-brand { justify-content:center; margin-bottom:36px; }
+.auth-card h1 { font-size:29px; font-weight:600; letter-spacing:-.7px; text-align:center; margin-bottom:10px; }
+.auth-card > p { text-align:center; color:var(--muted-foreground); line-height:1.6; margin-bottom:28px; }
+.auth-wide { width:100%; min-height:46px; }
+.auth-divider { display:flex; align-items:center; gap:14px; color:var(--muted-foreground); font-size:13px; margin:24px 0; }
+.auth-divider::before,.auth-divider::after { content:''; height:1px; flex:1; background:var(--border); }
+.auth-form { display:grid; gap:18px; }
+.auth-form label { display:grid; gap:8px; font-size:15px; font-weight:500; }
+.auth-form small { color:var(--muted-foreground); font-size:12px; font-weight:400; }
+.auth-input { width:100%; border:1px solid var(--border); border-radius:10px; min-height:48px; padding:10px 13px; background:var(--background); color:var(--foreground); font:inherit; font-weight:400; }
+.auth-input:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.auth-input:disabled { opacity:.6; }
+.auth-notice { padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--muted); font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+.auth-links { display:grid; gap:15px; text-align:center; margin-top:22px; font-size:14px; }
+.auth-links button:hover { text-decoration:underline; }
+.auth-links button:disabled { opacity:.5; }
+.auth-card > .auth-footnote { font-size:12px; margin:28px 0 0; }
+.auth-loading { display:flex; align-items:center; justify-content:center; gap:10px; }
+.account-footer { border-top:1px solid var(--border); padding:18px 0 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.account-footer > span { overflow:hidden; text-overflow:ellipsis; flex:1; font-size:13px; color:var(--muted-foreground); }
+.account-footer > p { font-size:12px; width:100%; }

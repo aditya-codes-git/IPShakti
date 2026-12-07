@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 import json
 import logging
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Response
 from fastapi.staticfiles import StaticFiles
 
 from .config import ROOT, get_settings
@@ -12,6 +12,7 @@ from .models import ChatRequest, ChatResponse
 from .repository import Repository
 from .service import ChatService
 from .corpus_profiles import PHASE1_RELEASE
+from .auth import AuthUser, public_auth_config, require_user
 
 
 def create_app(service=None):
@@ -55,8 +56,19 @@ def create_app(service=None):
             return {'ready': False, 'indexed_chunks': None, 'message': 'Database is not ready. Complete setup and ingestion.'}
 
     @app.post('/api/chat', response_model=ChatResponse)
-    def chat(request: ChatRequest):
+    def chat(request: ChatRequest, response: Response, user: AuthUser = Depends(require_user)):
+        response.headers['Cache-Control'] = 'private, no-store'
         return app.state.chat_service.chat(request)
+
+    @app.get('/api/auth/config')
+    def auth_config(response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        return public_auth_config()
+
+    @app.get('/api/auth/me')
+    def auth_me(response: Response, user: AuthUser = Depends(require_user)):
+        response.headers['Cache-Control'] = 'private, no-store'
+        return user
 
     @app.get('/api/sources')
     def sources():

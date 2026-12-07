@@ -1,6 +1,7 @@
 """Regression checks for the six real questions that exposed production failures."""
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,9 @@ CASES = [
 
 
 def main(live=False):
+    token = os.environ.get('IPShakti_AUTH_ACCESS_TOKEN', '') if live else ''
+    if live and not token:
+        raise SystemExit('Live chat requires IPShakti_AUTH_ACCESS_TOKEN in the private process environment. Never print or commit the session token.')
     settings = Settings()
     repository = Repository(settings)
     service = ChatService(settings, repository, CloudflareEmbedder(settings), Generator(settings),
@@ -37,7 +41,8 @@ def main(live=False):
         with httpx.Client(timeout=90) as client:
             for question, facts, topics in CASES:
                 request = ChatRequest(question=question, facts=ProductFacts(**facts))
-                body = (client.post('https://ipshakti.onrender.com/api/chat', json=request.model_dump()).raise_for_status().json()
+                body = (client.post('https://ipshakti.onrender.com/api/chat', json=request.model_dump(),
+                                    headers={'Authorization': 'Bearer ' + token}).raise_for_status().json()
                         if live else service.chat(request).model_dump())
                 passed = (body['status'] == 'answered' and body['retrieval']['mode'] == 'cloudflare_hybrid'
                           and body['retrieval']['topics'] == topics

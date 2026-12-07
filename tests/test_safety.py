@@ -187,7 +187,10 @@ def test_abstain_signal_overrides_generated_claims(passage, answer):
 
 
 def test_http_request_validation(passage, answer):
-    client = TestClient(create_app(service(passage, answer)))
+    from backend.auth import AuthUser, require_user
+    app = create_app(service(passage, answer))
+    app.dependency_overrides[require_user] = lambda: AuthUser(id='00000000-0000-0000-0000-000000000001')
+    client = TestClient(app)
     assert client.post('/api/chat', json={'question': 'test?', 'jurisdiction': 'US'}).status_code == 422
     assert client.post('/api/chat', json={'question': 'a' * 3001}).status_code == 422
     assert client.post('/api/chat', json={'question': 'Explain patent exclusions'}).json()['status'] == 'answered'

@@ -12,6 +12,8 @@ Render logs show `retrieval_complete ... mode=cloudflare_hybrid ... dimensions=1
 
 ## Runtime
 
+Login also requires `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the service environment. These are runtime public client configuration; Google credentials stay in Supabase. `/api/chat` requires a valid signed-in bearer session. See [auth setup and checks](../docs/auth.md).
+
 Render environment variables contain the required DATABASE_URL, GROQ_API_KEY, NVIDIA_API_KEY, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN secrets. Non-secret hosted-profile settings are in Dockerfile. The .dockerignore excludes local .env files, models and generated artifacts. No ingestion or schema changes run during build/startup.
 
 The app binds 0.0.0.0:$PORT with one worker. /api/health checks process/configuration; a successful chat and /api/readiness are needed to verify the full deployed path. The local deployment image should be checked with a 512 MB memory limit.

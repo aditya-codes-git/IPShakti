@@ -11,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
+import { useAuth } from './auth';
 
 const examples = [
   { label: 'Protect a formulation', detail: 'Start with your product context', question: 'Can I patent my herbal tonic made from an old Ayurvedic formulation?', Icon: ShieldCheck, jurisdiction: 'India' as Jurisdiction },
@@ -42,6 +43,15 @@ function SourceCoverage({ busy, onAsk }: { busy: boolean; onAsk: (question: stri
 }
 
 export default function App() {
+  const { client: authClient, session } = useAuth();
+  const [signOutError, setSignOutError] = useState('');
+  const requestController = useRef<AbortController | null>(null);
+  useEffect(() => () => requestController.current?.abort(), []);
+  async function signOut() {
+    setSignOutError('');
+    const { error } = await authClient.auth.signOut({ scope: 'local' });
+    if (error) setSignOutError('Could not sign out. Please retry.');
+  }
   const [jurisdiction, setJurisdiction] = useState<Jurisdiction>('India');
   const [facts, setFacts] = useState<Facts>(emptyFacts);
   const [input, setInput] = useState('');
@@ -214,8 +224,12 @@ export default function App() {
     setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
+    requestController.current = controller;
     try {
-      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
+      const { data, error } = await authClient.auth.getSession();
+      if (error || !data.session) { await signOut(); throw new Error('Your session expired. Please sign in again.'); }
+      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${data.session.access_token}` }, body: JSON.stringify({ question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
+      if (response.status === 401) { await signOut(); throw new Error('Your session expired. Please sign in again.'); }
       if (!response.ok) throw new Error(response.status === 422 ? 'Please check your question and product details.' : 'The service could not complete the request. Please retry.');
       const answer: Answer = await response.json();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
@@ -224,7 +238,7 @@ export default function App() {
     } catch (error) {
       const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, error: message } : turn));
-    } finally { clearTimeout(timer); setBusy(false); }
+    } finally { clearTimeout(timer); requestController.current = null; setBusy(false); }
   }
 
   function chooseExample(example: typeof examples[number]) {
@@ -244,6 +258,7 @@ export default function App() {
     <Button variant="outline" className="new-chat" disabled={busy} onClick={() => reset()}><MessageSquarePlus size={18}/>New conversation<span className="new-chat-shortcut">+</span></Button>
     <div className="sidebar-scroll"><span className="section-label nav-label">Workspace</span><Button variant="ghost" className="nav-item active" onClick={() => { setMobileMenuOpen(false); inputRef.current?.focus({ preventScroll: true }); }}><MessageSquare size={18}/>Guidance assistant</Button><Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setCoverageOpen(true); }}><BookOpen size={18}/>Sources & coverage</Button>
     </div>
+    <div className="account-footer"><span title={session.user.email}>{session.user.email ?? 'Signed in'}</span><Button variant="outline" size="sm" onClick={() => void signOut()}>Sign out</Button>{signOutError && <p role="alert">{signOutError}</p>}</div>
   </>;
 
   return <div className={`app-shell ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>

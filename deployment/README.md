@@ -25,3 +25,9 @@ The app binds 0.0.0.0:$PORT with one worker. /api/health checks process/configur
 ## Free-tier constraints
 
 Free Render compute can sleep after 15 idle minutes and shares monthly free instance hours/build/bandwidth quotas with other services. Cloudflare daily inference quotas and Groq answer-provider limits still apply; NVIDIA provider quotas also apply. Free-tier pricing availability does not prove the account has unlimited free usage. No paid service, disk or new database is required for this profile.
+
+## Voice and packaging release
+
+Reapply the additive `database/chat_history.sql` update before deploying: it adds `input_type` and `input_context` to saved turns. The team database has received this update. Existing chats and ownership policies are preserved.
+
+Media uses the existing private `GROQ_API_KEY`; optional model overrides are listed in `.env.example`. Pillow is included for image validation and metadata removal. No local audio, vision or embedding model weights are added. Read [feature limits and checks](../docs/voice-packaging.md).

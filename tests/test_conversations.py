@@ -239,3 +239,24 @@ def test_saved_language_roundtrip_and_language_change_invalidates_cache(db_store
     attempt, cached = store.start(owner, payload.conversation_id, changed)
     assert attempt is not None and cached is None
     assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'hi'
+
+
+def test_confirmed_review_roundtrip_cache_export_and_owner_boundary(db_store):
+    import json
+    from backend.models import ConfirmedLabel, LabelReview, LabelFinding
+    store, _, (owner, stranger) = db_store
+    label=ConfirmedLabel(product_name='Demo drink',label_text='Food product. Cures diabetes.',claims=['Cures diabetes.'],confirmed=True)
+    payload=request().model_copy(update={'input_type':'label','label':label})
+    store.create(owner,payload)
+    attempt,_=store.start(owner,payload.conversation_id,payload)
+    body=response().model_copy(update={'review':LabelReview(product_name='Demo drink',scope='Selected rules only',findings=[LabelFinding(observation='Confirmed text',status='not_checked',explanation='No compliance decision')])}).model_dump(mode='json')
+    store.finish(owner,payload.conversation_id,payload.id,attempt,body,.5)
+    saved=store.get(owner,payload.conversation_id)['turns'][0]
+    assert saved['input_type']=='label' and saved['label']==label.model_dump() and saved['answer']==body
+    exported=json.loads(''.join(store.export(owner)))['conversations'][0]['turns'][0]
+    assert exported['label']['confirmed'] is True and 'image' not in exported['label']
+    with pytest.raises(HTTPException):store.get(stranger,payload.conversation_id)
+    assert store.start(owner,payload.conversation_id,payload)==(None,body)
+    changed=payload.model_copy(update={'label':label.model_copy(update={'label_text':'Food product with corrected wording.'})})
+    attempt,cached=store.start(owner,payload.conversation_id,changed)
+    assert attempt is not None and cached is None

@@ -45,6 +45,9 @@ class ChatService:
         self.languages = LanguageSupport(settings)
 
     def chat(self, request: ChatRequest) -> ChatResponse:
+        if request.label is not None:
+            from .label_review import review_label
+            return review_label(self, request)
         try:
             question, input_language, output_language = self.languages.normalize(request.question, request.language)
         except Exception as exc:

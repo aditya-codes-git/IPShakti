@@ -23,6 +23,9 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
 | Model routing | Nemotron for normal questions; GPT-OSS-120B for complex questions, with checked escalation and capacity fallback. |
+| Voice | Record English/Hindi/Marathi, edit the transcript, then send; read replies aloud or enable automatic spoken replies. |
+| Packaging review | Extract text from up to two label photos, confirm details, and inspect selected source-backed findings. |
+| Fact suggestions | GPT-OSS-20B suggests explicitly stated product facts for your confirmation. |
 | Languages | English, Hindi and Marathi; native/mixed input, answer-language selection and original source quotes. |
 | Automatic fallbacks | Use text search if Cloudflare fails; switch answer providers on capacity errors. |
 | Source inspection | Open supporting passages, source details, and complete PDFs or original pages. |
@@ -30,6 +33,8 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Chat interface | Use light/dark themes, animated sidebar, compact composer, copy, retry, and new conversation. |
 | Gradual display | Read verified answers revealed word by word with following scroll. |
 | Retrieval logs | Check the actual retrieval path in browser Console and Render logs. |
+
+**[Voice and packaging guide](docs/voice-packaging.md):** models, limits, privacy, setup and test evidence.
 
 ## How it works
 

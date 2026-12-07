@@ -1,13 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { MessageCircleQuestion, X } from 'lucide-react';
+import { MessageCircleQuestion, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProductFacts } from '@/components/product-facts';
 import type { Facts } from '@/types';
 import { languageText } from '@/lib/languages';
 
-export function ClarificationPanel({ facts, onChange, onSubmit, onDismiss, busy, language }: {
+export function ClarificationPanel({ facts, onChange, onSubmit, onDismiss, busy, language, onSuggest, suggesting = false, suggestionNote }: {
   facts: Facts; onChange: (facts: Facts) => void; onSubmit: () => void; onDismiss: () => void; busy: boolean;
   language?: string;
+  onSuggest?: () => void; suggesting?: boolean; suggestionNote?: string;
 }) {
   const reducedMotion = useReducedMotion();
   return <motion.section className="question-panel-clip" aria-labelledby="product-question-title"
@@ -22,7 +23,7 @@ export function ClarificationPanel({ facts, onChange, onSubmit, onDismiss, busy,
           <p>{languageText(language, 'Share a few product details to continue your answer.')}</p></div>
         <Button variant="ghost" size="icon" aria-label="Dismiss product questions" onClick={onDismiss}><X size={18}/></Button>
       </div>
-      <div className="question-panel-body"><ProductFacts language={language} facts={facts} onChange={onChange} busy={busy} showIntro={false} onSubmit={onSubmit}/></div>
+      <div className="question-panel-body">{onSuggest && <Button variant="outline" size="sm" disabled={busy || suggesting} onClick={onSuggest}><Sparkles size={14}/>{suggesting ? 'Suggesting…' : 'Suggest details from my question'}</Button>}{suggestionNote && <p className="settings-help" role="status">{suggestionNote}</p>}<ProductFacts language={language} facts={facts} onChange={onChange} busy={busy || suggesting} showIntro={false} onSubmit={onSubmit}/></div>
     </div>
   </motion.section>;
 }

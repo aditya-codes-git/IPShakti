@@ -5,9 +5,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { Facts } from '@/types';
 import { languageText } from '@/lib/languages';
 
-export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true, language }: {
+export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true, language, hideFooter = false }: {
   facts: Facts; onChange: (facts: Facts) => void; onSubmit: () => void; busy: boolean; showIntro?: boolean;
   language?: string;
+  hideFooter?: boolean;
 }) {
   return <form className="facts-form" onSubmit={event => { event.preventDefault(); onSubmit(); }}>
     {showIntro && <><h3>A little context goes a long way</h3>
@@ -33,6 +34,6 @@ export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true
         <SelectContent><SelectItem value="unknown">{languageText(language, 'Not sure yet')}</SelectItem><SelectItem value="yes">{languageText(language, 'Yes')}</SelectItem><SelectItem value="no">{languageText(language, 'No')}</SelectItem></SelectContent>
       </Select>
     </div>
-    <div className="facts-footer"><span><LockKeyhole size={14}/> {languageText(language, 'Keep confidential details private.')}</span><Button disabled={busy || facts.intended_use === 'unknown'} type="submit">{languageText(language, 'Continue')} <ArrowRight size={16}/></Button></div>
+    {!hideFooter && <div className="facts-footer"><span><LockKeyhole size={14}/> {languageText(language, 'Keep confidential details private.')}</span><Button disabled={busy || facts.intended_use === 'unknown'} type="submit">{languageText(language, 'Continue')} <ArrowRight size={16}/></Button></div>}
   </form>;
 }

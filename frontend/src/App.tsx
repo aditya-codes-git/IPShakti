@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2, Mic, Square, ImagePlus, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,7 +13,9 @@ import { ClarificationPanel } from '@/components/clarification-panel';
 import { DeleteChatDialog } from '@/components/delete-chat-dialog';
 import { AccountMenu } from '@/components/account-menu';
 import { AccountSettings } from '@/components/account-settings';
-import { emptyFacts, type Answer, type AnswerLanguage, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
+import { LabelReviewPanel } from '@/components/label-review-panel';
+import { useRecorder, useSpeech, voicePreferences } from '@/lib/use-voice';
+import { emptyFacts, type Answer, type AnswerLanguage, type Evidence, type Facts, type FactSuggestions, type Health, type InputContext, type Jurisdiction, type Theme, type Turn } from '@/types';
 import { languageOptions, savedLanguage } from '@/lib/languages';
 import { useAuth } from './auth';
 import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat-history';
@@ -62,6 +64,16 @@ export default function App() {
   const deleteFocus = useRef<HTMLElement | null>(null);
   const [resumePending, setResumePending] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [labelOpen, setLabelOpen] = useState(false);
+  const [voice, setVoice] = useState(() => voicePreferences(session.user.user_metadata.preferences?.voice));
+  const voiceRef = useRef(voice); voiceRef.current = voice;
+  const draftKind = useRef<'text' | 'voice'>('text');
+  const [mediaNote, setMediaNote] = useState('');
+  const [suggesting, setSuggesting] = useState(false);
+  const [suggestionNote, setSuggestionNote] = useState('');
+  const suggestionController = useRef<AbortController | null>(null);
+  function cancelSuggestions() { suggestionController.current?.abort(); suggestionController.current = null; setSuggesting(false); setSuggestionNote(''); }
+  useEffect(() => () => suggestionController.current?.abort(), []);
   const [answerLanguage, setAnswerLanguage] = useState<AnswerLanguage>(() => savedLanguage(session.user.user_metadata.preferences?.answer_language));
   const [chatTextSize, setChatTextSize] = useState(() => [16, 18, 20].includes(session.user.user_metadata.preferences?.text_size) ? session.user.user_metadata.preferences.text_size as number : 16);
   const requestController = useRef<AbortController | null>(null);
@@ -100,6 +112,18 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const compact = turns.length > 0;
   const chromeTransition = { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
+  const speech = useSpeech(voice);
+  const recorder = useRecorder(history.api, text => { setInput(previous => (previous ? previous.trimEnd()+' '+text : text).slice(0,3000)); draftKind.current = 'voice'; setMediaNote('Transcript ready. Review or edit it, then send.'); inputRef.current?.focus({ preventScroll:true }); }, speech.stop);
+  const mediaBusy = recorder.state !== 'idle';
+  async function suggestFacts() {
+    if (!pendingQuestion || busy || suggesting) return;
+    const controller = new AbortController(); suggestionController.current = controller;
+    const timer = setTimeout(() => controller.abort(), 50000);
+    setSuggesting(true); setSuggestionNote('');
+    try { const result = await history.api<FactSuggestions>('/api/media/suggest-facts',{ method:'POST',body:JSON.stringify({text:pendingQuestion}),signal:controller.signal }); if (suggestionController.current !== controller) return; setFacts(result.facts); setSuggestionNote('Suggestions filled from explicit wording. Check them before continuing; unknown fields need your input.'); }
+    catch (error) { if (suggestionController.current !== controller) return; setSuggestionNote(error instanceof Error ? error.message : 'Select the details manually.'); }
+    finally { clearTimeout(timer); if (suggestionController.current === controller) { suggestionController.current = null; setSuggesting(false); } }
+  }
   useLayoutEffect(() => { document.documentElement.style.setProperty('--chat-text-size', `${chatTextSize}px`); }, [chatTextSize]);
   async function clearHistory() {
     if (busy) throw new Error('Wait for the current request to finish.');
@@ -118,7 +142,7 @@ export default function App() {
   }
   function restoreChat(detail: SavedChatDetail) {
     setTurns(detail.turns.map(turn => ({ id: turn.id, question: turn.question, answer: turn.answer ?? undefined,
-      seconds: turn.seconds ?? undefined, facts: turn.facts, jurisdiction: turn.jurisdiction, language: turn.language ?? 'auto', restored: true,
+      seconds: turn.seconds ?? undefined, facts: turn.facts, jurisdiction: turn.jurisdiction, language: turn.language ?? 'auto', input_type:turn.input_type, label:turn.label, restored: true,
       error: turn.error ?? (!turn.answer ? (turn.status === 'generating' && turn.recent ? 'This response is still being generated…' : 'This response was interrupted. Please retry.') : undefined) })));
     const last = detail.turns.at(-1);
     setFacts(last?.facts ?? emptyFacts); setJurisdiction(last?.jurisdiction ?? 'India');
@@ -128,6 +152,7 @@ export default function App() {
   }
   async function openChat(id: string) {
     if (busy) return;
+    cancelSuggestions(); speech.stop(); recorder.cancel(); setMediaNote(''); draftKind.current = 'text';
     const version = ++chatLoadVersion.current;
     setBusy(true); setHistoryNotice(''); setMobileMenuOpen(false); setQuestionsOpen(false);
     try {
@@ -275,6 +300,7 @@ export default function App() {
   }
 
   function reset(next: Jurisdiction = session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India') {
+    cancelSuggestions(); speech.stop(); recorder.cancel(); draftKind.current = 'text'; setMediaNote(''); setSuggestionNote('');
     setAnswerLanguage(savedLanguage(session.user.user_metadata.preferences?.answer_language));
     chatLoadVersion.current++;
     selectChat(null); setResumePending(false); setHistoryNotice('');
@@ -302,20 +328,21 @@ export default function App() {
     setShowJump(!followLatest.current && !nearBottom);
   }
 
-  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: string, selectedLanguage = answerLanguage) {
+  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: string, selectedLanguage = answerLanguage, context: InputContext = {input_type:draftKind.current}) {
     const trimmed = question.trim();
-    if (busy || (resumePending && activeChatRef.current) || trimmed.length < 5) return;
+    if (busy || mediaBusy || suggesting || (resumePending && activeChatRef.current) || trimmed.length < 5) return;
+    speech.stop(); setMediaNote(''); draftKind.current = 'text';
     const id = existingTurnId ?? crypto.randomUUID();
     const conversationId = activeChatRef.current ?? crypto.randomUUID();
     if (!activeChatRef.current) {
       selectChat(conversationId);
-      firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage });
+      firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage, ...context });
       history.upsert({ id: conversationId, title: trimmed.replace(/\s+/g, ' ').slice(0, 80), title_status: 'pending', updated_at: new Date().toISOString(), local: true });
     }
     followLatest.current = true; setShowJump(false);
     setTurns(previous => existingTurnId === undefined
-      ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage }]
-      : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage } : turn));
+      ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage, ...context }]
+      : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage, ...context } : turn));
     setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
@@ -325,12 +352,13 @@ export default function App() {
         const chat = await history.api<SavedChat>('/api/conversations', { method: 'POST', body: JSON.stringify(firstMessages.current.get(conversationId)), signal: controller.signal });
         createdChats.current.add(conversationId); firstMessages.current.delete(conversationId); history.upsert(chat);
       }
-      const answer = await history.api<Answer>(`/api/conversations/${conversationId}/turns`, { method: 'POST', body: JSON.stringify({ id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage }), signal: controller.signal });
+      const answer = await history.api<Answer>(`/api/conversations/${conversationId}/turns`, { method: 'POST', body: JSON.stringify({ id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage, ...context }), signal: controller.signal });
       setHistoryNotice(''); void history.refresh();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
       console.info('[IPShakti model routing]', { request_id: answer.request_id, ...answer.routing, language: answer.language, language_status: answer.language_status });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
       if (answer.status === 'clarification') { setPendingQuestion(trimmed); setQuestionsOpen(true); }
+      if (context.input_type === 'voice' && voiceRef.current.auto_speak) speech.speak(answer,id);
     } catch (error) {
       if (!createdChats.current.has(conversationId)) setHistoryNotice('This chat hasn’t been saved. Retry the message to save it.');
       const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
@@ -379,20 +407,25 @@ export default function App() {
           <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
           <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
           <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
-        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending}/>)}</div>}
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage, {input_type:turn.input_type,label:turn.label})} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending} speaking={speech.activeId === turn.id} onSpeak={() => { if (speech.activeId === turn.id) speech.stop(); else if (turn.answer) speech.speak(turn.answer,turn.id); }}/>)}</div>}
       </div>
       <footer className="composer-area">
         {historyNotice && <p className="history-notice" role="alert">{historyNotice}</p>}
         {resumePending && <p className="history-notice" role="status">Finishing the saved response…</p>}
-        <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" language={pendingTurn.answer.language} facts={facts} onChange={setFacts} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id); }}/>}</AnimatePresence>
+        {speech.activeId && <div className="voice-status" role="status"><Volume2 size={17}/><span>Reading verified response…</span><Button variant="outline" size="sm" onClick={speech.stop}><Square size={13}/>Stop</Button></div>}
+        {recorder.state !== 'idle' && <div className="voice-status" role="status"><span className="recording-dot"/><span>{recorder.state === 'recording' ? `Recording ${recorder.seconds}s / 60s` : recorder.state === 'starting' ? 'Waiting for microphone permission…' : 'Transcribing…'}</span>{recorder.state === 'recording' && <Button variant="outline" size="sm" onClick={recorder.stop}><Square size={13}/>Stop</Button>}<Button variant="ghost" size="sm" onClick={recorder.cancel}>Cancel</Button></div>}
+        {recorder.state === 'recording' && <p className="media-notice">Audio goes to Groq for transcription. Only text you send is saved to your chat.</p>}
+        {(recorder.error || speech.error || mediaNote) && <div className="media-notice" role={recorder.error || speech.error ? 'alert' : 'status'}><span>{recorder.error || speech.error || mediaNote}</span><button aria-label="Dismiss voice message" onClick={() => { recorder.clearError(); speech.clearError(); setMediaNote(''); }}><X size={14}/></button></div>}
+        <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" language={pendingTurn.answer.language} facts={facts} onChange={setFacts} onSuggest={() => void suggestFacts()} suggesting={suggesting} suggestionNote={suggestionNote} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id, answerLanguage, {input_type:pendingTurn.input_type,label:pendingTurn.label}); }}/>}</AnimatePresence>
         <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
-        <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy || resumePending} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
+        <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy || resumePending || mediaBusy} onChange={event => { setInput(event.target.value); if (!event.target.value.trim()) draftKind.current='text'; }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><IconButton label="Review a product label" disabled={busy || mediaBusy || resumePending} onClick={() => { recorder.cancel(); speech.stop(); setQuestionsOpen(false); setLabelOpen(true); }}><ImagePlus size={19}/></IconButton><IconButton label={recorder.state === 'recording' ? 'Stop recording' : mediaBusy ? 'Cancel voice input' : recorder.supported ? 'Record a voice question' : 'Voice recording is unavailable in this browser'} disabled={busy || resumePending} onClick={() => { setMediaNote(''); if (recorder.state === 'recording') recorder.stop(); else if (mediaBusy) recorder.cancel(); else if (!recorder.supported) setMediaNote('Recording is unavailable in this browser. Use a recent browser over HTTPS, or type your question.'); else void recorder.start(voice.input_language); }}>{recorder.state === 'recording' ? <Square size={17}/> : mediaBusy ? <LoaderCircle size={18} className="spin"/> : <Mic size={19}/>}</IconButton><IconButton label={`Automatic spoken voice replies: ${voice.auto_speak ? 'on' : 'off'}`} onClick={() => { if (voice.auto_speak) speech.stop(); setVoice({...voice,auto_speak:!voice.auto_speak}); }}><Volume2 size={18} className={voice.auto_speak ? 'voice-auto-on' : ''}/></IconButton><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || mediaBusy || suggesting || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
         <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>
       </footer>
     </main>
 
     <DeleteChatDialog title={pendingDelete?.title ?? null} busy={deleting} error={deleteError} onCancel={() => setPendingDelete(null)} onDelete={() => { if (pendingDelete) void deleteChat(pendingDelete); }} onReturnFocus={() => { const target = deleteFocus.current; if (target?.isConnected) target.focus(); else inputRef.current?.focus({ preventScroll: true }); }}/>
-    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} answerLanguage={answerLanguage} onAnswerLanguage={setAnswerLanguage} onClearHistory={clearHistory} chatBusy={busy}/>
+    <LabelReviewPanel open={labelOpen} onOpenChange={setLabelOpen} api={history.api} onReview={(label, selectedFacts) => { setJurisdiction('India'); setFacts(selectedFacts); void ask(`Review product label: ${label.product_name || 'confirmed packaging details'}`,selectedFacts,'India',undefined,answerLanguage,{input_type:'label',label}); }}/>
+    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} answerLanguage={answerLanguage} onAnswerLanguage={setAnswerLanguage} voice={voice} onVoice={setVoice} voices={speech.voices} onClearHistory={clearHistory} chatBusy={busy}/>
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>

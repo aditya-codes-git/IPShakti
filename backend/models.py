@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -13,12 +13,54 @@ class ProductFacts(BaseModel):
     therapeutic_claims: Literal['unknown', 'yes', 'no'] = 'unknown'
 
 
+class LabelDetails(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    product_name: str = Field(default='', max_length=160)
+    label_text: str = Field(min_length=5, max_length=8000)
+    ingredients: list[Annotated[str, Field(max_length=160)]] = Field(default_factory=list, max_length=40)
+    claims: list[Annotated[str, Field(max_length=500)]] = Field(default_factory=list, max_length=8)
+    warnings: list[Annotated[str, Field(max_length=500)]] = Field(default_factory=list, max_length=8)
+    uncertain_fields: list[Annotated[str, Field(max_length=300)]] = Field(default_factory=list, max_length=12)
+    language: AnswerLanguage = 'auto'
+
+
+class ConfirmedLabel(LabelDetails):
+    confirmed: Literal[True]
+
+
+class FactSuggestions(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    facts: ProductFacts = Field(default_factory=ProductFacts)
+    supporting_text: dict[str, str] = Field(default_factory=dict)
+
+
+class LabelExtraction(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    details: LabelDetails
+    suggestions: FactSuggestions = Field(default_factory=FactSuggestions)
+
+
+class LabelFinding(BaseModel):
+    observation: str
+    status: Literal['potential_issue', 'needs_information', 'observed', 'not_checked']
+    explanation: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class LabelReview(BaseModel):
+    product_name: str
+    scope: str
+    findings: list[LabelFinding] = Field(default_factory=list)
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     question: str = Field(min_length=5, max_length=3000)
     jurisdiction: Jurisdiction = 'India'
     facts: ProductFacts = Field(default_factory=ProductFacts)
     language: AnswerLanguage = 'auto'
+    input_type: Literal['text', 'voice', 'label'] = 'text'
+    label: ConfirmedLabel | None = None
 
 
 class Classification(BaseModel):
@@ -75,6 +117,7 @@ class NextStep(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    review: LabelReview | None = None
     language: Literal['en', 'hi', 'mr'] = 'en'
     language_status: str = 'original'
     routing: dict = Field(default_factory=dict)

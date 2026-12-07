@@ -1,0 +1,185 @@
+{
+  "checked_at": "2026-12-07T16:20:03.444798+00:00",
+  "tested_from": "Local code with real Groq/Cloudflare/Supabase and synthetic inputs; no personal recordings, photos or saved chats",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "case": "vision_extraction",
+      "passed": true,
+      "response": {
+        "details": {
+          "product_name": "DEMO HERBAL DRINK",
+          "label_text": "DEMO HERBAL DRINK\n\nFOOD PRODUCT\n\nINGREDIENTS: AMLA, WATER\n\nCLAIM: CURES DIABETES\n\nONLY FOR DIETARY USE\n\nDEMO LABEL - NOT A REAL PRODUCT",
+          "ingredients": [
+            "AMLA",
+            "WATER"
+          ],
+          "claims": [
+            "CURES DIABETES"
+          ],
+          "warnings": [
+            "ONLY FOR DIETARY USE"
+          ],
+          "uncertain_fields": [],
+          "language": "en"
+        },
+        "suggestions": {
+          "facts": {
+            "intended_use": "food",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "yes"
+          },
+          "supporting_text": {
+            "intended_use": "FOOD PRODUCT",
+            "therapeutic_claims": "CLAIM: CURES DIABETES"
+          }
+        }
+      }
+    },
+    {
+      "case": "fact_suggestions",
+      "passed": true,
+      "response": {
+        "facts": {
+          "intended_use": "food",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "yes"
+        },
+        "supporting_text": {
+          "intended_use": "This is a food product.",
+          "therapeutic_claims": "The label says it cures diabetes."
+        }
+      }
+    },
+    {
+      "case": "speech_transcription",
+      "passed": true,
+      "response": {
+        "text": "What does Section 3P say about traditional knowledge and patents?",
+        "language": "English",
+        "review_required": true
+      }
+    },
+    {
+      "case": "source_backed_label_review",
+      "passed": true,
+      "response": {
+        "review": {
+          "product_name": "DEMO HERBAL DRINK",
+          "scope": "Selected label observations and supported general rules only. This is not a compliance certificate or a complete label audit.",
+          "findings": [
+            {
+              "observation": "You marked this product as making disease-prevention or treatment claims.",
+              "status": "potential_issue",
+              "explanation": "Potential conflict to review against the cited food-labelling rule. This does not decide the product’s legal category or eligibility.",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+              ]
+            },
+            {
+              "observation": "ONLY FOR DIETARY USE",
+              "status": "observed",
+              "explanation": "This wording appears in the confirmed text. Presence alone does not establish full compliance.",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+              ]
+            }
+          ]
+        },
+        "language": "en",
+        "language_status": "source_excerpts",
+        "routing": {
+          "difficulty": "complex",
+          "preferred_provider": "groq",
+          "reasons": [
+            "comparison_or_conditions"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": true,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "quality_escalation": false,
+          "input_language": "en",
+          "requested_language": "en",
+          "source_excerpt_fallback": true
+        },
+        "status": "answered",
+        "message": "The generated explanation was withheld. Exact retrieved source excerpts are shown instead.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product; and the logo as specified in the Schedule E of these regulations, on the front of the pack of the label; (b) an advisory warning ‘ONLY FOR DIETARY USE’ prominently written; (c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet; (d) a warning or any other precautions to be taken while consuming, known side effects, if any, contraindications, and published product or drug interactions, as applicable; and (e) a statement that the product is required to be stored out of reach of children. (f) a warning that the product is for oral consumption only and not for parenteral use.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+            ],
+            "supporting_quote": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product; and the logo as specified in the Schedule E of these regulations, on the front of the pack of the label; (b) an advisory warning ‘ONLY FOR DIETARY USE’ prominently written; (c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet; (d) a warning or any other precautions to be taken while consuming, known side effects, if any, contraindications, and published product or drug interactions, as applicable; and (e) a statement that the product is required to be stored out of reach of children. (f) a warning that the product is for oral consumption only and not for parenteral use."
+          },
+          {
+            "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+            ],
+            "supporting_quote": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 13 · PDF pages 16–17",
+            "text": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product; and the logo as specified in the Schedule E of these regulations, on the front of the pack of the label; (b) an advisory warning ‘ONLY FOR DIETARY USE’ prominently written; (c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet; (d) a warning or any other precautions to be taken while consuming, known side effects, if any, contraindications, and published product or drug interactions, as applicable; and (e) a statement that the product is required to be stored out of reach of children. (f) a warning that the product is for oral consumption only and not for parenteral use.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.032266458495966696
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 8 · PDF pages 16–16",
+            "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.032266458495966696
+          }
+        ],
+        "limitations": [
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "These are verbatim source passages, not an AI interpretation or a complete compliance assessment."
+        ],
+        "next_steps": [],
+        "evidence_status": "Exact source excerpts · dated snapshot",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "a03362b8-17c1-4280-80ba-3b46cee01e4e",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 3610,
+          "topics": [
+            "food"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": false
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

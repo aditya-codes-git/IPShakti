@@ -14,6 +14,7 @@ from .service import ChatService
 from .corpus_profiles import PHASE1_RELEASE
 from .auth import AuthUser, public_auth_config, require_user
 from .conversations import ChatStore, conversation_router
+from .media import media_router
 
 
 def create_app(service=None):
@@ -34,12 +35,15 @@ def create_app(service=None):
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
         fallback_only_capacity=True)
     app.include_router(conversation_router(ChatStore(repository), app.state.chat_service, settings))
+    app.include_router(media_router(settings))
 
     @app.get('/api/health')
     def health():
         return {'status': 'running', 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],
+                'media_configured': bool(settings.groq_api_key), 'speech_model': settings.speech_model,
+                'vision_model': settings.vision_model, 'facts_model': settings.facts_model,
                 'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,
                 'embedding_model': settings.embedding_model,
                 'cloudflare_configured': bool(settings.cloudflare_account_id and settings.cloudflare_api_token),

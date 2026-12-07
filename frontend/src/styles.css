@@ -421,3 +421,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .history-note { color:var(--muted-foreground); font-size:12px; padding:8px 12px; text-align:left; }
 .history-notice { color:var(--muted-foreground); text-align:center; font-size:13px; padding:6px 10px; }
 @media (hover:none) { .saved-chat-delete { opacity:1; } }
+
+.delete-dialog-overlay { position:fixed; inset:0; z-index:80; background:rgb(0 0 0 / .45); backdrop-filter:blur(3px); animation:delete-fade-in .16s ease-out; }
+.delete-dialog { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:81; width:min(440px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); overflow:auto; padding:26px; border:1px solid var(--border); border-radius:18px; background:var(--background); color:var(--foreground); box-shadow:0 20px 80px rgb(0 0 0 / .2); animation:delete-dialog-in .2s ease-out; }
+.delete-dialog-title { font-size:21px; font-weight:600; letter-spacing:-.4px; }
+.delete-dialog-description { font-size:15px; line-height:1.65; color:var(--muted-foreground); margin:12px 0 22px; overflow-wrap:anywhere; }
+.delete-dialog-description strong { color:var(--foreground); font-weight:500; }
+.delete-dialog-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+@keyframes delete-fade-in { from { opacity:0; } to { opacity:1; } }
+@keyframes delete-dialog-in { from { opacity:0; transform:translate(-50%,-47%) scale(.98); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+@media(prefers-reduced-motion:reduce) { .delete-dialog,.delete-dialog-overlay { animation:none; } }

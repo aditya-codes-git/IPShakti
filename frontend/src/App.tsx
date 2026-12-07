@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetCl
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
+import { DeleteChatDialog } from '@/components/delete-chat-dialog';
 import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
 import { useAuth } from './auth';
 import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat-history';
@@ -52,6 +53,10 @@ export default function App() {
   const createdChats = useRef(new Set<string>());
   const firstMessages = useRef(new Map<string, object>());
   const [historyNotice, setHistoryNotice] = useState('');
+  const [pendingDelete, setPendingDelete] = useState<SavedChat | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const deleteFocus = useRef<HTMLElement | null>(null);
   const [resumePending, setResumePending] = useState(false);
   const [signOutError, setSignOutError] = useState('');
   const requestController = useRef<AbortController | null>(null);
@@ -141,13 +146,14 @@ export default function App() {
     return () => { stopped = true; clearTimeout(timer); };
   }, [resumePending, activeChat, history.api]);
   async function deleteChat(chat: SavedChat) {
-    if (busy || !window.confirm(`Delete “${chat.title}”? This removes the saved conversation.`)) return;
-    setBusy(true);
+    if (busy || deleting) return;
+    setBusy(true); setDeleting(true); setDeleteError('');
     try {
       await history.api(`/api/conversations/${chat.id}`, { method: 'DELETE' });
       history.remove(chat.id); if (activeChatRef.current === chat.id) reset();
-    } catch (error) { setHistoryNotice(error instanceof Error ? error.message : 'Could not delete this chat.'); }
-    finally { setBusy(false); }
+      setPendingDelete(null);
+    } catch (error) { setDeleteError(error instanceof Error ? error.message : 'Could not delete this chat. Please retry.'); }
+    finally { setBusy(false); setDeleting(false); }
   }
 
   useEffect(() => { fetch('/api/health').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(setHealth).catch(() => setHealth(null)); }, []);
@@ -335,7 +341,7 @@ export default function App() {
     <span className="section-label nav-label history-label">Your chats</span>
     {history.loading && <p className="history-note">Loading chats…</p>}
     {history.error && <button className="history-note" onClick={() => void history.refresh()}>{history.error}</button>}
-    {history.chats.map(chat => <div className={`saved-chat ${activeChat === chat.id ? 'selected' : ''}`} key={chat.id}><button className="saved-chat-open" disabled={busy} onClick={() => void openChat(chat.id)} title={chat.title} aria-current={activeChat === chat.id ? 'page' : undefined}><MessageSquare size={15}/><span>{chat.title}</span>{chat.local && <small>Unsaved</small>}{!chat.local && chat.title_status === 'pending' && <LoaderCircle size={12} className="spin"/>}</button><button className="saved-chat-delete" disabled={busy || chat.local} onClick={() => void deleteChat(chat)} aria-label={`Delete ${chat.title}`}><Trash2 size={14}/></button></div>)}
+    {history.chats.map(chat => <div className={`saved-chat ${activeChat === chat.id ? 'selected' : ''}`} key={chat.id}><button className="saved-chat-open" disabled={busy} onClick={() => void openChat(chat.id)} title={chat.title} aria-current={activeChat === chat.id ? 'page' : undefined}><MessageSquare size={15}/><span>{chat.title}</span>{chat.local && <small>Unsaved</small>}{!chat.local && chat.title_status === 'pending' && <LoaderCircle size={12} className="spin"/>}</button><button className="saved-chat-delete" disabled={busy || chat.local} onClick={event => { deleteFocus.current = event.currentTarget; setDeleteError(''); setPendingDelete(chat); }} aria-label={`Delete ${chat.title}`}><Trash2 size={14}/></button></div>)}
     {!history.loading && !history.error && history.chats.length === 0 && <p className="history-note">Your chats will appear here.</p>}
     {history.hasMore && <Button variant="ghost" size="sm" onClick={() => void history.refresh(history.chats.filter(chat => !chat.local).length)}>Load more</Button>}
     </div>
@@ -368,6 +374,8 @@ export default function App() {
         <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>
       </footer>
     </main>
+
+    <DeleteChatDialog title={pendingDelete?.title ?? null} busy={deleting} error={deleteError} onCancel={() => setPendingDelete(null)} onDelete={() => { if (pendingDelete) void deleteChat(pendingDelete); }} onReturnFocus={() => { const target = deleteFocus.current; if (target?.isConnected) target.focus(); else inputRef.current?.focus({ preventScroll: true }); }}/>
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>

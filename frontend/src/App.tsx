@@ -13,7 +13,8 @@ import { ClarificationPanel } from '@/components/clarification-panel';
 import { DeleteChatDialog } from '@/components/delete-chat-dialog';
 import { AccountMenu } from '@/components/account-menu';
 import { AccountSettings } from '@/components/account-settings';
-import { emptyFacts, type Answer, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
+import { emptyFacts, type Answer, type AnswerLanguage, type Evidence, type Facts, type Health, type Jurisdiction, type Theme, type Turn } from '@/types';
+import { languageOptions, savedLanguage } from '@/lib/languages';
 import { useAuth } from './auth';
 import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat-history';
 
@@ -61,6 +62,7 @@ export default function App() {
   const deleteFocus = useRef<HTMLElement | null>(null);
   const [resumePending, setResumePending] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [answerLanguage, setAnswerLanguage] = useState<AnswerLanguage>(() => savedLanguage(session.user.user_metadata.preferences?.answer_language));
   const [chatTextSize, setChatTextSize] = useState(() => [16, 18, 20].includes(session.user.user_metadata.preferences?.text_size) ? session.user.user_metadata.preferences.text_size as number : 16);
   const requestController = useRef<AbortController | null>(null);
   useEffect(() => () => requestController.current?.abort(), []);
@@ -116,10 +118,11 @@ export default function App() {
   }
   function restoreChat(detail: SavedChatDetail) {
     setTurns(detail.turns.map(turn => ({ id: turn.id, question: turn.question, answer: turn.answer ?? undefined,
-      seconds: turn.seconds ?? undefined, facts: turn.facts, jurisdiction: turn.jurisdiction, restored: true,
+      seconds: turn.seconds ?? undefined, facts: turn.facts, jurisdiction: turn.jurisdiction, language: turn.language ?? 'auto', restored: true,
       error: turn.error ?? (!turn.answer ? (turn.status === 'generating' && turn.recent ? 'This response is still being generated…' : 'This response was interrupted. Please retry.') : undefined) })));
     const last = detail.turns.at(-1);
     setFacts(last?.facts ?? emptyFacts); setJurisdiction(last?.jurisdiction ?? 'India');
+    setAnswerLanguage(last?.language ?? savedLanguage(session.user.user_metadata.preferences?.answer_language));
     setPendingQuestion(last?.answer?.status === 'clarification' ? last.question : null);
     setResumePending(detail.turns.some(turn => turn.status === 'generating' && turn.recent));
   }
@@ -272,6 +275,7 @@ export default function App() {
   }
 
   function reset(next: Jurisdiction = session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India') {
+    setAnswerLanguage(savedLanguage(session.user.user_metadata.preferences?.answer_language));
     chatLoadVersion.current++;
     selectChat(null); setResumePending(false); setHistoryNotice('');
     pauseFollowing();
@@ -298,20 +302,20 @@ export default function App() {
     setShowJump(!followLatest.current && !nearBottom);
   }
 
-  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: string) {
+  async function ask(question: string, selectedFacts = facts, selectedJurisdiction = jurisdiction, existingTurnId?: string, selectedLanguage = answerLanguage) {
     const trimmed = question.trim();
     if (busy || (resumePending && activeChatRef.current) || trimmed.length < 5) return;
     const id = existingTurnId ?? crypto.randomUUID();
     const conversationId = activeChatRef.current ?? crypto.randomUUID();
     if (!activeChatRef.current) {
       selectChat(conversationId);
-      firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts });
+      firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage });
       history.upsert({ id: conversationId, title: trimmed.replace(/\s+/g, ' ').slice(0, 80), title_status: 'pending', updated_at: new Date().toISOString(), local: true });
     }
     followLatest.current = true; setShowJump(false);
     setTurns(previous => existingTurnId === undefined
-      ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction }]
-      : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction } : turn));
+      ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage }]
+      : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage } : turn));
     setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
@@ -321,9 +325,10 @@ export default function App() {
         const chat = await history.api<SavedChat>('/api/conversations', { method: 'POST', body: JSON.stringify(firstMessages.current.get(conversationId)), signal: controller.signal });
         createdChats.current.add(conversationId); firstMessages.current.delete(conversationId); history.upsert(chat);
       }
-      const answer = await history.api<Answer>(`/api/conversations/${conversationId}/turns`, { method: 'POST', body: JSON.stringify({ id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts }), signal: controller.signal });
+      const answer = await history.api<Answer>(`/api/conversations/${conversationId}/turns`, { method: 'POST', body: JSON.stringify({ id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage }), signal: controller.signal });
       setHistoryNotice(''); void history.refresh();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
+      console.info('[IPShakti model routing]', { request_id: answer.request_id, ...answer.routing, language: answer.language, language_status: answer.language_status });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
       if (answer.status === 'clarification') { setPendingQuestion(trimmed); setQuestionsOpen(true); }
     } catch (error) {
@@ -365,7 +370,7 @@ export default function App() {
       <motion.header className="chat-header" initial={false} animate={{ height: compact ? 56 : 'var(--expanded-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
       <div className="topbar">
         <div className="topbar-title"><IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton>{!sidebarOpen && <IconButton label="Expand sidebar" className="desktop-expand" onClick={() => setSidebarOpen(true)}><Menu size={20}/></IconButton>}<div><h1>IPShakti<span className="title-suffix"> Assistant</span></h1><p aria-hidden={compact}>Ayurveda innovation guidance</p></div></div>
-        <div className="topbar-actions"><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>
+        <div className="topbar-actions"><div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue/></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>
       </div>
 
       </motion.header>
@@ -374,12 +379,12 @@ export default function App() {
           <span className="welcome-symbol"><Sparkles size={28} strokeWidth={1.5}/></span><span className="welcome-eyebrow">A clearer path for your innovation</span><h2>What would you like<br/>to understand today?</h2><p className="hero-description">Explore intellectual property for Ayurveda.<br className="desktop-break"/> Get guidance you can trace back to official sources.</p>
           <div className="example-grid">{examples.map(example => <button key={example.label} onClick={() => chooseExample(example)} disabled={busy}><span className="example-top"><example.Icon size={21} strokeWidth={1.5}/><ArrowRight size={17}/></span><strong>{example.label}</strong><span className="example-detail">{example.detail}</span></button>)}</div>
           <div className="welcome-footnote"><BookOpen size={15}/><span>Patent & PCT guidance, plus selected AYUSH, FSSAI and biodiversity explanations.</span></div>
-        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending}/>)}</div>}
+        </motion.section> : <div ref={conversationContent} className="turn-list">{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage)} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending}/>)}</div>}
       </div>
       <footer className="composer-area">
         {historyNotice && <p className="history-notice" role="alert">{historyNotice}</p>}
         {resumePending && <p className="history-notice" role="status">Finishing the saved response…</p>}
-        <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" facts={facts} onChange={setFacts} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id); }}/>}</AnimatePresence>
+        <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key="product-questions" language={pendingTurn.answer.language} facts={facts} onChange={setFacts} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id); }}/>}</AnimatePresence>
         <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
         <motion.form className="composer" initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 44 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Ask about your Ayurvedic innovation…"} value={input} disabled={busy || resumePending} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || input.trim().length < 5}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
         <p className="disclaimer">Information, not legal advice. Limited POC coverage; independent legal review is still needed.</p>
@@ -387,7 +392,7 @@ export default function App() {
     </main>
 
     <DeleteChatDialog title={pendingDelete?.title ?? null} busy={deleting} error={deleteError} onCancel={() => setPendingDelete(null)} onDelete={() => { if (pendingDelete) void deleteChat(pendingDelete); }} onReturnFocus={() => { const target = deleteFocus.current; if (target?.isConnected) target.focus(); else inputRef.current?.focus({ preventScroll: true }); }}/>
-    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} onClearHistory={clearHistory} chatBusy={busy}/>
+    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} answerLanguage={answerLanguage} onAnswerLanguage={setAnswerLanguage} onClearHistory={clearHistory} chatBusy={busy}/>
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>

@@ -3,34 +3,36 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Facts } from '@/types';
+import { languageText } from '@/lib/languages';
 
-export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true }: {
+export function ProductFacts({ facts, onChange, onSubmit, busy, showIntro = true, language }: {
   facts: Facts; onChange: (facts: Facts) => void; onSubmit: () => void; busy: boolean; showIntro?: boolean;
+  language?: string;
 }) {
   return <form className="facts-form" onSubmit={event => { event.preventDefault(); onSubmit(); }}>
     {showIntro && <><h3>A little context goes a long way</h3>
     <p>Share general product details so we can select a provisional route.</p></>}
     <div className="fact-field">
-      <Label htmlFor="intended-use">Intended use</Label>
+      <Label htmlFor="intended-use">{languageText(language, 'Intended use')}</Label>
       <Select value={facts.intended_use} onValueChange={value => onChange({ ...facts, intended_use: value })}>
         <SelectTrigger id="intended-use" aria-label="Intended use"><SelectValue/></SelectTrigger>
-        <SelectContent><SelectItem value="unknown">Select intended use</SelectItem><SelectItem value="medicine">Medicine / therapeutic use</SelectItem><SelectItem value="food">Food / nutritional use</SelectItem><SelectItem value="cosmetic">Cosmetic / personal care</SelectItem><SelectItem value="research">Research only</SelectItem></SelectContent>
+        <SelectContent><SelectItem value="unknown">{languageText(language, 'Select intended use')}</SelectItem><SelectItem value="medicine">{languageText(language, 'Medicine / therapeutic use')}</SelectItem><SelectItem value="food">{languageText(language, 'Food / nutritional use')}</SelectItem><SelectItem value="cosmetic">{languageText(language, 'Cosmetic / personal care')}</SelectItem><SelectItem value="research">{languageText(language, 'Research only')}</SelectItem></SelectContent>
       </Select>
     </div>
     <div className="fact-field">
-      <Label htmlFor="formulation-basis">Formulation basis</Label>
+      <Label htmlFor="formulation-basis">{languageText(language, 'Formulation basis')}</Label>
       <Select value={facts.formulation_basis} onValueChange={value => onChange({ ...facts, formulation_basis: value })}>
         <SelectTrigger id="formulation-basis" aria-label="Formulation basis"><SelectValue/></SelectTrigger>
-        <SelectContent><SelectItem value="unknown">Not sure yet</SelectItem><SelectItem value="authoritative_unchanged">Unchanged authoritative formulation</SelectItem><SelectItem value="authoritative_modified">Modified formula / combination</SelectItem><SelectItem value="new">New formulation</SelectItem><SelectItem value="purified_fraction">Purified botanical fraction</SelectItem></SelectContent>
+        <SelectContent><SelectItem value="unknown">{languageText(language, 'Not sure yet')}</SelectItem><SelectItem value="authoritative_unchanged">{languageText(language, 'Unchanged authoritative formulation')}</SelectItem><SelectItem value="authoritative_modified">{languageText(language, 'Modified formula / combination')}</SelectItem><SelectItem value="new">{languageText(language, 'New formulation')}</SelectItem><SelectItem value="purified_fraction">{languageText(language, 'Purified botanical fraction')}</SelectItem></SelectContent>
       </Select>
     </div>
     <div className="fact-field">
-      <Label htmlFor="therapeutic-claims">Disease prevention or treatment claims?</Label>
+      <Label htmlFor="therapeutic-claims">{languageText(language, 'Disease prevention or treatment claims?')}</Label>
       <Select value={facts.therapeutic_claims} onValueChange={value => onChange({ ...facts, therapeutic_claims: value })}>
         <SelectTrigger id="therapeutic-claims" aria-label="Disease prevention or treatment claims"><SelectValue/></SelectTrigger>
-        <SelectContent><SelectItem value="unknown">Not sure yet</SelectItem><SelectItem value="yes">Yes</SelectItem><SelectItem value="no">No</SelectItem></SelectContent>
+        <SelectContent><SelectItem value="unknown">{languageText(language, 'Not sure yet')}</SelectItem><SelectItem value="yes">{languageText(language, 'Yes')}</SelectItem><SelectItem value="no">{languageText(language, 'No')}</SelectItem></SelectContent>
       </Select>
     </div>
-    <div className="facts-footer"><span><LockKeyhole size={14}/> Keep confidential details private.</span><Button disabled={busy || facts.intended_use === 'unknown'} type="submit">Continue <ArrowRight size={16}/></Button></div>
+    <div className="facts-footer"><span><LockKeyhole size={14}/> {languageText(language, 'Keep confidential details private.')}</span><Button disabled={busy || facts.intended_use === 'unknown'} type="submit">{languageText(language, 'Continue')} <ArrowRight size={16}/></Button></div>
   </form>;
 }

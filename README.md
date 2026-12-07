@@ -22,7 +22,9 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Saved chats | Account-owned conversations, immediate sidebar entries, Nemotron titles, restore and delete. |
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
-| Automatic fallbacks | Use text search if Cloudflare fails; use NVIDIA if Groq hits capacity. |
+| Model routing | Nemotron for normal questions; GPT-OSS-120B for complex questions, with checked escalation and capacity fallback. |
+| Languages | English, Hindi and Marathi; native/mixed input, answer-language selection and original source quotes. |
+| Automatic fallbacks | Use text search if Cloudflare fails; switch answer providers on capacity errors. |
 | Source inspection | Open supporting passages, source details, and complete PDFs or original pages. |
 | Scoped guidance | Choose India/International; provide product facts when clarification is needed. |
 | Chat interface | Use light/dark themes, animated sidebar, compact composer, copy, retry, and new conversation. |
@@ -39,19 +41,27 @@ flowchart TD
     C -->|Unavailable or quota exhausted| E[Supabase keyword search]
     D --> F[Up to 6 source passages]
     E --> F
-    F --> G[Groq generation + citation/support checks]
-    G -->|Provider capacity error| H[NVIDIA regeneration + same checks]
+    F --> R[Difficulty rules]
+    R -->|Normal| N[Nemotron]
+    R -->|Complex| O[GPT-OSS-120B]
+    N --> G[Citation and source-support checks]
+    O --> G
+    G -->|Provider capacity error| H[Other provider + same checks]
     G -->|Supported| I[Answer with sources]
     H -->|Supported| I
     G -->|Unsupported| J[Withhold explanation]
     H -->|Unsupported| J
 ```
 
-- **Groq:** `openai/gpt-oss-120b`.
-- **NVIDIA fallback:** `nvidia/nemotron-3.5-lightning-30b-a3b`.
-- NVIDIA activates on provider HTTP **429, 503 or 529**, including during the support check.
+- **Normal questions:** NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b`.
+- **Complex questions:** Groq `openai/gpt-oss-120b`.
+- Complexity includes comparisons, multiple topics/provisions, conditional and product-specific reasoning. The router uses auditable rules, not another inference call.
+- Provider HTTP **429, 503 or 529** can switch to the other provider, including during support checks.
+- If Nemotron cannot produce a validated answer, it can escalate once to GPT-OSS. Failed GPT-OSS verification still withholds the explanation.
 - If the final provider reports capacity: **“Model at capacity. Try again later.”**
-- Invalid quotes, unsupported claims, authentication errors and bad requests do not trigger capacity fallback.
+- Authentication errors and bad requests do not trigger capacity fallback. Every generated or regenerated explanation must pass the same checks.
+
+**[Model routing and languages](docs/routing-languages.md):** native questions use BGE-M3 semantic search plus an English keyword query. GPT-OSS handles language normalization and translation; explanations and original quotes are checked before display. Hindi/Marathi add bounded language calls and therefore consume additional provider quota.
 
 ## Deployed vs local
 

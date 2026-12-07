@@ -23,6 +23,8 @@ create table if not exists ipshakti.chat_turns (
   updated_at timestamptz not null default now()
 );
 create index if not exists chat_turns_conversation_order_idx on ipshakti.chat_turns(conversation_id, sequence);
+alter table ipshakti.chat_turns add column if not exists language text not null default 'auto'
+  check (language in ('auto','en','hi','mr'));
 alter table ipshakti.conversations enable row level security;
 alter table ipshakti.chat_turns enable row level security;
 -- The non-exposed schema and revoked grants block direct client access. Owner

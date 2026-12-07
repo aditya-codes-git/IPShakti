@@ -35,8 +35,8 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
 
   return <motion.section className="turn" initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
     <div className="user-message" aria-label="Your message"><div className="user-bubble"><p>{turn.question}</p></div></div>
-    <article className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
-      <div className="assistant-heading"><span className="assistant-avatar"><Sparkles size={18}/></span><strong>IPShakti</strong>
+    <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
+      <div className="assistant-heading" lang="en"><span className="assistant-avatar"><Sparkles size={18}/></span><strong>IPShakti</strong>
         {answer && <Badge variant="outline" className="answer-status">{!finished ? 'Writing response…' : ({ answered: 'Sources attached', clarification: 'More context needed', abstained: 'Answer withheld', unavailable: 'Service unavailable' } as Record<string, string>)[answer.status]}</Badge>}
       </div>
       <div className="assistant-body">
@@ -55,7 +55,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
             {answer.classification.category !== 'Not yet classified' && <motion.div className="response-reveal-section" variants={sectionReveal}><div className="classification"><span className="section-label">Provisional product route</span><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></div></motion.div>}
             {answer.evidence.length > 0 && <>
               <motion.section className="response-reveal-section" variants={sectionReveal} aria-label={answer.status === 'answered' ? 'Supporting sources' : 'Retrieved sources'}><div className="evidence-section"><div className="evidence-heading"><span><BookOpen size={16}/> {answer.evidence.length} {answer.status === 'answered' ? 'supporting' : 'retrieved'} {answer.evidence.length === 1 ? 'source' : 'sources'}</span><span className="evidence-scope">Limited source snapshot</span></div></div></motion.section>
-              <div className="source-list">{answer.evidence.map(source => <motion.div className="response-reveal-section" variants={sectionReveal} key={source.id}><button className="source-card" onClick={() => onSource(source, answer.limitations)}><span className="source-icon"><BookOpen size={17}/></span><span className="source-copy"><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={16}/></button></motion.div>)}</div>
+              <div className="source-list">{answer.evidence.map(source => <motion.div className="response-reveal-section" variants={sectionReveal} key={source.id}><button lang="en" className="source-card" onClick={() => onSource(source, answer.limitations)}><span className="source-icon"><BookOpen size={17}/></span><span className="source-copy"><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={16}/></button></motion.div>)}</div>
               <motion.div className="response-reveal-section" variants={sectionReveal}><div className="complete-documents"><h3>Read complete documents</h3></div></motion.div>
               {documents.map(source => {
                 const isPdf = /\.pdf(?:[?#]|$)/i.test(source.url);
@@ -68,9 +68,9 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
               {answer.next_steps.map(step => <motion.div className="response-reveal-section" variants={sectionReveal} key={step.url}><a className="next-step-link" href={step.url} target="_blank" rel="noopener noreferrer">{step.label}<ExternalLink size={15}/></a></motion.div>)}
             </>}
             {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><Button variant="outline" disabled={busy} onClick={onQuestions}>Answer product questions<ArrowRight size={16}/></Button></motion.div>}
-            <motion.div className="response-reveal-section" variants={sectionReveal}><div className="answer-footer"><span>{answer.jurisdiction}<span className="meta-dot">·</span>{turn.seconds?.toFixed(1)}s</span><div className="answer-actions">
+            <motion.div className="response-reveal-section" variants={sectionReveal}><div className="answer-footer"><span>{answer.jurisdiction}<span className="meta-dot">·</span>{turn.seconds?.toFixed(1)}s{answer.routing?.used_provider && <span className="model-label" title={`${answer.routing.difficulty ?? ''} question${answer.routing.capacity_fallback ? ' · capacity fallback' : answer.routing.quality_escalation ? ' · escalated after validation' : ''}`}>{answer.routing.used_provider === 'nvidia' ? 'Nemotron' : answer.routing.used_provider === 'groq' ? 'GPT-OSS 120B' : ''}</span>}</span><div className="answer-actions">
               {answer.claims.length > 0 && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={copied ? 'Answer copied' : 'Copy answer'} onClick={() => void copyAnswer()}>{copied ? <Check size={16}/> : <Copy size={16}/>}</Button></TooltipTrigger><TooltipContent>{copied ? 'Copied' : 'Copy answer'}</TooltipContent></Tooltip>}
-              {answer.status === 'unavailable' && <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}><RotateCcw size={14}/>Retry</Button>}
+              {(answer.status === 'unavailable' || answer.language_status === 'translation_unavailable') && <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}><RotateCcw size={14}/>Retry</Button>}
             </div></div></motion.div>
           </motion.div>}
           {copyError && <p className="copy-error" role="status">Clipboard unavailable. Select the answer text to copy it.</p>}

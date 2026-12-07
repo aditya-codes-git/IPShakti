@@ -9,6 +9,8 @@ from .corpus_profiles import PHASE1_RELEASE, PHASE1_LIMITS
 from .config import Settings
 from .models import ChatRequest, ChatResponse, NextStep, ProductFacts
 from .verification import verify
+from .languages import LanguageSupport, static_message
+from .model_routing import question_difficulty, select_providers
 
 logger = logging.getLogger(__name__)
 retrieval_logger = logging.getLogger('uvicorn.error')
@@ -40,8 +42,26 @@ class ChatService:
         self.fallback_only_capacity = fallback_only_capacity
         self.fallback_generator = fallback_generator
         self.last_successful_answer_at = None
+        self.languages = LanguageSupport(settings)
 
     def chat(self, request: ChatRequest) -> ChatResponse:
+        try:
+            question, input_language, output_language = self.languages.normalize(request.question, request.language)
+        except Exception as exc:
+            target = request.language if request.language != 'auto' else 'en'
+            logger.warning('question_normalization_failed exception_type=%s', type(exc).__name__)
+            return ChatResponse(status='unavailable', message=static_message('unavailable', target) or 'The question could not be translated safely. Please retry or ask in English.',
+                language=target, language_status='normalization_unavailable', jurisdiction=request.jurisdiction,
+                classification=classify(ProductFacts()), corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
+        normalized = request.model_copy(update={'question': question})
+        answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None)
+        answer.routing.update({'input_language': input_language, 'requested_language': output_language})
+        result = self.languages.localize(answer, output_language)
+        retrieval_logger.info('answer_routing_complete request_id=%s difficulty=%s preferred=%s used=%s language=%s language_status=%s',
+            result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
+        return result
+
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
         facts = request.facts if personal or not expanded else ProductFacts()
@@ -50,6 +70,7 @@ class ChatService:
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
         topics = route_topics(request.question, request.jurisdiction, expanded)
+        base['routing'] = {**question_difficulty(request.question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
         if not topics:
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
@@ -57,7 +78,7 @@ class ChatService:
         if personal and classification.missing_fields:
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
-        if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:
+        if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.nvidia_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:
             return ChatResponse(**base, status='unavailable', message='The live answer pipeline is not configured yet.',
                                 limitations=['The database, pinned embedding model and an answer provider must be connected before source-backed answers are available.'])
         evidence = []
@@ -66,7 +87,7 @@ class ChatService:
             started = time.monotonic()
             fallback_reason = None
             try:
-                vector = self.embedder.encode([query])[0]
+                vector = self.embedder.encode([semantic_question or query])[0]
             except Exception as exc:
                 if self.settings.embedding_backend != 'cloudflare':
                     raise
@@ -97,16 +118,26 @@ class ChatService:
             base['retrieval'] = {'mode': mode, 'embedding_model': self.settings.embedding_model if vector is not None else None,
                                  'dimensions': len(vector) if vector is not None else None,
                                  'passages': len(evidence), 'fallback_reason': fallback_reason,
-                                 'latency_ms': round((time.monotonic() - started) * 1000), 'topics': topics}
+                                 'latency_ms': round((time.monotonic() - started) * 1000), 'topics': topics,
+                                 'keyword_language': 'en', 'cross_language_query': semantic_question is not None}
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
             if not evidence:
                 return ChatResponse(**base, status='abstained', message='No suitable evidence was retrieved for this question.',
                                     limitations=['The limited corpus cannot support an answer. Try a covered question or consult an IP facilitator.'])
-            providers = [self.generator] + ([self.fallback_generator] if self.fallback_generator is not None else [])
+            providers = select_providers(self.generator, self.fallback_generator, base['routing'], self.settings)
+            if not providers:
+                raise RuntimeError('No configured answer provider')
+            fallback_reason = None
             for index, generator in enumerate(providers):
+                provider = getattr(generator, 'provider', None)
+                base['routing']['used_provider'] = provider if isinstance(provider, str) else 'custom'
+                base['routing']['model'] = (self.settings.groq_model if provider == 'groq' else self.settings.nvidia_model if provider == 'nvidia' else None)
+                base['routing']['capacity_fallback'] = fallback_reason == 'capacity'
+                base['routing']['quality_escalation'] = fallback_reason == 'quality'
                 has_fallback = index + 1 < len(providers)
+                quality_escalation = (has_fallback and provider == 'nvidia' and getattr(providers[index + 1], 'provider', None) == 'groq')
                 try:
                     feedback = None
                     for attempt in range(2 if expanded else 1):
@@ -133,12 +164,15 @@ class ChatService:
                     if claims and not generator.check_support(claims, evidence):
                         claims = []
                         errors.append('A separate model-assisted check could not establish support for every claim.')
-                    if claims or not has_fallback or self.fallback_only_capacity:
+                    if claims or not has_fallback or (self.fallback_only_capacity and not quality_escalation):
                         break
+                    fallback_reason = 'quality'
                     logger.info('answer_fallback request_id=%s reason=verification_or_abstention', base['request_id'])
                 except Exception as exc:
-                    if not has_fallback or (self.fallback_only_capacity and not is_capacity_error(exc)):
+                    quality_error = quality_escalation and isinstance(exc, ValueError)
+                    if not has_fallback or (self.fallback_only_capacity and not (is_capacity_error(exc) or quality_error)):
                         raise
+                    fallback_reason = 'capacity' if is_capacity_error(exc) else 'quality'
                     logger.info('answer_fallback request_id=%s reason=provider_failure exception_type=%s',
                                 base['request_id'], type(exc).__name__)
             if not claims:

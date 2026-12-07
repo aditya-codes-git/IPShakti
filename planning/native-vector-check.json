@@ -1,0 +1,19 @@
+{
+  "query_language": "Marathi (Devanagari only)",
+  "dimensions": 1024,
+  "matches": [
+    {
+      "locator": "Section 102 · PDF pages 49–49",
+      "similarity": 0.5747
+    },
+    {
+      "locator": "Section 153 · PDF pages 63–63",
+      "similarity": 0.5517
+    },
+    {
+      "locator": "Section 3(p)",
+      "similarity": 0.5486
+    }
+  ],
+  "semantic_threshold": 0.35
+}

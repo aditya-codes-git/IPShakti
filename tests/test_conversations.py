@@ -226,3 +226,16 @@ def test_data_control_routes_require_confirmation_and_remain_private(db_store, m
         assert len(store.list(owner)['conversations']) == 1
         assert client.request('DELETE',base,json={'confirmation':'DELETE ALL CHATS'}).json() == {'deleted':1}
         assert len(store.list(stranger)['conversations']) == 1
+
+
+def test_saved_language_roundtrip_and_language_change_invalidates_cache(db_store):
+    store, _, (owner, _) = db_store
+    payload = request().model_copy(update={'language':'mr'})
+    store.create(owner, payload)
+    assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'mr'
+    attempt, _ = store.start(owner, payload.conversation_id, payload)
+    store.finish(owner, payload.conversation_id, payload.id, attempt, response().model_dump(mode='json'), .1)
+    changed = payload.model_copy(update={'language':'hi'})
+    attempt, cached = store.start(owner, payload.conversation_id, changed)
+    assert attempt is not None and cached is None
+    assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'hi'

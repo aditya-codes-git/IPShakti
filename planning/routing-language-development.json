@@ -1,0 +1,408 @@
+{
+  "checked_at": "2026-12-07T13:25:14.536038+00:00",
+  "tested_from": "local code using real Cloudflare, Supabase, Groq and NVIDIA",
+  "passed": 1,
+  "total": 4,
+  "results": [
+    {
+      "case": "english_normal",
+      "passed": true,
+      "response": {
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "input_language": "en",
+          "requested_language": "en"
+        },
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) of the Patents Act, 1970 excludes inventions that are traditional knowledge or aggregations/duplications of known properties of traditionally known components.",
+            "evidence_ids": [
+              "patents-3-p-phase1-v1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-phase1-v1",
+            "title": "Patents Act, 1970 · What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "The supplied evidence contains only the text of Section 3(p); no broader statutory context, case law, or TKDL search methodology is provided in this retrieval.",
+          "Guideline 3.3 mentions that the Patent Office conducts prior art search using TKDL, but this is explanatory guidance, not an independent statutory instrument, and later amendments and individual patentability are not established.",
+          "Section 3(p) operates as a statutory exclusion; whether a specific product qualifies as excluded traditional knowledge requires a product‑specific assessment beyond the supplied evidence.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "f4772c9a-6563-42a0-a3c5-27a4c4301eae",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 3281,
+          "topics": [
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": false
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "case": "english_complex",
+      "passed": false,
+      "response": {
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "complex",
+          "preferred_provider": "groq",
+          "reasons": [
+            "multiple_legal_topics",
+            "comparison_or_conditions",
+            "conditional_reasoning"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "groq",
+          "capacity_fallback": false,
+          "model": "openai/gpt-oss-120b",
+          "input_language": "en",
+          "requested_language": "en"
+        },
+        "status": "abstained",
+        "message": "An adequately supported answer could not be produced.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 8 · PDF pages 16–16",
+            "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03252247488101533
+          },
+          {
+            "id": "phase1-dccb9293854ca3107c1b-screened-v1-25-1-phase1-v1",
+            "title": "Patents Act, 1970 · consolidation through 1 August 2024",
+            "locator": "Section 25 · PDF pages 20–22 · excerpt 1/4",
+            "text": "3[25. Opposition to the patent.—(1) Where an application for a patent has been published but a patent has not been granted, any person may, in writing, represent by way of opposition to the Controller against the grant of patent on the ground— (a) that the applicant for the patent or the person under or through whom he claims, wrongfully obtained the invention or any part thereof from him or from a person under or through whom he claims; (b) that the invention so far as claimed in any claim of the complete specification has been published before the priority date of the claim— (i) in any specification filed in pursuance of an application for a patent made in India on or after the 1st day of January, 1912; or (ii) in India or elsewhere, in any other document: Provided that the ground specified in sub -clause ( ii) shall not be available where such publication does not constitute an anticipation of the invention by virtue of sub -section ( 2) or sub-section (3) of section 29; (c) that the invention so far as claimed in any claim of the complete specification is claimed in a claim of a complete specification published on or after the priority date of the applicant ’s claim and filed in pursuance of an application for a patent in India, being a claim of which the priority date is earlier than that of the applicant’s claim; (d) that the invention so far as claimed in any claim of the complete specification was pu blicly known or publicly used in India before the priority date of that claim. Explanation.—For the purposes of this clause, an invention relating to a process for which a patent is claimed shall be deemed to have been publicly known or publicly used in India before the priority date of the claim if a product made by that process h ad already been imported into India before that date except where such importation has been for the purpose of reasonable trial or experiment only; (e) that the invention so far as claimed in any claim of the complete specification is obvious and clearly does not involve any inventive step, having regard to the matter published as mentioned in clause (b) or having regard to what was used in India before the priority date of the applicant’s claim; (f) that the subject of any claim of the complete specificati on is not an invention within the meaning of this Act, or is not patentable under this Act; (g) that the complete specification does not sufficiently and clearly describe the invention or the method by which it is to be performed; (h) that the applicant has failed to disclose to the Controller the information required by section 8 or has furnished the information which in any material particular was false to his knowledge; (i) that in the case of a convention application, the application was not made within twelve months from the date of the first application for protection for the invention made in a convention country by the applicant or a person from whom he derives title; (j) that the complete specification does not disclose or wrongly mentions the sourc e or geographical origin of biological material used for the invention;",
+            "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+            "jurisdiction": "India",
+            "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03030998851894374
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 9 · PDF pages 16–16",
+            "text": "9. Claim by Food Business Operator.- (1) Food Business Operator shall make claims in accordance with the Food Safety and Standards (Advertising and Claims) Regulations, 2018. (2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03252247488101533
+          },
+          {
+            "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+            "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+            "locator": "Guideline 3.4 · PDF pages 9–14 · excerpt 1/5",
+            "text": "3.4 Guiding principles for assessment of patent applications: The different types of Ayush related inventions that are commonly received by the Indian Patent office have been compiled and the principles that may be adopted for evaluation of patentability in different categories have been listed as guiding principles 1 -6 that are presented below. These are not exhaustive to cover all possible scope of inventions related to Ayush but con sidering the fact that each invention being unique, the patentability of each application will depend on the individual merit of the invention examined as per the provisions of the Patent Act 1970 (as amended) and the Patent Rules 2003 (as amended). Guiding Principle 1 If the claims are for extracts/alkaloids and/or isolated active ingredients of plants, which are naturally/inherently present in plants, such claims cannot be considered as novel and/or inventive when use of such plants is known in prior art. However, processes for obtaining such extracts/isolates may be considered patentable, subject to the requirements of patentability. When the subject-matter of claimed invention is referring to extracts of plant materials as product claims containing undefined active ingredients, such claims cannot be said to be novel if the use of such plants or specific plant part is known / published prior art in Ayush systems. Further, if the claimed invention refers to alkaloids and/or active principles obtained from the plants or specific plant part, and structures of the said alkaloids and/or active principles are characterized and claimed as product, which do not form part o f the prior art, such claims cannot be said to involve an inventive step if adequate human intellect is not involved in deriving the said product beyond the reported use in the literature, if the use of said plant materials and their therapeutic effects are known / reported in Ayush systems. Thus, it is considered that the prior art motivates the person skilled in the art to isolate the individual ingredients such as alkaloids, flavonoids, phyto- steroids, etc. Illustration 1: The claims relate to an aque ous extract of Withania somnifera plant for the management of stress. Prior art: Discloses use of Ashwagandha (Withania somnifera) for the treatment of stress related disorders in Ayurveda and Unani systems of medicine. Analysis: The claims of alleged inve ntion relate to an extract of Withania somnifera plant. Based on the prior art, it can be objected that the aqueous extract of Withania somnifera would be useful in treatment of chronic stress disorders such as insomnia, gastric ulcers, hyperacidity, restl essness and depression. Therefore, the subject -matter of claims is not considered as novel over the description in Ayush systems. Illustration 2: The claims relate to glycoside, Chamaemeloside, derived from Roman or German chamomile for the treatment of Ca ncer, Diabetes mellitus, Arthritis, Acne vulgaris, Eczema and for wound healing. Prior art: Discloses use of German chamomile (from which Chamaemeloside is derived) in wound healing and for the treatment of cancer, diabetes mellitus, arthritis, acne vulgaris and eczema in Ayurveda and Unani systems of medicine. The prior art does not disclose the Chamaemeloside. Analysis: The claims of alleged invention relate to Chamaemeloside derived from Roman or German chamomile.",
+            "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+            "jurisdiction": "India",
+            "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.029726775956284153
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 3 · PDF pages 15–16",
+            "text": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations. (2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months. (3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011. (4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label. (5) Food Business Operator may adopt the purity criteria for the ingredients as per the Food Safety and Standards Regulations or generally accepted by pharmacopoeias (namely, Indian Pharmacopoeia, Ayurvedic Pharmacopoeia of India, British Pharmacopoeia, United States Pharmacopoeia), or relevant BIS Specifications, or Quality Standards of Indian Medicinal Plants as published by Indian Council of Medical Research. The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03125763125763126
+          },
+          {
+            "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1",
+            "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+            "locator": "Guideline 3.4 · PDF pages 9–14 · excerpt 5/5",
+            "text": "formulated as oil for topical treatment of ulcers and wounds. Although, cited art does not specifically teach adding the ingredients in the percentages claimed by the applicant, the amount of specific ingredient in a composition is clearly a result affecting variable, which a person skilled in the art would routinely optimize. Guiding Principle 5 In case a multi -ingredient formulation is known to have a specific therapeutic activity as per the prior art, merely selecting one or more ingredient for the same said therapeutic activity cannot be considered as inventive. Illustration 1: The claims relate to an extract of Zingiber zerumbet (bitter ginger) for inflammation and also for allergic disorder like Asthma. Prior art: Discloses use of Zingiber zerumbet (bitter ginger) along with few other ingredients for the treatment of inflammation and Asthma in Unani system of medicine. Analysis: The claims of alleged invention relate to an extract of Zingiber zerumbet. As per the prior art disclosure, the multi -component formulation comprising Zingiber zerumbet has the same therapeutic activity (i.e. anti -bronchial asthmatic), and therefore it is obvious that one single component namely Zingiber zerumbet taken out of them would have the same therapeutic activity. Hence, the person skilled in the art would have b een motivated to arrive at the invention and thus, the claims of alleged invention can be objected for lacking inventive step. Guiding Principle 6 If the subject matter of the claims relates to inventions regarding equipment / device used for known proce dure in Ayush systems or related fields, then such inventions may be patentable if the claims qualify the patentability criteria as per the provisions of the Act. Illustration 1: Advanced automated system or device for Therapeutic Emesis ( Vamana Karma) c omprising a frame holding primary and secondary sinks connected with sensing elements for pH, temperature, weight, volume & a display unit along with vomitus collecting bag and its method for fabrication. Prior art: Procedure for performing Vamana Karma is disclosed in Ayurveda but it does not disclose any device along with sensors, for doing such procedure. Analysis: The claims relate to advanced automated system or device for Therapeutic Emesis (Vamana Karma) and its method for fabrication. As per the prior art (Ayurveda), the procedure for performing Vamana Karma is well documented however, an automated device for conducting Vaman Karma, comprising pH, temperature, and volume sensors for analyzing the vomitus and hygienically conducting the said karma was not known and can be considered patentable.",
+            "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+            "jurisdiction": "India",
+            "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.028782894736842105
+          }
+        ],
+        "limitations": [
+          "A separate model-assisted check could not establish support for every claim.",
+          "The evidence does not address whether any specific exemption exists for patented products; it only states the general prohibition.",
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established."
+        ],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "994b7ed5-77f8-41ac-8c86-e79e5a7bb344",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 3765,
+          "topics": [
+            "food",
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": false
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "case": "hindi",
+      "passed": false,
+      "response": {
+        "language": "en",
+        "language_status": "translation_unavailable",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "input_language": "hi",
+          "requested_language": "hi"
+        },
+        "status": "answered",
+        "message": "अनुवाद सत्यापित नहीं हो सका। नीचे मूल सत्यापित अंग्रेज़ी उत्तर है। Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) excludes inventions that are traditional knowledge or aggregations/duplications of known properties of traditionally known components.",
+            "evidence_ids": [
+              "patents-3-p-phase1-v1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-phase1-v1",
+            "title": "Patents Act, 1970 · What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "The supplied evidence contains only the text of Section 3(p); no further statutory interpretation, case law, or TKDL search methodology is provided in this retrieval.",
+          "Guideline 3.3 mentions that the Patent Office conducts prior art search using TKDL, but this is explanatory guidance, not an independent statutory instrument, and no search results or eligibility determinations are included.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "0801e671-4482-466b-aca8-35f0e9abb656",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 1391,
+          "topics": [
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "case": "marathi",
+      "passed": false,
+      "response": {
+        "language": "en",
+        "language_status": "translation_unavailable",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "input_language": "mr",
+          "requested_language": "mr"
+        },
+        "status": "answered",
+        "message": "भाषांतर पडताळता आले नाही. खाली मूळ पडताळलेले इंग्रजी उत्तर दिले आहे. Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) of the Patents Act, 1970 excludes inventions that are traditional knowledge or aggregations/duplications of known properties of traditionally known components.",
+            "evidence_ids": [
+              "patents-3-p-phase1-v1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-phase1-v1",
+            "title": "Patents Act, 1970 · What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "Section 3(p) is a statutory exclusion provision; the supplied evidence does not define a registration or approval procedure for traditional knowledge claims.",
+          "The AYUSH compilation through December 2016 supports historical definitions only; no current approval procedure or product eligibility determination is established by the evidence.",
+          "User-reported product facts and provisional categories do not prove that a specific product meets the traditional-knowledge exclusion; the connection requires evidence about the actual formulation, not merely a description or category label.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "8be3caec-1621-4fe2-b49c-a14cb76aa7be",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 5609,
+          "topics": [
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

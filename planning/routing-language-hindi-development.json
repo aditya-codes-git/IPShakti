@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-07T13:29:51.440940+00:00",
+  "tested_from": "local code using real Cloudflare, Supabase, Groq and NVIDIA",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "case": "hindi",
+      "passed": true,
+      "response": {
+        "language": "hi",
+        "language_status": "translated_checked",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "quality_escalation": false,
+          "input_language": "hi",
+          "requested_language": "hi"
+        },
+        "status": "answered",
+        "message": "आपके चयनित अधिकार क्षेत्र के लिए स्रोत-समर्थित अभिविन्यास।",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "अभी तक वर्गीकृत नहीं किया गया है।",
+          "provisional": true,
+          "rationale": "उत्पाद मार्ग चुनने से पहले इरादा उपयोग आवश्यक है।",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) उन आविष्कारों को बाहर करता है जो पारंपरिक ज्ञान या पारंपरिक रूप से ज्ञात घटकों के ज्ञात गुणों के संकलन/डुप्लिकेशन हैं।",
+            "evidence_ids": [
+              "patents-3-p-phase1-v1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-phase1-v1",
+            "title": "Patents Act, 1970 · What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "प्रदान किए गए प्रमाण में केवल Section 3(p) का पाठ शामिल है और पूर्ण वैधानिक संदर्भ, आसपास की प्रावधानें, या इसके अनुप्रयोग की व्याख्या करने वाले केस लॉ को नहीं दर्शाता है।",
+          "कोई प्रमाण नहीं दिया गया है कि Section 3(p) व्यावहारिक रूप से अन्य पेटेंटयोग्यता मानदंडों (नवीनता, आविष्कारशील कदम) के साथ कैसे अंतःक्रिया करता है, या क्या कोई विशिष्ट उत्पाद पारंपरिक-ज्ञान बहिष्कार के तहत योग्य है।",
+          "मार्गदर्शक प्रमाण TKDL और पूर्व-प्रकाशन खोजों का उल्लेख करता है लेकिन यह स्थापित नहीं करता कि खोज की गई थी या कोई विशिष्ट उत्पाद Section 3(p) के तहत बाहर किया गया है।",
+          "पेटेंट अधिनियम का समेकन 1 अगस्त 2024 तक और अंतिम AYUSH परीक्षा दिशानिर्देश 2025 की तिथि वाले हैं। बाद के संशोधन और व्यक्तिगत पेटेंटयोग्यता स्थापित नहीं हैं।",
+          "उद्धरण IDs और उद्धृत अंशों की स्वचालित जाँच की गई, उसके बाद एक त्रुटिप्रवण मॉडल-सहायता प्राप्त समर्थन जाँच की गई। कानूनी व्याख्या और पूर्णता अभी भी स्वतंत्र समीक्षा की आवश्यकता रखती है।"
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · आधिकारिक पेटेंट खोज प्रवेश बिंदु",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL जानकारी और पहुँच",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "आंशिक · तिथि वाले स्रोत स्नैपशॉट",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "5d606778-2218-4b31-aea2-9b0b0f1b81fd",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 6109,
+          "topics": [
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true
+        },
+        "disclaimer": "अभिविन्यास के लिए जानकारी, कानूनी सलाह नहीं। वर्गीकरण अस्थायी है; POC कॉर्पस सीमित है और इसे स्वतंत्र कानूनी समीक्षा नहीं मिली है।"
+      }
+    }
+  ]
+}

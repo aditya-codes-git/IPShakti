@@ -33,8 +33,8 @@ Copy .env.example to .env **only when .env does not already exist**. Obtain cred
 |---|---|
 | DATABASE_URL | Selected Supabase project's Session pooler URI; URL-encode password characters. Connections use SSL. |
 | SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY | Required for sign-in; public project URL and publishable key, not a service-role secret. See [auth setup](auth.md). |
-| GROQ_API_KEY / GROQ_MODEL | Primary provider; default model openai/gpt-oss-120b. |
-| NVIDIA_API_KEY / NVIDIA_MODEL | Capacity fallback; default nvidia/nemotron-3.5-lightning-30b-a3b. |
+| GROQ_API_KEY / GROQ_MODEL | Complex-question provider and language work; default openai/gpt-oss-120b. |
+| NVIDIA_API_KEY / NVIDIA_MODEL | Normal-question provider and chat titles; default nvidia/nemotron-3.5-lightning-30b-a3b. |
 | CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN | Required only for the hosted Cloudflare embedding profile. |
 | EMBEDDING_MODEL / EMBEDDING_REVISION | BGE-M3 and its pinned revision, written by preparation. |
 | MODEL_CACHE_DIR | Local model directory; run from the root when using the relative example value. |

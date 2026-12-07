@@ -8,6 +8,7 @@
 | Restore | Click a sidebar chat; prompts, verified answers, citations, jurisdiction and product facts are restored. The selected chat ID is in `?chat=` for refresh. |
 | No repeated typing animation | Restored answers display immediately. New answers keep the existing word-by-word reveal. |
 | Retry / clarification | Same message ID updates the existing turn. Completed identical requests return their saved answer. A new fact selection can regenerate that turn. |
+| Language | Auto/English/Hindi/Marathi is stored per turn. A changed language or failed translation can regenerate the same turn. |
 | Interrupted response | Saved prompt remains. Recently running responses are polled; abandoned requests become retryable after three minutes. |
 | Delete | Removes the owned conversation and all its turns after confirmation. |
 | Data controls | Account settings exports owned history or clears it with typed confirmation. See [account settings](account-settings.md). |

@@ -1,8 +1,12 @@
 export type Jurisdiction = 'India' | 'International';
 export type Theme = 'light' | 'dark';
+export type AnswerLanguage = 'auto' | 'en' | 'hi' | 'mr';
 export type Facts = { intended_use: string; formulation_basis: string; therapeutic_claims: string };
 export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string };
 export type Answer = {
+  language?: 'en' | 'hi' | 'mr';
+  language_status?: string;
+  routing?: { difficulty?: string; preferred_provider?: string; used_provider?: string; model?: string; capacity_fallback?: boolean; quality_escalation?: boolean; input_language?: string; requested_language?: string; reasons?: string[] };
   status: string;
   message: string;
   jurisdiction: string;
@@ -17,6 +21,6 @@ export type Answer = {
   corpus_release: string;
   retrieval?: { mode: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
-export type Turn = { id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction };
+export type Turn = { id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction; language?: AnswerLanguage };
 export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string };
 export const emptyFacts: Facts = { intended_use: 'unknown', formulation_basis: 'unknown', therapeutic_claims: 'unknown' };

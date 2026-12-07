@@ -5,14 +5,16 @@ import type { User } from '@supabase/supabase-js';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth';
 import { accountName } from './account-menu';
-import type { Jurisdiction, Theme } from '@/types';
+import type { AnswerLanguage, Jurisdiction, Theme } from '@/types';
+import { languageOptions } from '@/lib/languages';
 
 type Panel = 'profile' | 'security' | 'appearance' | 'data';
 const panels = [ { id: 'profile', label: 'Profile', Icon: UserRound }, { id: 'security', label: 'Security', Icon: ShieldCheck }, { id: 'appearance', label: 'Preferences', Icon: Palette }, { id: 'data', label: 'Data controls', Icon: Database } ] as const;
 
-export function AccountSettings({ open, onOpenChange, theme, onTheme, textSize, onTextSize, onClearHistory, chatBusy }: {
+export function AccountSettings({ open, onOpenChange, theme, onTheme, textSize, onTextSize, answerLanguage, onAnswerLanguage, onClearHistory, chatBusy }: {
   open: boolean; onOpenChange: (open: boolean) => void; theme: Theme; onTheme: (theme: Theme) => void;
   textSize: number; onTextSize: (size: number) => void; onClearHistory: () => Promise<void>; chatBusy: boolean;
+  answerLanguage: AnswerLanguage; onAnswerLanguage: (language: AnswerLanguage) => void;
 }) {
   const { client, session } = useAuth();
   const [user, setUser] = useState<User>(session.user);
@@ -101,7 +103,8 @@ export function AccountSettings({ open, onOpenChange, theme, onTheme, textSize, 
       <fieldset className="settings-choice"><legend>Appearance</legend><div>{(['light','dark'] as const).map(value => <button type="button" key={value} aria-pressed={theme === value} disabled={disabled} className={theme === value ? 'selected' : ''} onClick={() => onTheme(value)}><Monitor size={18}/>{value === 'light' ? 'Light' : 'Dark'}</button>)}</div></fieldset>
       <fieldset className="settings-choice"><legend>Chat text size</legend><div>{[16,18,20].map(size => <button type="button" key={size} aria-pressed={textSize === size} className={textSize === size ? 'selected' : ''} disabled={disabled} onClick={() => onTextSize(size)}>{size === 16 ? 'Standard' : size === 18 ? 'Large' : 'Extra large'}</button>)}</div></fieldset>
       <label className="settings-select-label" htmlFor="settings-jurisdiction">Default jurisdiction<select id="settings-jurisdiction" className="auth-input" disabled={disabled} value={jurisdiction} onChange={event => setJurisdiction(event.target.value as Jurisdiction)}><option>India</option><option>International</option></select></label>
-      <Button disabled={disabled} onClick={() => void run('preferences', async () => { await update({ data: { preferences: { ...user.user_metadata.preferences, theme, text_size: textSize, jurisdiction } } }); return 'Preferences saved to your account.'; })}>Save preferences</Button>
+      <label className="settings-select-label" htmlFor="settings-answer-language">Answer language<select id="settings-answer-language" className="auth-input" disabled={disabled} value={answerLanguage} onChange={event => onAnswerLanguage(event.target.value as AnswerLanguage)}>{languageOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+      <Button disabled={disabled} onClick={() => void run('preferences', async () => { await update({ data: { preferences: { ...user.user_metadata.preferences, theme, text_size: textSize, jurisdiction, answer_language: answerLanguage } } }); return 'Preferences saved to your account.'; })}>Save preferences</Button>
     </>}
     {panel === 'data' && <>
       <div className="settings-section-intro"><h2>Your conversations</h2><p>You control the chat history saved to your account.</p></div>

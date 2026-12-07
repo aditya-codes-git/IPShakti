@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Jurisdiction = Literal['India', 'International']
+AnswerLanguage = Literal['auto', 'en', 'hi', 'mr']
 
 
 class ProductFacts(BaseModel):
@@ -17,6 +18,7 @@ class ChatRequest(BaseModel):
     question: str = Field(min_length=5, max_length=3000)
     jurisdiction: Jurisdiction = 'India'
     facts: ProductFacts = Field(default_factory=ProductFacts)
+    language: AnswerLanguage = 'auto'
 
 
 class Classification(BaseModel):
@@ -56,6 +58,11 @@ class SupportCheck(BaseModel):
     unsupported_claim_indices: list[int]
 
 
+class TranslationSupportCheck(SupportCheck):
+    translations_faithful: bool
+    language_correct: bool
+
+
 class VerifiedClaim(BaseModel):
     text: str
     evidence_ids: list[str]
@@ -68,6 +75,9 @@ class NextStep(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    language: Literal['en', 'hi', 'mr'] = 'en'
+    language_status: str = 'original'
+    routing: dict = Field(default_factory=dict)
     status: Literal['answered', 'clarification', 'abstained', 'unavailable']
     message: str
     jurisdiction: Jurisdiction

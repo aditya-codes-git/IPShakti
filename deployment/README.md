@@ -1,6 +1,6 @@
 # Free Render deployment
 
-The Docker image builds React and FastAPI without local model weights. Render calls Cloudflare Workers AI `@cf/baai/bge-m3` and combines normalized 1,024-dimensional vectors with PostgreSQL full-text search. Groq generates and checks answers; NVIDIA Nemotron is the answer-provider capacity fallback.
+The Docker image builds React and FastAPI without local model weights. Render calls Cloudflare Workers AI `@cf/baai/bge-m3` and combines normalized 1,024-dimensional vectors with PostgreSQL full-text search. Difficulty rules choose NVIDIA Nemotron for normal questions and Groq GPT-OSS for complex ones, with capacity fallback and bounded quality escalation. See [routing and languages](../docs/routing-languages.md).
 
 ## Separate index and rollback
 
@@ -15,6 +15,8 @@ Render logs show `retrieval_complete ... mode=cloudflare_hybrid ... dimensions=1
 Login also requires `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the service environment. These are runtime public client configuration; Google credentials stay in Supabase. `/api/chat` requires a valid signed-in bearer session. See [auth setup and checks](../docs/auth.md).
 
 Saved chats use the private Supabase tables in `database/chat_history.sql`, applied explicitly before deploying this feature. NVIDIA also generates short chat titles in the background. No additional environment variables are needed; see [chat history](../docs/chat-history.md).
+
+The language release adds a backward-compatible `language` field to saved turns through the same SQL. Apply that additive update explicitly before deployment. It preserves existing chat rows and does not re-embed the corpus. Supported answer languages: English, Hindi and Marathi.
 
 Render environment variables contain the required DATABASE_URL, GROQ_API_KEY, NVIDIA_API_KEY, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN secrets. Non-secret hosted-profile settings are in Dockerfile. The .dockerignore excludes local .env files, models and generated artifacts. No ingestion or schema changes run during build/startup.
 

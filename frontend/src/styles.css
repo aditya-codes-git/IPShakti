@@ -506,3 +506,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
  .settings-choice button { padding:13px 7px; font-size:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .settings-overlay,.settings-dialog,.account-dropdown { animation:none; } }
+
+.answer-language-control { display:flex; align-items:center; gap:8px; color:var(--muted-foreground); font-size:12px; }
+.answer-language-select { width:110px; min-height:36px; color:var(--foreground); background:var(--background); }
+.chat-started .answer-language-control>label { display:none; }
+.model-label { display:inline-flex; margin-left:12px; font-size:11px; border:1px solid var(--border); border-radius:5px; padding:2px 6px; }
+[lang=hi],[lang=mr] { font-family:'Inter Variable','Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif; letter-spacing:normal; }
+@media(max-width:850px) { .answer-language-control>label { display:none; } }
+@media(max-width:600px) { .answer-language-select { width:88px; padding-left:9px; } .topbar-title h1 { font-size:16px; } .topbar { padding-left:14px; padding-right:14px; } }
+@media(max-width:400px) { .topbar-title h1 { font-size:14px; } .topbar-title p { display:none; } .answer-language-select { width:78px; font-size:12px; } .jurisdiction-select { min-width:78px; width:78px; font-size:12px; padding-left:8px; } .topbar-actions>button { width:30px; } .topbar-title .mobile-menu-button { width:30px; } .topbar { padding-left:8px; padding-right:8px; gap:4px; } }

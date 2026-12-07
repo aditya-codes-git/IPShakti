@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Answer, Facts, Jurisdiction } from '@/types';
+import type { Answer, AnswerLanguage, Facts, Jurisdiction } from '@/types';
 
 export type SavedChat = { id: string; title: string; title_status: 'pending' | 'ready' | 'fallback'; updated_at: string; local?: boolean };
-export type SavedChatDetail = SavedChat & { turns: { id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
+export type SavedChatDetail = SavedChat & { turns: { id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; language?: AnswerLanguage; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
 
 export function useChatHistory(client: SupabaseClient) {
   const [chats, setChats] = useState<SavedChat[]>([]);

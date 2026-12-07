@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-07T13:26:59.549665+00:00",
+  "tested_from": "local code using real Cloudflare, Supabase, Groq and NVIDIA",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "case": "marathi",
+      "passed": true,
+      "response": {
+        "language": "mr",
+        "language_status": "translated_checked",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "input_language": "mr",
+          "requested_language": "mr"
+        },
+        "status": "answered",
+        "message": "आपल्या निवडलेल्या अधिकारक्षेत्रासाठी स्रोत-आधारित मार्गदर्शन.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "अजून वर्गीकृत नाही",
+          "provisional": true,
+          "rationale": "उत्पादन मार्ग निवडण्यापूर्वी उद्दिष्ट वापर आवश्यक आहे.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Section 3(p) मध्ये पारंपारिक ज्ञान किंवा पारंपारिकरित्या ज्ञात घटकांच्या ज्ञात गुणधर्मांच्या एकत्रीकरण/नक्कलांना वगळले जाते.",
+            "evidence_ids": [
+              "patents-3-p-phase1-v1"
+            ],
+            "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "patents-3-p-phase1-v1",
+            "title": "Patents Act, 1970 · What are not inventions",
+            "locator": "Section 3(p)",
+            "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+            "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+            "jurisdiction": "India",
+            "version": "Official web snapshot 2026-12-03",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "Section 3(p) हा एक कायदेशीर वगळण्याचा तरतूद आहे; त्याची विशिष्ट उत्पादनावर लागू होणे हे तरतुदीच्या मजकुरापलीकडे उत्पादन‑विशिष्ट मूल्यमापनाची आवश्यकता आहे.",
+          "पुरवलेले पुरावे कोणत्याही विशिष्ट सूत्रासाठी शोध परिणाम, पेटंटयोग्यता निर्णय किंवा TKDL लुकअप परिणाम समाविष्ट करत नाहीत.",
+          "TKDL संदर्भित मार्गदर्शक परिच्छेद (उदा., phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1) परीक्षा प्रक्रियेचे वर्णन करतात, परंतु TKDL शोध केला गेला किंवा Section 3(p) अंतर्गत कोणतेही उत्पादन नाकारले गेले हे स्थापित करत नाहीत.",
+          "1 ऑगस्ट 2024 पर्यंतचे पेटंट्स अॅक्टचे एकत्रीकरण आणि 2025 चे अंतिम AYUSH परीक्षा मार्गदर्शक तत्त्वे. नंतरचे दुरुस्त्या आणि वैयक्तिक पेटंटयोग्यता स्थापित झालेल्या नाहीत.",
+          "उद्धरण आयडी आणि उद्धृत परिच्छेद स्वयंचलितपणे तपासले गेले, त्यानंतर त्रुटीक्षम मॉडेल‑सहाय्यित समर्थन तपासणी केली. कायदेशीर व्याख्या आणि पूर्णता अजूनही स्वतंत्र पुनरावलोकनाची आवश्यकता आहे."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · अधिकृत पेटंट शोध प्रवेश बिंदू",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL माहिती आणि प्रवेश",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "आंशिक · दिनांकित स्रोत स्नॅपशॉट",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "6f9d3d1c-53bf-4d5f-94dc-6a4a89405028",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 4282,
+          "topics": [
+            "patent"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true
+        },
+        "disclaimer": "मार्गदर्शनासाठी माहिती, कायदेशीर सल्ला नाही. वर्गीकरण तात्पुरते आहे; POC कॉर्पस मर्यादित आहे आणि स्वतंत्र कायदेशीर पुनरावलोकन प्राप्त केलेले नाही."
+      }
+    }
+  ]
+}

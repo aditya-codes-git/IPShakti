@@ -38,7 +38,8 @@ def create_app(service=None):
     @app.get('/api/health')
     def health():
         return {'status': 'running', 'database_configured': bool(settings.database_url),
-                'generation_configured': bool(settings.groq_api_key or settings.gemini_api_key), 'embedding_pinned': bool(settings.embedding_revision),
+                'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
+                'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],
                 'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,
                 'embedding_model': settings.embedding_model,
                 'cloudflare_configured': bool(settings.cloudflare_account_id and settings.cloudflare_api_token),

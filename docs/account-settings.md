@@ -6,7 +6,7 @@ Open the avatar/name menu at the bottom of the sidebar → **Account settings**.
 |---|---|
 | Profile | Display name, email change, pending email, account dates, verified-email state and sign-in methods. |
 | Security | Set/change password, current-password field, optional email security code, reset email, sign out other sessions or all sessions. |
-| Preferences | Light/dark appearance, three chat text sizes, default jurisdiction. Preview immediately; Save persists preferences to the account. |
+| Preferences | Light/dark appearance, three chat text sizes, default jurisdiction and answer language. Preview immediately; Save persists preferences to the account. |
 | Data | Download all owned chats as JSON; clear owned history after typing `DELETE ALL CHATS`. |
 
 - Profile/preferences use Supabase `auth.updateUser`. Editable metadata affects display/preferences only, never authorisation.

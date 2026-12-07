@@ -1,0 +1,23 @@
+import type { AnswerLanguage } from '@/types';
+
+export const languageOptions: { value: AnswerLanguage; label: string }[] = [
+  { value: 'auto', label: 'Auto' }, { value: 'en', label: 'English' }, { value: 'hi', label: 'हिन्दी' }, { value: 'mr', label: 'मराठी' },
+];
+export function savedLanguage(value: unknown): AnswerLanguage {
+  return typeof value === 'string' && languageOptions.some(option => option.value === value) ? value as AnswerLanguage : 'auto';
+}
+const formCopy: Record<string, Record<string, string>> = {
+  hi: {
+    'IPShakti has a question': 'IPShakti का एक प्रश्न है', 'Share a few product details to continue your answer.': 'उत्तर जारी रखने के लिए उत्पाद की थोड़ी जानकारी दें।',
+    'Intended use': 'उपयोग का उद्देश्य', 'Select intended use': 'उपयोग चुनें', 'Medicine / therapeutic use': 'औषधि / उपचार हेतु', 'Food / nutritional use': 'खाद्य / पोषण हेतु', 'Cosmetic / personal care': 'सौंदर्य / व्यक्तिगत देखभाल', 'Research only': 'केवल अनुसंधान',
+    'Formulation basis': 'निर्माण-सूत्र का आधार', 'Not sure yet': 'अभी निश्चित नहीं', 'Unchanged authoritative formulation': 'प्रामाणिक ग्रंथ का अपरिवर्तित सूत्र', 'Modified formula / combination': 'संशोधित सूत्र / संयोजन', 'New formulation': 'नया सूत्र', 'Purified botanical fraction': 'शोधित वनस्पति अंश',
+    'Disease prevention or treatment claims?': 'रोग की रोकथाम या उपचार के दावे?', 'Yes': 'हाँ', 'No': 'नहीं', 'Continue': 'जारी रखें', 'Keep confidential details private.': 'गोपनीय जानकारी साझा न करें।',
+  },
+  mr: {
+    'IPShakti has a question': 'IPShakti ला एक प्रश्न आहे', 'Share a few product details to continue your answer.': 'उत्तर पुढे नेण्यासाठी उत्पादनाची थोडी माहिती द्या.',
+    'Intended use': 'वापराचा उद्देश', 'Select intended use': 'वापर निवडा', 'Medicine / therapeutic use': 'औषध / उपचारासाठी', 'Food / nutritional use': 'अन्न / पोषणासाठी', 'Cosmetic / personal care': 'सौंदर्यप्रसाधन / वैयक्तिक निगा', 'Research only': 'केवळ संशोधन',
+    'Formulation basis': 'औषधी सूत्राचा आधार', 'Not sure yet': 'अद्याप निश्चित नाही', 'Unchanged authoritative formulation': 'प्रमाणित ग्रंथातील अपरिवर्तित सूत्र', 'Modified formula / combination': 'बदललेले सूत्र / संयोजन', 'New formulation': 'नवीन सूत्र', 'Purified botanical fraction': 'शुद्ध केलेला वनस्पती अंश',
+    'Disease prevention or treatment claims?': 'रोगप्रतिबंध किंवा उपचाराचे दावे?', 'Yes': 'होय', 'No': 'नाही', 'Continue': 'पुढे जा', 'Keep confidential details private.': 'गोपनीय माहिती शेअर करू नका.',
+  },
+};
+export function languageText(language: string | undefined, text: string) { return formCopy[language ?? 'en']?.[text] ?? text; }

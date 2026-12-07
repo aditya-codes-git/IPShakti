@@ -30,3 +30,15 @@ The ordinary generation path is retained. Source-span selection is used only for
 - Development and production results are written separately to `planning/tricky-questions-development.json` and `planning/tricky-questions-production.json`.
 
 These tests establish behaviour for the recorded examples, not a guarantee that every model response will pass support checks.
+
+## Production rollout, 7 December 2026
+
+- Application commit: `e3abe6c9331154d14ab2be9ad17c96a737fe6217`.
+- Render deploy: `dep-dcb57om8bjmc73c8cd6g`, verified live.
+- Unit/regression suite: **129 passed**.
+- Updated code with real providers: **6/6 screenshot questions answered**.
+- Public Render API: **5/6 answered on the initial pass**. The specification/origin question returned an empty draft despite retrieving the relevant evidence. One targeted follow-up answered it, so **6/6 answered including that follow-up**.
+- All three originally withheld screenshot questions answered on the initial updated production pass.
+- Production requests used Cloudflare hybrid retrieval. No data re-embedding, compute-plan change or disabling of support checks was needed.
+
+See [the production regression report](../planning/tricky-questions-production.json). The original failed response and follow-up remain in that report; this rollout does not claim that intermittent model-output failures are eliminated.

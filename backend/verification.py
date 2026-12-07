@@ -7,6 +7,12 @@ def normalize(text: str) -> str:
     return ' '.join(text.split()).casefold()
 
 
+def reference_text(text: str) -> str:
+    # A sub-section is not a standalone Section. PDF text may insert spaces
+    # around the hyphen; normalize only this structural reference spelling.
+    return re.sub(r'\bsub\s*[-\u2010-\u2015]?\s*(section|rule|regulation)\b', r'sub\1', normalize(text))
+
+
 def source_quote(quote: str, text: str) -> str | None:
     """Resolve typography-equivalent quotes to a verbatim contiguous source span.
 
@@ -34,12 +40,26 @@ def source_quote(quote: str, text: str) -> str | None:
 def pinpoint_supported(locator: str, source: Evidence) -> bool:
     parent = re.match(r'(section|article|rule|regulation|guideline)\s+(\d+[a-z]*(?:\.\d+)?)', locator, re.I)
     source_parent = re.match(r'(section|article|rule|regulation|guideline)\s+(\d+[a-z]*(?:\.\d+)?)', source.locator, re.I)
-    if not parent or not source_parent or tuple(x.lower() for x in parent.groups()) != tuple(x.lower() for x in source_parent.groups()):
+    if not parent or not source_parent:
         return False
+    same_parent = tuple(x.lower() for x in parent.groups()) == tuple(x.lower() for x in source_parent.groups())
     # Allow a cited article's actual numbered paragraphs without inventing a new
     # pinpoint. Structural existence still does not establish claim entailment.
     subparts = re.findall(r'\(([a-z0-9]+)\)', locator, re.I)
-    text = normalize(source.locator + ' ' + source.text)
+    text = reference_text(source.locator + ' ' + source.text)
+    if not same_parent:
+        # A rule can expressly refer to an Act section. Confirm the actual
+        # cross-reference, not merely an unrelated parenthesized number.
+        kind, number = parent.groups()
+        root = r'\b' + re.escape(kind.lower()) + r'\s+' + re.escape(number.lower()) + r'(?![a-z0-9])'
+        if not re.search(root, text):
+            return False
+        if subparts:
+            direct = root + ''.join(r'\s*\(\s*' + re.escape(p.lower()) + r'\s*\)' for p in subparts)
+            reverse = (r'\bsub' + re.escape(kind.lower()) + r'\s*\(?\s*' + re.escape(subparts[0].lower())
+                       + r'\s*\)?\s+of\s+' + root)
+            return bool(re.search(direct, text) or (len(subparts) == 1 and re.search(reverse, text)))
+        return True
     return all(re.search(r'\(\s*' + re.escape(part.lower()) + r'\s*\)', text) for part in subparts)
 
 
@@ -59,9 +79,18 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         if re.search(r'https?://', claim.text):
             errors.append('Unverified links were removed from the answer.'); continue
         # Prevent a model from attaching a real quote to an invented statutory locator.
-        locators = re.findall(r'\b(?:section|article|rule|regulation|guideline)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', claim.text, re.I)
+        references = reference_text(claim.text)
+        locators = re.findall(r'\b(?:section|article|rule|regulation|guideline)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', references, re.I)
         if any(not any(pinpoint_supported(loc, packet[i]) for i in ids) for loc in locators):
             errors.append('A legal pinpoint did not match the cited passage.'); continue
+        children = re.findall(r'\bsub(section|rule|regulation)\s*\(?\s*(\d+[a-z]*)\s*\)?', references)
+        def child_supported(kind, number, source):
+            body = reference_text(source.text)
+            explicit = r'\bsub' + kind + r'\s*\(?\s*' + re.escape(number) + r'\s*\)?(?![a-z0-9])'
+            own_parent = re.match(kind + r'\s+\d+', source.locator, re.I)
+            return bool(re.search(explicit, body) or (own_parent and re.search(r'\(\s*' + re.escape(number) + r'\s*\)', body)))
+        if any(not any(child_supported(kind, number, packet[i]) for i in ids) for kind, number in children):
+            errors.append('A legal sub-provision did not match the cited passage.'); continue
         verified.append(VerifiedClaim(text=claim.text, evidence_ids=ids, supporting_quote=matched_quote))
     # Fail the entire answer if any material claim fails rather than silently showing an incomplete answer.
     return ([], errors) if errors else (verified, [])

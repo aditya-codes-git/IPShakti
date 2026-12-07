@@ -4,10 +4,10 @@ import time
 from datetime import datetime, timezone
 import httpx
 
-from .classification import classify, needs_product_facts, route_topics
+from .classification import classify, needs_product_facts, route_topics, asks_legal_relationship
 from .corpus_profiles import PHASE1_RELEASE, PHASE1_LIMITS
 from .config import Settings
-from .models import ChatRequest, ChatResponse, NextStep
+from .models import ChatRequest, ChatResponse, NextStep, ProductFacts
 from .verification import verify
 
 logger = logging.getLogger(__name__)
@@ -42,17 +42,19 @@ class ChatService:
         self.last_successful_answer_at = None
 
     def chat(self, request: ChatRequest) -> ChatResponse:
-        classification = classify(request.facts)
+        expanded = self.settings.corpus_release == PHASE1_RELEASE
+        personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
+        facts = request.facts if personal or not expanded else ProductFacts()
+        classification = classify(facts)
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
-        expanded = self.settings.corpus_release == PHASE1_RELEASE
         topics = route_topics(request.question, request.jurisdiction, expanded)
         if not topics:
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
                                 ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
-        if needs_product_facts(request.question) and classification.missing_fields:
+        if personal and classification.missing_fields:
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
         if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:
@@ -60,7 +62,7 @@ class ChatService:
                                 limitations=['The database, pinned embedding model and an answer provider must be connected before source-backed answers are available.'])
         evidence = []
         try:
-            query = request.question + ' ' + classification.category if needs_product_facts(request.question) else request.question
+            query = request.question + ' ' + classification.category if personal else request.question
             started = time.monotonic()
             fallback_reason = None
             try:
@@ -106,12 +108,28 @@ class ChatService:
             for index, generator in enumerate(providers):
                 has_fallback = index + 1 < len(providers)
                 try:
-                    generated = generator.generate(request.question, request.facts, request.jurisdiction, evidence)
+                    feedback = None
+                    for attempt in range(2 if expanded else 1):
+                        try:
+                            generated = (generator.generate(request.question, facts, request.jurisdiction, evidence, repair_feedback=feedback)
+                                         if feedback else generator.generate(request.question, facts, request.jurisdiction, evidence))
+                        except ValueError:
+                            if expanded and attempt == 0:
+                                feedback = ['The response did not match the required schema or source-span IDs. Return the required structure and only supplied IDs.']
+                                continue
+                            raise
+                        claims, errors = verify(generated, evidence)
+                        if claims or generated.abstain:
+                            break
+                        if not errors:
+                            errors = ['The model returned no explanatory claims.']
+                        feedback = errors
+                        if expanded and attempt == 0:
+                            logger.info('answer_citation_repair request_id=%s reason=quote_or_pinpoint_or_empty', base['request_id'])
                     limits = PHASE1_LIMITS if expanded else TOPIC_LIMITS
                     for topic in topics:
                         if topic in limits:
                             generated.limitations.append(limits[topic])
-                    claims, errors = verify(generated, evidence)
                     if claims and not generator.check_support(claims, evidence):
                         claims = []
                         errors.append('A separate model-assisted check could not establish support for every claim.')

@@ -1,0 +1,506 @@
+{
+  "checked_at": "2026-12-07T06:34:24.573748+00:00",
+  "tested_from": "Local updated code using real Cloudflare, Supabase, Groq/NVIDIA",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "question": "Does ‘patent or proprietary Ayurvedic medicine’ mean the manufacturer owns a patent?",
+      "sent_facts": {},
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "The expression “patent or proprietary medicine” in the Drugs and Cosmetics Act definition refers to formulations that contain only ingredients listed in the authoritative books, and does not indicate that the medicine is covered by a patent or that the manufacturer owns a patent.",
+            "evidence_ids": [
+              "ayush-3-h-phase1-v1"
+            ],
+            "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ayush-3-h-phase1-v1",
+            "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+            "locator": "Section 3(h)(i) · PDF page 8",
+            "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+            "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+            "jurisdiction": "India",
+            "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "The evidence provides only the statutory definition of the term and does not address any other legal contexts where “patent or proprietary” might be used.",
+          "No evidence is provided about actual patent ownership or grant status for any specific product.",
+          "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "Ministry of Ayush · official portal",
+            "url": "https://ayush.gov.in/"
+          },
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "ea08d09b-dfa4-4b60-8ab6-dac3017ba1bb",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 3391,
+          "topics": [
+            "ayush",
+            "patent"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "question": "Can Ayurveda Aahara contain naturally occurring vitamins even though adding vitamins is prohibited?",
+      "sent_facts": {},
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara may naturally contain vitamins and minerals that are present in the ingredients, and such naturally occurring nutrients may be declared on the label.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "supporting_quote": "No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 3 · PDF pages 15–16",
+            "text": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations. (2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months. (3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011. (4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label. (5) Food Business Operator may adopt the purity criteria for the ingredients as per the Food Safety and Standards Regulations or generally accepted by pharmacopoeias (namely, Indian Pharmacopoeia, Ayurvedic Pharmacopoeia of India, British Pharmacopoeia, United States Pharmacopoeia), or relevant BIS Specifications, or Quality Standards of Indian Medicinal Plants as published by Indian Council of Medical Research. The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03252247488101533
+          }
+        ],
+        "limitations": [
+          "The evidence does not specify which naturally occurring vitamins or minerals are permissible or their permissible levels.",
+          "The regulation prohibits the addition of vitamins, minerals, and amino acids; the allowance for naturally occurring nutrients applies only to those already present in the formulation.",
+          "The definition of Ayurveda Aahara and the scope of naturally occurring nutrients in specific ingredients require separate product-specific assessment.",
+          "Schedule tables (which may contain further specifications) are not indexed in the retrieved evidence.",
+          "Later amendments or product-specific eligibility are not addressed in the supplied snapshot.",
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "95003a88-6861-41bc-8946-ca6a364e84d6",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 1625,
+          "topics": [
+            "food"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "question": "Can an Ayurveda Aahara label say ‘ONLY FOR DIETARY USE’ and also claim to cure diabetes?",
+      "sent_facts": {},
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara labels must specify the words 'ONLY FOR DIETARY USE' prominently.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+            ],
+            "supporting_quote": "an advisory warning ‘ONLY FOR DIETARY USE’ prominently written"
+          },
+          {
+            "text": "Ayurveda Aahara labelling shall not claim that the product has the property of preventing, treating or curing a human disease.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+            ],
+            "supporting_quote": "The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 8 · PDF pages 16–16",
+            "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03252247488101533
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 13 · PDF pages 16–17",
+            "text": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product; and the logo as specified in the Schedule E of these regulations, on the front of the pack of the label; (b) an advisory warning ‘ONLY FOR DIETARY USE’ prominently written; (c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet; (d) a warning or any other precautions to be taken while consuming, known side effects, if any, contraindications, and published product or drug interactions, as applicable; and (e) a statement that the product is required to be stored out of reach of children. (f) a warning that the product is for oral consumption only and not for parenteral use.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03201844262295082
+          }
+        ],
+        "limitations": [
+          "The evidence does not address whether a label may simultaneously display 'ONLY FOR DIETARY USE' and make therapeutic claims for diabetes; the regulations prohibit disease‑claiming and require the dietary‑use warning, but do not explicitly reconcile the two.",
+          "No evidence is provided on the approval process for health claims or disease‑risk‑reduction claims for Ayurveda Aahara (Schedule B is excluded from this retrieval).",
+          "User‑reported formulation and therapeutic facts are unknown; the analysis applies only to the regulatory text supplied.",
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "3fe9ae27-8079-4356-9cd7-27e453fafc67",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 1985,
+          "topics": [
+            "food"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "question": "Who maintains the cultivation records, who receives the certificate application, and which forms are involved for cultivated medicinal plants?",
+      "sent_facts": {},
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Books containing the details of cultivated medicinal plants shall be maintained by the Biodiversity Management Committee in Form 11 in the web portal.",
+            "evidence_ids": [
+              "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1"
+            ],
+            "supporting_quote": "– (1) Books containing the details of cultivated medicinal plants shall be maintained by the Biodiversity Management Committee in Form 11 in the web portal."
+          },
+          {
+            "text": "An application for obtaining certificate of origin under sub-section 2 of section 7 of the Act shall be made to the Biodiversity Management Committee along with the fee in Form 11A on web portal.",
+            "evidence_ids": [
+              "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1"
+            ],
+            "supporting_quote": "(2) An application for obtaining certificate of origin under sub -section 2 of section 7 of the Act shall be made to the Biodiversity Management Committee along with the fee in Form 11A on web portal."
+          },
+          {
+            "text": "On the basis of the entries made in the books maintained under sub-rule (1), the certificate of origin shall be generated in the web portal in Form 12.",
+            "evidence_ids": [
+              "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1"
+            ],
+            "supporting_quote": "(3) On the basis of the entries made in the books maintained under sub -rule (1), the certificate of origin shall be generated in the web portal in the Form ‘12’."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1",
+            "title": "Biological Diversity (Amendment) Rules, 2025 · substituted Rule 19",
+            "locator": "Rule 19 · PDF pages 4–4",
+            "text": "19. Procedure for obtaining a certificate of origin for cultivated medicinal plants. – (1) Books containing the details of cultivated medicinal plants shall be maintained by the Biodiversity Management Committee in Form 11 in the web portal. (2) An application for obtaining certificate of origin under sub -section 2 of section 7 of the Act shall be made to the Biodiversity Management Committee along with the fee in Form 11A on web portal. (3) On the basis of the entries made in the books maintained under sub -rule (1), the certificate of origin shall be generated in the web portal in the Form ‘12’.",
+            "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+            "jurisdiction": "India",
+            "version": "G.S.R. 295(E), 6 May 2025; effective 1 November 2025. Substituted Rule 19 only. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "The evidence covers only the substituted Rule 19 procedure for cultivated medicinal plants and does not address other cultivation or documentation requirements.",
+          "The 2024 Rules (excerpt 1/2 and 2/2) and 2025 ABS Regulations provide additional context on Biodiversity Management Committee functions and benefit-sharing but are not directly cited for the specific questions about record-keeping, application receipt, and forms.",
+          "No evidence was found regarding who specifically receives the certificate application beyond the general reference to the Biodiversity Management Committee.",
+          "Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "NBA · official FAQs",
+            "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "c9a73529-d5fb-4ee8-96eb-5603a348697f",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 1578,
+          "topics": [
+            "biodiversity"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "question": "What must a complete patent specification disclose about biological material and its geographical origin?",
+      "sent_facts": {},
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "A complete specification must disclose the source and geographical origin of the biological material in the specification when used in an invention.",
+            "evidence_ids": [
+              "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1"
+            ],
+            "supporting_quote": "disclose the source and geographical origin of the biological material in the specification, when used in an invention."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1",
+            "title": "Patents Act, 1970 · consolidation through 1 August 2024",
+            "locator": "Section 10 · PDF pages 12–13 · excerpt 2/2",
+            "text": "a reference thereof shall be made in the specification within the prescribed period]; (B) all the available characteristics of the material required for it to be correctly identified or indicated are included in the specification including the name, address of the depository institution and the date and number of the deposit of the material at the institution; (C) access to the material is available in the depository institution only after the date of the application for patent in India or if priority is claimed after the date of the priority; (D) disclose the source and geographical origin of the biological material in the specification, when used in an invention.] 3[(4A) In case of an international application designating India, the title, description, drawings, abstract and claims filed with the application shall be taken as the complete s pecification for the purposes of this Act.] 4[(5) The claim or claims of a complete specification shall relate to a single invention, or to a group of inventions linked so as to form a single inventive concept, shall be clear and succinct and shall be fair ly based on the matter disclosed in the specification.] (6) A declaration as to the inventorship of the invention shall, in such cases as may be prescribed, be furnished in the prescribed form with the complete specification or within such period as may be prescribed after the filing of that specification. (7) Subjec t to the foregoing provisions of this section, a complete specification filed after a provisional specification may include claims in respect of developments of, or additions to, the invention which was described in the provisional specification, being developments or additions in respect of which the applicant would be entitled under the provisions of section 6 to make a separate application for a patent.",
+            "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+            "jurisdiction": "India",
+            "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          }
+        ],
+        "limitations": [
+          "The Patents Act, 1970 requirement applies specifically when biological material is used in an invention; disclosure is not required for all specifications.",
+          "The evidence reflects a consolidated snapshot through 1 August 2024; later amendments and individual patentability are not established.",
+          "User-reported product facts and provisional categories do not prove that the product meets any statutory exclusion or disclosure requirement.",
+          "The IP India Guidelines for Examination of Ayush Related Inventions (2025) describe non-disclosure as a ground for opposition and revocation but do not themselves create new disclosure obligations beyond the Patents Act.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "2473fdc4-d36f-4c3d-b881-5c45d12cc95d",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 1844,
+          "topics": [
+            "patent"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    },
+    {
+      "question": "If my herbal formulation gets a patent, does that automatically make its disease claims acceptable on an Ayurveda Aahara label?",
+      "sent_facts": {
+        "intended_use": "cosmetic",
+        "formulation_basis": "new",
+        "therapeutic_claims": "no"
+      },
+      "passed": true,
+      "response": {
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara labels must not claim preventing, treating, or curing human disease.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+            ],
+            "supporting_quote": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties."
+          },
+          {
+            "text": "Ayurveda Aahara health and disease risk reduction claims must follow Schedule B of the 2022 Regulations.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+            ],
+            "supporting_quote": "9. Claim by Food Business Operator.- (1) Food Business Operator shall make claims in accordance with the Food Safety and Standards (Advertising and Claims) Regulations, 2018. (2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 8 · PDF pages 16–16",
+            "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03278688524590164
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 9 · PDF pages 16–16",
+            "text": "9. Claim by Food Business Operator.- (1) Food Business Operator shall make claims in accordance with the Food Safety and Standards (Advertising and Claims) Regulations, 2018. (2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.03225806451612903
+          }
+        ],
+        "limitations": [
+          "The evidence does not address whether a patent on a formulation automatically validates disease claims on an Ayurveda Aahara label.",
+          "No evidence links patent grant status to label claim acceptability under FSSAI regulations.",
+          "Schedule B content and specific approval criteria are not indexed in the retrieved passages.",
+          "User-reported formulation basis and therapeutic claims are unknown, preventing a product-specific assessment.",
+          "Patent eligibility under the Patents Act 1970 and AYUSH examination guidelines is assessed on individual merit; no general rule was found connecting patent grant to label claim validity.",
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          },
+          {
+            "label": "IP India · official patent search entry point",
+            "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+          },
+          {
+            "label": "CSIR · TKDL information and access",
+            "url": "https://www.csir.res.in/en/documents/tkdl"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "40af7caf-ff41-4579-9eda-8b3c5cc9fe59",
+        "retrieval": {
+          "mode": "cloudflare_hybrid",
+          "embedding_model": "@cf/baai/bge-m3",
+          "dimensions": 1024,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 2062,
+          "topics": [
+            "food",
+            "patent"
+          ]
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review."
+      }
+    }
+  ]
+}

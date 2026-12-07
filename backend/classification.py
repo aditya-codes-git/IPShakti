@@ -33,6 +33,14 @@ def needs_product_facts(question: str) -> bool:
     return bool(re.search(r'\b(my|our|can i|can we|i make|we make|i have|we have|i developed|we developed|this (?:product|formulation|cream|tonic|medicine))\b', question.lower()))
 
 
+def asks_legal_relationship(question: str) -> bool:
+    """A general relationship between legal regimes needs no product classification."""
+    q = question.lower()
+    return (bool(re.search(r'\bpatent\b', q))
+            and bool(re.search(r'\b(fssai|aahara|food|label|labelling|labeling|disease claims?)\b', q))
+            and bool(re.search(r'\b(automatically|necessarily|by itself|alone|imply|implies)\b', q)))
+
+
 def route(question: str, jurisdiction: str) -> str:
     q = question.lower()
     if re.search(r'\b(as of|as at|before the amendment|historical|in (?:19|20)\d{2}|latest law|current law)\b', q):
@@ -77,11 +85,12 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False) -> li
         topics.append('biodiversity')
     if re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|labell?ing|dietary)\b', q):
         topics.append('food')
-    if re.search(r'\b(ayush|ayurvedic drug|classical medicine|classical ayurvedic|patent or proprietary medicine|section 3\(h\))\b', q):
+    proprietary_term = bool(re.search(r'\bpatent\s*(?:or|/)\s*proprietary\s+(?:(?:ayurvedic|siddha|unani)\s+)?(?:medicine|drug)s?\b', q))
+    if proprietary_term or re.search(r'\b(ayush|ayurvedic drug|classical medicine|classical ayurvedic|section 3\(h\))\b', q):
         topics.append('ayush')
     if re.search(r'\b(patent|patentable|patentability|traditional knowledge|prior.art|tkdl|section (?:2|3|6|10|39|48)|inventive step|novelty|protect\w*)\b', q):
         # "patent or proprietary medicine" is a drug-law term, not patent ownership.
-        if not re.search(r'\bpatent or proprietary medicine\b', q) or re.search(r'\b(patentability|inventive step|novelty|patent protection)\b', q):
+        if not proprietary_term or re.search(r'\b(patentability|inventive step|novelty|patent protection|owns?|ownership|granted)\b', q):
             if 'pct' not in topics or re.search(r'\b(indian|india|section|traditional knowledge)\b', q):
                 topics.append('patent')
     return list(dict.fromkeys(topics))

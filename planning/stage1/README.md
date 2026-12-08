@@ -1,6 +1,8 @@
 # Stage 1: baseline and safe releases
 
-**Status: implementation and staging verification in progress.** See `completion.json` for the final evidence and open gates. Production is not the target of this stage.
+**Status: implemented; automated checks and the protected staging preview are verified.** See `completion.json` for evidence and remaining human gates. Production is not the target of this stage.
+
+Preview: https://ipshakti-staging.onrender.com/ . Enter `STAGING_ACCESS_TOKEN` from your private dotenv file, then use a separate staging account. Google sign-in needs the staging provider configuration; do not expect production's Google setup to carry over.
 
 ## Prepared
 
@@ -52,6 +54,8 @@ The live runner requires staging configuration. It calls the backend service dir
 4. Arrange a qualified independent reviewer. Check decisive facts, authoritative sources, amendment dates, expected disposition and unacceptable conclusions. Record reviewer/date only after actual approval. Never mark an AI-generated expectation as independently reviewed.
 5. Create an isolated Render preview only after checks pass. Use separate secrets and the staging project; inspect effective configuration without printing values. No paid plan is authorized.
 6. Verify real query embeddings, matching vector profile, hybrid retrieval, failure fallback, authentication and account isolation on that preview. Check sign-in, history, uploads and speech manually.
+
+`python scripts/check_staging_http.py` verifies the protected preview without signing in or invoking models. Add `--local` for a temporary built-app loopback check that stops its server automatically. These checks intentionally do not claim real user OAuth or inference through an authenticated preview session.
 
 The gate covers `/api/health` too. Staging's unauthenticated `/healthz` returns only `ok`, with no database, provider or configuration details; use it for an infrastructure process probe. It does not prove inference readiness.
 

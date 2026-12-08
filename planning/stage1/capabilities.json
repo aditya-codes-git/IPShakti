@@ -1,5 +1,5 @@
 {
-  "version": "stage1-draft-2026-12-08",
+  "version": "stage1-2026-12-08",
   "status": "source_inventory_not_release_certification",
   "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
   "production_verified_in_this_stage": false,
@@ -13,8 +13,8 @@
     {"id":"speech","implementation":"backend/media.py","scope":"Groq Orpheus English response speech.","flag":"FEATURE_TTS","limits":"English only; provider terms/quota apply. No Kokoro runtime."},
     {"id":"label_review","implementation":"backend/media.py; backend/label_review.py","scope":"Image extraction and evidence-bound packaging observations.","flag":"FEATURE_LABEL_REVIEW","limits":"No certification of label legality; OCR and inference can fail."},
     {"id":"fact_suggestions","implementation":"backend/media.py","scope":"Optional structured fact suggestions.","flag":"FEATURE_FACT_SUGGESTIONS","limits":"Suggestions require user confirmation; not verified facts."},
-    {"id":"staging_controls","implementation":"backend/config.py; backend/staging.py; backend/main.py","scope":"Draft isolated-project configuration guard, separate team gate, noindex and private caching headers.","limits":"Untested; no preview deployed; not a complete network or abuse protection boundary."},
-    {"id":"measurements","implementation":"backend/telemetry.py","scope":"Draft request IDs, nested stage timings and allowlisted numeric provider usage.","limits":"Not a complete analytics or cost accounting system; missing usage is unknown."}
+    {"id":"staging_controls","implementation":"backend/config.py; backend/staging.py; backend/main.py","scope":"Isolated-project configuration guard, separate team gate, noindex and private caching headers. Local and deployed HTTP checks recorded separately.","limits":"Not a complete network or abuse protection boundary; Google OAuth and human browser acceptance remain separate checks."},
+    {"id":"measurements","implementation":"backend/telemetry.py","scope":"Request IDs, nested stage timings, provider/model/prompt identifiers and allowlisted numeric provider usage.","limits":"Not a complete analytics or cost accounting system; missing usage is unknown."}
   ],
   "not_implemented_by_stage1": ["Independent expert approval", "Complete legal corpus", "Automated amendment validity tracking", "Production-grade rate limiting and abuse prevention", "Guaranteed factual correctness", "Fully automated compliance approval"]
 }

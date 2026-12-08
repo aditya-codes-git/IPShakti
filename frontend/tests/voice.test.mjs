@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { voicePreferences, speechChunks, spokenAnswer, selectSpeechVoice } from '../src/lib/use-voice.ts';
 import { KokoroPlayer } from '../src/lib/kokoro-player.ts';
 
-test('Kokoro schedules buffered audio, finishes only after playback, and cancels stale messages', async () => {
+test('Kokoro keeps its model warm, caches replay and ignores cancelled audio', async t => {
   const previousWorker=globalThis.Worker, previousContext=globalThis.AudioContext;
   const workers=[], contexts=[];
   class FakeWorker {
     constructor() { workers.push(this); }
     postMessage(value) { this.sent=value; }
     terminate() { this.terminated=true; }
-    emit(data) { this.onmessage({data}); }
+    emit(data) { this.onmessage({data:{id:this.sent.id,...data}}); }
   }
   class FakeContext {
     currentTime=2; state='running'; destination={}; sources=[];
@@ -25,21 +25,37 @@ test('Kokoro schedules buffered audio, finishes only after playback, and cancels
   }
   globalThis.Worker=FakeWorker; globalThis.AudioContext=FakeContext;
   const player=new KokoroPlayer();
+  t.mock.timers.enable({apis:['setTimeout']});
   try {
-    let finished=0; const errors=[];
-    await player.play('Do not claim compliance.',1.25,()=>{},()=>finished++,error=>errors.push(error));
-    assert.deepEqual(workers[0].sent,{text:'Do not claim compliance.',rate:1.25});
+    let finished=0; const errors=[], statuses=[];
+    const play=async text=>player.play(text,1.25,message=>statuses.push(message),()=>finished++,error=>errors.push(error));
+    await play('Do not claim compliance.');
+    assert.equal(workers[0].sent.type,'speak');
     for(let i=0;i<2;i++) workers[0].emit({type:'audio',samples:new Float32Array(24000),sampleRate:24000});
     assert.ok(contexts[0].sources[1].startTime>=contexts[0].sources[0].startTime+1);
     workers[0].emit({type:'done'}); assert.equal(finished,0);
     contexts[0].sources.forEach(source=>source.onended());
-    assert.equal(finished,1); assert.equal(workers[0].terminated,true);
-    await player.play('Second reply.',1,()=>{},()=>finished++,error=>errors.push(error));
+    assert.equal(finished,1); assert.notEqual(workers[0].terminated,true);
+    await play('Do not claim compliance.');
+    assert.equal(workers.length,1); assert.equal(contexts[1].sources.length,2);
+    contexts[1].sources.forEach(source=>source.onended()); assert.equal(finished,2);
+    await play('Second reply.');
+    assert.equal(workers.length,1);
+    const oldId=workers[0].sent.id;
     player.stop();
-    workers[1].emit({type:'audio',samples:new Float32Array(24000),sampleRate:24000});
-    assert.equal(contexts[1].sources.length,0); assert.equal(workers[1].terminated,true);
-    assert.deepEqual(errors,[]);
-  } finally { player.stop(); globalThis.Worker=previousWorker; globalThis.AudioContext=previousContext; }
+    workers[0].emit({id:oldId,type:'audio',samples:new Float32Array(24000),sampleRate:24000});
+    assert.equal(contexts[2].sources.length,0); assert.notEqual(workers[0].terminated,true);
+    await play('Slow reply.');
+    workers[0].emit({type:'status',phase:'generating',text:'Generating segment 1…'});
+    t.mock.timers.tick(45001);
+    assert.match(errors[0],/too slow/); assert.equal(workers[0].terminated,true);
+    await play('A final reply.');
+    const worker=workers[1];
+    worker.emit({type:'audio',samples:new Float32Array(24000),sampleRate:24000});
+    worker.emit({type:'status',phase:'generating',text:'Generating speech segment 2…'});
+    contexts[4].sources[0].onended();
+    assert.equal(statuses.at(-1),'Generating speech segment 2…');
+  } finally { player.dispose(); t.mock.timers.reset(); globalThis.Worker=previousWorker; globalThis.AudioContext=previousContext; }
 });
 
 test('voice preferences reject invalid metadata and default automatic playback off', () => {
@@ -75,6 +91,7 @@ test('neural speech chunks retain legal wording and prefer complete sentences', 
   const text = 'Section 3(p) does not allow traditional knowledge to be patented. ' + 'A source citation does not certify compliance. '.repeat(15);
   const chunks = sentenceChunks(text.trim());
   assert.ok(chunks.length > 1);
+  assert.equal(chunks[0], 'Section 3(p) does not allow traditional knowledge to be patented.');
   assert.ok(chunks.every(chunk => chunk.length <= 280));
   assert.equal(chunks.join(' '), text.trim());
   assert.ok(chunks.some(chunk => chunk.endsWith('.')));

@@ -43,10 +43,10 @@ export function useSpeech(preferences: VoicePreferences) {
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const stop = useCallback(() => { kokoro.current?.stop(); setStatus(''); version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return () => { kokoro.current?.stop(); };
+    if (!('speechSynthesis' in window)) return () => { kokoro.current?.dispose(); };
     const update = () => setVoices(window.speechSynthesis.getVoices());
     update(); window.speechSynthesis.addEventListener('voiceschanged', update);
-    return () => { kokoro.current?.stop(); version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
+    return () => { kokoro.current?.dispose(); version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
   }, []);
   function speak(answer: Answer, id: string) {
     stop(); setError('');

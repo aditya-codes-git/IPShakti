@@ -33,11 +33,15 @@ Generated explanations still require source validation. If food-review prose fai
 
 ## Kokoro browser deployment
 
-English read-aloud uses `kokoro-js`, the `onnx-community/Kokoro-82M-v1.0-ONNX` model in q8 format and the `af_heart` voice. A Web Worker loads the model only after playback is requested. WASM uses one thread and needs no cross-origin isolation. Render serves the worker/frontend, not model inference. Model/runtime files download from Hugging Face/package CDNs and may be cached by the browser. First use requires network access, device memory and loading time; cache eviction can cause another download. No English answer text is sent to a TTS server.
+English read-aloud uses `kokoro-js`, `onnx-community/Kokoro-82M-v1.0-ONNX` and `af_heart`. A Web Worker loads the model on playback request. It probes WebGPU and uses fp32 GPU inference where available, falling back to q8 single-thread WASM if GPU setup or inference fails. GPU weights require a larger initial download. Render serves frontend assets, not model inference. Model files download from Hugging Face and may be cached by the browser. No English answer text goes to a TTS server.
+
+The worker/model stay warm across completed replies, Stop and new conversations until the app unmounts, a generation error occurs or the page reloads. Stop cancels sound immediately and invalidates the generation ID; an in-flight inference may finish before processing cancellation. Cancelled audio cannot enter a later reply. Sign-out/app unmount terminates the worker and clears private in-memory audio.
+
+Completed audio has a bounded 12 MiB in-memory replay cache keyed by exact spoken text and speed. A matching replay avoids inference; large replies above that limit are not cached. Smaller first segments reduce time to first audio. Web Audio schedules generated buffers while the next segment runs. When playback catches up, the UI reports generation instead of claiming it is still reading. Logs report backend, segment generation time and audio duration without text. Loading has a 180-second inactivity deadline; each generation step has a 45-second deadline. Timeout cancels playback and releases the worker instead of hanging indefinitely.
+
+CPU generation can still be slower than real time, especially on older phones. GPU availability, first download speed and memory determine latency; this does not guarantee instant audio on every device.
 
 The Docker frontend build skips unused ONNX Node CUDA downloads. Its final runtime contains only static frontend assets and the existing Python backend. Native inference packages do not run in Render. Dependency overrides pin patched `sharp` and `tar` build dependencies; the release dependency audit reported zero vulnerabilities.
-
-Sentence-oriented generation sends audio buffers to Web Audio for scheduled playback while the next segment is generated. Slow devices may still pause between segments. Stop cancels queued audio and terminates the worker, releasing the model. A subsequent replay reloads from available browser cache. UI status shows loading/generation and the Console logs the selected engine without answer content.
 
 The installed Kokoro-JS implementation exposes English voices only. The full upstream model’s Hindi support does not imply Hindi support in this JavaScript package. Hindi and Marathi retain explicitly labelled device voices; no English voice is substituted. Their quality still depends on the device.
 
@@ -64,7 +68,7 @@ Apply `database/chat_history.sql` explicitly before deployment. Its additive `in
 - [Real-provider report](../planning/media-development.json): **4/4 passed**, using synthetic audio/photo/text with actual Whisper, Qwen, GPT-OSS-20B and the Cloudflare/Supabase answer pipeline. This is development-side provider verification, not a signed-in production browser test.
 - Physical microphone permissions, device voices, mobile layout and playback interruption require device testing. No browser automation was used.
 
-Kokoro update: frontend production build and seven Node tests passed, including buffered scheduling, Stop cancellation, stale worker-message rejection and sentence-chunk wording preservation. These are mocked playback lifecycle tests, not proof of real browser inference speed or listening quality. Actual device speech and first-download behaviour still need user testing.
+Kokoro update: frontend production build and seven Node tests passed, including warm-worker reuse, cached replay, bounded generation timeout, buffer-underrun status, Stop cancellation, stale worker-message rejection and sentence-chunk wording preservation. These are mocked playback lifecycle tests, not proof of real browser inference speed or listening quality. Actual device speech and first-download behaviour still need user testing.
 
 Commands:
 

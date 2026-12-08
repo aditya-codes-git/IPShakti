@@ -9,7 +9,7 @@ export function sentenceChunks(text: string, maximum = 280) {
       if (current && current.length + word.length + 1 > maximum) { chunks.push(current); current = ''; }
       current += (current ? ' ' : '') + word;
     }
-    if (current.length >= 150) { chunks.push(current); current = ''; }
+    if (current.length >= 150 || chunks.length === 0) { chunks.push(current); current = ''; }
   }
   if (current) chunks.push(current);
   return chunks;

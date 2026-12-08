@@ -363,7 +363,16 @@ export default function App() {
       setHistoryNotice(''); void history.refresh();
       console.info('[IPShakti retrieval]', { request_id: answer.request_id, ...answer.retrieval });
       console.info('[IPShakti model routing]', { request_id: answer.request_id, ...answer.routing, language: answer.language, language_status: answer.language_status });
-      setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
+      setTurns(previous => previous.map(turn => {
+        if (turn.id === id) return { ...turn, answer, seconds: (performance.now() - started) / 1000 };
+        const priorContext = turn.answer?.context;
+        if (answer.context?.product_id && priorContext?.product_id === answer.context.product_id &&
+            JSON.stringify(priorContext.facts) !== JSON.stringify(answer.context.facts)) {
+          return { ...turn, context_notice: 'Product facts changed later in this chat. This answer reflects the earlier facts; ask again before relying on it.' };
+        }
+        return turn;
+      }));
+      if (answer.facts_used) setFacts(answer.facts_used);
       if (answer.status === 'clarification') { if (answer.facts_used) setFacts(answer.facts_used); setPendingQuestion(trimmed); setQuestionsOpen(true); }
       if (context.input_type === 'voice' && voiceRef.current.auto_speak && answer.language === 'en') speech.speak(answer,id);
     } catch (error) {

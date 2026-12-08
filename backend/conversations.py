@@ -279,7 +279,7 @@ def conversation_router(store, service, settings):
             answer.routing.update(context_policy=CONTEXT_VERSION, answer_version=ANSWER_VERSION)
             if snapshot['intent'] == 'followup':
                 answer.routing.update(followup_policy=CONTEXT_VERSION, followup_context_turn_id=snapshot['root_turn_id'])
-            logger.info('conversation_context_complete request_id=%s policy=%s resolution=%s references=%s',
+            logging.getLogger('uvicorn.error').info('conversation_context_complete request_id=%s policy=%s resolution=%s references=%s',
                 answer.request_id, CONTEXT_VERSION, snapshot['resolution'], len(snapshot['source_turn_ids']))
         except Exception:
             store.finish(user.id, conversation_id, request.id, attempt, None, perf_counter()-started,

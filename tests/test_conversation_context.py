@@ -106,6 +106,17 @@ def test_finalized_snapshot_records_exact_fact_and_evidence_basis():
     assert snapshot['facts_used']==request.facts.model_dump()
 
 
+def test_ui_echo_of_interpreted_fact_does_not_become_user_confirmation():
+    provenance={'intended_use':{'source':'explicit_question','uncertainty':'interpreted_not_confirmed','turn_id':'root'}}
+    root=row(answer={'facts_used':ProductFacts(intended_use='food').model_dump(),
+        'context':{'fact_provenance':provenance,'product_id':'root'}})
+    request=SavedTurnRequest(id=uuid4(),question='so now',facts=ProductFacts(intended_use='food'))
+    resolved,snapshot,reason=resolve_context(request,[root],'release')
+    assert reason is None and resolved.facts.intended_use=='food'
+    assert snapshot['fact_provenance']['intended_use']['uncertainty']=='interpreted_not_confirmed'
+    assert snapshot['corrections']==[]
+
+
 def test_matched_language_fixtures_preserve_pinpoints_and_are_not_marked_reviewed():
     import json
     from pathlib import Path

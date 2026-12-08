@@ -88,8 +88,8 @@ def resolve_context(request, rows, release):
             if value != old.get(key):
                 if facts[key] != value:
                     changes.append({'field':key,'before':facts[key],'after':value,'turn_id':str(request.id)})
+                    provenance[key] = {'turn_id':str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
                 facts[key] = value
-                provenance[key] = {'turn_id':str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
     for key, value in facts.items():
         if value != 'unknown' and key not in provenance:
             provenance[key] = {'turn_id':root_id or str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}

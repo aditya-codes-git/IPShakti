@@ -300,6 +300,24 @@ def test_saved_language_roundtrip_and_language_change_invalidates_cache(db_store
     assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'hi'
 
 
+def test_old_answer_contract_and_changed_source_release_invalidate_cache(db_store):
+    from backend.conversation_context import CONTEXT_VERSION, ANSWER_VERSION
+    store, _, (owner, _) = db_store
+    store.repository.settings = SimpleNamespace(retrieval_policy='baseline',corpus_release='test-release')
+    payload=request(); store.create(owner,payload)
+    attempt,_=store.start(owner,payload.conversation_id,payload)
+    store.finish(owner,payload.conversation_id,payload.id,attempt,response().model_dump(mode='json'),.1)
+    attempt,cached=store.start(owner,payload.conversation_id,payload)
+    assert attempt is not None and cached is None
+    current=response().model_dump(mode='json')
+    current['context']={'version':CONTEXT_VERSION,'answer_version':ANSWER_VERSION}
+    store.finish(owner,payload.conversation_id,payload.id,attempt,current,.1)
+    assert store.start(owner,payload.conversation_id,payload)==(None,current)
+    store.repository.settings.corpus_release='new-release'
+    attempt,cached=store.start(owner,payload.conversation_id,payload)
+    assert attempt is not None and cached is None
+
+
 def test_legal_date_is_saved_exported_and_invalidates_cached_answers(db_store):
     import json
     from datetime import date

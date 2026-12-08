@@ -2,6 +2,8 @@
 
 Start with the root [README](../README.md) for implemented features, setup and present limits. Files here are plans or saved development results, not automatic live readiness signals.
 
+New production-readiness work: [Stage 1 setup and checks](stage1/README.md), [capability registry](stage1/capabilities.json), and [security/operations register](stage1/security-and-operations.md). Read Stage 1's final evidence for execution and deployment status. The older `stage1-status.json` below describes the earlier POC stage, not this new production-readiness stage.
+
 | File | Status and purpose |
 |---|---|
 | `poc-demo-questions.md` | Demonstration prompts and the exact evidence boundary for each authority. |

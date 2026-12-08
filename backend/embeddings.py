@@ -5,6 +5,7 @@ import math
 import httpx
 
 from .config import Settings
+from .telemetry import observed
 from .corpus_profiles import PHASE1_RELEASE
 
 HOSTED_MODEL = 'gemini-embedding-001'
@@ -25,6 +26,7 @@ class CloudflareEmbedder:
         self._model = None
         self.ready = False
 
+    @observed('embedding')
     def encode(self, texts: list[str]) -> list[list[float]]:
         self.ready = False
         if not self.settings.cloudflare_account_id or not self.settings.cloudflare_api_token:
@@ -61,6 +63,7 @@ class HostedEmbedder:
         self._model = None
         self.ready = False
 
+    @observed('embedding')
     def encode(self, texts: list[str]) -> list[list[float]]:
         return self.embed(texts, 'RETRIEVAL_QUERY')
 
@@ -100,6 +103,7 @@ class LexicalRetriever:
     _model = None
     ready = True
 
+    @observed('embedding')
     def encode(self, texts: list[str]) -> list[None]:
         return [None for _ in texts]
 
@@ -110,6 +114,7 @@ class Embedder:
         self._model = None
         self._lock = Lock()
 
+    @observed('embedding')
     def encode(self, texts: list[str]) -> list[list[float]]:
         if not self.settings.embedding_revision:
             raise RuntimeError('Embedding revision is not pinned. Prepare the corpus first.')

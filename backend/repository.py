@@ -1,3 +1,4 @@
+from .telemetry import observed
 import json
 from threading import Lock
 
@@ -53,6 +54,7 @@ class Repository:
             return conn.execute('select count(*) as n from ipshakti.chunks where release = %s and embedding_revision = %s',
                                 (self.settings.corpus_release, self.settings.embedding_revision)).fetchone()['n']
 
+    @observed('retrieval')
     def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str) -> list[Evidence]:
         if vector is None:
             return self.search_lexical(question, jurisdiction, topic)
@@ -87,6 +89,7 @@ class Repository:
                                      'revision': self.settings.embedding_revision}).fetchall()
         return [Evidence(**r) for r in rows]
 
+    @observed('lexical_retrieval')
     def search_lexical(self, question: str, jurisdiction: str, topic: str) -> list[Evidence]:
         sql = '''
         with eligible as materialized (

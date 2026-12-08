@@ -13,9 +13,11 @@ USER_ID = '00000000-0000-0000-0000-000000000001'
 
 @pytest.fixture
 def auth_client(monkeypatch):
-    monkeypatch.setattr(auth, 'get_settings', lambda: Settings(
+    settings = Settings(
         _env_file=None, supabase_url='https://example.supabase.co',
-        supabase_publishable_key='sb_publishable_test'))
+        supabase_publishable_key='sb_publishable_test')
+    monkeypatch.setattr(auth, 'get_settings', lambda: settings)
+    monkeypatch.setattr('backend.main.get_settings', lambda: settings)
     pipeline = Mock()
     app = create_app(pipeline)
     return TestClient(app), pipeline

@@ -1,0 +1,41 @@
+{
+  "project_ref": "raduqtmoskgtedxikbgp",
+  "passages": 342,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "user_data_counts": [
+    0,
+    0
+  ],
+  "table_access": [
+    {
+      "table": "chat_turns",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "table": "chunks",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "table": "conversations",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "table": "sources",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    }
+  ],
+  "auth_settings_http_status": 200,
+  "email_enabled": true,
+  "google_enabled": false
+}

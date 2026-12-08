@@ -1,4 +1,5 @@
 """Cross-language input normalization and checked translation; never translate source quotes."""
+from .telemetry import observed
 import json
 import logging
 import re
@@ -98,6 +99,7 @@ class LanguageSupport:
         # GPT-OSS for language work; normal English legal reasoning still uses Nemotron.
         return [Generator(self.settings, provider=name) for name in ('groq', 'nvidia') if getattr(self.settings, name + '_api_key')]
 
+    @observed('normalization')
     def normalize(self, question, requested_language):
         if not needs_normalization(question):
             return question, 'en', 'en' if requested_language == 'auto' else requested_language
@@ -122,6 +124,7 @@ class LanguageSupport:
                     raise
         raise RuntimeError('No language provider configured')
 
+    @observed('translation')
     def localize(self, answer: ChatResponse, language):
         if language == 'en':
             return answer

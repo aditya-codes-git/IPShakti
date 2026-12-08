@@ -1,6 +1,7 @@
 import re
 
 from .models import Evidence, GeneratedAnswer, VerifiedClaim
+from .telemetry import observed
 
 
 def normalize(text: str) -> str:
@@ -63,6 +64,7 @@ def pinpoint_supported(locator: str, source: Evidence) -> bool:
     return all(re.search(r'\(\s*' + re.escape(part.lower()) + r'\s*\)', text) for part in subparts)
 
 
+@observed('citation_verification')
 def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[VerifiedClaim], list[str]]:
     """Citation and quote integrity, NOT proof that the claim logically follows."""
     if answer.abstain:

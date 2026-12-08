@@ -21,7 +21,12 @@ def db_store():
         pytest.skip('Set IPShakti_TEST_DATABASE=1 for rollback-only database checks.')
     import psycopg
     from psycopg.rows import dict_row
-    conn = psycopg.connect(Settings().database_url, sslmode='require', connect_timeout=12, row_factory=dict_row)
+    # Explicit database-test opt-in must never target the production .env.
+    from pathlib import Path
+    settings = Settings(_env_file=os.environ.get('IPShakti_TEST_ENV_FILE', Path(__file__).resolve().parents[1]/'.env.staging'))
+    if settings.app_env != 'staging':
+        pytest.fail('Database regression checks require isolated staging settings.')
+    conn = psycopg.connect(settings.database_url, sslmode='require', connect_timeout=12, row_factory=dict_row)
     users = [uuid4(), uuid4()]
     try:
         for user in users:

@@ -1,0 +1,45 @@
+{
+  "updated_at": "2026-12-08T08:57:37.939083+00:00",
+  "status": "engineering_verified_preview_pending",
+  "branch": "codex/stage1-foundation",
+  "production_modified": false,
+  "staging_project_ref": "raduqtmoskgtedxikbgp",
+  "backend_tests": {
+    "passed": 243,
+    "skipped": 0,
+    "warning": "Starlette/AnyIO deprecated alias"
+  },
+  "voice_tests": {
+    "passed": 5
+  },
+  "frontend_build": "passed",
+  "secret_audit": "no matches in known-value/pattern scan; not rotation proof",
+  "evaluation": {
+    "total": 70,
+    "development": 60,
+    "holdout": 10,
+    "reviewed": 0,
+    "live_development_cases": 5,
+    "answered": 5,
+    "cloudflare_hybrid": 5,
+    "legal_accuracy": null
+  },
+  "sql_inventory": [
+    {
+      "file": "database/schema.sql",
+      "sha256": "1602176a5a054ee790e0cc3dc09c6f0fa691ce2db37d5ea905419452ad3097a0",
+      "staging_applied": true
+    },
+    {
+      "file": "database/chat_history.sql",
+      "sha256": "fde08174a9044427b2ca0d90b7238d971fa908730143a4f9f747679edf99efd5",
+      "staging_applied": true
+    }
+  ],
+  "open_gates": [
+    "Independent legal review deferred by user",
+    "Provider-owner rotation of previously chat-disclosed credentials",
+    "Staging Google OAuth and real browser/email acceptance",
+    "Staging preview deployment and rollback rehearsal pending"
+  ]
+}

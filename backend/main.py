@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import json
 import logging
+from time import perf_counter
 
 from fastapi import Depends, FastAPI, Response
 from fastapi.staticfiles import StaticFiles
@@ -15,6 +16,8 @@ from .corpus_profiles import PHASE1_RELEASE
 from .auth import AuthUser, public_auth_config, require_user
 from .conversations import ChatStore, conversation_router
 from .media import media_router
+from .telemetry import trace_request, log_trace
+from .staging import staging_gate
 
 
 def create_app(service=None):
@@ -34,12 +37,36 @@ def create_app(service=None):
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
         fallback_only_capacity=True)
+    @app.middleware('http')
+    async def request_measurements(request, call_next):
+        with trace_request() as trace:
+            started = perf_counter()
+            status = 500
+            try:
+                response = None
+                if settings.app_env == 'staging':
+                    response = await staging_gate(request, settings.staging_access_token,
+                        local_http=settings.staging_local_http)
+                if response is None:
+                    response = await call_next(request)
+                status = response.status_code
+                response.headers['X-Request-ID'] = trace.request_id
+                if settings.app_env == 'staging':
+                    response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
+                    response.headers['Cache-Control'] = 'private, no-store'
+                return response
+            finally:
+                route = getattr(request.scope.get('route'), 'path', 'unmatched')
+                log_trace(trace, environment=settings.app_env, operation=route,
+                    http_status=status, elapsed_ms=(perf_counter()-started)*1000)
+
     app.include_router(conversation_router(ChatStore(repository), app.state.chat_service, settings))
     app.include_router(media_router(settings))
 
     @app.get('/api/health')
     def health():
-        return {'status': 'running', 'database_configured': bool(settings.database_url),
+        return {'status': 'running', 'environment': settings.app_env,
+                'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],
                 'media_configured': bool(settings.groq_api_key), 'speech_model': settings.speech_model,

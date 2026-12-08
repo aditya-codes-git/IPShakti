@@ -1,4 +1,5 @@
 """Private account-owned chat persistence; stored answers are written by the server only."""
+from .telemetry import observed
 import json
 import logging
 from datetime import datetime, timezone
@@ -49,6 +50,7 @@ class ChatStore:
               (user_id, offset)).fetchall()
             return {'conversations': rows[:50], 'has_more': len(rows) > 50}
 
+    @observed('conversation_create')
     def create(self, user_id, request):
         with self.repository.pool.connection() as conn:
             row = conn.execute('''insert into ipshakti.conversations(id,user_id,title) values (%s,%s,%s)
@@ -75,6 +77,7 @@ class ChatStore:
             raise HTTPException(404, 'Conversation not found.')
         return row
 
+    @observed('conversation_read')
     def get(self, user_id, conversation_id):
         with self.repository.pool.connection() as conn:
             row = self._owned(conn, user_id, conversation_id)
@@ -123,6 +126,7 @@ class ChatStore:
                     yield ']}'
                 yield ']}'
 
+    @observed('turn_start')
     def start(self, user_id, conversation_id, request):
         attempt = uuid4()
         with self.repository.pool.connection() as conn:
@@ -152,6 +156,7 @@ class ChatStore:
             conn.execute('update ipshakti.conversations set updated_at=now() where id=%s and user_id=%s', (conversation_id, user_id))
         return attempt, None
 
+    @observed('turn_save')
     def finish(self, user_id, conversation_id, turn_id, attempt, answer, seconds, error=None):
         with self.repository.pool.connection() as conn:
             conn.execute('''update ipshakti.chat_turns t set answer=%s,error=%s,seconds=%s,status=%s,updated_at=now()

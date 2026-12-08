@@ -186,8 +186,9 @@ def test_abstain_signal_overrides_generated_claims(passage, answer):
     assert verify(answer, [passage])[0] == []
 
 
-def test_http_request_validation(passage, answer):
+def test_http_request_validation(passage, answer, monkeypatch):
     from backend.auth import AuthUser, require_user
+    monkeypatch.setattr('backend.main.get_settings',lambda: Settings(_env_file=None))
     app = create_app(service(passage, answer))
     app.dependency_overrides[require_user] = lambda: AuthUser(id='00000000-0000-0000-0000-000000000001')
     client = TestClient(app)

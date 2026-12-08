@@ -1,3 +1,4 @@
+from .telemetry import observed
 import logging
 import uuid
 import time
@@ -44,7 +45,12 @@ class ChatService:
         self.last_successful_answer_at = None
         self.languages = LanguageSupport(settings)
 
+    @observed('answer_pipeline')
     def chat(self, request: ChatRequest) -> ChatResponse:
+        if request.label is not None and not getattr(self.settings, 'feature_label_review', True):
+            return ChatResponse(status='unavailable', message='Packaging review is temporarily disabled.',
+                jurisdiction=request.jurisdiction, classification=classify(request.facts),
+                corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         if request.label is not None:
             from .label_review import review_label
             return review_label(self, request)

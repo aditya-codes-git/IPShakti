@@ -1,0 +1,11 @@
+{
+  "version":"2026-12-08",
+  "items":[
+    {"id":"F01","severity":"high","status":"owner_action","owner":"Aditya / Supabase project owner","finding":"Google auth is disabled on the separate staging project.","action":"Enable Google provider using the intended Google client, authorize the staging Supabase callback and add local/preview redirect URLs. Verify a real sign-in without exposing credentials."},
+    {"id":"F02","severity":"high","status":"deferred_by_user","owner":"Team legal reviewer, to be appointed","finding":"All 70 candidate expectations lack independent legal review.","action":"Review and sign expectations with source/date provenance. Keep legal accuracy unreported until reviewed evaluation is executed."},
+    {"id":"F03","severity":"high","status":"owner_action","owner":"Aditya / provider account owners","finding":"Private provider keys were disclosed earlier in chat. A clean repository scan does not revoke them.","action":"Rotate provider keys, update production and staging private variables, then verify both. Do not revoke working keys without coordinated replacement."},
+    {"id":"F04","severity":"medium","status":"documented_limit","owner":"Engineering team","finding":"Staging uses shared provider credentials/quotas by explicit authorization.","action":"Keep diagnostic runs bounded; move to separate provider keys when practical."},
+    {"id":"F05","severity":"medium","status":"manual_acceptance_pending","owner":"Aditya / QA teammate","finding":"Automated API and persistence checks do not prove browser OAuth, email delivery, microphone or device playback.","action":"Perform the manual preview checklist before enabling optional media or promoting production."},
+    {"id":"F06","severity":"low","status":"fixed","owner":"Engineering","finding":"Unit HTTP fixtures inherited staging's extra gate when the whole suite loaded staging configuration.","action":"Fixtures now use synthetic application settings. Database tests explicitly require the isolated staging dotenv file, never the default production database."}
+  ]
+}

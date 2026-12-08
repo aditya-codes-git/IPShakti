@@ -1,0 +1,20 @@
+{
+  "version": "stage1-draft-2026-12-08",
+  "status": "source_inventory_not_release_certification",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "production_verified_in_this_stage": false,
+  "capabilities": [
+    {"id":"retrieval","implementation":"backend/repository.py; backend/embeddings.py; backend/service.py","scope":"Selected indexed provisions only; model/revision/release-specific normalized 1024-dimensional vectors and PostgreSQL text search; RRF within requested topics.","fallback":"PostgreSQL text search when configured or embedding fails.","limits":"No exhaustive legal coverage, ANN index or learned reranker claimed."},
+    {"id":"answers","implementation":"backend/generation.py; backend/model_routing.py; backend/verification.py","scope":"Difficulty-based Nemotron/GPT-OSS routing, structured claims, citation/quote checks and model support verification.","limits":"Support verification is not independent legal review; abstention and provider failure remain possible."},
+    {"id":"product_context","implementation":"backend/classification.py; backend/service.py","scope":"Provisional route from supplied product facts.","limits":"Classification does not establish licensing, patentability or regulatory approval."},
+    {"id":"languages","implementation":"backend/languages.py","scope":"English, Hindi and Marathi normalization/localization.","limits":"Translation can fail or alter legal nuance; no multilingual legal accuracy certification."},
+    {"id":"accounts_chats","implementation":"backend/auth.py; backend/conversations.py; database/chat_history.sql","scope":"Supabase user authentication and saved conversations.","limits":"Saved history is not a claim of complete conversational reasoning memory; cross-account isolation requires regression tests."},
+    {"id":"voice_input","implementation":"backend/media.py","scope":"Groq Whisper transcription.","flag":"FEATURE_VOICE_INPUT","limits":"Provider quotas and transcription errors; users should review text."},
+    {"id":"speech","implementation":"backend/media.py","scope":"Groq Orpheus English response speech.","flag":"FEATURE_TTS","limits":"English only; provider terms/quota apply. No Kokoro runtime."},
+    {"id":"label_review","implementation":"backend/media.py; backend/label_review.py","scope":"Image extraction and evidence-bound packaging observations.","flag":"FEATURE_LABEL_REVIEW","limits":"No certification of label legality; OCR and inference can fail."},
+    {"id":"fact_suggestions","implementation":"backend/media.py","scope":"Optional structured fact suggestions.","flag":"FEATURE_FACT_SUGGESTIONS","limits":"Suggestions require user confirmation; not verified facts."},
+    {"id":"staging_controls","implementation":"backend/config.py; backend/staging.py; backend/main.py","scope":"Draft isolated-project configuration guard, separate team gate, noindex and private caching headers.","limits":"Untested; no preview deployed; not a complete network or abuse protection boundary."},
+    {"id":"measurements","implementation":"backend/telemetry.py","scope":"Draft request IDs, nested stage timings and allowlisted numeric provider usage.","limits":"Not a complete analytics or cost accounting system; missing usage is unknown."}
+  ],
+  "not_implemented_by_stage1": ["Independent expert approval", "Complete legal corpus", "Automated amendment validity tracking", "Production-grade rate limiting and abuse prevention", "Guaranteed factual correctness", "Fully automated compliance approval"]
+}

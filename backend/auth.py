@@ -1,4 +1,5 @@
 """Validate chat access with Supabase Auth; never trust a browser-supplied user ID."""
+from .telemetry import observed
 from urllib.parse import urlparse
 from uuid import UUID
 
@@ -25,6 +26,7 @@ def public_auth_config():
     return {'url': url, 'publishable_key': key}
 
 
+@observed('authentication')
 def require_user(authorization: str | None = Header(default=None)) -> AuthUser:
     if not authorization:
         raise HTTPException(401, 'Sign in to continue.', headers={'WWW-Authenticate': 'Bearer'})

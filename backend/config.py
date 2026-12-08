@@ -1,6 +1,10 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+import os
+from urllib.parse import urlparse
+
+from pydantic import model_validator
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -8,7 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / '.env', extra='ignore')
+    model_config = SettingsConfigDict(env_file=os.environ.get('IPShakti_ENV_FILE', ROOT / '.env'), extra='ignore', hide_input_in_errors=True)
+    app_env: Literal['production', 'development', 'staging'] = 'production'
+    staging_project_ref: str = ''
+    staging_access_token: str = ''
+    staging_local_http: bool = False
+    feature_voice_input: bool = True
+    feature_tts: bool = True
+    feature_label_review: bool = True
+    feature_fact_suggestions: bool = True
     database_url: str = ''
     supabase_url: str = ''
     supabase_publishable_key: str = ''
@@ -31,6 +43,21 @@ class Settings(BaseSettings):
     model_cache_dir: str = str(ROOT / 'data' / 'models')
     corpus_release: str = 'ipshakti-poc-2026-12-03'
     port: int = 8000
+
+    @model_validator(mode='after')
+    def isolated_staging(self):
+        if self.app_env != 'staging':
+            return self
+        ref = self.staging_project_ref
+        db = urlparse(self.database_url)
+        if (not ref or ref == 'xommarllszldagpeeija' or
+                db.scheme not in ('postgres', 'postgresql') or
+                self.supabase_url.rstrip('/') != f'https://{ref}.supabase.co' or
+                len(self.staging_access_token) < 32 or
+                not (db.hostname == f'db.{ref}.supabase.co' or
+                     (db.hostname or '').endswith('.pooler.supabase.com') and db.username == f'postgres.{ref}')):
+            raise ValueError('Staging requires an isolated Supabase project/database and a team access token of at least 32 characters.')
+        return self
 
 
 @lru_cache

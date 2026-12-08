@@ -341,10 +341,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .chat-started .jurisdiction-select { height: 34px!important; }
 .chat-started .composer { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: minmax(38px,auto) 18px; align-items: center; column-gap: 12px; row-gap: 6px; overflow: hidden; }
 .chat-started .composer [data-slot=textarea] { min-height: 27px; grid-column: 1; grid-row: 1; }
-.chat-started .composer-bottom, .chat-started .composer-actions { display: contents; }
+.chat-started .composer-bottom { display: contents; }
+.chat-started .composer-actions { display: flex; grid-column: 2; grid-row: 1; align-self: end; gap: 5px; }
 .chat-started .privacy-hint { grid-column: 1 / -1; grid-row: 2; font-size: 11px; white-space: nowrap; }
-.chat-started .keyboard-hint { grid-column: 1 / -1; grid-row: 2; justify-self: end; font-size: 11px; }
-.chat-started .send-button { grid-column: 2; grid-row: 1; align-self: end; }
+.chat-started .keyboard-hint { display: none; }
+.chat-started .send-button { flex-shrink: 0; }
 .chat-started .composer-area { padding-top: 8px; padding-bottom: 10px; transition: padding .32s; }
 .chat-started .disclaimer { padding-top: 7px; }
 @media(max-width:880px) {.chat-header { --expanded-header-height: 132px; } }
@@ -553,3 +554,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .confirmed-label small { display:block; color:var(--muted-foreground); margin-top:10px; }
 @media(max-width:600px) { .composer-actions { gap:2px; } .composer .privacy-hint { display:none; } .label-dialog { width:calc(100vw - 16px); height:calc(100dvh - 20px); } .label-dialog-body { padding:20px 17px; } .label-dialog-footer { padding:12px; flex-wrap:wrap; } .confirmed-label { max-width:95%; } }
 @media(prefers-reduced-motion:reduce) { .label-dialog { animation:none; } }
+
+@media(max-width:600px) {
+  .chat-started .composer { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(27px,auto) 36px; row-gap:4px; }
+  .chat-started .composer-actions { grid-column:1; grid-row:2; width:100%; gap:4px; }
+  .chat-started .composer-actions button { width:34px; height:34px; }
+  .chat-started .composer-actions .send-button { margin-left:auto; }
+}

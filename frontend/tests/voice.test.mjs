@@ -1,6 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { voicePreferences, speechChunks, spokenAnswer, selectSpeechVoice } from '../src/lib/use-voice.ts';
+import { KokoroPlayer } from '../src/lib/kokoro-player.ts';
+
+test('Kokoro schedules buffered audio, finishes only after playback, and cancels stale messages', async () => {
+  const previousWorker=globalThis.Worker, previousContext=globalThis.AudioContext;
+  const workers=[], contexts=[];
+  class FakeWorker {
+    constructor() { workers.push(this); }
+    postMessage(value) { this.sent=value; }
+    terminate() { this.terminated=true; }
+    emit(data) { this.onmessage({data}); }
+  }
+  class FakeContext {
+    currentTime=2; state='running'; destination={}; sources=[];
+    constructor() { contexts.push(this); }
+    async resume() {}
+    async close() { this.closed=true; }
+    createBuffer(channels,length,rate) { return {duration:length/rate,copyToChannel() {}}; }
+    createBufferSource() {
+      const source={playbackRate:{value:1},connect(){},disconnect(){},start(time){this.startTime=time;},stop(){this.stopped=true;}};
+      this.sources.push(source); return source;
+    }
+  }
+  globalThis.Worker=FakeWorker; globalThis.AudioContext=FakeContext;
+  const player=new KokoroPlayer();
+  try {
+    let finished=0; const errors=[];
+    await player.play('Do not claim compliance.',1.25,()=>{},()=>finished++,error=>errors.push(error));
+    assert.deepEqual(workers[0].sent,{text:'Do not claim compliance.',rate:1.25});
+    for(let i=0;i<2;i++) workers[0].emit({type:'audio',samples:new Float32Array(24000),sampleRate:24000});
+    assert.ok(contexts[0].sources[1].startTime>=contexts[0].sources[0].startTime+1);
+    workers[0].emit({type:'done'}); assert.equal(finished,0);
+    contexts[0].sources.forEach(source=>source.onended());
+    assert.equal(finished,1); assert.equal(workers[0].terminated,true);
+    await player.play('Second reply.',1,()=>{},()=>finished++,error=>errors.push(error));
+    player.stop();
+    workers[1].emit({type:'audio',samples:new Float32Array(24000),sampleRate:24000});
+    assert.equal(contexts[1].sources.length,0); assert.equal(workers[1].terminated,true);
+    assert.deepEqual(errors,[]);
+  } finally { player.stop(); globalThis.Worker=previousWorker; globalThis.AudioContext=previousContext; }
+});
 
 test('voice preferences reject invalid metadata and default automatic playback off', () => {
   const value=voicePreferences({rate:99,auto_speak:'yes',input_language:'unsupported',voices:{mr:'device-voice',hi:4}});
@@ -27,4 +67,15 @@ test('spoken response excludes source URLs and never reads claims on a withheld 
   assert.equal(spokenAnswer(response),'Answer withheld.');
   const accepted={...response,status:'answered',message:'Source-backed answer.',claims:[{text:'This does not establish eligibility.'}],limitations:['Check https://example.org and phase1-1234-demo-v1.'],disclaimer:'Not legal advice.'};
   const spoken=spokenAnswer(accepted);assert.ok(spoken.includes('does not'));assert.ok(spoken.includes('Not legal advice'));assert.ok(!spoken.includes('https://'));assert.ok(!spoken.includes('phase1-1234'));
+});
+
+
+test('neural speech chunks retain legal wording and prefer complete sentences', async () => {
+  const { sentenceChunks } = await import('../src/lib/speech-text.ts');
+  const text = 'Section 3(p) does not allow traditional knowledge to be patented. ' + 'A source citation does not certify compliance. '.repeat(15);
+  const chunks = sentenceChunks(text.trim());
+  assert.ok(chunks.length > 1);
+  assert.ok(chunks.every(chunk => chunk.length <= 280));
+  assert.equal(chunks.join(' '), text.trim());
+  assert.ok(chunks.some(chunk => chunk.endsWith('.')));
 });

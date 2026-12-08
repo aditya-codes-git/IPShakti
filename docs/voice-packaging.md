@@ -21,7 +21,7 @@ Voice conversations are turn based. This is not continuous listening or a real-t
 | Label-photo extraction | Groq `qwen/qwen3.8-27b` |
 | Explicit product-fact suggestions | Groq `openai/gpt-oss-20b` |
 | Legal retrieval and explanations | Existing Cloudflare BGE-M3, Supabase hybrid search, Nemotron/GPT-OSS routing and verification |
-| Spoken replies | Browser/device speech synthesis; no additional TTS API |
+| Spoken replies | Kokoro-JS English on-device; Hindi/Marathi browser/device speech synthesis; no paid TTS API |
 
 Typed and transcribed questions use the same verified answer pipeline. Transcription supports English, Hindi and Marathi, with an automatic language option. A transcript can be wrong: the user reviews it before sending.
 
@@ -30,6 +30,16 @@ Images produce editable observations, not legal evidence. The user confirms extr
 Food checks compare confirmed observations with selected Ayurveda Aahara disease-claim and dietary-warning rules. Medicine reviews provide historical AYUSH definition orientation. Other categories are marked outside the implemented food-label checks. No route certifies compliance, eligibility, ingredients, licences or complete labelling requirements.
 
 Generated explanations still require source validation. If food-review prose fails validation but relevant provisions were retrieved, exact source excerpts can be displayed instead. This path is explicitly labelled **Source excerpts**, retains citation checks and never presents rejected prose as verified interpretation. Without suitable evidence, the app withholds the explanation.
+
+## Kokoro browser deployment
+
+English read-aloud uses `kokoro-js`, the `onnx-community/Kokoro-82M-v1.0-ONNX` model in q8 format and the `af_heart` voice. A Web Worker loads the model only after playback is requested. WASM uses one thread and needs no cross-origin isolation. Render serves the worker/frontend, not model inference. Model/runtime files download from Hugging Face/package CDNs and may be cached by the browser. First use requires network access, device memory and loading time; cache eviction can cause another download. No English answer text is sent to a TTS server.
+
+The Docker frontend build skips unused ONNX Node CUDA downloads. Its final runtime contains only static frontend assets and the existing Python backend. Native inference packages do not run in Render. Dependency overrides pin patched `sharp` and `tar` build dependencies; the release dependency audit reported zero vulnerabilities.
+
+Sentence-oriented generation sends audio buffers to Web Audio for scheduled playback while the next segment is generated. Slow devices may still pause between segments. Stop cancels queued audio and terminates the worker, releasing the model. A subsequent replay reloads from available browser cache. UI status shows loading/generation and the Console logs the selected engine without answer content.
+
+The installed Kokoro-JS implementation exposes English voices only. The full upstream model’s Hindi support does not imply Hindi support in this JavaScript package. Hindi and Marathi retain explicitly labelled device voices; no English voice is substituted. Their quality still depends on the device.
 
 ## Limits and privacy
 
@@ -53,6 +63,8 @@ Apply `database/chat_history.sql` explicitly before deployment. Its additive `in
 - Frontend build passed. Five Node tests cover preferences, native-language speech chunking, voice matching and withheld-answer playback.
 - [Real-provider report](../planning/media-development.json): **4/4 passed**, using synthetic audio/photo/text with actual Whisper, Qwen, GPT-OSS-20B and the Cloudflare/Supabase answer pipeline. This is development-side provider verification, not a signed-in production browser test.
 - Physical microphone permissions, device voices, mobile layout and playback interruption require device testing. No browser automation was used.
+
+Kokoro update: frontend production build and seven Node tests passed, including buffered scheduling, Stop cancellation, stale worker-message rejection and sentence-chunk wording preservation. These are mocked playback lifecycle tests, not proof of real browser inference speed or listening quality. Actual device speech and first-download behaviour still need user testing.
 
 Commands:
 

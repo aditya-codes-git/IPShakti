@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Answer, AnswerLanguage } from '@/types';
+import { KokoroPlayer } from './kokoro-player.ts';
+import { sentenceChunks } from './speech-text.ts';
 
 export type MediaApi = <T>(path: string, init?: RequestInit) => Promise<T>;
 export type VoicePreferences = { auto_speak: boolean; rate: number; input_language: AnswerLanguage; voices: Record<string, string> };
@@ -35,28 +37,41 @@ export function useSpeech(preferences: VoicePreferences) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const kokoro = useRef<KokoroPlayer | null>(null);
   const version = useRef(0);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
-  const stop = useCallback(() => { version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
+  const stop = useCallback(() => { kokoro.current?.stop(); setStatus(''); version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) return () => { kokoro.current?.stop(); };
     const update = () => setVoices(window.speechSynthesis.getVoices());
     update(); window.speechSynthesis.addEventListener('voiceschanged', update);
-    return () => { version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
+    return () => { kokoro.current?.stop(); version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
   }, []);
   function speak(answer: Answer, id: string) {
     stop(); setError('');
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { setError('Spoken replies are unavailable in this browser.'); return; }
     const language = answer.language ?? 'en';
+    if (language === 'en') {
+      if (typeof Worker === 'undefined' || typeof AudioContext === 'undefined') { setError('Natural speech is unavailable in this browser. Text remains available.'); return; }
+      const sequence = version.current;
+      kokoro.current ??= new KokoroPlayer(); setActiveId(id);
+      setStatus('Loading Kokoro voice. First use downloads model files to this device…');
+      void kokoro.current.play(spokenAnswer(answer),preferences.rate, message => { if (version.current === sequence) setStatus(message); },
+        () => { if (version.current === sequence) { setActiveId(null); setStatus(''); } },
+        message => { if (version.current === sequence) { setActiveId(null); setStatus(''); setError(message); } });
+      return;
+    }
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { setError('Spoken replies are unavailable in this browser.'); return; }
     const voice = selectSpeechVoice(window.speechSynthesis.getVoices(),language,preferences.voices[language]);
     if (!voice) { setError(`No ${language === 'mr' ? 'Marathi' : language === 'hi' ? 'Hindi' : 'English'} voice is available on this device. The text answer remains available.`); return; }
-    const chunks = speechChunks(spokenAnswer(answer));
+    setStatus('Reading with a device voice. Kokoro English voice does not support this language.');
+    const chunks = sentenceChunks(spokenAnswer(answer));
     const sequence = version.current;
     let index = 0;
     setActiveId(id);
     function next() {
       if (version.current !== sequence) return;
-      if (index === chunks.length) { utterance.current = null; setActiveId(null); return; }
+      if (index === chunks.length) { utterance.current = null; setActiveId(null); setStatus(''); return; }
       const item = new SpeechSynthesisUtterance(chunks[index++]);
       utterance.current = item; item.voice = voice; item.lang = voice.lang; item.rate = preferences.rate;
       item.onend = next;
@@ -65,7 +80,7 @@ export function useSpeech(preferences: VoicePreferences) {
     }
     window.speechSynthesis.resume(); next();
   }
-  return { voices, activeId, error, speak, stop, clearError: () => setError('') };
+  return { voices, activeId, status, error, speak, stop, clearError: () => setError('') };
 }
 
 export function useRecorder(api: MediaApi, onTranscript: (text: string) => void, stopSpeech: () => void) {

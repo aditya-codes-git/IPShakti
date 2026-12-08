@@ -47,6 +47,14 @@ class ChatService:
 
     @observed('answer_pipeline')
     def chat(self, request: ChatRequest) -> ChatResponse:
+        if request.legal_as_of and request.label is not None:
+            return ChatResponse(status='abstained',message='Date-specific packaging review is not enabled. Ask a direct legal-date question instead.',
+                jurisdiction=request.jurisdiction,classification=classify(request.facts),
+                corpus_release=self.settings.corpus_release,request_id=str(uuid.uuid4()))
+        if request.legal_as_of and not self.settings.knowledge_enabled:
+            return ChatResponse(status='abstained',message='Date-reviewed retrieval is not enabled for this environment.',
+                jurisdiction=request.jurisdiction,classification=classify(request.facts),
+                corpus_release=self.settings.corpus_release,request_id=str(uuid.uuid4()))
         if request.label is not None and not getattr(self.settings, 'feature_label_review', True):
             return ChatResponse(status='unavailable', message='Packaging review is temporarily disabled.',
                 jurisdiction=request.jurisdiction, classification=classify(request.facts),
@@ -107,8 +115,9 @@ class ChatService:
                                    'authentication' if status in (401, 403) else 'embedding_unavailable')
                 retrieval_logger.warning('retrieval_fallback request_id=%s provider=cloudflare model=%s reason=%s http_status=%s',
                                          base['request_id'], self.settings.embedding_model, fallback_reason, status)
+            date_options={'legal_as_of':request.legal_as_of} if request.legal_as_of else {}
             groups = [self.repository.search(query, vector,
-                      'International' if expanded and topic == 'pct' else request.jurisdiction, topic)
+                      'International' if expanded and topic == 'pct' else request.jurisdiction, topic,**date_options)
                       for topic in topics]
             # Reserve evidence space for each requested topic. SQL RRF ranks within each topic.
             evidence = []
@@ -128,13 +137,16 @@ class ChatService:
                                  'dimensions': len(vector) if vector is not None else None,
                                  'passages': len(evidence), 'fallback_reason': fallback_reason,
                                  'latency_ms': round((time.monotonic() - started) * 1000), 'topics': topics,
-                                 'keyword_language': 'en', 'cross_language_query': semantic_question is not None}
+                                 'keyword_language': 'en', 'cross_language_query': semantic_question is not None,
+                                 'knowledge_scope':'date_reviewed' if request.legal_as_of else 'dated_snapshot',
+                                 'legal_as_of':request.legal_as_of.isoformat() if request.legal_as_of else None}
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
             if not evidence:
-                return ChatResponse(**base, status='abstained', message='No suitable evidence was retrieved for this question.',
-                                    limitations=['The limited corpus cannot support an answer. Try a covered question or consult an IP facilitator.'])
+                return ChatResponse(**base, status='abstained',
+                                    message=('No independently reviewed evidence is available for the requested legal date.' if request.legal_as_of else 'No suitable evidence was retrieved for this question.'),
+                                    limitations=['The limited corpus cannot support an answer. A missing reviewed version does not mean no legal rule exists.'])
             providers = select_providers(self.generator, self.fallback_generator, base['routing'], self.settings)
             if not providers:
                 raise RuntimeError('No configured answer provider')
@@ -188,6 +200,11 @@ class ChatService:
                 return ChatResponse(**base, status='abstained', message='An adequately supported answer could not be produced.',
                                     evidence=evidence, limitations=errors + generated.limitations)
             used = {i for c in claims for i in c.evidence_ids}
+            # Reviews may change while the model is generating. Never show a
+            # successful explanation backed by evidence that was just revoked.
+            if self.settings.knowledge_enabled and not self.repository.evidence_still_eligible(used,request.legal_as_of):
+                return ChatResponse(**base,status='abstained',message='Source review status changed while this answer was being prepared. Please retry.',
+                    limitations=['No generated explanation is shown because its evidence is no longer eligible.'])
             self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
             return ChatResponse(**base, status='answered', message='Source-backed orientation for your selected jurisdiction.',
                                 claims=claims, evidence=[e for e in evidence if e.id in used],

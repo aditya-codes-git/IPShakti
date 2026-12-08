@@ -18,6 +18,7 @@ from .conversations import ChatStore, conversation_router
 from .media import media_router
 from .telemetry import trace_request, log_trace
 from .staging import staging_gate
+from .knowledge import KnowledgeStore, knowledge_router
 
 
 def create_app(service=None):
@@ -62,10 +63,11 @@ def create_app(service=None):
 
     app.include_router(conversation_router(ChatStore(repository), app.state.chat_service, settings))
     app.include_router(media_router(settings))
+    app.include_router(knowledge_router(KnowledgeStore(repository),settings))
 
     @app.get('/api/health')
     def health():
-        return {'status': 'running', 'environment': settings.app_env,
+        return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],

@@ -6,8 +6,8 @@ export type LabelDetails = { product_name: string; label_text: string; ingredien
 export type ConfirmedLabel = LabelDetails & { confirmed: true };
 export type FactSuggestions = { facts: Facts; supporting_text: Record<string, string> };
 export type LabelExtraction = { details: LabelDetails; suggestions: FactSuggestions };
-export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null };
-export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string };
+export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; legal_as_of?: string | null };
+export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string; provenance?: { snapshot_id?: string; version_id?: string; dates_verified?: boolean; effective_from?: string | null; effective_until?: string | null; tables?: unknown[] } };
 export type Answer = {
   review?: { product_name: string; scope: string; findings: { observation: string; status: string; explanation: string; evidence_ids: string[] }[] } | null;
   language?: 'en' | 'hi' | 'mr';
@@ -28,5 +28,5 @@ export type Answer = {
   retrieval?: { mode: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
 export type Turn = InputContext & { id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction; language?: AnswerLanguage };
-export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string };
+export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string; knowledge_enabled?: boolean };
 export const emptyFacts: Facts = { intended_use: 'unknown', formulation_basis: 'unknown', therapeutic_claims: 'unknown' };

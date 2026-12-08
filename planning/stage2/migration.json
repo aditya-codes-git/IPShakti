@@ -1,0 +1,16 @@
+{
+  "project_ref": "raduqtmoskgtedxikbgp",
+  "migrations": [
+    {
+      "file": "20261208093050_stage2_knowledge_registry.sql",
+      "sha256": "1da99c8185166d51592c80e56bb7319157b675873ee340248289f4fb1d91fecc"
+    },
+    {
+      "file": "20261208095628_stage2_knowledge_publication.sql",
+      "sha256": "6a28b67c791e5f52b7f9d647e2f5b08b026c22579a51c3fe80414e2291127104"
+    }
+  ],
+  "legacy_corpus_and_chat_counts_preserved": true,
+  "knowledge_private_tables": 7,
+  "rollback": "Disable KNOWLEDGE_ENABLED and deploy the previous application. Preserve new tables and audit; no destructive down migration."
+}

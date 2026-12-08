@@ -1,0 +1,22 @@
+name: Review official source changes
+on:
+  workflow_dispatch:
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r deployment/requirements.txt
+      - run: python scripts/watch_knowledge.py --limit 12 --output source-watch.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-source-change-candidates
+          path: source-watch.json
+          retention-days: 7
+# No database/provider secrets, automatic publishing, legal approval or activation.

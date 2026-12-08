@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-08T09:47:57.020127+00:00",
+  "mode": "report_only",
+  "results": [
+    {
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "observed_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "baseline_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "status": "unchanged",
+      "bytes": 256949,
+      "final_url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf"
+    },
+    {
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "observed_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "baseline_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "status": "unchanged",
+      "bytes": 2307105,
+      "final_url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf"
+    }
+  ],
+  "limits": "Byte changes can be formatting or site churn. Legal significance and effective dates require independent review. Nothing is automatically activated."
+}

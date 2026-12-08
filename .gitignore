@@ -11,6 +11,7 @@ data/models/
 data/processed/
 data/phase1/raw/
 tmp/
+supabase/.temp/
 *.log
 *.py[cod]
 *.tsbuildinfo

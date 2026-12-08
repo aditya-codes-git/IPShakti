@@ -6,6 +6,8 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 **Production-readiness Stage 1:** [protected staging preview](https://ipshakti-staging.onrender.com/) · [setup, verification and remaining gates](planning/stage1/README.md). Staging uses a separate Supabase database; production remains on `main`. For local staging, run `.\scripts\run_staging.ps1 -Build` after filling `.env.staging`.
 
+**Stage 2 knowledge system:** [source review, legal-date gates and publication](docs/knowledge-system.md) · [technical evidence](planning/stage2/README.md). New documents and table extractions remain candidates until separately reviewed and explicitly published. Existing technical screening is not legal approval.
+
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 

@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-12-08T10:20:43.608092+00:00",
+  "status": "engineering_verified_staging_deploy_pending",
+  "production_modified": false,
+  "staging_url": "https://ipshakti-staging.onrender.com",
+  "staging_service_id": "srv-dcbsdb3rjlhs73ciq1lg",
+  "serving_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "supplementary_release_selected": false,
+  "baseline_passages_preserved": 342,
+  "snapshots": 13,
+  "document_identities": 12,
+  "archived_original_records": 12,
+  "sampled_pages": 3,
+  "unreviewed_table_artifacts": 3,
+  "dependency_review_candidates": 165,
+  "independent_legal_approvals": 0,
+  "backend_database_tests": {
+    "passed": 261,
+    "skipped": 0,
+    "warning": "Starlette/AnyIO deprecated alias"
+  },
+  "frontend_build": "passed",
+  "source_management_admin_configured": true,
+  "legal_reviewer_configured": false,
+  "admin_api": "10/10 local simulated-identity checks; real staging reads; no remote OAuth claimed",
+  "publication_proof": "Synthetic reviewed versions and mocked normalized vectors, rolled back. No real release published.",
+  "date_proof": "Actual staging SQL under synthetic intervals; both RRF and keyword branches obey exclusive effective end, quarantine and table gates.",
+  "source_watch": "2/2 report-only official URL checks completed; unchanged bytes; zero activation.",
+  "open_gates": [
+    "Independent reviewer must approve effective dates and legal interpretation",
+    "Cross-page table headers, units, spans and footnotes require independent review",
+    "Missing original for the legacy IP India HTML record needs a new verified snapshot",
+    "Browser acceptance of source-review UI and archived-PDF display remains manual",
+    "New publications require reviewed extraction units and explicit staging selection; none selected now"
+  ]
+}

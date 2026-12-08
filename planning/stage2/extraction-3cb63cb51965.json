@@ -1,0 +1,2350 @@
+{
+  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+  "source_byte_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+  "benchmark": [
+    {
+      "page": 18,
+      "plain_ms": 41.12,
+      "layout_ms": 51.46,
+      "table_ms": 228.91,
+      "plain_characters": 1003,
+      "layout_characters": 1742,
+      "detected_tables": 1,
+      "plain_sha256": "fd8017264ad66bd7c5d3af60a1f65b9b8e4918c64d9251ac40c78b8ff0ded031",
+      "layout_sha256": "e47adb66c6b9e007b0ba246b8e00f4e6c7747a627f2caaf6e927f600617be702",
+      "quality": "not scored; no reviewed ground truth"
+    },
+    {
+      "page": 20,
+      "plain_ms": 78.15,
+      "layout_ms": 56.16,
+      "table_ms": 159.96,
+      "plain_characters": 2257,
+      "layout_characters": 3619,
+      "detected_tables": 1,
+      "plain_sha256": "e05b14579b8b104895aa348f34b4902b27d75fbdd2cc22e2688e6f33760d61b9",
+      "layout_sha256": "a425dbffb69cbab53ded3e756a07fcd5d9694695752bf1cc007651294e5a5e9d",
+      "quality": "not scored; no reviewed ground truth"
+    },
+    {
+      "page": 21,
+      "plain_ms": 63.91,
+      "layout_ms": 44.96,
+      "table_ms": 277.24,
+      "plain_characters": 1237,
+      "layout_characters": 2487,
+      "detected_tables": 1,
+      "plain_sha256": "0b112b53fe3b3a29a31dcd0fdc0ab7ff2c2cd678ccf37781b51abb95d660e912",
+      "layout_sha256": "588dc4c1b71653489b3f7df1a58c3f591e3e958a7482f2e68d6e7e584d899daa",
+      "quality": "not scored; no reviewed ground truth"
+    }
+  ],
+  "artifacts": [
+    {
+      "page": 18,
+      "bbox": [
+        66.02400000000002,
+        65.39999999999998,
+        517.4199899999999,
+        774.09598
+      ],
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "text": "22.",
+          "bbox": [
+            66.024,
+            65.4,
+            144.38,
+            84.6
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "text": "23.",
+          "bbox": [
+            66.024,
+            84.6,
+            144.38,
+            103.7
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "text": "24.",
+          "bbox": [
+            66.024,
+            103.7,
+            144.38,
+            122.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "text": "25.",
+          "bbox": [
+            66.024,
+            122.9,
+            144.38,
+            142.1
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "text": "26.",
+          "bbox": [
+            66.024,
+            142.1,
+            144.38,
+            161.18
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "text": "27.",
+          "bbox": [
+            66.024,
+            161.18,
+            144.38,
+            180.38
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "text": "28.",
+          "bbox": [
+            66.024,
+            180.38,
+            144.38,
+            199.46
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "text": "29.",
+          "bbox": [
+            66.024,
+            199.46,
+            144.38,
+            218.66
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 0,
+          "text": "30.",
+          "bbox": [
+            66.024,
+            218.66,
+            144.38,
+            237.74
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 9,
+          "column": 0,
+          "text": "31.",
+          "bbox": [
+            66.024,
+            237.74,
+            144.38,
+            256.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 10,
+          "column": 0,
+          "text": "32.",
+          "bbox": [
+            66.024,
+            256.94,
+            144.38,
+            276.17
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 11,
+          "column": 0,
+          "text": "33.",
+          "bbox": [
+            66.024,
+            276.17,
+            144.38,
+            295.25
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 0,
+          "text": "34.",
+          "bbox": [
+            66.024,
+            295.25,
+            144.38,
+            314.45
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 13,
+          "column": 0,
+          "text": "35.",
+          "bbox": [
+            66.024,
+            314.45,
+            144.38,
+            333.53
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 14,
+          "column": 0,
+          "text": "36.",
+          "bbox": [
+            66.024,
+            333.53,
+            144.38,
+            352.73
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 15,
+          "column": 0,
+          "text": "37.",
+          "bbox": [
+            66.024,
+            352.73,
+            144.38,
+            371.81
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 16,
+          "column": 0,
+          "text": "38.",
+          "bbox": [
+            66.024,
+            371.81,
+            144.38,
+            391.01
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 17,
+          "column": 0,
+          "text": "39.",
+          "bbox": [
+            66.024,
+            391.01,
+            144.38,
+            410.21
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 18,
+          "column": 0,
+          "text": "40.",
+          "bbox": [
+            66.024,
+            410.21,
+            144.38,
+            429.29
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 19,
+          "column": 0,
+          "text": "41.",
+          "bbox": [
+            66.024,
+            429.29,
+            144.38,
+            448.49
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 20,
+          "column": 0,
+          "text": "42.",
+          "bbox": [
+            66.024,
+            448.49,
+            144.38,
+            467.59
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 0,
+          "text": "43.",
+          "bbox": [
+            66.024,
+            467.59,
+            144.38,
+            486.79
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 22,
+          "column": 0,
+          "text": "44.",
+          "bbox": [
+            66.024,
+            486.79,
+            144.38,
+            505.87
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 23,
+          "column": 0,
+          "text": "45.",
+          "bbox": [
+            66.024,
+            505.87,
+            144.38,
+            525.07
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 24,
+          "column": 0,
+          "text": "46.",
+          "bbox": [
+            66.024,
+            525.07,
+            144.38,
+            544.27
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 25,
+          "column": 0,
+          "text": "47.",
+          "bbox": [
+            66.024,
+            544.27,
+            144.38,
+            563.35
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 26,
+          "column": 0,
+          "text": "48.",
+          "bbox": [
+            66.024,
+            563.35,
+            144.38,
+            582.55
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 27,
+          "column": 0,
+          "text": "49.",
+          "bbox": [
+            66.024,
+            582.55,
+            144.38,
+            601.63
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 28,
+          "column": 0,
+          "text": "50.",
+          "bbox": [
+            66.024,
+            601.63,
+            144.38,
+            620.83
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 29,
+          "column": 0,
+          "text": "51.",
+          "bbox": [
+            66.024,
+            620.83,
+            144.38,
+            639.91
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 30,
+          "column": 0,
+          "text": "52.",
+          "bbox": [
+            66.024,
+            639.91,
+            144.38,
+            659.14
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 31,
+          "column": 0,
+          "text": "53.",
+          "bbox": [
+            66.024,
+            659.14,
+            144.38,
+            678.34
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 32,
+          "column": 0,
+          "text": "54.",
+          "bbox": [
+            66.024,
+            678.34,
+            144.38,
+            697.42
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 33,
+          "column": 0,
+          "text": "55.",
+          "bbox": [
+            66.024,
+            697.42,
+            144.38,
+            716.62
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 34,
+          "column": 0,
+          "text": "56.",
+          "bbox": [
+            66.024,
+            716.62,
+            144.38,
+            735.7
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 35,
+          "column": 0,
+          "text": "57.",
+          "bbox": [
+            66.024,
+            735.7,
+            144.38,
+            754.896
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 36,
+          "column": 0,
+          "text": "58.",
+          "bbox": [
+            66.024,
+            754.896,
+            144.38,
+            774.096
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "text": "Chakra Datta",
+          "bbox": [
+            144.38,
+            65.4,
+            517.42,
+            84.6
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "text": "Charak Samhita",
+          "bbox": [
+            144.38,
+            84.6,
+            517.42,
+            103.7
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "text": "Dravyaguna Nighantu",
+          "bbox": [
+            144.38,
+            103.7,
+            517.42,
+            122.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "text": "Gada Nigraha",
+          "bbox": [
+            144.38,
+            122.9,
+            517.42,
+            142.1
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "text": "Harame khala",
+          "bbox": [
+            144.38,
+            142.1,
+            517.42,
+            161.18
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "text": "Kaideva Nighantu",
+          "bbox": [
+            144.38,
+            161.18,
+            517.42,
+            180.38
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "text": "Kashyapa Samhita",
+          "bbox": [
+            144.38,
+            180.38,
+            517.42,
+            199.46
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 7,
+          "column": 1,
+          "text": "Ksemakutuhalam",
+          "bbox": [
+            144.38,
+            199.46,
+            517.42,
+            218.66
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "text": "Kupi Pakva Rasayana",
+          "bbox": [
+            144.38,
+            218.66,
+            517.42,
+            237.74
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 9,
+          "column": 1,
+          "text": "Madanpala Nighantu",
+          "bbox": [
+            144.38,
+            237.74,
+            517.42,
+            256.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 10,
+          "column": 1,
+          "text": "Manasollasa / Abhilashitarah Chintamani",
+          "bbox": [
+            144.38,
+            256.94,
+            517.42,
+            276.17
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 11,
+          "column": 1,
+          "text": "Nighantu Ratnakar",
+          "bbox": [
+            144.38,
+            276.17,
+            517.42,
+            295.25
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "text": "Paka Darpana of Nala",
+          "bbox": [
+            144.38,
+            295.25,
+            517.42,
+            314.45
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 13,
+          "column": 1,
+          "text": "Pathya Apathya Vinishchaya",
+          "bbox": [
+            144.38,
+            314.45,
+            517.42,
+            333.53
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 14,
+          "column": 1,
+          "text": "Raja Nighantu",
+          "bbox": [
+            144.38,
+            333.53,
+            517.42,
+            352.73
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 15,
+          "column": 1,
+          "text": "Rasa Chandanshu",
+          "bbox": [
+            144.38,
+            352.73,
+            517.42,
+            371.81
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 16,
+          "column": 1,
+          "text": "Rasa Pradipika",
+          "bbox": [
+            144.38,
+            371.81,
+            517.42,
+            391.01
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 17,
+          "column": 1,
+          "text": "Rasa Raja Sundara",
+          "bbox": [
+            144.38,
+            391.01,
+            517.42,
+            410.21
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 18,
+          "column": 1,
+          "text": "Rasa Ratna Samuchchaya",
+          "bbox": [
+            144.38,
+            410.21,
+            517.42,
+            429.29
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 19,
+          "column": 1,
+          "text": "Rasa Tantra Sara va Siddha Prayaoga Sangraha - Part 1",
+          "bbox": [
+            144.38,
+            429.29,
+            517.42,
+            448.49
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 20,
+          "column": 1,
+          "text": "Rasa Tarangini",
+          "bbox": [
+            144.38,
+            448.49,
+            517.42,
+            467.59
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 1,
+          "text": "Rasa Yoga Ratnakar",
+          "bbox": [
+            144.38,
+            467.59,
+            517.42,
+            486.79
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 22,
+          "column": 1,
+          "text": "Rasa Yoga Sagara",
+          "bbox": [
+            144.38,
+            486.79,
+            517.42,
+            505.87
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 23,
+          "column": 1,
+          "text": "Rasa Yoga Samgraha",
+          "bbox": [
+            144.38,
+            505.87,
+            517.42,
+            525.07
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 24,
+          "column": 1,
+          "text": "Rasamanjiri",
+          "bbox": [
+            144.38,
+            525.07,
+            517.42,
+            544.27
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 25,
+          "column": 1,
+          "text": "Rasamrita",
+          "bbox": [
+            144.38,
+            544.27,
+            517.42,
+            563.35
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 26,
+          "column": 1,
+          "text": "Rasendra Sara Samgraha",
+          "bbox": [
+            144.38,
+            563.35,
+            517.42,
+            582.55
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 27,
+          "column": 1,
+          "text": "Ruchivadhu Gala Ratnamala",
+          "bbox": [
+            144.38,
+            582.55,
+            517.42,
+            601.63
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 28,
+          "column": 1,
+          "text": "Sahasrayoga",
+          "bbox": [
+            144.38,
+            601.63,
+            517.42,
+            620.83
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 29,
+          "column": 1,
+          "text": "Sarvaroga Chikitsa Ratnam",
+          "bbox": [
+            144.38,
+            620.83,
+            517.42,
+            639.91
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 30,
+          "column": 1,
+          "text": "Sarvayoga Chikitsa Ratnam",
+          "bbox": [
+            144.38,
+            639.91,
+            517.42,
+            659.14
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 31,
+          "column": 1,
+          "text": "Sharangdhara Samhita",
+          "bbox": [
+            144.38,
+            659.14,
+            517.42,
+            678.34
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 32,
+          "column": 1,
+          "text": "Shodhala Nighantu",
+          "bbox": [
+            144.38,
+            678.34,
+            517.42,
+            697.42
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 33,
+          "column": 1,
+          "text": "Siddha Bhaishajya Manimala",
+          "bbox": [
+            144.38,
+            697.42,
+            517.42,
+            716.62
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 34,
+          "column": 1,
+          "text": "Siddha Yoga Samgraha",
+          "bbox": [
+            144.38,
+            716.62,
+            517.42,
+            735.7
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 35,
+          "column": 1,
+          "text": "Siva Tatva Ratnakara II",
+          "bbox": [
+            144.38,
+            735.7,
+            517.42,
+            754.896
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 36,
+          "column": 1,
+          "text": "Soopa Shastra of Mangarasa III",
+          "bbox": [
+            144.38,
+            754.896,
+            517.42,
+            774.096
+          ],
+          "row_span": 1,
+          "column_span": 1
+        }
+      ],
+      "headers": [
+        "22.",
+        "Chakra Datta"
+      ],
+      "units": [],
+      "footnotes": [],
+      "extraction_method": "pdfplumber 0.11.11 line-grid; units/headers/page-tail are UNREVIEWED candidates; coordinates in PDF points",
+      "review_required": true
+    },
+    {
+      "page": 20,
+      "bbox": [
+        57.0,
+        65.39999999999998,
+        538.56002,
+        587.47001
+      ],
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "text": "",
+          "bbox": [
+            57.0,
+            65.4,
+            102.5,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "text": "B1",
+          "bbox": [
+            57.0,
+            190.94,
+            102.5,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "text": "B2",
+          "bbox": [
+            57.0,
+            329.69,
+            102.5,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "text": "in Schedule A,\nalong with other\nbotanicals used\nin Ayurveda\nDietetic\nPrinciples (viz.\nRasa , Guna,\nVirya Vipaka,\nand Karma)",
+          "bbox": [
+            102.5,
+            65.4,
+            175.7,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "text": "Ayurveda\nAahara\npresented in a\nformat different\nfrom that\nspecified in the\nAuthoritative\nTexts of Books\nlisted in\nSchedule A",
+          "bbox": [
+            102.5,
+            190.94,
+            175.7,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "text": "Ayurveda\nAahara intended\nto provide a\nhealth benefit, or\nas an adjuvant,\nto support a\nspecific disease\ncondition, or\ndisorder\nspecified/ not\nspecified in the\nAuthoritative\nTexts of Books\nlisted in\nSchedule A.\n(Ayurveda\nAahara for\nSpecific Medical\nPurpose)",
+          "bbox": [
+            102.5,
+            329.69,
+            175.7,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "text": "Ayurveda\nBooks listed in\nSchedule A",
+          "bbox": [
+            175.7,
+            65.4,
+            244.37,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "text": "As provided in\nthe\nAuthoritative\nAyurveda\nTexts in Books\nlisted in\nSchedule A\n(See\nexplanatory\nnote below)",
+          "bbox": [
+            175.7,
+            190.94,
+            244.37,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "text": "As provided in\nthe\nAuthoritative\nAyurveda\nTexts in Books\nlisted in\nSchedule A",
+          "bbox": [
+            175.7,
+            329.69,
+            244.37,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "text": "recipe or\ningredient(s) or\nsupporting\npublished modern\nscientific evidence)",
+          "bbox": [
+            244.37,
+            65.4,
+            331.63,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "text": "Not Required",
+          "bbox": [
+            244.37,
+            190.94,
+            331.63,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "text": "Not Required",
+          "bbox": [
+            244.37,
+            329.69,
+            331.63,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "text": "",
+          "bbox": [
+            331.63,
+            65.4,
+            437.38,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "text": "Rationale and Efficacy\nData of new format\nincluding the target\npopulation, required for\nprior approval of the\nFood Authority",
+          "bbox": [
+            331.63,
+            190.94,
+            437.38,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "text": "Rationale and Efficacy\nData for the specific\nmedical purpose\nincluding the target\npopulation, required for\nprior approval of the\nFood Authority",
+          "bbox": [
+            331.63,
+            329.69,
+            437.38,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 5,
+          "text": "",
+          "bbox": [
+            437.38,
+            65.4,
+            538.56,
+            190.94
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "text": "Evidence based prior\napproval of the Food\nAuthority required",
+          "bbox": [
+            437.38,
+            190.94,
+            538.56,
+            329.69
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "text": "Evidence based prior\napproval of the Food\nAuthority required",
+          "bbox": [
+            437.38,
+            329.69,
+            538.56,
+            587.47
+          ],
+          "row_span": 1,
+          "column_span": 1
+        }
+      ],
+      "headers": [
+        "",
+        "in Schedule A,\nalong with other\nbotanicals used\nin Ayurveda\nDietetic\nPrinciples (viz.\nRasa , Guna,\nVirya Vipaka,\nand Karma)",
+        "Ayurveda\nBooks listed in\nSchedule A",
+        "recipe or\ningredient(s) or\nsupporting\npublished modern\nscientific evidence)",
+        "",
+        ""
+      ],
+      "units": [],
+      "footnotes": [
+        "Note 1: The Food Authority may provide a list of Ayurveda Aahara covered under category A above\nfrom time to time. Addition or deletion or modification to this list shall be informed to the public by the\nAuthority from time to time. Food Business Operator manufacturing such products may approach\nlicensing Authority without need of any prior approval of the Authority. In case of Ayurveda Aahara\nproducts falling under category A, but not mentioned in the list, Food Business Operator shall request the\nFood Authority for inclusion by submitting relevant literature from Authoritative text listed under\nSchedule A books.\nNote 2: The mere adoption of the Ayurveda Aahara in a format for suitability to offer it in a pre-packaged\ncondition including concentration and drying for reconstitution prior to use may not constitute a change in\nformat."
+      ],
+      "extraction_method": "pdfplumber 0.11.11 line-grid; units/headers/page-tail are UNREVIEWED candidates; coordinates in PDF points",
+      "review_required": true
+    },
+    {
+      "page": 21,
+      "bbox": [
+        59.772,
+        121.33999999999992,
+        535.78002,
+        764.0160099999998
+      ],
+      "cells": [
+        {
+          "row": 0,
+          "column": 0,
+          "text": "S.\nNo.",
+          "bbox": [
+            59.772,
+            121.34,
+            93.624,
+            167.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "text": "1.",
+          "bbox": [
+            59.772,
+            167.9,
+            93.624,
+            189.02
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "text": "2.",
+          "bbox": [
+            59.772,
+            189.02,
+            93.624,
+            210.14
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "text": "3.",
+          "bbox": [
+            59.772,
+            210.14,
+            93.624,
+            231.26
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "text": "4.",
+          "bbox": [
+            59.772,
+            231.26,
+            93.624,
+            252.38
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "text": "5.",
+          "bbox": [
+            59.772,
+            252.38,
+            93.624,
+            273.62
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "text": "6.",
+          "bbox": [
+            59.772,
+            273.62,
+            93.624,
+            294.77
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "text": "7.",
+          "bbox": [
+            59.772,
+            294.77,
+            93.624,
+            328.61
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 0,
+          "text": "8.",
+          "bbox": [
+            59.772,
+            328.61,
+            93.624,
+            349.73
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 9,
+          "column": 0,
+          "text": "9.",
+          "bbox": [
+            59.772,
+            349.73,
+            93.624,
+            370.85
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 10,
+          "column": 0,
+          "text": "10.",
+          "bbox": [
+            59.772,
+            370.85,
+            93.624,
+            391.97
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 11,
+          "column": 0,
+          "text": "11.",
+          "bbox": [
+            59.772,
+            391.97,
+            93.624,
+            413.21
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 0,
+          "text": "12.",
+          "bbox": [
+            59.772,
+            413.21,
+            93.624,
+            434.33
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 13,
+          "column": 0,
+          "text": "13.",
+          "bbox": [
+            59.772,
+            434.33,
+            93.624,
+            455.45
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 14,
+          "column": 0,
+          "text": "14.",
+          "bbox": [
+            59.772,
+            455.45,
+            93.624,
+            489.31
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 15,
+          "column": 0,
+          "text": "15.",
+          "bbox": [
+            59.772,
+            489.31,
+            93.624,
+            523.03
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 16,
+          "column": 0,
+          "text": "16.",
+          "bbox": [
+            59.772,
+            523.03,
+            93.624,
+            556.87
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 17,
+          "column": 0,
+          "text": "17.",
+          "bbox": [
+            59.772,
+            556.87,
+            93.624,
+            590.71
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 18,
+          "column": 0,
+          "text": "18.",
+          "bbox": [
+            59.772,
+            590.71,
+            93.624,
+            611.83
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 19,
+          "column": 0,
+          "text": "19.",
+          "bbox": [
+            59.772,
+            611.83,
+            93.624,
+            632.95
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 20,
+          "column": 0,
+          "text": "20.",
+          "bbox": [
+            59.772,
+            632.95,
+            93.624,
+            679.42
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 0,
+          "text": "21.",
+          "bbox": [
+            59.772,
+            679.42,
+            93.624,
+            700.54
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 22,
+          "column": 0,
+          "text": "22.",
+          "bbox": [
+            59.772,
+            700.54,
+            93.624,
+            721.78
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 23,
+          "column": 0,
+          "text": "23.",
+          "bbox": [
+            59.772,
+            721.78,
+            93.624,
+            742.896
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 24,
+          "column": 0,
+          "text": "24.",
+          "bbox": [
+            59.772,
+            742.896,
+            93.624,
+            764.016
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "text": "Food Additive",
+          "bbox": [
+            93.624,
+            121.34,
+            279.05,
+            167.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "text": "Guar Arabic/ Acacia gum (INS 414)",
+          "bbox": [
+            93.624,
+            167.9,
+            279.05,
+            189.02
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "text": "Tragacanth gum",
+          "bbox": [
+            93.624,
+            189.02,
+            279.05,
+            210.14
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "text": "Guar gum (INS 412)",
+          "bbox": [
+            93.624,
+            210.14,
+            279.05,
+            231.26
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "text": "Pectins (INS 440)",
+          "bbox": [
+            93.624,
+            231.26,
+            279.05,
+            252.38
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "text": "Gum Karaya (INS 416)",
+          "bbox": [
+            93.624,
+            252.38,
+            279.05,
+            273.62
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "text": "Konjac flour (INS 425)",
+          "bbox": [
+            93.624,
+            273.62,
+            279.05,
+            294.77
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 7,
+          "column": 1,
+          "text": "Starch and starch derivatives\npermitted in FSSR",
+          "bbox": [
+            93.624,
+            294.77,
+            279.05,
+            328.61
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "text": "Honey",
+          "bbox": [
+            93.624,
+            328.61,
+            279.05,
+            349.73
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 9,
+          "column": 1,
+          "text": "Jaggery",
+          "bbox": [
+            93.624,
+            349.73,
+            279.05,
+            370.85
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 10,
+          "column": 1,
+          "text": "Date syrup",
+          "bbox": [
+            93.624,
+            370.85,
+            279.05,
+            391.97
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 11,
+          "column": 1,
+          "text": "Mollasses",
+          "bbox": [
+            93.624,
+            391.97,
+            279.05,
+            413.21
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "text": "Curcumin (INS 100 (i))",
+          "bbox": [
+            93.624,
+            413.21,
+            279.05,
+            434.33
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 13,
+          "column": 1,
+          "text": "Turmeric (INS 100 (ii))",
+          "bbox": [
+            93.624,
+            434.33,
+            279.05,
+            455.45
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 14,
+          "column": 1,
+          "text": "Paprika/ Paprika Extract/ Paprika\nOleoresin (INS 160C (ii))",
+          "bbox": [
+            93.624,
+            455.45,
+            279.05,
+            489.31
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 15,
+          "column": 1,
+          "text": "Annatto extract, norbixin-based (INS\n160b(ii))",
+          "bbox": [
+            93.624,
+            489.31,
+            279.05,
+            523.03
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 16,
+          "column": 1,
+          "text": "Annatto extract, bixin-based (INS\n160b(i))",
+          "bbox": [
+            93.624,
+            523.03,
+            279.05,
+            556.87
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 17,
+          "column": 1,
+          "text": "Chlorophyll A and Chlorophyll B (INS\n140)",
+          "bbox": [
+            93.624,
+            556.87,
+            279.05,
+            590.71
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 18,
+          "column": 1,
+          "text": "Anthocyanins (INS 163)",
+          "bbox": [
+            93.624,
+            590.71,
+            279.05,
+            611.83
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 19,
+          "column": 1,
+          "text": "Caramel plain (150a)",
+          "bbox": [
+            93.624,
+            611.83,
+            279.05,
+            632.95
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 20,
+          "column": 1,
+          "text": "Concentrated water extract of a\ncolored fruit or vegetable listed\nunder FSSR (Colouring foods)",
+          "bbox": [
+            93.624,
+            632.95,
+            279.05,
+            679.42
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 1,
+          "text": "Acetic acid (INS 260)",
+          "bbox": [
+            93.624,
+            679.42,
+            279.05,
+            700.54
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 22,
+          "column": 1,
+          "text": "DL-Lactic acid (INS 270)",
+          "bbox": [
+            93.624,
+            700.54,
+            279.05,
+            721.78
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 23,
+          "column": 1,
+          "text": "Citric acid (INS 330)",
+          "bbox": [
+            93.624,
+            721.78,
+            279.05,
+            742.896
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 24,
+          "column": 1,
+          "text": "Tartaric acid (INS 334)",
+          "bbox": [
+            93.624,
+            742.896,
+            279.05,
+            764.016
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "text": "Maximum\npermitted\nLevel",
+          "bbox": [
+            279.05,
+            121.34,
+            357.43,
+            167.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "text": "2%",
+          "bbox": [
+            279.05,
+            167.9,
+            357.43,
+            189.02
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "text": "2%",
+          "bbox": [
+            279.05,
+            189.02,
+            357.43,
+            210.14
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "text": "2%",
+          "bbox": [
+            279.05,
+            210.14,
+            357.43,
+            231.26
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            231.26,
+            357.43,
+            252.38
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            252.38,
+            357.43,
+            273.62
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            273.62,
+            357.43,
+            294.77
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            294.77,
+            357.43,
+            328.61
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            328.61,
+            357.43,
+            349.73
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 9,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            349.73,
+            357.43,
+            370.85
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            370.85,
+            357.43,
+            391.97
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 11,
+          "column": 2,
+          "text": "5%",
+          "bbox": [
+            279.05,
+            391.97,
+            357.43,
+            413.21
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            413.21,
+            357.43,
+            434.33
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 13,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            434.33,
+            357.43,
+            455.45
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            455.45,
+            357.43,
+            489.31
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 15,
+          "column": 2,
+          "text": "100 mg/kg",
+          "bbox": [
+            279.05,
+            489.31,
+            357.43,
+            523.03
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 16,
+          "column": 2,
+          "text": "50 mg/kg",
+          "bbox": [
+            279.05,
+            523.03,
+            357.43,
+            556.87
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 17,
+          "column": 2,
+          "text": "100 mg/kg",
+          "bbox": [
+            279.05,
+            556.87,
+            357.43,
+            590.71
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 18,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            590.71,
+            357.43,
+            611.83
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 19,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            611.83,
+            357.43,
+            632.95
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 20,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            632.95,
+            357.43,
+            679.42
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            679.42,
+            357.43,
+            700.54
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 22,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            700.54,
+            357.43,
+            721.78
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 23,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            721.78,
+            357.43,
+            742.896
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 24,
+          "column": 2,
+          "text": "GMP*",
+          "bbox": [
+            279.05,
+            742.896,
+            357.43,
+            764.016
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "text": "Functional classes",
+          "bbox": [
+            357.43,
+            121.34,
+            535.78,
+            167.9
+          ],
+          "row_span": 1,
+          "column_span": 1
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "text": "Thickener, stabilizer",
+          "bbox": [
+            357.43,
+            167.9,
+            535.78,
+            328.61
+          ],
+          "row_span": 7,
+          "column_span": 1
+        },
+        {
+          "row": 8,
+          "column": 3,
+          "text": "Sweetening agent",
+          "bbox": [
+            357.43,
+            328.61,
+            535.78,
+            413.21
+          ],
+          "row_span": 4,
+          "column_span": 1
+        },
+        {
+          "row": 12,
+          "column": 3,
+          "text": "Colour",
+          "bbox": [
+            357.43,
+            413.21,
+            535.78,
+            679.42
+          ],
+          "row_span": 9,
+          "column_span": 1
+        },
+        {
+          "row": 21,
+          "column": 3,
+          "text": "Acidity regulator",
+          "bbox": [
+            357.43,
+            679.42,
+            535.78,
+            764.016
+          ],
+          "row_span": 4,
+          "column_span": 1
+        }
+      ],
+      "headers": [
+        "S.\nNo.",
+        "Food Additive",
+        "Maximum\npermitted\nLevel",
+        "Functional classes"
+      ],
+      "units": [
+        "kg",
+        "mg"
+      ],
+      "footnotes": [],
+      "extraction_method": "pdfplumber 0.11.11 line-grid; units/headers/page-tail are UNREVIEWED candidates; coordinates in PDF points",
+      "review_required": true
+    }
+  ],
+  "legally_approved_tables": 0,
+  "limits": "No inference of eligibility, rates or legal meaning; no OCR accuracy claim. Footnote candidates include all text below each table. Quarantine uncertain cells; re-extract into a new immutable artifact."
+}

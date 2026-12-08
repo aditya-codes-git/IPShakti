@@ -1,0 +1,353 @@
+{
+  "created_at": "2026-12-08T10:06:53.202998+00:00",
+  "dataset_version": "stage1-candidates-v1",
+  "dataset_sha256": "9d747f05e7ef9bf49b7142fb6918855cc807199a8a1c56a50cfe757d045c66b0",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "corpus_sha256": "033526e487e43302ca6c061074e7343627c620583975120801a9f1ade1595582",
+  "passages": 342,
+  "source_records": 13,
+  "review_counts": {
+    "unreviewed": 70
+  },
+  "split_counts": {
+    "development": 60,
+    "holdout": 10
+  },
+  "execution_counts": {
+    "pipeline": 52,
+    "manual": 18
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "file": "backend/main.py",
+      "function": "health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/readiness",
+      "file": "backend/main.py",
+      "function": "readiness"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "file": "backend/main.py",
+      "function": "chat"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "file": "backend/main.py",
+      "function": "auth_config"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "file": "backend/main.py",
+      "function": "auth_me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "file": "backend/main.py",
+      "function": "sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "file": "backend/conversations.py",
+      "function": "listing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations",
+      "file": "backend/conversations.py",
+      "function": "create"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/conversations",
+      "file": "backend/conversations.py",
+      "function": "clear"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/export",
+      "file": "backend/conversations.py",
+      "function": "export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/{conversation_id}",
+      "file": "backend/conversations.py",
+      "function": "detail"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/conversations/{conversation_id}",
+      "file": "backend/conversations.py",
+      "function": "delete"
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/{conversation_id}/turns",
+      "file": "backend/conversations.py",
+      "function": "send"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/speak",
+      "file": "backend/media.py",
+      "function": "speak"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/transcribe",
+      "file": "backend/media.py",
+      "function": "transcribe"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/extract-label",
+      "file": "backend/media.py",
+      "function": "extract"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media/suggest-facts",
+      "file": "backend/media.py",
+      "function": "suggest"
+    }
+  ],
+  "source_fingerprints": {
+    "backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/auth.py": "8ae794d0739f0f24263e94db0aa7f9206a7cafc76da88f41ea516afe186d2558",
+    "backend/classification.py": "40b6419c607bff8147301bdad939422f141e215ef4bf7d4917ae1b940c321fd0",
+    "backend/config.py": "8ed0e884614aa00850b4b599658b1a1f67fe55b81e8ba5cb2b86b3e027b67452",
+    "backend/conversations.py": "6afd8d854084a70661c4027a896eae349808cb42afd00d9aa6d7014233e69202",
+    "backend/corpus_profiles.py": "146d0377902a8367b2e50644e8d92b4779a4180ce7abc048b840761e1f455e65",
+    "backend/embeddings.py": "da67f02e665264afd150daddd185fbf3fe0d887952153b1233a7586389c46f11",
+    "backend/generation.py": "a9f8269a0695927004b329b0ee4f5558986323055252b480f29dde21df0cd48f",
+    "backend/knowledge.py": "a6bc0a60c54ef4f74b921d34a804a565cfe9f7980767e54c982cfaae49c782cc",
+    "backend/knowledge_models.py": "1c6728a4f21c80dbaf5847cc1b1ca6d164e6ca307db474296c2785d58167b9b4",
+    "backend/label_review.py": "9e7e8c3dfc367fc4b55fbab4301de976d615f4be73ac3147c282485a8b4b1954",
+    "backend/languages.py": "048c556b5ff824fab75a84984f9e2c2024b8c72013f39b60fd28c4591c4858fb",
+    "backend/main.py": "449b8d280561b0d89c2454131721cf02de7795e4dd650a500ac5e27eb817b351",
+    "backend/media.py": "d29a705032ccb634e08efa6c261f7b49fb5a5471b8a06598c73e4596a70b9af9",
+    "backend/model_routing.py": "511a848067623fc3c7397ed6afa0f0051bb479e15e68a849435fae6c6b4789d0",
+    "backend/models.py": "f0c87e1f412a319bed50340e38e0dd54492b99f5b238282b17c0c87bb59c80d9",
+    "backend/quote_spans.py": "27d8db1e3236d3c03ddd1c30570b6f4e4ab13833f8c855ca6cb90ade5ac5ddd2",
+    "backend/repository.py": "d4128bf1bc524f120e69a2d677786f868ff5df303cfccf3c00eb5d647efd63ed",
+    "backend/service.py": "a372db35278f95f8b74b7e4fd84380469c5c190e3a634c7c30aea15d84405c99",
+    "backend/source_watch.py": "5637e402b3623815c0ec58f824b19d4bf65dd3b3d883a00bcae234399982fcdb",
+    "backend/staging.py": "cc84e750a5d6e053ff7310ea9ac562275335fbcbf10d5c0f67146af9b383b8ad",
+    "backend/telemetry.py": "02992348ef921ebb03895c705349d4aadfc1d3e83be92b51c3903ee7876a19b3",
+    "backend/verification.py": "e76d6db9794ab36a6021093bb3aab029a2a43299abf1921cf11b290291fdbd53",
+    "database/schema.sql": "1602176a5a054ee790e0cc3dc09c6f0fa691ce2db37d5ea905419452ad3097a0",
+    "database/chat_history.sql": "fde08174a9044427b2ca0d90b7238d971fa908730143a4f9f747679edf99efd5"
+  },
+  "measurements": [
+    {
+      "id": "S01",
+      "status": "answered",
+      "evidence_locators": [
+        "Section 3(p)",
+        "Guideline 2.1 · PDF pages 5–7 · excerpt 2/2"
+      ],
+      "retrieval_mode": "cloudflare_hybrid",
+      "routing": {
+        "difficulty": "normal",
+        "preferred_provider": "nvidia",
+        "reasons": [
+          "single_topic_explanation"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "groq",
+        "capacity_fallback": false,
+        "model": "openai/gpt-oss-120b",
+        "quality_escalation": true,
+        "input_language": "en",
+        "requested_language": "en"
+      },
+      "review_status": "unreviewed",
+      "latency_ms": 10150.18,
+      "expected_disposition": "answer_rule",
+      "required_locators_present": true,
+      "required_locator_count": 1,
+      "request_id": "0faa9dd8-9bfc-4933-a519-f6fc222d9036",
+      "stages": [
+        {
+          "stage": "normalization",
+          "ms": 0.76,
+          "outcome": "ok"
+        },
+        {
+          "stage": "embedding",
+          "ms": 1388.54,
+          "outcome": "ok"
+        },
+        {
+          "stage": "retrieval",
+          "ms": 1123.17,
+          "outcome": "ok"
+        },
+        {
+          "stage": "provider_request",
+          "ms": 3236.37,
+          "outcome": "ok"
+        },
+        {
+          "stage": "generation",
+          "ms": 3237.67,
+          "outcome": "ok"
+        },
+        {
+          "stage": "citation_verification",
+          "ms": 3.86,
+          "outcome": "ok"
+        },
+        {
+          "stage": "provider_request",
+          "ms": 1052.04,
+          "outcome": "ok"
+        },
+        {
+          "stage": "support_verification",
+          "ms": 1052.87,
+          "outcome": "ok"
+        },
+        {
+          "stage": "provider_request",
+          "ms": 1750.92,
+          "outcome": "ok"
+        },
+        {
+          "stage": "generation",
+          "ms": 1755.52,
+          "outcome": "ok"
+        },
+        {
+          "stage": "citation_verification",
+          "ms": 1.99,
+          "outcome": "ok"
+        },
+        {
+          "stage": "provider_request",
+          "ms": 1581.45,
+          "outcome": "ok"
+        },
+        {
+          "stage": "support_verification",
+          "ms": 1582.22,
+          "outcome": "ok"
+        },
+        {
+          "stage": "translation",
+          "ms": 0.0,
+          "outcome": "ok"
+        },
+        {
+          "stage": "answer_pipeline",
+          "ms": 10150.07,
+          "outcome": "ok"
+        }
+      ],
+      "providers": [
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 5212,
+          "output_tokens": 264,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 614,
+          "output_tokens": 18,
+          "characters": null
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4643,
+          "output_tokens": 348,
+          "characters": null
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1196,
+          "output_tokens": 114,
+          "characters": null
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "prompt_sha256": "499265296635259c1589f507925ab50fcf7bb47cfe6ff7af6626f77e036305e7",
+          "outcome": "ok",
+          "http_status": null
+        },
+        {
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "prompt_sha256": "89c962845e533319a3a3bd1d13072444d3802ec201284558405eacd7da9956d3",
+          "outcome": "ok",
+          "http_status": null
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "prompt_sha256": "499265296635259c1589f507925ab50fcf7bb47cfe6ff7af6626f77e036305e7",
+          "outcome": "ok",
+          "http_status": null
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "prompt_sha256": "89c962845e533319a3a3bd1d13072444d3802ec201284558405eacd7da9956d3",
+          "outcome": "ok",
+          "http_status": null
+        }
+      ],
+      "context": {
+        "application_status": "answered",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "embedding_model": "@cf/baai/bge-m3",
+        "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+        "retrieval_mode": "cloudflare_hybrid",
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null,
+        "preferred_provider": "nvidia",
+        "used_provider": "groq"
+      }
+    }
+  ],
+  "legal_accuracy": null,
+  "note": "Executed provisional diagnostics; dispositions and locator presence do not establish legal correctness. Missing usage/cost remains unknown.",
+  "summary": {
+    "executed_cases": 1,
+    "application_statuses": {
+      "answered": 1
+    },
+    "retrieval_modes": {
+      "cloudflare_hybrid": 1
+    },
+    "median_latency_ms": 10150.18,
+    "max_latency_ms": 10150.18,
+    "provider_attempts": 4,
+    "reported_input_tokens": 11665,
+    "reported_output_tokens": 744,
+    "usage_records_with_unknown_tokens": 0,
+    "cost_usd": null,
+    "cost_note": "No verified account price card; reported token totals are partial and exclude unreported usage. No legal accuracy score."
+  }
+}

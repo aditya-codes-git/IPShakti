@@ -77,6 +77,8 @@ def observed(name):
                             'embedding_model': settings.embedding_model,
                             'embedding_revision': settings.embedding_revision,
                             'retrieval_mode': result.retrieval.get('mode'),
+                            'knowledge_scope':result.retrieval.get('knowledge_scope'),
+                            'legal_as_of':result.retrieval.get('legal_as_of'),
                             'preferred_provider': routing.get('preferred_provider'),
                             'used_provider': routing.get('used_provider')})
                     return result

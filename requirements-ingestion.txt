@@ -1,0 +1,5 @@
+# Local source processing only. Never install model/layout dependencies in Render.
+pypdf==5.4.0
+pdfplumber==0.11.11
+pdfminer.six==20260107
+pypdfium2==5.15.2

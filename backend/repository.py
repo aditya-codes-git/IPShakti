@@ -51,13 +51,44 @@ class Repository:
 
     def count(self) -> int:
         with self.pool.connection() as conn:
-            return conn.execute('select count(*) as n from ipshakti.chunks where release = %s and embedding_revision = %s',
-                                (self.settings.corpus_release, self.settings.embedding_revision)).fetchone()['n']
+            return conn.execute('select count(*) as n from ipshakti.chunks where release = any(%s) and embedding_revision = %s',
+                                (self.releases(), self.settings.embedding_revision)).fetchone()['n']
+
+    def releases(self):
+        return [self.settings.corpus_release]+([self.settings.knowledge_extra_release]
+            if self.settings.knowledge_enabled and self.settings.knowledge_extra_release else [])
+
+    def evidence_still_eligible(self,ids,legal_as_of=None):
+        if not self.settings.knowledge_enabled:return True
+        from .knowledge import eligibility_sql
+        sql='''select c.id from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
+          where c.id=any(%(ids)s) and c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
+            and s.review_status='technical_checked' and s.active'''+eligibility_sql(legal_as_of)
+        with self.pool.connection() as conn:
+            rows=conn.execute(sql,{'ids':list(ids),'releases':self.releases(),
+                'revision':self.settings.embedding_revision,'legal_as_of':legal_as_of}).fetchall()
+        return {r['id'] for r in rows}==set(ids)
+
+    def knowledge_query(self,sql,as_of):
+        sql=sql.replace('c.release = %(release)s','c.release = any(%(releases)s)')
+        if self.settings.knowledge_enabled:
+            from .knowledge import eligibility_sql
+            sql=sql.replace("and s.review_status = 'technical_checked' and s.active", "and s.review_status = 'technical_checked' and s.active"+eligibility_sql(as_of))
+            marker='from fused f join eligible e' if 'from fused f join eligible e' in sql else 'from eligible e cross join query_terms'
+            metadata=''' ,(select jsonb_build_object('snapshot_id',kv.snapshot_id,'version_id',kv.id,
+              'effective_from',kv.effective_from,'effective_until',kv.effective_until,'dates_verified',kv.dates_verified,
+              'tables',coalesce((select jsonb_agg(jsonb_build_object('artifact_id',kt.id,'review_state',kt.state,'reviewed_at',kt.reviewed_at,'artifact',kt.payload)) from ipshakti.knowledge_tables kt
+                where kt.version_id=kv.id and kt.state='legal_reviewed'),'[]'::jsonb))
+              from ipshakti.knowledge_versions kv where kv.chunk_id=e.id) as provenance '''
+            sql=sql.replace(marker,metadata+marker)
+        elif as_of is not None:
+            raise ValueError('Date-reviewed retrieval is not enabled.')
+        return sql
 
     @observed('retrieval')
-    def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str) -> list[Evidence]:
+    def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
         if vector is None:
-            return self.search_lexical(question, jurisdiction, topic)
+            return self.search_lexical(question, jurisdiction, topic, legal_as_of)
         # Both candidate searches share the same permission/version/jurisdiction boundary.
         sql = '''
         with eligible as materialized (
@@ -83,14 +114,15 @@ class Repository:
         from fused f join eligible e on e.id=f.id order by f.score desc, e.id limit 6
         '''
         sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
+        sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
                                      'topic': topic, 'release': self.settings.corpus_release,
-                                     'revision': self.settings.embedding_revision}).fetchall()
+                                     'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases()}).fetchall()
         return [Evidence(**r) for r in rows]
 
     @observed('lexical_retrieval')
-    def search_lexical(self, question: str, jurisdiction: str, topic: str) -> list[Evidence]:
+    def search_lexical(self, question: str, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
         sql = '''
         with eligible as materialized (
           select c.*,s.title,s.url,s.jurisdiction,s.version,s.checked_on,s.review_status
@@ -105,8 +137,9 @@ class Repository:
         order by score desc,e.id limit 6
         '''
         sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
+        sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
                                       'release': self.settings.corpus_release,
-                                      'revision': self.settings.embedding_revision}).fetchall()
+                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases()}).fetchall()
         return [Evidence(**r) for r in rows]

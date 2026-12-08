@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     feature_tts: bool = True
     feature_label_review: bool = True
     feature_fact_suggestions: bool = True
+    knowledge_enabled: bool = False
+    knowledge_extra_release: str = ''
+    knowledge_admin_user_ids: str = ''
+    knowledge_legal_reviewer_user_ids: str = ''
     database_url: str = ''
     supabase_url: str = ''
     supabase_publishable_key: str = ''

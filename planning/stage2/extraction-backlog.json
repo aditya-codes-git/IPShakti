@@ -1,0 +1,10 @@
+{
+  "status":"prioritized technical backlog; not legal approval",
+  "items":[
+    {"priority":1,"topic":"food","target":"Ayurveda Aahara schedule tables, including cross-page headers and notes","unlocks":"Distinguish which prescribed category and evidence requirements a source table actually describes.","status":"three page artifacts extracted; all unreviewed","gate":"Reconstruct cross-page context, verify merged cells/units/footnotes and reconcile amendments before any table-based conclusion."},
+    {"priority":2,"topic":"biodiversity","target":"Prescribed forms and certificate/record procedures referenced by the selected rules","unlocks":"Explain who submits what and to which authority without guessing from an omitted form.","status":"source originals archived; forms need extraction and review","gate":"Check the applicable rule version and form fields together."},
+    {"priority":3,"topic":"ayush","target":"Definitions, referenced authoritative schedules and manufacturing/GMP schedules","unlocks":"Separate product definitions from licensing/manufacturing obligations.","status":"original compilation archived; currency and schedule review pending","gate":"Do not present an older compilation as a complete current licensing rulebook."},
+    {"priority":4,"topic":"patent","target":"Provisos, explanations and biological-material disclosure cross-references","unlocks":"Preserve material conditions and exceptions around an isolated provision.","status":"proposed structural links indexed; not legal applicability decisions","gate":"Reviewer must reconcile parent, exception and amendment relationships."},
+    {"priority":5,"topic":"pct","target":"Treaty articles versus implementing rules and applicant guidance","unlocks":"Keep treaty explanations separate from procedural requirements not included in the current release.","status":"treaty snapshots archived; procedural rule coverage still bounded","gate":"Prepare separately versioned official rules rather than infer missing deadlines or fees."}
+  ]
+}

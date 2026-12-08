@@ -57,10 +57,10 @@ class ChatStore:
               on conflict (id) do nothing returning id,title,title_status,updated_at''',
               (request.conversation_id, user_id, prompt_title(request.question))).fetchone()
             if row:
-                conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context)
-                  values (%s,%s,%s,%s,%s,%s,%s,%s)''', (request.id, request.conversation_id, request.question,
+                conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context,legal_as_of)
+                  values (%s,%s,%s,%s,%s,%s,%s,%s,%s)''', (request.id, request.conversation_id, request.question,
                   request.jurisdiction, Jsonb(request.facts.model_dump()), request.language, request.input_type,
-                  Jsonb(request.label.model_dump()) if request.label else None))
+                  Jsonb(request.label.model_dump()) if request.label else None,request.legal_as_of))
                 return row, True
             row = self._owned(conn, user_id, request.conversation_id)
             first = conn.execute('select id,question from ipshakti.chat_turns where conversation_id=%s order by sequence limit 1',
@@ -81,7 +81,7 @@ class ChatStore:
     def get(self, user_id, conversation_id):
         with self.repository.pool.connection() as conn:
             row = self._owned(conn, user_id, conversation_id)
-            row['turns'] = conn.execute('''select id,question,jurisdiction,facts,language,input_type,input_context as label,answer,error,seconds,status,
+            row['turns'] = conn.execute('''select id,question,jurisdiction,facts,language,input_type,input_context as label,legal_as_of,answer,error,seconds,status,
               updated_at > now()-interval '3 minutes' as recent
               from ipshakti.chat_turns where conversation_id=%s order by sequence''', (conversation_id,)).fetchall()
             return row
@@ -104,7 +104,7 @@ class ChatStore:
         with self.repository.pool.connection() as conn:
             with conn.cursor(name='chat_export_' + uuid4().hex) as cursor:
                 cursor.execute('''select c.id,c.title,c.created_at,c.updated_at,t.id as turn_id,
-                  t.question,t.jurisdiction,t.facts,t.language,t.input_type,t.input_context as label,t.answer,t.error,t.seconds,t.status
+                  t.question,t.jurisdiction,t.facts,t.language,t.input_type,t.input_context as label,t.legal_as_of,t.answer,t.error,t.seconds,t.status
                   from ipshakti.conversations c left join ipshakti.chat_turns t on t.conversation_id=c.id
                   where c.user_id=%s order by c.created_at,c.id,t.sequence''', (user_id,))
                 yield '{"version":1,"exported_at":' + encode(datetime.now(timezone.utc)) + ',"conversations":['
@@ -120,7 +120,7 @@ class ChatStore:
                         if has_turn:
                             yield ','
                         yield encode({'id': row['turn_id'], **{key: row[key] for key in
-                            ('question','jurisdiction','facts','language','input_type','label','answer','error','seconds','status')}})
+                            ('question','jurisdiction','facts','language','input_type','label','legal_as_of','answer','error','seconds','status')}})
                         has_turn = True
                 if previous is not None:
                     yield ']}'
@@ -142,17 +142,18 @@ class ChatStore:
                         and previous['answer'].get('language_status') != 'translation_unavailable'
                         and previous['facts'] == request.facts.model_dump() and previous['jurisdiction'] == request.jurisdiction
                         and previous['language'] == request.language
+                        and previous['legal_as_of'] == request.legal_as_of
                         and previous['input_context'] == (request.label.model_dump() if request.label else None)):
                     return None, previous['answer']
             if conn.execute('''select 1 from ipshakti.chat_turns where conversation_id=%s and id<>%s
               and status='generating' and updated_at > now()-interval '3 minutes' limit 1''', (conversation_id, request.id)).fetchone():
                 raise HTTPException(409, 'Another message is still being answered. Please wait.')
-            conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context,status,attempt_id)
-              values (%s,%s,%s,%s,%s,%s,%s,%s,'generating',%s) on conflict(id) do update set
+            conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context,legal_as_of,status,attempt_id)
+              values (%s,%s,%s,%s,%s,%s,%s,%s,%s,'generating',%s) on conflict(id) do update set
               jurisdiction=excluded.jurisdiction,facts=excluded.facts,status='generating',attempt_id=excluded.attempt_id,
-              language=excluded.language,input_type=excluded.input_type,input_context=excluded.input_context,answer=null,error=null,seconds=null,updated_at=now()''',
+              language=excluded.language,input_type=excluded.input_type,input_context=excluded.input_context,legal_as_of=excluded.legal_as_of,answer=null,error=null,seconds=null,updated_at=now()''',
               (request.id, conversation_id, request.question, request.jurisdiction, Jsonb(request.facts.model_dump()), request.language,
-               request.input_type, Jsonb(request.label.model_dump()) if request.label else None, attempt))
+               request.input_type, Jsonb(request.label.model_dump()) if request.label else None,request.legal_as_of, attempt))
             conn.execute('update ipshakti.conversations set updated_at=now() where id=%s and user_id=%s', (conversation_id, user_id))
         return attempt, None
 

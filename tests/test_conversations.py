@@ -246,6 +246,22 @@ def test_saved_language_roundtrip_and_language_change_invalidates_cache(db_store
     assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'hi'
 
 
+def test_legal_date_is_saved_exported_and_invalidates_cached_answers(db_store):
+    import json
+    from datetime import date
+    store,_,(owner,_) = db_store
+    payload=request().model_copy(update={'legal_as_of':date(2024,1,1)})
+    store.create(owner,payload)
+    assert store.get(owner,payload.conversation_id)['turns'][0]['legal_as_of']==date(2024,1,1)
+    attempt,_=store.start(owner,payload.conversation_id,payload)
+    store.finish(owner,payload.conversation_id,payload.id,attempt,response().model_dump(mode='json'),.1)
+    exported=json.loads(''.join(store.export(owner)))
+    assert exported['conversations'][0]['turns'][0]['legal_as_of']=='2024-01-01'
+    changed=payload.model_copy(update={'legal_as_of':date(2020,1,1)})
+    attempt,cached=store.start(owner,payload.conversation_id,changed)
+    assert attempt is not None and cached is None
+
+
 def test_confirmed_review_roundtrip_cache_export_and_owner_boundary(db_store):
     import json
     from backend.models import ConfirmedLabel, LabelReview, LabelFinding

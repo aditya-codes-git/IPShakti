@@ -561,3 +561,31 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
   .chat-started .composer-actions button { width:34px; height:34px; }
   .chat-started .composer-actions .send-button { margin-left:auto; }
 }
+/* Private source-review workspace. Inherits the site's Inter and neutral themes. */
+.knowledge-review[data-slot="sheet-content"] { width: min(96vw, 1500px); max-width: none; padding: 24px; overflow: hidden; }
+.knowledge-review h2 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.knowledge-review h3 { font-size: 18px; font-weight: 600; margin-top: 26px; margin-bottom: 12px; }
+.knowledge-review [data-slot="sheet-title"] { display: flex; align-items: center; gap: 8px; }
+.knowledge-toolbar { display: flex; gap: 10px; flex-wrap: wrap; padding-right: 30px; }
+.knowledge-workspace { display: grid; grid-template-columns: 280px minmax(0,1fr); min-height: 0; flex: 1; gap: 24px; }
+.knowledge-list, .knowledge-detail { overflow-y: auto; overscroll-behavior: contain; }
+.knowledge-list button { display: block; width: 100%; padding: 14px; text-align: left; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.knowledge-list button.selected { background: var(--muted); border-color: var(--foreground); }
+.knowledge-list span { display: block; font-size: 13px; margin-top: 6px; color: var(--muted-foreground); }
+.knowledge-detail { padding: 0 12px 32px 0; font-size: 16px; }
+.knowledge-detail p { margin: 10px 0; }
+.knowledge-detail code { overflow-wrap: anywhere; font-size: 12px; }
+.knowledge-detail label, .knowledge-register label, .knowledge-date label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.knowledge-review input, .knowledge-review textarea, .knowledge-review select, .knowledge-date input { border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: 8px; padding: 10px; width: 100%; }
+.knowledge-review input[type="checkbox"] { width: auto; }
+.knowledge-review .knowledge-check { display: flex; flex-direction: row; align-items: flex-start; }
+.knowledge-review button:focus-visible, .knowledge-review input:focus-visible, .knowledge-review select:focus-visible, .knowledge-review textarea:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.knowledge-pdf { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 10px; margin: 12px 0; background: white; }
+.knowledge-download { display: block; margin: 10px 0; text-decoration: underline; }
+.knowledge-extraction, .knowledge-detail ol pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; max-height: 350px; overflow: auto; }
+.knowledge-decision, .knowledge-boundary, .knowledge-date { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.knowledge-error { border: 1px solid var(--foreground); padding: 12px; border-radius: 8px; }
+.knowledge-table-scroll { overflow-x: auto; max-height: 350px; margin: 12px 0; }
+.knowledge-table-scroll th, .knowledge-table-scroll td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; white-space: pre-wrap; }
+.knowledge-register { border: 1px solid var(--border); border-radius: 10px; padding: 16px; max-height: 350px; overflow: auto; }
+@media(max-width:760px) { .knowledge-review[data-slot="sheet-content"] { width: 100vw; padding: 18px; } .knowledge-workspace { grid-template-columns: 1fr; grid-template-rows: 160px minmax(0,1fr); gap: 14px; } .knowledge-list button { padding: 10px; } }

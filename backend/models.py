@@ -1,4 +1,5 @@
 from typing import Annotated, Literal
+from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -61,6 +62,7 @@ class ChatRequest(BaseModel):
     language: AnswerLanguage = 'auto'
     input_type: Literal['text', 'voice', 'label'] = 'text'
     label: ConfirmedLabel | None = None
+    legal_as_of: date | None = None
 
 
 class Classification(BaseModel):
@@ -81,6 +83,7 @@ class Evidence(BaseModel):
     checked_on: str
     review_status: str = 'technical_checked'
     score: float = 0
+    provenance: dict = Field(default_factory=dict)
 
 
 class GeneratedClaim(BaseModel):

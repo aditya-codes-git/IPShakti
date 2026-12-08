@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": {
+    "team_gate": true,
+    "bearer_required": true,
+    "admin_not_legal_reviewer": true,
+    "source_list": true,
+    "extraction_review_data": true,
+    "archived_pdf_integrity": true,
+    "original_private_nosniff": true,
+    "legal_approval_denied_to_admin": true,
+    "candidate_not_activated": true,
+    "non_admin_denied": true
+  },
+  "scope": "Local ASGI endpoints with simulated identities and real staging reads. Not a remote user OAuth or browser UI test. No successful review writes performed."
+}

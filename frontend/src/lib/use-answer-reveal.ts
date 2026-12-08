@@ -2,17 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Answer } from '@/types';
 
 // Reveal only the completed, verified server response. No unverified tokens are shown.
-export function useAnswerReveal(answer: Answer | undefined, reducedMotion: boolean | null) {
-  const total = answer ? answer.message.length + answer.claims.reduce((sum, claim) => sum + claim.text.length, 0) : 0;
+export function useAnswerReveal(answer: Answer | undefined, reducedMotion: boolean | null, messageOverride?: string) {
+  const message = messageOverride ?? answer?.message ?? '';
+  const total = answer ? message.length + answer.claims.reduce((sum, claim) => sum + claim.text.length, 0) : 0;
   const wordEnds = useMemo(() => {
     const ends: number[] = [];
     let offset = 0;
-    for (const block of answer ? [answer.message, ...answer.claims.map(claim => claim.text)] : []) {
+    for (const block of answer ? [message, ...answer.claims.map(claim => claim.text)] : []) {
       for (const match of block.matchAll(/\S+\s*/gu)) ends.push(offset + match.index + match[0].length);
       offset += block.length;
     }
     return ends;
-  }, [answer]);
+  }, [answer, message]);
   const [progress, setProgress] = useState({ id: '', count: 0 });
   const count = reducedMotion ? total : progress.id === answer?.request_id ? progress.count : 0;
 

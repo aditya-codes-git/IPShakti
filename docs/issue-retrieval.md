@@ -38,6 +38,8 @@ The character budget controls source context, not exact model tokens. Existing p
 
 No state certifies full legal compliance. Source-anchor recall is not answer correctness. Model issue assignments can be wrong; source membership checks constrain them but do not replace independent interpretation or a comprehensive completeness audit.
 
+The chat presents unresolved items as a plain **Still to check** list. Numbered inline citations open the existing source drawer; the compact **Sources** control expands passages and official links. Full-document links remain visible without expansion. Per-answer branding, success badges, jurisdiction/timing/model metadata and the repeated source-snapshot label are omitted from the conversation; diagnostics remain available in the response data and logs.
+
 ## Facts and clarification
 
 - Only unknown fields are filled from explicit wording in the current normalized question.

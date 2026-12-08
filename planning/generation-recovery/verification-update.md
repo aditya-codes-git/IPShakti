@@ -33,4 +33,8 @@ Cloudflare hybrid retrieval succeeded: six passages, 1,024 dimensions, 774 ms. T
 
 The first mixed-report case establishes a passing live dependency check for the reported question. The report's second failure also demonstrates why free-provider quotas cannot guarantee an answer on every request. Updated deterministic tests verify graceful failure and no redundant regeneration in that condition.
 
-Final full backend gate: **326 passed**, no skips, with isolated staging database opt-in. One existing Starlette deprecation warning remains. Staging rollout evidence is recorded after deployment. Production `main` remains unchanged. These local probes do not establish authenticated inference through the deployed HTTP service or independently reviewed legal correctness.
+Final full backend gate: **326 passed**, no skips, with isolated staging database opt-in. One existing Starlette deprecation warning remains.
+
+Deployed to [staging](https://ipshakti-staging.onrender.com/): Render deploy `dep-dcc063mk1f9s73f45rr0`, runtime commit `834b3ebbac58cc623815157b04ecc5363a9a7ae2`, live on 8 December 2026 at 18:46 IST. [Deployed HTTP evidence](verification-preview-http.json) covers health, isolated database readiness and authentication gates.
+
+Production `main` remains unchanged. These local probes and deployed health checks do not establish authenticated inference through the deployed HTTP service or independently reviewed legal correctness.

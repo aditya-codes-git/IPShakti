@@ -1,0 +1,18 @@
+{
+  "deploy_id": "dep-dcc063mk1f9s73f45rr0",
+  "runtime_commit": "834b3ebbac58cc623815157b04ecc5363a9a7ae2",
+  "checks": {
+    "health": true,
+    "team_gate": true,
+    "api_gate": true,
+    "wrong_password": true,
+    "team_login": true,
+    "isolated_auth_project": true,
+    "frontend": true,
+    "user_auth_enforced": true,
+    "staging_profile": true,
+    "passages": true
+  },
+  "passed": true,
+  "scope": "Deployed staging health/configuration/authentication gates. No signed-in inference or browser UI test."
+}

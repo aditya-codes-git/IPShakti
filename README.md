@@ -31,7 +31,7 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Packaging review | Extract text from up to two label photos, confirm details, and inspect selected source-backed findings. |
 | Fact suggestions | GPT-OSS-20B suggests explicitly stated product facts for your confirmation. |
 | Languages | English, Hindi and Marathi; native/mixed input, answer-language selection and original source quotes. |
-| Automatic fallbacks | Use text search if Cloudflare fails; switch answer providers on capacity errors. |
+| Automatic fallbacks | Text search if Cloudflare fails; checked model recovery for capacity, transport and invalid-output failures. |
 | Source inspection | Open supporting passages, source details, and complete PDFs or original pages. |
 | Scoped guidance | Choose India/International; provide product facts when clarification is needed. |
 | Chat interface | Use light/dark themes, animated sidebar, compact composer, copy, retry, and new conversation. |
@@ -55,7 +55,7 @@ flowchart TD
     R -->|Complex| O[GPT-OSS-120B]
     N --> G[Citation and source-support checks]
     O --> G
-    G -->|Provider capacity error| H[Other provider + same checks]
+    G -->|Provider failure or invalid answer| H[Bounded correction / other provider + same checks]
     G -->|Supported| I[Answer with sources]
     H -->|Supported| I
     G -->|Unsupported| J[Withhold explanation]
@@ -65,10 +65,13 @@ flowchart TD
 - **Normal questions:** NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b`.
 - **Complex questions:** Groq `openai/gpt-oss-120b`.
 - Complexity includes comparisons, multiple topics/provisions, conditional and product-specific reasoning. The router uses auditable rules, not another inference call.
-- Provider HTTP **429, 503 or 529** can switch to the other provider, including during support checks.
-- If Nemotron cannot produce a validated answer, it can escalate once to GPT-OSS. Failed GPT-OSS verification still withholds the explanation.
+- Both providers recover from capacity, timeout/network, upstream HTTP and invalid-output failures, including during support checks.
+- Each provider gets at most one format/citation correction. The final provider can narrowly correct rejected claims once; a verified subset is rechecked and clearly labelled as a partial answer when necessary.
 - If the final provider reports capacity: **“Model at capacity. Try again later.”**
-- Authentication errors and bad requests do not trigger capacity fallback. Every generated or regenerated explanation must pass the same checks.
+- Outbound provider credential/configuration failures can use the alternate provider. User sign-in and source permissions remain enforced. Explicit safety refusals stop recovery.
+- No shared app RPM/token cap. Each answer has a request-local ceiling of 12 inference calls and a 90-second deadline for admitting further inference, with individual HTTP timeouts. Provider quotas still apply.
+
+**[Generation recovery](docs/generation-recovery.md):** strict output, server-derived citations, exact-provision retrieval, failure matrix and verification evidence. These changes are on the staging branch; production `main` is unchanged.
 
 **[Model routing and languages](docs/routing-languages.md):** native questions use BGE-M3 semantic search plus an English keyword query. GPT-OSS handles language normalization and translation; explanations and original quotes are checked before display. Hindi/Marathi add bounded language calls and therefore consume additional provider quota.
 

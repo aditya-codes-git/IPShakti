@@ -164,6 +164,13 @@ def test_actual_rrf_and_text_queries_obey_legal_intervals_and_quarantine(knowled
     expected_old=conn.execute('select chunk_id from ipshakti.knowledge_versions where id=%s',(old,)).fetchone()['chunk_id']
     assert [e.id for e in repository.search_lexical('synthetic statutory','India','patent')]==[expected_old]
     assert repository.search_lexical('synthetic statutory','India','patent',date(2023,1,1))==[]
+    # An explicit provision may be retrieved without keyword/semantic overlap,
+    # but must obey the identical release/review/date boundary in both modes.
+    exact = 'Explain Section 1 entirelyunrelatedwords'
+    assert [e.id for e in repository.search_lexical(exact,'India','patent')]==[expected_old]
+    assert [e.id for e in repository.search(exact,[0.0,1.0]+[0.0]*1022,'India','patent')]==[expected_old]
+    assert repository.search_lexical(exact,'India','patent',date(2023,1,1))==[]
+    assert repository.search(exact,[0.0,1.0]+[0.0]*1022,'India','patent',date(2023,1,1))==[]
     store.decide(old,decision('legal_approve',0,effective_from=date(2020,1,1),dates_verified=True),actor,legal=True)
     store.decide(old,decision('activate',1),actor,legal=True)
     store.decide(new,decision('legal_approve',0,effective_from=date(2024,1,1),dates_verified=True),actor,legal=True)
@@ -180,6 +187,7 @@ def test_actual_rrf_and_text_queries_obey_legal_intervals_and_quarantine(knowled
     conn.execute('''insert into ipshakti.knowledge_tables(id,snapshot_id,version_id,page,payload,payload_sha256)
       values (%s,%s,%s,1,%s,%s)''',(table,snap,new,Jsonb({'cells':[],'synthetic':True}),'0'*64))
     assert repository.search_lexical('synthetic statutory','India','patent',date(2024,1,1))==[]
+
     store.review_table(table,TableReview(action='legal_approve',notes='Synthetic checked table fixture',cells_units_footnotes_checked=True),actor,legal=True)
     assert [e.id for e in repository.search('synthetic statutory',vector,'India','patent',date(2024,1,1))]==[expected_new]
     store.review_table(table,TableReview(action='quarantine',notes='Synthetic table quarantine fixture'),actor)

@@ -1,5 +1,6 @@
 from .telemetry import observed
 import logging
+import json
 import uuid
 import time
 from datetime import datetime, timezone
@@ -12,6 +13,8 @@ from .models import ChatRequest, ChatResponse, NextStep, ProductFacts
 from .verification import verify
 from .languages import LanguageSupport, static_message
 from .model_routing import question_difficulty, select_providers
+from .generation_recovery import bounded_answer, ProviderRefusal, GenerationBudgetExceeded
+from .generation import Generator
 
 logger = logging.getLogger(__name__)
 retrieval_logger = logging.getLogger('uvicorn.error')
@@ -46,6 +49,7 @@ class ChatService:
         self.languages = LanguageSupport(settings)
 
     @observed('answer_pipeline')
+    @bounded_answer
     def chat(self, request: ChatRequest) -> ChatResponse:
         if request.legal_as_of and request.label is not None:
             return ChatResponse(status='abstained',message='Date-specific packaging review is not enabled. Ask a direct legal-date question instead.',
@@ -74,6 +78,8 @@ class ChatService:
         answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None)
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         result = self.languages.localize(answer, output_language)
+        retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
+            result.request_id, result.status, json.dumps(result.routing.get('attempts', []), separators=(',', ':')))
         retrieval_logger.info('answer_routing_complete request_id=%s difficulty=%s preferred=%s used=%s language=%s language_status=%s',
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return result
@@ -151,6 +157,8 @@ class ChatService:
             if not providers:
                 raise RuntimeError('No configured answer provider')
             fallback_reason = None
+            base['routing']['attempts'] = []
+            partial = False
             for index, generator in enumerate(providers):
                 provider = getattr(generator, 'provider', None)
                 base['routing']['used_provider'] = provider if isinstance(provider, str) else 'custom'
@@ -159,41 +167,89 @@ class ChatService:
                 base['routing']['quality_escalation'] = fallback_reason == 'quality'
                 has_fallback = index + 1 < len(providers)
                 quality_escalation = (has_fallback and provider == 'nvidia' and getattr(providers[index + 1], 'provider', None) == 'groq')
+                # Capacity-only is a legacy custom-adapter policy. Both production
+                # providers recover from transport, configuration and invalid output.
+                recovery = provider in ('groq', 'nvidia')
                 try:
                     feedback = None
+                    partial_candidate = []
                     for attempt in range(2 if expanded else 1):
+                        diagnostic = {'provider': base['routing']['used_provider'], 'attempt': attempt + 1, 'stage': 'generation'}
+                        base['routing']['attempts'].append(diagnostic)
                         try:
                             generated = (generator.generate(request.question, facts, request.jurisdiction, evidence, repair_feedback=feedback)
                                          if feedback else generator.generate(request.question, facts, request.jurisdiction, evidence))
+                        except ProviderRefusal:
+                            raise
                         except ValueError:
+                            diagnostic['outcome'] = 'invalid_output'
                             if expanded and attempt == 0:
                                 feedback = ['The response did not match the required schema or source-span IDs. Return the required structure and only supplied IDs.']
                                 continue
                             raise
                         claims, errors = verify(generated, evidence)
-                        if claims or generated.abstain:
+                        support_rejected = False
+                        support_feedback = []
+                        support_report = {}
+                        if claims:
+                            diagnostic['stage'] = 'support_check'
+                            supported = (generator.check_support(claims, evidence, feedback=support_feedback, report=support_report)
+                                         if isinstance(generator, Generator) else generator.check_support(claims, evidence))
+                            if not supported:
+                                subset = [claims[i] for i in support_report.get('supported', [])]
+                                if len(subset) > len(partial_candidate):
+                                    partial_candidate = subset
+                                claims = []
+                                support_rejected = True
+                                errors.append('A separate model-assisted check could not establish support for every claim.')
+                        diagnostic['outcome'] = 'accepted' if claims else 'abstained' if generated.abstain else 'verification_failed'
+                        if claims or generated.abstain or (support_rejected and (has_fallback or not support_feedback)):
                             break
                         if not errors:
                             errors = ['The model returned no explanatory claims.']
-                        feedback = errors
+                        feedback = support_feedback or errors
                         if expanded and attempt == 0:
                             logger.info('answer_citation_repair request_id=%s reason=quote_or_pinpoint_or_empty', base['request_id'])
+                    if not claims and not has_fallback and partial_candidate:
+                        diagnostic = {'provider': base['routing']['used_provider'], 'stage': 'partial_support_check', 'attempt': 1}
+                        base['routing']['attempts'].append(diagnostic)
+                        if generator.check_support(partial_candidate, evidence):
+                            claims = partial_candidate
+                            partial = True
+                            # Do not re-display rejected legal assertions through
+                            # model-written limitations attached to the full draft.
+                            generated.limitations = []
+                            diagnostic['outcome'] = 'accepted_partial'
+                        else:
+                            diagnostic['outcome'] = 'verification_failed'
                     limits = PHASE1_LIMITS if expanded else TOPIC_LIMITS
+                    # Model-written "limitations" can themselves invent law or
+                    # misstate what was retrieved. Only checked claims and fixed
+                    # application scope messages reach the user.
+                    generated.limitations = []
                     for topic in topics:
                         if topic in limits:
                             generated.limitations.append(limits[topic])
-                    if claims and not generator.check_support(claims, evidence):
-                        claims = []
-                        errors.append('A separate model-assisted check could not establish support for every claim.')
-                    if claims or not has_fallback or (self.fallback_only_capacity and not quality_escalation):
+                    if claims or not has_fallback or (self.fallback_only_capacity and not (recovery or quality_escalation)):
                         break
                     fallback_reason = 'quality'
                     logger.info('answer_fallback request_id=%s reason=verification_or_abstention', base['request_id'])
+                except ProviderRefusal:
+                    diagnostic['outcome'] = 'provider_refusal'
+                    return ChatResponse(**base, status='abstained', evidence=evidence,
+                        message='The answer provider declined this request. No generated explanation is shown.')
+                except GenerationBudgetExceeded:
+                    diagnostic['outcome'] = 'request_budget_exhausted'
+                    raise
                 except Exception as exc:
+                    diagnostic['outcome'] = ('capacity' if is_capacity_error(exc) else 'invalid_output' if isinstance(exc, ValueError) else 'provider_error')
+                    if isinstance(exc, httpx.HTTPStatusError):
+                        diagnostic['http_status'] = exc.response.status_code
                     quality_error = quality_escalation and isinstance(exc, ValueError)
-                    if not has_fallback or (self.fallback_only_capacity and not (is_capacity_error(exc) or quality_error)):
+                    recoverable = recovery and isinstance(exc, (httpx.HTTPError, ValueError))
+                    if not has_fallback or (self.fallback_only_capacity and not (recoverable or is_capacity_error(exc) or quality_error)):
                         raise
-                    fallback_reason = 'capacity' if is_capacity_error(exc) else 'quality'
+                    fallback_reason = 'capacity' if is_capacity_error(exc) else 'quality' if isinstance(exc, ValueError) else 'provider_error'
                     logger.info('answer_fallback request_id=%s reason=provider_failure exception_type=%s',
                                 base['request_id'], type(exc).__name__)
             if not claims:
@@ -206,9 +262,10 @@ class ChatService:
                 return ChatResponse(**base,status='abstained',message='Source review status changed while this answer was being prepared. Please retry.',
                     limitations=['No generated explanation is shown because its evidence is no longer eligible.'])
             self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
-            return ChatResponse(**base, status='answered', message='Source-backed orientation for your selected jurisdiction.',
+            base['routing']['answer_completeness'] = 'partial_verified' if partial else 'not_independently_assessed'
+            return ChatResponse(**base, status='answered', message=('Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.' if partial else 'Source-backed orientation for your selected jurisdiction.'),
                                 claims=claims, evidence=[e for e in evidence if e.id in used],
-                                limitations=generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
+                                limitations=(['Unverified portions were omitted after bounded recovery. This response does not answer every part of the question.'] if partial else []) + generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
                                 next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
                                 evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:

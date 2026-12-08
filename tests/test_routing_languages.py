@@ -61,13 +61,14 @@ def test_capacity_fallback_in_both_directions(question, selected):
     providers[1-selected].generate.assert_called_once()
 
 
-def test_normal_nvidia_auth_error_does_not_trigger_groq():
+def test_outbound_nvidia_auth_error_recovers_via_groq():
     service, providers = pipeline()
     request = httpx.Request('POST', 'https://example.org')
     providers[1].generate.side_effect = httpx.HTTPStatusError('secret', request=request, response=httpx.Response(401, request=request))
     result = service.chat(ChatRequest(question='Explain traditional knowledge patent exclusions'))
-    assert result.status == 'unavailable'
-    providers[0].generate.assert_not_called()
+    assert result.status == 'answered'
+    providers[0].generate.assert_called_once()
+    assert 'secret' not in result.model_dump_json()
 
 
 def test_simple_question_escalates_to_groq_when_nemotron_output_fails_validation():

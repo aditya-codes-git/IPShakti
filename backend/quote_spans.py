@@ -18,6 +18,27 @@ class SpanAnswer(BaseModel):
     abstain: bool = False
 
 
+class SelectedSpanClaim(BaseModel):
+    text: str = Field(min_length=5, max_length=1600)
+    supporting_quote_id: str
+
+
+class SelectedSpanAnswer(BaseModel):
+    claims: list[SelectedSpanClaim] = Field(max_length=5)
+    limitations: list[str] = Field(max_length=5)
+    abstain: bool
+
+
+def resolve_selected_answer(answer: SelectedSpanAnswer, spans):
+    claims = []
+    for claim in answer.claims:
+        if claim.supporting_quote_id not in spans:
+            raise ValueError('Unknown source span.')
+        source_id, _ = spans[claim.supporting_quote_id]
+        claims.append(SpanClaim(text=claim.text, evidence_ids=[source_id], supporting_quote_id=claim.supporting_quote_id))
+    return resolve_answer(SpanAnswer(claims=claims, limitations=answer.limitations, abstain=answer.abstain), spans)
+
+
 def source_spans(text: str) -> list[str]:
     """Partition text in order, retaining exact source substrings and all conditions."""
     boundaries = [0] + [m.end() for m in re.finditer(r'[.;](?=\s)', text)] + [len(text)]

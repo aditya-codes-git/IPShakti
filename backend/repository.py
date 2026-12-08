@@ -1,5 +1,6 @@
 from .telemetry import observed
 import json
+import re
 from threading import Lock
 
 from psycopg.rows import dict_row
@@ -8,6 +9,16 @@ from psycopg_pool import ConnectionPool
 from .config import Settings
 from .models import Evidence
 from .corpus_profiles import PHASE1_RELEASE
+
+
+def requested_locator_pattern(question):
+    """Only explicit statutory locators; never treat bare numbers as citations."""
+    references = re.findall(r'\b(section|article|rule|regulation|guideline)\s+(\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*)', question, re.I)
+    patterns = []
+    for kind, number in references[:6]:
+        number = re.sub(r'\s+', '', number.lower())
+        patterns.append(re.escape(kind.lower()) + '[[:space:]]+' + re.escape(number))
+    return '^(' + '|'.join(dict.fromkeys(patterns)) + ')([[:space:]·]|$)' if patterns else 'a^'
 
 
 def query_terms_sql(expanded):
@@ -74,7 +85,7 @@ class Repository:
         if self.settings.knowledge_enabled:
             from .knowledge import eligibility_sql
             sql=sql.replace("and s.review_status = 'technical_checked' and s.active", "and s.review_status = 'technical_checked' and s.active"+eligibility_sql(as_of))
-            marker='from fused f join eligible e' if 'from fused f join eligible e' in sql else 'from eligible e cross join query_terms'
+            marker='from eligible e left join fused f' if 'from eligible e left join fused f' in sql else 'from eligible e cross join query_terms'
             metadata=''' ,(select jsonb_build_object('snapshot_id',kv.snapshot_id,'version_id',kv.id,
               'effective_from',kv.effective_from,'effective_until',kv.effective_until,'dates_verified',kv.dates_verified,
               'tables',coalesce((select jsonb_agg(jsonb_build_object('artifact_id',kt.id,'review_state',kt.state,'reviewed_at',kt.reviewed_at,'artifact',kt.payload)) from ipshakti.knowledge_tables kt
@@ -110,15 +121,18 @@ class Repository:
           from keywords k full outer join semantic d on k.id=d.id
         )
         select e.id, e.title, e.locator, e.content as text, e.url, e.jurisdiction,
-          e.version, e.checked_on::text, e.review_status, f.score
-        from fused f join eligible e on e.id=f.id order by f.score desc, e.id limit 6
+          e.version, e.checked_on::text, e.review_status, coalesce(f.score,0) as score
+        from eligible e left join fused f on e.id=f.id
+        where f.id is not null or e.locator ~* %(pinpoints)s
+        order by (e.locator ~* %(pinpoints)s) desc, f.score desc nulls last, e.id limit 6
         '''
         sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
                                      'topic': topic, 'release': self.settings.corpus_release,
-                                     'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases()}).fetchall()
+                                     'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
+                                     'pinpoints':requested_locator_pattern(question)}).fetchall()
         return [Evidence(**r) for r in rows]
 
     @observed('lexical_retrieval')
@@ -133,13 +147,14 @@ class Repository:
         ), query_terms as (QUERY_TERMS)
         select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
           e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
-        from eligible e cross join query_terms where e.fts @@ query_terms.query
-        order by score desc,e.id limit 6
+        from eligible e cross join query_terms where e.fts @@ query_terms.query or e.locator ~* %(pinpoints)s
+        order by (e.locator ~* %(pinpoints)s) desc,score desc,e.id limit 6
         '''
         sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
                                       'release': self.settings.corpus_release,
-                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases()}).fetchall()
+                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
+                                      'pinpoints':requested_locator_pattern(question)}).fetchall()
         return [Evidence(**r) for r in rows]

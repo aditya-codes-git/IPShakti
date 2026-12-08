@@ -60,8 +60,8 @@ def test_generator_resolves_selected_span_to_exact_original_quote(monkeypatch):
     generator = Generator(Settings(_env_file=None, corpus_release=PHASE1_RELEASE))
     def request(system, packet, schema, tokens):
         quote_id = packet['evidence'][0]['passage_segments'][-1]['quote_id']
-        assert quote_id in schema['$defs']['SpanClaim']['properties']['supporting_quote_id']['enum']
-        body = {'claims': [{'text': 'The certificate uses Form 12.', 'evidence_ids': ['evidence'], 'supporting_quote_id': quote_id}], 'limitations': [], 'abstain': False}
+        assert quote_id in schema['$defs']['SelectedSpanClaim']['properties']['supporting_quote_id']['enum']
+        body = {'claims': [{'text': 'The certificate uses Form 12.', 'supporting_quote_id': quote_id}], 'limitations': [], 'abstain': False}
         return {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': json.dumps(body)}]}}]}
     monkeypatch.setattr(generator, '_request', request)
     result = generator.generate('Explain certificate forms', ProductFacts(), 'India', [evidence()], repair_feedback=['Correct the citation formatting.'])

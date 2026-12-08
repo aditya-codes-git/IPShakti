@@ -10,10 +10,11 @@
 
 `backend/model_routing.py` contains deterministic, versioned heuristics. They are transparent routing rules, not a calibrated difficulty classifier or proof one model is always better. Routing costs no extra model request.
 
-- A normal question starts on Nemotron. If its output fails the existing bounded correction/support checks, it can escalate once to GPT-OSS.
-- HTTP 429/503/529 can switch providers in either direction. Authentication and bad-request errors are not hidden by fallback.
+- A normal question starts on Nemotron; complex questions start on GPT-OSS. Invalid answers can recover in either direction after bounded correction.
+- Capacity, timeout/network, upstream HTTP and malformed responses can switch providers. Outbound provider authentication/configuration errors are recorded and can use the alternate; application user authentication is unchanged.
 - One complete provider attempt owns generation, citation verification and source-support checking. No unchecked text is streamed to the user.
 - An unsupported complex answer can still be withheld. Choosing GPT-OSS does not expand the source corpus or guarantee an answer.
+- See [generation recovery](generation-recovery.md) for explicit partial answers, safety-refusal handling, request bounds and final regression evidence. Historical results below describe earlier versions.
 
 ## Languages
 

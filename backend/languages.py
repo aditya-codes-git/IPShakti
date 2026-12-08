@@ -11,6 +11,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from .generation import Generator
+from .generation_recovery import ProviderRefusal
 from .models import ChatResponse, VerifiedClaim
 
 logger = logging.getLogger(__name__)
@@ -61,7 +62,7 @@ def read_translation(generator, system, packet, schema, tokens):
 
 
 def fallback_allowed(error):
-    return isinstance(error, httpx.TimeoutException) or (isinstance(error, httpx.HTTPStatusError) and error.response.status_code in (429, 503, 529))
+    return not isinstance(error, ProviderRefusal) and isinstance(error, (httpx.HTTPError, ValueError))
 
 
 def canonical_digits(value):

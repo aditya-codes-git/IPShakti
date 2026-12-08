@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     speech_model: str = 'whisper-large-v3-turbo'
     vision_model: str = 'qwen/qwen3.8-27b'
     facts_model: str = 'openai/gpt-oss-20b'
+    tts_model: str = 'canopylabs/orpheus-v1-english'
+    tts_voice: str = 'troy'
     embedding_model: str = 'BAAI/bge-m3'
     embedding_backend: Literal['local', 'gemini', 'lexical', 'cloudflare'] = 'local'
     cloudflare_account_id: str = ''

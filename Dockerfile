@@ -1,5 +1,4 @@
 FROM node:22-bookworm-slim AS frontend
-ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci

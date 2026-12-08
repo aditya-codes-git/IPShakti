@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Answer, AnswerLanguage } from '@/types';
-import { KokoroPlayer } from './kokoro-player.ts';
-import { sentenceChunks } from './speech-text.ts';
+import { OrpheusPlayer } from './orpheus-player.ts';
 
 export type MediaApi = <T>(path: string, init?: RequestInit) => Promise<T>;
-export type VoicePreferences = { auto_speak: boolean; rate: number; input_language: AnswerLanguage; voices: Record<string, string> };
+export type VoicePreferences = { auto_speak: boolean; rate: number; input_language: AnswerLanguage };
 export function voicePreferences(value: unknown): VoicePreferences {
   const data = value && typeof value === 'object' ? value as Partial<VoicePreferences> : {};
   return { auto_speak: data.auto_speak === true, rate: typeof data.rate === 'number' && data.rate >= .75 && data.rate <= 1.5 ? data.rate : 1,
-    input_language: ['auto','en','hi','mr'].includes(data.input_language ?? '') ? data.input_language! : 'auto',
-    voices: data.voices && typeof data.voices === 'object' ? Object.fromEntries(Object.entries(data.voices).filter(([,v]) => typeof v === 'string')) : {} };
+    input_language: ['auto','en','hi','mr'].includes(data.input_language ?? '') ? data.input_language! : 'auto' };
 }
 
 export function spokenAnswer(answer: Answer) {
@@ -18,70 +16,25 @@ export function spokenAnswer(answer: Answer) {
   return blocks.join(' ').replace(/https?:\/\/\S+/g, '').replace(/\bphase1-[A-Za-z0-9-]+\b/g,'').replace(/\s+/g, ' ').trim();
 }
 
-export function speechChunks(text: string, maximum = 180) {
-  const chunks: string[] = []; let current = '';
-  for (const word of text.split(/\s+/)) {
-    if (current && current.length + word.length + 1 > maximum) { chunks.push(current); current = ''; }
-    current += (current ? ' ' : '') + word;
+export function useSpeech(preferences: VoicePreferences, api: MediaApi) {
+  const [activeId,setActiveId]=useState<string|null>(null);
+  const [error,setError]=useState('');
+  const [status,setStatus]=useState('');
+  const player=useRef<OrpheusPlayer|null>(null);
+  const version=useRef(0);
+  const stop=useCallback(()=>{version.current++;player.current?.stop();setActiveId(null);setStatus('');},[]);
+  useEffect(()=>()=>{version.current++;player.current?.dispose();},[]);
+  function speak(answer:Answer,id:string){
+    stop();setError('');
+    if((answer.language??'en')!=='en'){setError('Spoken replies are available in English only. Hindi and Marathi text and voice input remain available.');return;}
+    if(typeof AudioContext==='undefined'){setError('Audio playback is unavailable in this browser.');return;}
+    const sequence=version.current;player.current??=new OrpheusPlayer(api);setActiveId(id);
+    setStatus('Preparing Orpheus English speech…');
+    void player.current.play(spokenAnswer(answer),preferences.rate,message=>{if(sequence===version.current)setStatus(message);},
+      ()=>{if(sequence===version.current){setActiveId(null);setStatus('');}},
+      message=>{if(sequence===version.current){setActiveId(null);setStatus('');setError(message);}});
   }
-  if (current) chunks.push(current);
-  return chunks;
-}
-
-export function selectSpeechVoice(voices: SpeechSynthesisVoice[], language: string, preferred?: string) {
-  const matching = voices.filter(voice => voice.lang.toLowerCase().replace('_','-').split('-')[0] === language);
-  return matching.find(voice => voice.voiceURI === preferred) ?? matching.find(voice => voice.localService) ?? matching[0];
-}
-
-export function useSpeech(preferences: VoicePreferences) {
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [error, setError] = useState('');
-  const [status, setStatus] = useState('');
-  const kokoro = useRef<KokoroPlayer | null>(null);
-  const version = useRef(0);
-  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
-  const halt = useCallback((release: boolean) => { if (release) kokoro.current?.release(); else kokoro.current?.stop(); setStatus(''); version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
-  const stop = useCallback(() => halt(true), [halt]);
-  useEffect(() => {
-    if (!('speechSynthesis' in window)) return () => { kokoro.current?.dispose(); };
-    const update = () => setVoices(window.speechSynthesis.getVoices());
-    update(); window.speechSynthesis.addEventListener('voiceschanged', update);
-    return () => { kokoro.current?.dispose(); version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
-  }, []);
-  function speak(answer: Answer, id: string) {
-    halt(false); setError('');
-    const language = answer.language ?? 'en';
-    if (language === 'en') {
-      if (typeof Worker === 'undefined' || typeof AudioContext === 'undefined') { setError('Natural speech is unavailable in this browser. Text remains available.'); return; }
-      const sequence = version.current;
-      kokoro.current ??= new KokoroPlayer(); setActiveId(id);
-      setStatus('Loading Kokoro voice. First use downloads model files to this device…');
-      void kokoro.current.play(spokenAnswer(answer),preferences.rate, message => { if (version.current === sequence) setStatus(message); },
-        () => { if (version.current === sequence) { setActiveId(null); setStatus(''); } },
-        message => { if (version.current === sequence) { setActiveId(null); setStatus(''); setError(message); } });
-      return;
-    }
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { setError('Spoken replies are unavailable in this browser.'); return; }
-    const voice = selectSpeechVoice(window.speechSynthesis.getVoices(),language,preferences.voices[language]);
-    if (!voice) { setError(`No ${language === 'mr' ? 'Marathi' : language === 'hi' ? 'Hindi' : 'English'} voice is available on this device. The text answer remains available.`); return; }
-    setStatus('Reading with a device voice. Kokoro English voice does not support this language.');
-    const chunks = sentenceChunks(spokenAnswer(answer));
-    const sequence = version.current;
-    let index = 0;
-    setActiveId(id);
-    function next() {
-      if (version.current !== sequence) return;
-      if (index === chunks.length) { utterance.current = null; setActiveId(null); setStatus(''); return; }
-      const item = new SpeechSynthesisUtterance(chunks[index++]);
-      utterance.current = item; item.voice = voice; item.lang = voice.lang; item.rate = preferences.rate;
-      item.onend = next;
-      item.onerror = event => { if (version.current !== sequence) return; stop(); if (event.error !== 'canceled' && event.error !== 'interrupted') setError('Playback could not start or finish. Tap Read aloud to retry, or use the text answer.'); };
-      try { window.speechSynthesis.speak(item); } catch { stop(); setError('Playback was blocked. Tap Read aloud to retry.'); }
-    }
-    window.speechSynthesis.resume(); next();
-  }
-  return { voices, activeId, status, error, speak, stop, clearError: () => setError('') };
+  return {activeId,status,error,speak,stop,clearError:()=>setError('')};
 }
 
 export function useRecorder(api: MediaApi, onTranscript: (text: string) => void, stopSpeech: () => void) {

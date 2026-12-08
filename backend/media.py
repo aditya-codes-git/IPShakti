@@ -35,6 +35,12 @@ class SuggestRequest(BaseModel):
     text: str = Field(min_length=5, max_length=8000)
 
 
+class SpeechRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    text: str = Field(min_length=1, max_length=200)
+    language: str = Field(pattern='^en$')
+
+
 @contextmanager
 def media_slot():
     if not MEDIA_SLOTS.acquire(blocking=False):
@@ -117,6 +123,27 @@ def supported_suggestions(suggestions, text):
 class MediaService:
     def __init__(self, settings):
         self.settings = settings
+
+    def speak(self, text):
+        if not self.settings.groq_api_key:
+            raise HTTPException(503, 'English speech is not configured.')
+        started = monotonic()
+        try:
+            with httpx.Client(timeout=httpx.Timeout(25, connect=5), follow_redirects=False) as client:
+                response = client.post('https://api.groq.com/openai/v1/audio/speech',
+                    headers={'Authorization':'Bearer ' + self.settings.groq_api_key},
+                    json={'model':self.settings.tts_model,'voice':self.settings.tts_voice,'input':text,'response_format':'wav'})
+                response.raise_for_status()
+                audio = response.content
+            if len(audio) > 2*1024*1024 or not audio.startswith(b'RIFF') or audio[8:12] != b'WAVE':
+                raise ValueError('Invalid speech audio')
+            logger.info('speech_complete model=%s characters=%s latency_ms=%s', self.settings.tts_model, len(text), round((monotonic()-started)*1000))
+            return {'audio':base64.b64encode(audio).decode('ascii'),'format':'wav'}
+        except httpx.HTTPStatusError as error:
+            logger.warning('speech_failed http_status=%s', error.response.status_code)
+            raise HTTPException(503, 'English speech model at capacity. Try again later.' if error.response.status_code in (429,503,529) else 'English speech is unavailable. Use the text answer or retry later.') from None
+        except (httpx.RequestError, ValueError):
+            raise HTTPException(503, 'English speech could not finish. Retry or use the text answer.') from None
 
     def request(self, operation, model, **kwargs):
         if not self.settings.groq_api_key:
@@ -208,6 +235,19 @@ class MediaService:
 def media_router(settings):
     router = APIRouter(prefix='/api/media')
     service = MediaService(settings)
+
+    @router.post('/speak')
+    async def speak(request: Request, response: Response, user: AuthUser = Depends(require_user)):
+        response.headers['Cache-Control'] = 'private, no-store'
+        with media_slot():
+            raw = await read_limited(request, 2000)
+            try:
+                data = SpeechRequest.model_validate_json(raw)
+                if not data.text.strip():
+                    raise ValueError('Empty speech')
+            except (ValidationError, ValueError):
+                raise HTTPException(422, 'English speech requires 1–200 characters and language en.') from None
+            return await run_in_threadpool(service.speak, data.text)
 
     @router.post('/transcribe')
     async def transcribe(request: Request, response: Response, language: AnswerLanguage = Query(default='auto'), user: AuthUser = Depends(require_user)):

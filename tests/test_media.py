@@ -32,7 +32,7 @@ def client():
 def test_media_routes_require_auth_before_processing():
     app=FastAPI();app.include_router(media.media_router(Settings(_env_file=None)))
     with TestClient(app) as client:
-        for path in ['transcribe','extract-label','suggest-facts']:
+        for path in ['transcribe','extract-label','suggest-facts','speak']:
             assert client.post('/api/media/'+path,content=b'not media').status_code==401
 
 
@@ -164,3 +164,34 @@ def test_unconfirmed_label_or_raw_media_cannot_be_saved_as_label():
     from pydantic import ValidationError
     with pytest.raises(ValidationError):ChatRequest(question='Review label',label={'label_text':'label text','confirmed':False})
     with pytest.raises(ValidationError):ChatRequest(question='Review label',label={**confirmed_label().model_dump(),'image':'data:image/png;base64,secret'})
+
+
+@pytest.mark.parametrize('payload',[{'text':'Hello','language':'hi'},{'text':'Hello','language':'mr'},{'text':'x'*201,'language':'en'},{'text':'   ','language':'en'},{'text':'Hello','language':'en','model':'other'}])
+def test_speech_rejects_unsupported_language_or_oversized_text(client,monkeypatch,payload):
+    call=Mock();monkeypatch.setattr(media.MediaService,'speak',call)
+    assert client.post('/api/media/speak',json=payload).status_code==422
+    call.assert_not_called()
+
+
+def test_english_speech_uses_private_fixed_model_and_returns_wav(client,monkeypatch):
+    seen=[]
+    def respond(request):
+        import json
+        seen.append(json.loads(request.content))
+        assert request.headers['authorization']=='Bearer test-only'
+        return httpx.Response(200,content=b'RIFF'+b'0000'+b'WAVE'+b'test',headers={'content-type':'audio/wav'})
+    original=httpx.Client
+    monkeypatch.setattr(media.httpx,'Client',lambda **kwargs:original(**kwargs,transport=httpx.MockTransport(respond)))
+    result=client.post('/api/media/speak',json={'text':'Do not claim compliance.','language':'en'})
+    assert result.status_code==200
+    assert base64.b64decode(result.json()['audio']).startswith(b'RIFF')
+    assert result.headers['cache-control']=='private, no-store'
+    assert seen==[{'model':'canopylabs/orpheus-v1-english','voice':'troy','input':'Do not claim compliance.','response_format':'wav'}]
+
+
+def test_speech_capacity_and_invalid_audio_fail_safely(monkeypatch):
+    original=httpx.Client
+    for status,body in [(429,b'private provider text'),(200,b'invalid audio')]:
+        monkeypatch.setattr(media.httpx,'Client',lambda **kwargs:original(**kwargs,transport=httpx.MockTransport(lambda request:httpx.Response(status,content=body))))
+        with pytest.raises(HTTPException) as exc:media.MediaService(Settings(_env_file=None,groq_api_key='test-only')).speak('Hello')
+        assert exc.value.status_code==503 and 'private provider' not in exc.value.detail

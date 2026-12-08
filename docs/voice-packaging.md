@@ -21,7 +21,7 @@ Voice conversations are turn based. This is not continuous listening or a real-t
 | Label-photo extraction | Groq `qwen/qwen3.8-27b` |
 | Explicit product-fact suggestions | Groq `openai/gpt-oss-20b` |
 | Legal retrieval and explanations | Existing Cloudflare BGE-M3, Supabase hybrid search, Nemotron/GPT-OSS routing and verification |
-| Spoken replies | Kokoro-JS English on-device; Hindi/Marathi browser/device speech synthesis; no paid TTS API |
+| Spoken replies | Groq Orpheus English only; Hindi/Marathi TTS disabled |
 
 Typed and transcribed questions use the same verified answer pipeline. Transcription supports English, Hindi and Marathi, with an automatic language option. A transcript can be wrong: the user reviews it before sending.
 
@@ -31,19 +31,15 @@ Food checks compare confirmed observations with selected Ayurveda Aahara disease
 
 Generated explanations still require source validation. If food-review prose fails validation but relevant provisions were retrieved, exact source excerpts can be displayed instead. This path is explicitly labelled **Source excerpts**, retains citation checks and never presents rejected prose as verified interpretation. Without suitable evidence, the app withholds the explanation.
 
-## Kokoro browser deployment
+## English Orpheus deployment
 
-English read-aloud uses `kokoro-js`, `onnx-community/Kokoro-82M-v1.0-ONNX` and `af_heart`. A Web Worker loads the model on playback request. It uses q8 single-thread WASM only. Automatic GPU inference and fp32 downloads were removed after a user reported severe interface lag. Render serves frontend assets, not model inference. Model files download from Hugging Face and may be cached by the browser. No English answer text goes to a TTS server.
+English read-aloud uses Groq `canopylabs/orpheus-v1-english`, voice `troy`, through authenticated `POST /api/media/speak`. The existing private `GROQ_API_KEY` stays on the backend. Optional `TTS_MODEL` and `TTS_VOICE` settings configure the provider. The Groq organization administrator must accept the model terms before use.
 
-The worker/model stay warm across normally completed replies. Explicit Stop, starting a recording or switching conversations immediately terminates the worker and releases inference resources. A subsequent new reply may need initialization again. Completed replay audio can still be reused from the bounded cache. Cancelled audio cannot enter a later reply. Sign-out/app unmount terminates the worker and clears private in-memory audio.
+Orpheus accepts at most 200 characters per request. The frontend splits speech into sentence-oriented segments targeted below 190 characters. The server rejects longer segments and non-English language requests. No arbitrary model, voice, URL or user ID is accepted from the client.
 
-Completed audio has a bounded 12 MiB in-memory replay cache keyed by exact spoken text and speed. A matching replay avoids inference; large replies above that limit are not cached. Smaller first segments reduce time to first audio. Web Audio schedules generated buffers while the next segment runs. When playback catches up, the UI reports generation instead of claiming it is still reading. Logs report backend, segment generation time and audio duration without text. Loading has a 180-second inactivity deadline; each generation step has a 45-second deadline. Timeout cancels playback and releases the worker instead of hanging indefinitely.
+One request is in flight per playback session, with at most two audio segments queued. Web Audio schedules WAV buffers for playback while the next segment loads. Provider delay can still cause pauses; the UI then shows preparation status. Stop aborts pending client requests and cancels queued sound. A request already received by Groq may still be processed and count toward quota. Completed segment audio is reused in a bounded 8 MiB per-account browser-memory cache; it is cleared on sign-out/app unmount.
 
-CPU generation can still be slower than real time, especially on older phones. CPU speed, first download speed and memory determine latency; this does not guarantee instant audio on every device.
-
-The Docker frontend build skips unused ONNX Node CUDA downloads. Its final runtime contains only static frontend assets and the existing Python backend. Native inference packages do not run in Render. Dependency overrides pin patched `sharp` and `tar` build dependencies; the release dependency audit reported zero vulnerabilities.
-
-The installed Kokoro-JS implementation exposes English voices only. The full upstream model’s Hindi support does not imply Hindi support in this JavaScript package. Hindi and Marathi retain explicitly labelled device voices; no English voice is substituted. Their quality still depends on the device.
+No local inference model, worker or WASM runtime is shipped. Hindi/Marathi TTS and device speech synthesis are disabled; their read-aloud buttons are hidden and automatic speech applies only to English answers. Voice input and text answers remain multilingual. Provider quotas, access rules and account billing apply; this is not an unlimited-free speech guarantee.
 
 ## Limits and privacy
 
@@ -51,8 +47,6 @@ The installed Kokoro-JS implementation exposes English voices only. The full ups
 - Photos: JPEG/PNG/WebP, up to two. Browser source limit: 10 MB and 40 million pixels per photo; resized to at most 2,000 pixels per edge. Transmitted image limit: 2 MiB each, 6 MiB JSON request. Backend validates signatures, decoded pixels and format, then removes metadata.
 - Two media jobs can run concurrently per backend process. Provider quotas and availability still apply. Media errors leave typed chat available.
 - IPShakti stores confirmed text, selected facts and review results in account-owned saved turns. It does not save raw recordings or photos to its database or filesystem. Providers receive submitted media; their retention policies are separate.
-- Available playback voices depend on the browser/OS. A missing Hindi/Marathi voice produces a clear message; the app does not substitute an English voice. Some device speech services may use a network connection.
-- Orpheus is not enabled. Browser playback avoids adding another quota-dependent API and supports installed language voices.
 - Playback includes answer limitations. It does not read source URLs or unsupported claims from withheld answers.
 
 ## Setup
@@ -66,9 +60,9 @@ Apply `database/chat_history.sql` explicitly before deployment. Its additive `in
 - Full Python suite with database checks: **217 passed** before the final additional excerpt-fallback regression test. That test subsequently passed in the **22-test media suite**.
 - Frontend build passed. Five Node tests cover preferences, native-language speech chunking, voice matching and withheld-answer playback.
 - [Real-provider report](../planning/media-development.json): **4/4 passed**, using synthetic audio/photo/text with actual Whisper, Qwen, GPT-OSS-20B and the Cloudflare/Supabase answer pipeline. This is development-side provider verification, not a signed-in production browser test.
-- Physical microphone permissions, device voices, mobile layout and playback interruption require device testing. No browser automation was used.
+- Physical microphone permissions, mobile layout and playback interruption require device testing. No browser automation was used.
 
-Kokoro update: frontend production build and seven Node tests passed, including warm-worker reuse, cached replay, bounded generation timeout, buffer-underrun status, Stop cancellation, stale worker-message rejection and sentence-chunk wording preservation. These are mocked playback lifecycle tests, not proof of real browser inference speed or listening quality. Actual device speech and first-download behaviour still need user testing.
+Orpheus update: the frontend build and four Node tests pass, including provider-size chunking, bounded prefetch, replay caching and cancellation. A real synthetic Orpheus request returned valid WAV audio in 1.64 seconds from the development environment after model terms acceptance. This is not a production browser latency guarantee. Backend tests cover authentication, English-only requests, length/extra-field rejection, the fixed provider payload and safe failure handling.
 
 Commands:
 

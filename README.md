@@ -23,7 +23,7 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 | Source-backed answers | Read explanations with checked citations and exact source quotes. |
 | Hybrid retrieval | Search by meaning with BGE-M3 and by keywords with PostgreSQL. |
 | Model routing | Nemotron for normal questions; GPT-OSS-120B for complex questions, with checked escalation and capacity fallback. |
-| Voice | Record English/Hindi/Marathi, edit the transcript, then send; read replies aloud or enable automatic spoken replies. |
+| Voice | Record English/Hindi/Marathi, edit the transcript, then send; read English replies through Orpheus or enable automatic English playback. Hindi/Marathi TTS is disabled. |
 | Packaging review | Extract text from up to two label photos, confirm details, and inspect selected source-backed findings. |
 | Fact suggestions | GPT-OSS-20B suggests explicitly stated product facts for your confirmation. |
 | Languages | English, Hindi and Marathi; native/mixed input, answer-language selection and original source quotes. |

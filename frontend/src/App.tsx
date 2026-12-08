@@ -112,7 +112,7 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const compact = turns.length > 0;
   const chromeTransition = { duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
-  const speech = useSpeech(voice);
+  const speech = useSpeech(voice, history.api);
   const recorder = useRecorder(history.api, text => { setInput(previous => (previous ? previous.trimEnd()+' '+text : text).slice(0,3000)); draftKind.current = 'voice'; setMediaNote('Transcript ready. Review or edit it, then send.'); inputRef.current?.focus({ preventScroll:true }); }, speech.stop);
   const mediaBusy = recorder.state !== 'idle';
   async function suggestFacts() {
@@ -358,7 +358,7 @@ export default function App() {
       console.info('[IPShakti model routing]', { request_id: answer.request_id, ...answer.routing, language: answer.language, language_status: answer.language_status });
       setTurns(previous => previous.map(turn => turn.id === id ? { ...turn, answer, seconds: (performance.now() - started) / 1000 } : turn));
       if (answer.status === 'clarification') { setPendingQuestion(trimmed); setQuestionsOpen(true); }
-      if (context.input_type === 'voice' && voiceRef.current.auto_speak) speech.speak(answer,id);
+      if (context.input_type === 'voice' && voiceRef.current.auto_speak && answer.language === 'en') speech.speak(answer,id);
     } catch (error) {
       if (!createdChats.current.has(conversationId)) setHistoryNotice('This chat hasn’t been saved. Retry the message to save it.');
       const message = error instanceof Error && error.name === 'AbortError' ? 'This request timed out. Please retry.' : error instanceof Error ? error.message : 'Could not reach the service.';
@@ -425,7 +425,7 @@ export default function App() {
 
     <DeleteChatDialog title={pendingDelete?.title ?? null} busy={deleting} error={deleteError} onCancel={() => setPendingDelete(null)} onDelete={() => { if (pendingDelete) void deleteChat(pendingDelete); }} onReturnFocus={() => { const target = deleteFocus.current; if (target?.isConnected) target.focus(); else inputRef.current?.focus({ preventScroll: true }); }}/>
     <LabelReviewPanel open={labelOpen} onOpenChange={setLabelOpen} api={history.api} onReview={(label, selectedFacts) => { setJurisdiction('India'); setFacts(selectedFacts); void ask(`Review product label: ${label.product_name || 'confirmed packaging details'}`,selectedFacts,'India',undefined,answerLanguage,{input_type:'label',label}); }}/>
-    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} answerLanguage={answerLanguage} onAnswerLanguage={setAnswerLanguage} voice={voice} onVoice={setVoice} voices={speech.voices} onClearHistory={clearHistory} chatBusy={busy}/>
+    <AccountSettings open={settingsOpen} onOpenChange={setSettingsOpen} theme={theme} onTheme={setTheme} textSize={chatTextSize} onTextSize={setChatTextSize} answerLanguage={answerLanguage} onAnswerLanguage={setAnswerLanguage} voice={voice} onVoice={setVoice} onClearHistory={clearHistory} chatBusy={busy}/>
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>This POC explains selected provisions. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body"><SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>

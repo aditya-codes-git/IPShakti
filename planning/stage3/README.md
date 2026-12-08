@@ -22,8 +22,17 @@ This is a bounded first slice of the [saved implementation plan](../IPShakti-Sta
 | [Live tea answer](live-answer.json) | Actual staging Supabase, Cloudflare and answer providers; no repeated clarification form; verified claims mapped to all three issues; unresolved eligibility/claim/pack checks visible. |
 | Final full backend gate | **343 passed**, no skips, including rollback-only staging database tests, native coverage translation, omission notices and saved-turn policy invalidation. |
 | Frontend | TypeScript/Vite build passed; existing voice suite **5/5 passed**. |
+| Deployed staging HTTP | **12/12 passed**: active policy, served UI bundle, health/readiness and authentication boundaries. |
 
 These are small engineering regression fixtures, not a legally reviewed or held-out quality benchmark. The live checks run local updated code against actual staging dependencies; they do not prove signed-in browser behaviour on the deployed website. No user chats were created by the probes. Later rollout evidence is recorded separately.
+
+## Staging rollout
+
+- Runtime commit: `b644ced5b378ec22d59dca49be008cfcf8969212`.
+- Render deploy: `dep-dcc16et9fdbs73d7ldl0`, live on 8 December 2026 at 19:55 IST.
+- Staging policy: `RETRIEVAL_POLICY=issues_v1`; other service variables were preserved.
+- [Deployed HTTP evidence](staging-http.json) checks the active policy, served coverage UI asset, separate database/auth project and authentication boundaries. It does not sign in a user or run chat inference through HTTP.
+- Production `main` remains at `d82c63215980e909ee2a366a085d8ab92cbfcfd5`; no production deploy or data change was performed.
 
 ## Resource bounds
 

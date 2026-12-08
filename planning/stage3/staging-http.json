@@ -1,0 +1,22 @@
+{
+  "target": "https://ipshakti-staging.onrender.com",
+  "deploy_id": "dep-dcc16et9fdbs73d7ldl0",
+  "runtime_commit": "b644ced5b378ec22d59dca49be008cfcf8969212",
+  "asset": "/assets/index-uqtyAtca.js",
+  "checks": {
+    "process_health": true,
+    "team_gate": true,
+    "api_gate": true,
+    "bad_password_rejected": true,
+    "team_login": true,
+    "isolated_supabase": true,
+    "staging_profile": true,
+    "issues_policy_active": true,
+    "same_342_passages": true,
+    "user_signin_required": true,
+    "frontend_served": true,
+    "new_coverage_interface": true
+  },
+  "passed": true,
+  "scope": "Actual deployed HTTP gates, policy, database readiness and served UI asset. No authenticated chat inference or browser interaction tested."
+}

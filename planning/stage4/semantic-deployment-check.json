@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-08T18:48:01.109298+00:00",
+  "application_commit": "9871d8de62da25e2c6ff4ea5056330cd06d7b4ee",
+  "deploy_id": "dep-dcc510navr4c73844f40",
+  "url": "https://ipshakti-staging.onrender.com/",
+  "checks": {
+    "semantic_routing": true,
+    "context_version": true,
+    "answer_version": true,
+    "issue_retrieval": true,
+    "no_poc_refusal_ui": true,
+    "updated_source_copy": true,
+    "auth_required": true
+  },
+  "passed": true,
+  "scope": "Deployed HTTP configuration, frontend content and authentication gate. No signed-in deployed inference. Exact three-turn saved-chat chain with real providers was tested locally against staging services in live-dialogue-chain.json.",
+  "backend_tests_passed": 392,
+  "independent_legal_review": false,
+  "native_review": false
+}

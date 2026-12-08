@@ -41,3 +41,4 @@ Independent legal/native review and held-out quality benchmarks remain separate 
 - Frontend production build passed.
 - Real-provider reported conversation: **7/7 checks passed**; definition follow-up used fresh Cloudflare hybrid retrieval and verification response exposed source links.
 - Planner history and extra provider attempts are bounded; request-local deadlines include planning.
+- `planning/stage4/semantic-deployment-check.json`: staging reports semantic routing and context v3; updated UI text and the authentication requirement passed deployed HTTP checks. Signed-in deployed inference is a separate acceptance check.

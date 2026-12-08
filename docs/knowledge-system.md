@@ -77,9 +77,13 @@ All database-writing commands below explicitly target `.env.staging`. They do no
 
 Install `requirements-ingestion.txt` locally for PDF layout work. Render does not install these parser dependencies or local embedding weights.
 
+Publication also needs the pinned BGE-M3 `tokenizer.json` at `data/models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json`. Existing local data preparation already provides it. On a fresh clone, obtain [that single pinned tokenizer file](https://huggingface.co/BAAI/bge-m3/resolve/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json) and create the matching directory; model weights are not needed for Cloudflare publication. A missing tokenizer fails closed rather than estimating the input budget.
+
 Use `scripts/extract_knowledge_tables.py --snapshot <id> --pages 18,20,21 --store` for a bounded table candidate run. The archived file determines valid page numbers. The page-tail candidate may contain ordinary text rather than footnotes; headers on continuation pages may be incomplete. Check the full original and adjacent pages before approval.
 
 Use `scripts/create_provision_candidate.py --snapshot <id> --locator <actual-pinpoint> --pages <contiguous-pages> --start <exact-source-marker> --end <next-source-marker>` to prepare exact, unreviewed provision text. Attach required table artifacts with repeated `--table-id` arguments. It does not approve the extraction or create answer vectors.
+
+The GitHub workflow definition is prepared on the draft integration branch. Normal manual dispatch needs the workflow to be available on the default branch; no automatic schedule was enabled. UI and CLI checks can be used independently now.
 
 Only after authenticated reviewer approval and activation:
 

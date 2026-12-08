@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T10:20:43.608092+00:00",
-  "status": "engineering_verified_staging_deploy_pending",
+  "updated_at": "2026-12-08T10:25:20.765437+00:00",
+  "status": "engineering_deployed_human_review_pending",
   "production_modified": false,
   "staging_url": "https://ipshakti-staging.onrender.com",
   "staging_service_id": "srv-dcbsdb3rjlhs73ciq1lg",
@@ -32,5 +32,10 @@
     "Missing original for the legacy IP India HTML record needs a new verified snapshot",
     "Browser acceptance of source-review UI and archived-PDF display remains manual",
     "New publications require reviewed extraction units and explicit staging selection; none selected now"
-  ]
+  ],
+  "deployed_commit": "be39123ed4e779865dc0b3de210e14b822304699",
+  "deploy_id": "dep-dcbtkbjm8hqs73b8fcqg",
+  "deployed_http": "9/9 passed; no remote privileged user session or browser rendering claimed",
+  "production_commit_verified": "d82c63215980e909ee2a366a085d8ab92cbfcfd5",
+  "production_deploy_verified": "dep-dcbp5jutlv9c7386iih0"
 }

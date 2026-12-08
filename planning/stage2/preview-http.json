@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": {
+    "team_gate": true,
+    "team_login": true,
+    "knowledge_enabled": true,
+    "cloudflare_profile": true,
+    "source_manager_requires_bearer": true,
+    "access_requires_bearer": true,
+    "chat_requires_bearer": true,
+    "index_preserved": true,
+    "source_review_ui_shipped": true
+  },
+  "target": "https://ipshakti-staging.onrender.com",
+  "scope": "Real deployed HTTPS configuration, team gate and missing-bearer boundaries. No real user OAuth, privileged remote API action or browser rendering was tested."
+}

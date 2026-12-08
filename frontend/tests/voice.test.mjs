@@ -55,6 +55,9 @@ test('Kokoro keeps its model warm, caches replay and ignores cancelled audio', a
     worker.emit({type:'status',phase:'generating',text:'Generating speech segment 2…'});
     contexts[4].sources[0].onended();
     assert.equal(statuses.at(-1),'Generating speech segment 2…');
+    player.release();
+    assert.equal(worker.terminated,true);
+    assert.equal(contexts[4].closed,true);
   } finally { player.dispose(); t.mock.timers.reset(); globalThis.Worker=previousWorker; globalThis.AudioContext=previousContext; }
 });
 
@@ -95,4 +98,11 @@ test('neural speech chunks retain legal wording and prefer complete sentences', 
   assert.ok(chunks.every(chunk => chunk.length <= 280));
   assert.equal(chunks.join(' '), text.trim());
   assert.ok(chunks.some(chunk => chunk.endsWith('.')));
+});
+
+
+test('worker does not initialize WebGPU or download fp32 weights', async () => {
+  const {readFile}=await import('node:fs/promises');
+  const worker=await readFile(new URL('../src/lib/kokoro.worker.ts',import.meta.url),'utf8');
+  assert.doesNotMatch(worker,/requestAdapter|device:\s*['"]webgpu|dtype:\s*['"]fp32/);
 });

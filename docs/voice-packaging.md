@@ -33,13 +33,13 @@ Generated explanations still require source validation. If food-review prose fai
 
 ## Kokoro browser deployment
 
-English read-aloud uses `kokoro-js`, `onnx-community/Kokoro-82M-v1.0-ONNX` and `af_heart`. A Web Worker loads the model on playback request. It probes WebGPU and uses fp32 GPU inference where available, falling back to q8 single-thread WASM if GPU setup or inference fails. GPU weights require a larger initial download. Render serves frontend assets, not model inference. Model files download from Hugging Face and may be cached by the browser. No English answer text goes to a TTS server.
+English read-aloud uses `kokoro-js`, `onnx-community/Kokoro-82M-v1.0-ONNX` and `af_heart`. A Web Worker loads the model on playback request. It uses q8 single-thread WASM only. Automatic GPU inference and fp32 downloads were removed after a user reported severe interface lag. Render serves frontend assets, not model inference. Model files download from Hugging Face and may be cached by the browser. No English answer text goes to a TTS server.
 
-The worker/model stay warm across completed replies, Stop and new conversations until the app unmounts, a generation error occurs or the page reloads. Stop cancels sound immediately and invalidates the generation ID; an in-flight inference may finish before processing cancellation. Cancelled audio cannot enter a later reply. Sign-out/app unmount terminates the worker and clears private in-memory audio.
+The worker/model stay warm across normally completed replies. Explicit Stop, starting a recording or switching conversations immediately terminates the worker and releases inference resources. A subsequent new reply may need initialization again. Completed replay audio can still be reused from the bounded cache. Cancelled audio cannot enter a later reply. Sign-out/app unmount terminates the worker and clears private in-memory audio.
 
 Completed audio has a bounded 12 MiB in-memory replay cache keyed by exact spoken text and speed. A matching replay avoids inference; large replies above that limit are not cached. Smaller first segments reduce time to first audio. Web Audio schedules generated buffers while the next segment runs. When playback catches up, the UI reports generation instead of claiming it is still reading. Logs report backend, segment generation time and audio duration without text. Loading has a 180-second inactivity deadline; each generation step has a 45-second deadline. Timeout cancels playback and releases the worker instead of hanging indefinitely.
 
-CPU generation can still be slower than real time, especially on older phones. GPU availability, first download speed and memory determine latency; this does not guarantee instant audio on every device.
+CPU generation can still be slower than real time, especially on older phones. CPU speed, first download speed and memory determine latency; this does not guarantee instant audio on every device.
 
 The Docker frontend build skips unused ONNX Node CUDA downloads. Its final runtime contains only static frontend assets and the existing Python backend. Native inference packages do not run in Render. Dependency overrides pin patched `sharp` and `tar` build dependencies; the release dependency audit reported zero vulnerabilities.
 

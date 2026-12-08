@@ -21,8 +21,11 @@ export class KokoroPlayer {
     this.sources.clear();
     void this.context?.close().catch(() => {}); this.context = null;
   }
-  dispose() {
+  release() {
     this.stop(); this.worker?.terminate(); this.worker = null;
+  }
+  dispose() {
+    this.release();
     this.cache.clear(); this.cacheBytes = 0;
   }
   private remember(key:string,chunks:AudioChunk[],bytes:number) {
@@ -60,7 +63,7 @@ export class KokoroPlayer {
       };
       const arm = (loading=false) => {
         clearTimeout(this.deadline);
-        this.deadline = setTimeout(()=>fail(loading ? 'Voice loading timed out. Check your connection and retry.' : 'Speech generation is too slow on this device. Try a GPU-enabled browser or another device; text remains available.'),loading ? 180000 : 45000);
+        this.deadline = setTimeout(()=>fail(loading ? 'Voice loading timed out. Check your connection and retry.' : 'Speech generation is too slow on this device. Try another device or use the text answer.'),loading ? 180000 : 45000);
       };
       const schedule = (chunk:AudioChunk) => {
         const buffer = context.createBuffer(1,chunk.samples.length,chunk.sampleRate);

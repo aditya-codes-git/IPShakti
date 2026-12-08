@@ -41,7 +41,8 @@ export function useSpeech(preferences: VoicePreferences) {
   const kokoro = useRef<KokoroPlayer | null>(null);
   const version = useRef(0);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
-  const stop = useCallback(() => { kokoro.current?.stop(); setStatus(''); version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
+  const halt = useCallback((release: boolean) => { if (release) kokoro.current?.release(); else kokoro.current?.stop(); setStatus(''); version.current++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); utterance.current = null; setActiveId(null); }, []);
+  const stop = useCallback(() => halt(true), [halt]);
   useEffect(() => {
     if (!('speechSynthesis' in window)) return () => { kokoro.current?.dispose(); };
     const update = () => setVoices(window.speechSynthesis.getVoices());
@@ -49,7 +50,7 @@ export function useSpeech(preferences: VoicePreferences) {
     return () => { kokoro.current?.dispose(); version.current++; window.speechSynthesis.cancel(); window.speechSynthesis.removeEventListener('voiceschanged', update); };
   }, []);
   function speak(answer: Answer, id: string) {
-    stop(); setError('');
+    halt(false); setError('');
     const language = answer.language ?? 'en';
     if (language === 'en') {
       if (typeof Worker === 'undefined' || typeof AudioContext === 'undefined') { setError('Natural speech is unavailable in this browser. Text remains available.'); return; }

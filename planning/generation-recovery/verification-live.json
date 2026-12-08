@@ -1,0 +1,197 @@
+{
+  "checked_at": "2026-12-08T13:10:26.693239+00:00",
+  "scope": "Local updated backend, real staging Supabase/Cloudflare and live providers. Second case injects only NVIDIA audit unavailability. No deployed authenticated HTTP inference was tested.",
+  "results": [
+    {
+      "case": "reported_biodiversity_question",
+      "status": "answered",
+      "message": "Source-backed orientation for your selected jurisdiction.",
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "comparison_or_conditions"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "groq",
+        "capacity_fallback": false,
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "openai/gpt-oss-120b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "not_independently_assessed",
+        "input_language": "en",
+        "requested_language": "en"
+      },
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 2328,
+        "topics": [
+          "biodiversity"
+        ],
+        "keyword_language": "en",
+        "cross_language_query": false,
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null
+      },
+      "claims": 5,
+      "provider_usage": [
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 2430.0
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 5191,
+          "output_tokens": 794,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 3299,
+          "output_tokens": 31,
+          "characters": null
+        }
+      ],
+      "seconds": 6.66,
+      "passed": true
+    },
+    {
+      "case": "alternate_verifier_same_draft",
+      "status": "unavailable",
+      "message": "Rate limits and an answer-provider outage prevented a verified response. Please retry shortly.",
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "comparison_or_conditions",
+          "multiple_statutory_provisions"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 503
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "provider_unavailable",
+            "http_status": 503
+          },
+          {
+            "provider": "groq",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "rate_limited",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 2,
+            "outcome": "provider_unavailable",
+            "http_status": 503
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "failure_reason": "provider_unavailable",
+        "failure_reasons": [
+          "provider_unavailable",
+          "rate_limited"
+        ],
+        "retry_after_seconds": null,
+        "input_language": "en",
+        "requested_language": "en"
+      },
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 907,
+        "topics": [
+          "patent"
+        ],
+        "keyword_language": "en",
+        "cross_language_query": false,
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null
+      },
+      "claims": 0,
+      "provider_usage": [
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 429,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 2701.0,
+          "retry-after": 16.0
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4721,
+          "output_tokens": 128,
+          "characters": null
+        }
+      ],
+      "seconds": 4.89,
+      "passed": false
+    }
+  ]
+}

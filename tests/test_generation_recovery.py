@@ -26,7 +26,7 @@ def test_invalid_wire_answer_is_not_defaulted_into_abstention(body):
         answer_json(body, GeneratedAnswer)
 
 
-def setup_pipeline(monkeypatch, preferred, failure, fail_support=False, support_result=None):
+def setup_pipeline(monkeypatch, preferred, failure, fail_support=False, support_result=None, audit_failures=None):
     calls = []
     def handle(request):
         provider = 'groq' if request.url.host == 'api.groq.com' else 'nvidia'
@@ -35,6 +35,8 @@ def setup_pipeline(monkeypatch, preferred, failure, fail_support=False, support_
         packet = json.loads(payload['messages'][1]['content'])
         support = 'claims' in packet
         calls.append((provider, 'support' if support else 'generation'))
+        if support and audit_failures:
+            return httpx.Response(audit_failures[provider], request=request, headers={'retry-after': '0'})
         if provider == preferred and (not fail_support or support):
             if failure == 'timeout':
                 raise httpx.ReadTimeout('private provider detail', request=request)
@@ -68,7 +70,6 @@ def setup_pipeline(monkeypatch, preferred, failure, fail_support=False, support_
                               'supporting_quote_id': source['passage_segments'][0]['quote_id']}], 'limitations': [], 'abstain': False}
             if support_result:
                 body['claims'].append({'text': 'A patent guarantees food approval.', 'supporting_quote_id': source['passage_segments'][0]['quote_id']})
-                body['limitations'] = ['A patent guarantees food approval.']
         return httpx.Response(200, request=request, json={'model': 'test', 'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(body)}}]})
     original = httpx.Client
     monkeypatch.setattr('backend.generation.httpx.Client', lambda **kwargs: original(transport=httpx.MockTransport(handle)))
@@ -104,8 +105,10 @@ def test_support_check_failure_recovers_without_unchecked_claims(monkeypatch, pr
     service, request, calls = setup_pipeline(monkeypatch, preferred, failure, fail_support=True)
     result = service.chat(request)
     assert result.status == 'answered'
-    assert result.routing['used_provider'] != preferred
+    assert result.routing['used_provider'] == preferred
+    assert result.routing['verification_provider'] != preferred
     assert calls.count((preferred, 'generation')) == 1
+    assert calls.count(('nvidia' if preferred == 'groq' else 'groq', 'generation')) == 0
 
 
 @pytest.mark.parametrize('failure', ['refusal', 'filter', 'safety_http'])
@@ -149,7 +152,7 @@ def test_only_explicit_provisions_enter_exact_retrieval():
     assert requested_locator_pattern('Section 10; DROP TABLE sources') == r'^(section[[:space:]]+10)([[:space:]·]|$)'
 
 
-@pytest.mark.parametrize('support_result,expected', [('subset', 'answered'), ('none', 'abstained'), ('invalid_partition', 'abstained')])
+@pytest.mark.parametrize('support_result,expected', [('subset', 'answered'), ('none', 'abstained'), ('invalid_partition', 'unavailable')])
 def test_partial_answer_is_explicit_and_rechecked(monkeypatch, support_result, expected):
     service, request, calls = setup_pipeline(monkeypatch, 'groq', 429, support_result=support_result)
     result = service.chat(request)
@@ -162,3 +165,15 @@ def test_partial_answer_is_explicit_and_rechecked(monkeypatch, support_result, e
         assert calls.count(('nvidia', 'support')) == 3
     else:
         assert not result.claims
+
+
+def test_dual_verifier_outage_does_not_regenerate_a_draft(monkeypatch):
+    service, request, calls = setup_pipeline(monkeypatch, 'groq', None, fail_support=True, audit_failures={'groq':429,'nvidia':503})
+    result = service.chat(request)
+    assert result.status == 'unavailable' and not result.claims
+    assert calls.count(('groq', 'generation')) == 1
+    assert calls.count(('nvidia', 'generation')) == 0
+    assert result.routing['failure_stage'] == 'support_check'
+    assert result.routing['failure_reasons'] == ['provider_unavailable', 'rate_limited']
+    assert result.routing['attempts'][0]['outcome'] == 'draft_not_verified'
+    assert 'http_status' not in result.routing['attempts'][0]

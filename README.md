@@ -66,8 +66,9 @@ flowchart TD
 - **Complex questions:** Groq `openai/gpt-oss-120b`.
 - Complexity includes comparisons, multiple topics/provisions, conditional and product-specific reasoning. The router uses auditable rules, not another inference call.
 - Both providers recover from capacity, timeout/network, upstream HTTP and invalid-output failures, including during support checks.
+- Groq stays the complex-answer writer; NVIDIA normally audits its source-backed claims to spread quota use. An unavailable audit can switch providers without generating another draft.
 - Each provider gets at most one format/citation correction. The final provider can narrowly correct rejected claims once; a verified subset is rechecked and clearly labelled as a partial answer when necessary.
-- If the final provider reports capacity: **“Model at capacity. Try again later.”**
+- Rate limits, provider outages, verification failures and timeouts produce distinct messages. Short retries respect provider timing; if both verifiers remain unavailable, no extra draft is generated.
 - Outbound provider credential/configuration failures can use the alternate provider. User sign-in and source permissions remain enforced. Explicit safety refusals stop recovery.
 - No shared app RPM/token cap. Each answer has a request-local ceiling of 12 inference calls and a 90-second deadline for admitting further inference, with individual HTTP timeouts. Provider quotas still apply.
 

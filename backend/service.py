@@ -13,7 +13,7 @@ from .models import ChatRequest, ChatResponse, NextStep, ProductFacts
 from .verification import verify
 from .languages import LanguageSupport, static_message
 from .model_routing import question_difficulty, select_providers
-from .generation_recovery import bounded_answer, ProviderRefusal, GenerationBudgetExceeded
+from .generation_recovery import bounded_answer, ProviderRefusal, GenerationBudgetExceeded, AuditUnavailable, pause_for_retry, failure_kind, retry_delay
 from .generation import Generator
 
 logger = logging.getLogger(__name__)
@@ -47,6 +47,64 @@ class ChatService:
         self.fallback_generator = fallback_generator
         self.last_successful_answer_at = None
         self.languages = LanguageSupport(settings)
+
+    def _audit(self, generator, providers, claims, evidence, routing, *, feedback=None, report=None, stage='support_check'):
+        """Recover an unavailable audit without throwing away its verified draft.
+
+        A valid rejection is final for that draft. Only transport/schema failures
+        may try a different verifier; a safety refusal never switches providers.
+        """
+        if not isinstance(generator, Generator):
+            return generator.check_support(claims, evidence)
+        others = [p for p in providers if p is not generator and isinstance(p, Generator)]
+        # Keep Groq for complex drafting; use NVIDIA for atomic source audits
+        # first, avoiding a second large Groq request against the same TPM quota.
+        candidates = others + [generator] if generator.provider == 'groq' else [generator] + others
+        failures = []
+
+        def check(provider, retry=False):
+            diagnostic = {'provider': provider.provider, 'stage': stage, 'attempt': 2 if retry else 1}
+            routing['attempts'].append(diagnostic)
+            try:
+                local_feedback, local_report = [], {}
+                supported = provider.check_support(claims, evidence, feedback=local_feedback, report=local_report)
+                # A malformed partition is an invalid audit, not a semantic veto.
+                if not local_report:
+                    raise ValueError('Support audit did not partition the claims.')
+                if feedback is not None:
+                    feedback.extend(local_feedback)
+                if report is not None:
+                    report.update(local_report)
+                diagnostic['outcome'] = 'accepted' if supported else 'verification_failed'
+                routing['verification_provider'] = provider.provider
+                return supported
+            except (ProviderRefusal, GenerationBudgetExceeded) as error:
+                diagnostic['outcome'] = 'provider_refusal' if isinstance(error, ProviderRefusal) else 'request_budget_exhausted'
+                raise
+            except (httpx.HTTPError, ValueError) as error:
+                diagnostic['outcome'] = failure_kind(error)
+                if isinstance(error, httpx.HTTPStatusError):
+                    diagnostic['http_status'] = error.response.status_code
+                raise
+
+        for provider in candidates:
+            try:
+                return check(provider)
+            except (ProviderRefusal, GenerationBudgetExceeded):
+                raise
+            except (httpx.HTTPError, ValueError) as error:
+                failures.append((provider, error))
+        # One short transient retry after both verifiers failed, respecting
+        # Retry-After and the shared request deadline/call/wait budget.
+        for provider, error in failures:
+            if pause_for_retry(error):
+                try:
+                    return check(provider, retry=True)
+                except (ProviderRefusal, GenerationBudgetExceeded):
+                    raise
+                except (httpx.HTTPError, ValueError) as final_error:
+                    raise AuditUnavailable(final_error) from final_error
+        raise AuditUnavailable(failures[-1][1]) from failures[-1][1]
 
     @observed('answer_pipeline')
     @bounded_answer
@@ -181,19 +239,26 @@ class ChatService:
                                          if feedback else generator.generate(request.question, facts, request.jurisdiction, evidence))
                         except ProviderRefusal:
                             raise
+                        except httpx.HTTPError as error:
+                            diagnostic['outcome'] = failure_kind(error)
+                            if isinstance(error, httpx.HTTPStatusError):
+                                diagnostic['http_status'] = error.response.status_code
+                            if recovery and not has_fallback and attempt == 0 and pause_for_retry(error):
+                                continue
+                            raise
                         except ValueError:
                             diagnostic['outcome'] = 'invalid_output'
                             if expanded and attempt == 0:
                                 feedback = ['The response did not match the required schema or source-span IDs. Return the required structure and only supplied IDs.']
                                 continue
                             raise
+                        diagnostic['outcome'] = 'generated'
                         claims, errors = verify(generated, evidence)
                         support_rejected = False
                         support_feedback = []
                         support_report = {}
                         if claims:
-                            diagnostic['stage'] = 'support_check'
-                            supported = (generator.check_support(claims, evidence, feedback=support_feedback, report=support_report)
+                            supported = (self._audit(generator, providers, claims, evidence, base['routing'], feedback=support_feedback, report=support_report)
                                          if isinstance(generator, Generator) else generator.check_support(claims, evidence))
                             if not supported:
                                 subset = [claims[i] for i in support_report.get('supported', [])]
@@ -213,7 +278,7 @@ class ChatService:
                     if not claims and not has_fallback and partial_candidate:
                         diagnostic = {'provider': base['routing']['used_provider'], 'stage': 'partial_support_check', 'attempt': 1}
                         base['routing']['attempts'].append(diagnostic)
-                        if generator.check_support(partial_candidate, evidence):
+                        if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check'):
                             claims = partial_candidate
                             partial = True
                             # Do not re-display rejected legal assertions through
@@ -240,6 +305,9 @@ class ChatService:
                         message='The answer provider declined this request. No generated explanation is shown.')
                 except GenerationBudgetExceeded:
                     diagnostic['outcome'] = 'request_budget_exhausted'
+                    raise
+                except AuditUnavailable:
+                    diagnostic['outcome'] = 'draft_not_verified'
                     raise
                 except Exception as exc:
                     diagnostic['outcome'] = ('capacity' if is_capacity_error(exc) else 'invalid_output' if isinstance(exc, ValueError) else 'provider_error')
@@ -269,9 +337,35 @@ class ChatService:
                                 next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
                                 evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:
-            if is_capacity_error(exc):
+            if evidence and (isinstance(exc, (httpx.HTTPError, ValueError, GenerationBudgetExceeded, AuditUnavailable))):
+                reason = failure_kind(exc)
+                base['routing']['failure_reason'] = reason
+                reasons = {failure_kind(exc)}
+                for attempt in base['routing'].get('attempts', []):
+                    code = attempt.get('http_status')
+                    if code == 429:
+                        reasons.add('rate_limited')
+                    elif isinstance(code, int) and code >= 500:
+                        reasons.add('provider_unavailable')
+                base['routing']['failure_reasons'] = sorted(reasons)
+                if isinstance(exc, AuditUnavailable):
+                    base['routing']['failure_stage'] = 'support_check'
+                    exc = exc.error
+                if isinstance(exc, httpx.HTTPStatusError):
+                    base['routing']['retry_after_seconds'] = retry_delay(exc) if exc.response.headers.get('retry-after') else None
+                messages = {
+                    'rate_limited': 'Answer providers are rate limited. Please retry shortly.',
+                    'provider_unavailable': 'An answer provider is temporarily unavailable. A verified answer could not be completed. Please retry shortly.',
+                    'provider_timeout': 'Answer generation or verification timed out. Please retry.',
+                    'provider_configuration': 'An answer provider rejected its configuration. Please report this request ID.',
+                    'invalid_output': 'The models could not produce a valid, verified answer after recovery. Please retry or narrow the question.',
+                    'request_deadline': 'The request reached its recovery deadline. Please retry.',
+                }
+                message = messages.get(reason, 'The answer pipeline could not complete this request. Please retry.')
+                if reason in ('rate_limited', 'provider_unavailable') and {'rate_limited', 'provider_unavailable'} <= reasons:
+                    message = 'Rate limits and an answer-provider outage prevented a verified response. Please retry shortly.'
                 return ChatResponse(**base, status='unavailable', evidence=evidence,
-                                    message='Model at capacity. Try again later.',
+                                    message=message,
                                     limitations=['No generated answer is shown because the answer providers could not complete the request.'])
             # Never log query text, API response bodies, DSNs, or exception messages containing secrets.
             status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None

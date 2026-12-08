@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from functools import wraps
 import json
 import hashlib
+import math
 import logging
 from time import perf_counter
 from uuid import uuid4
@@ -106,6 +107,24 @@ def provider_usage(provider, operation, usage=None, *, status=200, characters=No
         'input_tokens': number(usage.get('prompt_tokens', usage.get('input_tokens'))),
         'output_tokens': number(usage.get('completion_tokens', usage.get('output_tokens'))),
         'characters': number(characters)})
+
+
+def provider_response(provider, response):
+    """Record only documented numeric quota headers, never arbitrary headers."""
+    trace = current_trace.get()
+    if trace is None:
+        return
+    item = {'provider': provider, 'operation': 'response_headers', 'http_status': response.status_code}
+    for name in ('x-ratelimit-limit-requests', 'x-ratelimit-limit-tokens',
+                 'x-ratelimit-remaining-requests', 'x-ratelimit-remaining-tokens', 'retry-after'):
+        value = response.headers.get(name, '')
+        try:
+            number = float(value)
+            if math.isfinite(number) and number >= 0:
+                item[name] = number
+        except ValueError:
+            pass
+    trace.providers.append(item)
 
 
 def log_trace(trace, *, environment, operation, http_status, elapsed_ms):

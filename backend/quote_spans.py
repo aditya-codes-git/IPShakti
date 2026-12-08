@@ -25,7 +25,7 @@ class SelectedSpanClaim(BaseModel):
 
 class SelectedSpanAnswer(BaseModel):
     claims: list[SelectedSpanClaim] = Field(max_length=5)
-    limitations: list[str] = Field(max_length=5)
+    limitations: list[str] = Field(max_length=0)
     abstain: bool
 
 
@@ -68,6 +68,21 @@ def source_spans(text: str) -> list[str]:
     return spans
 
 
+def prompt_source(source: Evidence, ident: str):
+    """Keep all legal text and applicable context; omit operational metadata."""
+    packet = {key: getattr(source, key) for key in ('title', 'locator', 'text', 'jurisdiction', 'version', 'checked_on')}
+    packet['id'] = ident
+    packet['review_status'] = source.review_status
+    context = {key: source.provenance[key] for key in ('effective_from', 'effective_until', 'dates_verified') if key in source.provenance}
+    tables = [table['artifact'] for table in source.provenance.get('tables', [])
+              if table.get('review_state') == 'legal_reviewed' and 'artifact' in table]
+    if tables:
+        context['reviewed_tables'] = tables
+    if context:
+        packet['provenance'] = context
+    return packet
+
+
 def quote_packet(evidence: list[Evidence]):
     packet, spans = [], {}
     for number, source in enumerate(evidence, 1):
@@ -78,7 +93,9 @@ def quote_packet(evidence: list[Evidence]):
             segments.append({'quote_id': ident, 'text': text})
         # Segments replace the body instead of duplicating it. They remain in
         # original order so the model sees governing conditions and exceptions.
-        packet.append({**source.model_dump(exclude={'score', 'text'}), 'passage_segments': segments})
+        item = prompt_source(source, f'e{number}')
+        item.pop('text')
+        packet.append({**item, 'passage_segments': segments})
     return packet, spans
 
 

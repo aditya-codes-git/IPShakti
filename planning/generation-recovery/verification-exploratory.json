@@ -1,0 +1,154 @@
+{
+  "checked_at": "2026-12-08T13:01:03.133960+00:00",
+  "scope": "Local updated backend, real staging Supabase/Cloudflare and live providers. Second case injects only NVIDIA audit unavailability. No deployed authenticated HTTP inference was tested.",
+  "results": [
+    {
+      "case": "reported_biodiversity_question",
+      "status": "unavailable",
+      "message": "Rate limits and an answer-provider outage prevented a verified response. Please retry shortly.",
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "comparison_or_conditions"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": false,
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "provider_error"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "invalid_output"
+          },
+          {
+            "provider": "groq",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "rate_limited",
+            "http_status": 429
+          },
+          {
+            "provider": "groq",
+            "stage": "support_check",
+            "attempt": 2,
+            "outcome": "provider_unavailable"
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "provider_unavailable"
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 2,
+            "stage": "generation",
+            "outcome": "provider_error"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "failure_reason": "provider_unavailable",
+        "failure_reasons": [
+          "provider_unavailable",
+          "rate_limited"
+        ],
+        "input_language": "en",
+        "requested_language": "en"
+      },
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 6,
+        "fallback_reason": null,
+        "latency_ms": 2219,
+        "topics": [
+          "biodiversity"
+        ],
+        "keyword_language": "en",
+        "cross_language_query": false,
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null
+      },
+      "claims": 0,
+      "provider_usage": [
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 2417.0
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 5191,
+          "output_tokens": 1044,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 3114,
+          "output_tokens": 34,
+          "characters": null
+        },
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 429,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 2619.0,
+          "retry-after": 5.0
+        }
+      ],
+      "seconds": 25.42,
+      "passed": false
+    },
+    {
+      "case": "alternate_verifier_same_draft",
+      "status": "unavailable",
+      "message": "The evidence service could not complete this request.",
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "comparison_or_conditions",
+          "multiple_statutory_provisions"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": null,
+        "capacity_fallback": false,
+        "input_language": "en",
+        "requested_language": "en"
+      },
+      "retrieval": {
+        "mode": "not_run"
+      },
+      "claims": 0,
+      "provider_usage": [],
+      "seconds": 19.47,
+      "passed": false
+    }
+  ]
+}

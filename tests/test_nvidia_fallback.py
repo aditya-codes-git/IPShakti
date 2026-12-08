@@ -31,7 +31,7 @@ def test_both_at_capacity_message():
     service=ChatService(Settings(_env_file=None,database_url='test',groq_api_key='test',embedding_revision='test'),repo,embedder,primary,fallback, fallback_only_capacity=True)
     # Use real serializable evidence even when no explanation can be generated.
     repo.search.return_value=[Evidence(id='p',title='Act',locator='3(p)',text='Traditional knowledge is excluded.',url='https://example.org',jurisdiction='India',version='test',checked_on='2026-12-03')]
-    assert service.chat(ChatRequest(question='Explain traditional knowledge patents')).message=='Model at capacity. Try again later.'
+    assert service.chat(ChatRequest(question='Explain traditional knowledge patents')).message=='Answer providers are rate limited. Please retry shortly.'
 
 
 def test_nvidia_credentials_and_schema_validation(monkeypatch):

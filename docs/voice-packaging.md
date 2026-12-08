@@ -47,7 +47,7 @@ No local inference model, worker or WASM runtime is shipped. Hindi/Marathi TTS a
 - Photos: JPEG/PNG/WebP, up to two. Browser source limit: 10 MB and 40 million pixels per photo; resized to at most 2,000 pixels per edge. Transmitted image limit: 2 MiB each, 6 MiB JSON request. Backend validates signatures, decoded pixels and format, then removes metadata.
 - Two media jobs can run concurrently per backend process. Provider quotas and availability still apply. Media errors leave typed chat available.
 - IPShakti stores confirmed text, selected facts and review results in account-owned saved turns. It does not save raw recordings or photos to its database or filesystem. Providers receive submitted media; their retention policies are separate.
-- Playback includes answer limitations. It does not read source URLs or unsupported claims from withheld answers.
+- Playback reads only the answered claim paragraphs. It excludes status introductions, review cards, source sections, limitations panels and footer disclaimers. These remain visible on screen. Withheld/clarification messages are not spoken.
 
 ## Setup
 

@@ -14,7 +14,7 @@ test('speech chunks preserve legal wording within provider limits',()=>{
 });
 test('withheld answers never speak unverified claims',()=>{
   const text=spokenAnswer({message:'Answer withheld.',status:'abstained',claims:[{text:'Invented claim.'}],limitations:[],disclaimer:'Disclaimer'});
-  assert.equal(text,'Answer withheld.');
+  assert.equal(text,'');
 });
 test('Orpheus prefetch is bounded, replay uses cache and Stop aborts requests',async()=>{
   const previous=globalThis.AudioContext;const contexts=[];let calls=0;
@@ -48,4 +48,14 @@ test('Orpheus prefetch is bounded, replay uses cache and Stop aborts requests',a
     const request=stalled.play('A new reply.',1,()=>{},()=>{},e=>errors.push(e));await flush();stalled.stop();await request;
     assert.equal(signal.aborted,true);assert.deepEqual(errors,[]);stalled.dispose();
   }finally{player.dispose();globalThis.AudioContext=previous;}
+});
+
+
+test('read aloud includes only answer paragraphs, without interface or source boilerplate',()=>{
+  const answer={status:'answered',message:'Source-backed orientation for your selected jurisdiction.',
+    claims:[{text:'Traditional knowledge is excluded under Section 3(p).'},{text:'Changing a ratio does not automatically establish patentability.'}],
+    review:{scope:'Provisional label route',findings:[{observation:'Observation',explanation:'Review-only note'}]},
+    limitations:['Limited source snapshot'],disclaimer:'Information, not legal advice.',
+    evidence:[{title:'Read complete documents',url:'https://example.org/document.pdf'}]};
+  assert.equal(spokenAnswer(answer),'Traditional knowledge is excluded under Section 3(p). Changing a ratio does not automatically establish patentability.');
 });

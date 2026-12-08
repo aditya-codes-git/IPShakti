@@ -11,9 +11,8 @@ export function voicePreferences(value: unknown): VoicePreferences {
 }
 
 export function spokenAnswer(answer: Answer) {
-  const blocks = [answer.message];
-  if (answer.status === 'answered') blocks.push(...(answer.review ? [answer.review.scope,...answer.review.findings.flatMap(finding => [finding.observation,finding.explanation])] : []), ...answer.claims.map(claim => claim.text), ...answer.limitations, answer.disclaimer);
-  return blocks.join(' ').replace(/https?:\/\/\S+/g, '').replace(/\bphase1-[A-Za-z0-9-]+\b/g,'').replace(/\s+/g, ' ').trim();
+  if (answer.status !== 'answered') return '';
+  return answer.claims.map(claim => claim.text).join(' ').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export function useSpeech(preferences: VoicePreferences, api: MediaApi) {
@@ -28,9 +27,10 @@ export function useSpeech(preferences: VoicePreferences, api: MediaApi) {
     stop();setError('');
     if((answer.language??'en')!=='en'){setError('Spoken replies are available in English only. Hindi and Marathi text and voice input remain available.');return;}
     if(typeof AudioContext==='undefined'){setError('Audio playback is unavailable in this browser.');return;}
+    const text=spokenAnswer(answer);if(!text)return;
     const sequence=version.current;player.current??=new OrpheusPlayer(api);setActiveId(id);
     setStatus('Preparing Orpheus English speech…');
-    void player.current.play(spokenAnswer(answer),preferences.rate,message=>{if(sequence===version.current)setStatus(message);},
+    void player.current.play(text,preferences.rate,message=>{if(sequence===version.current)setStatus(message);},
       ()=>{if(sequence===version.current){setActiveId(null);setStatus('');}},
       message=>{if(sequence===version.current){setActiveId(null);setStatus('');setError(message);}});
   }

@@ -309,6 +309,7 @@ def test_old_answer_contract_and_changed_source_release_invalidate_cache(db_stor
     store.finish(owner,payload.conversation_id,payload.id,attempt,response().model_dump(mode='json'),.1)
     attempt,cached=store.start(owner,payload.conversation_id,payload)
     assert attempt is not None and cached is None
+
     current=response().model_dump(mode='json')
     current['context']={'version':CONTEXT_VERSION,'answer_version':ANSWER_VERSION}
     store.finish(owner,payload.conversation_id,payload.id,attempt,current,.1)
@@ -316,6 +317,24 @@ def test_old_answer_contract_and_changed_source_release_invalidate_cache(db_stor
     store.repository.settings.corpus_release='new-release'
     attempt,cached=store.start(owner,payload.conversation_id,payload)
     assert attempt is not None and cached is None
+
+
+def test_authenticity_followup_keeps_root_and_explains_verification_limits(db_store):
+    store,_,(owner,_)=db_store
+    root=request().model_copy(update={'question':'What labelling restrictions apply to Ayurveda Aahara?'})
+    store.create(owner,root)
+    pipeline=Mock()
+    app=FastAPI(); app.include_router(conversation_router(store,pipeline,Settings(_env_file=None)))
+    app.dependency_overrides[require_user]=lambda:AuthUser(id=owner)
+    turn=SavedTurnRequest(id=uuid4(),question='how does that tell the authenticity?')
+    with TestClient(app) as client:
+        result=client.post(f'/api/conversations/{root.conversation_id}/turns',json=turn.model_dump(mode='json'))
+        assert result.status_code==200
+        body=result.json()
+        assert body['routing']['followup_status']=='authenticity_ambiguous'
+        assert body['context']['root_turn_id']==str(root.id)
+        assert 'official sources' in body['message'] and 'outside the checked' not in body['message']
+        pipeline.chat.assert_not_called()
 
 
 def test_legal_date_is_saved_exported_and_invalidates_cached_answers(db_store):

@@ -264,7 +264,7 @@ def conversation_router(store, service, settings):
             payload = ChatRequest(**payload.model_dump(exclude={'id'}))
             if unresolved:
                 language = dialogue_language(request.question, request.language)
-                answer = ChatResponse(status='abstained',message=reference_message(language),language=language,
+                answer = ChatResponse(status='abstained',message=reference_message(language, unresolved),language=language,
                     classification=classify(payload.facts),jurisdiction=request.jurisdiction,
                     corpus_release=settings.corpus_release,request_id=str(uuid4()),routing={'followup_status':unresolved})
             else:

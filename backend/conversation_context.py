@@ -76,6 +76,11 @@ def resolve_context(request, rows, release):
                 question += '\nThe current explicit correction supersedes contradictory earlier product details. Do not assume the old details still apply.'
             if len(question) > MAX_QUESTION:
                 reason = 'context_too_long'
+            elif re.search(r'\b(?:authenticity|authentic|genuine)\b', request.question, re.I) and not re.search(
+                    r'\b(?:answer|response|source|document|citation|product|ingredient|certificate)\b', request.question, re.I):
+                # A demonstrative alone does not identify which kind of authenticity
+                # the user means. Do not silently turn it into product certification.
+                reason = 'authenticity_ambiguous'
     else:
         # A fresh product question cannot silently reuse the preceding product's form values.
         old = (previous or {}).get('facts') or empty

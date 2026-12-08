@@ -117,6 +117,17 @@ def test_ui_echo_of_interpreted_fact_does_not_become_user_confirmation():
     assert snapshot['corrections']==[]
 
 
+def test_reported_authenticity_followup_explains_both_meanings_not_scope_refusal():
+    from backend.followups import reference_message
+    root=row(question='What labelling restrictions apply to Ayurveda Aahara?')
+    request=SavedTurnRequest(id=uuid4(),question='how does that tell the authenticity?')
+    _,snapshot,reason=resolve_context(request,[root],'release')
+    assert reason=='authenticity_ambiguous'
+    assert snapshot['root_turn_id']==str(root['id'])
+    assert 'official sources' in reference_message('en',reason)
+    assert 'do not certify a product' in reference_message('en',reason)
+
+
 def test_matched_language_fixtures_preserve_pinpoints_and_are_not_marked_reviewed():
     import json
     from pathlib import Path

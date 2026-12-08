@@ -51,3 +51,7 @@ The provider trace in the live check accepted the first Groq draft and first NVI
 4. Authenticated deployed saved-chat inference using a real signed-in session. Deployment health/configuration checks alone do not prove this.
 
 Production is not promoted by this stage. Use the separate staging URL for acceptance testing.
+
+## Follow-up regression: authenticity
+
+The reported phrase “how does that tell the authenticity?” did not match the earlier reference grammar. Auxiliary-before-reference questions now resolve against the bounded owned context. Standalone questions that introduce their own subject are not captured merely because they contain a later pronoun. For an ambiguous authenticity question, the app explains both source traceability and the limits of product authentication. Citations are not represented as certification or a guarantee of current law. This explanation uses no model call; it makes no new substantive legal claim. The exact wording is covered through the saved-chat HTTP route with rollback-only staging data.

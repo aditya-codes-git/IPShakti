@@ -24,11 +24,17 @@
 | Forced NVIDIA capacity → live Groq | **Answered**, 2 claims, 3.55 seconds. |
 | Retrieval in both live checks | Cloudflare BGE-M3 hybrid, 1,024 dimensions, real staging Supabase. |
 | Explicit provision / review / date / quarantine tests | Actual SQL on rollback-only staging fixtures passed. |
+| Deployed staging HTTP checks | **10/10 passed**; health, isolated Auth project, source readiness, team access gate and user bearer enforcement. |
 
 The [live report](live-staging-dependencies.json) records final local dependency checks. Earlier exploratory runs failed and informed the fixes; they must not be represented as a flawless baseline. The hard comparison can still produce a partial answer because the support checker rejects some interpretations. The system now identifies that outcome explicitly rather than presenting it as complete.
 
 ## Deployment and limits
 
-Target: `ipshakti-staging`, branch `codex/stage1-foundation`. Production `main` is unchanged. Deployment evidence is recorded separately after the staging rollout.
+Deployed to [IPShakti staging](https://ipshakti-staging.onrender.com/), branch `codex/stage1-foundation`:
+
+- Runtime commit: `cbe2f9aaa9d102625a1dcc47b751fec680bbea9a`.
+- Render deploy: `dep-dcbvlje8bjmc73agg8b0`, **live**, 8 December 2026 at 18:11 IST.
+- [Deployed HTTP evidence](preview-http.json): 10/10 checks passed. No authenticated inference or browser interaction was tested remotely.
+- Production `main` was not modified or deployed by this change.
 
 These checks do not independently certify legal correctness, exhaustive coverage, or guaranteed provider availability. Live dependency probes run local code against actual staging services; they do not authenticate a user through deployed HTTP or verify browser behaviour. No user conversation was created by the live probes.

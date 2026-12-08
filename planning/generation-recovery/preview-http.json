@@ -1,0 +1,17 @@
+{
+  "target": "https://ipshakti-staging.onrender.com",
+  "checks": {
+    "process_probe": true,
+    "html_gate": true,
+    "api_gate": true,
+    "wrong_password": true,
+    "gate_login": true,
+    "isolated_auth_project": true,
+    "frontend_served": true,
+    "bearer_required": true,
+    "staging_profile": true,
+    "indexed_passages": true
+  },
+  "passed": true,
+  "limits": "Deployed HTTP checks only; no authenticated inference or browser test performed."
+}

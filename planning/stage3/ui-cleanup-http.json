@@ -1,0 +1,16 @@
+{
+  "deploy_id": "dep-dcc2t6bm8hqs73bm5gi0",
+  "runtime_commit": "cf8770471aa9a673c7a953d3e054cf583724d06d",
+  "asset": "/assets/index-DwjCFiUK.js",
+  "checks": {
+    "health": true,
+    "team_gate": true,
+    "gate_login": true,
+    "new_answer_ui": true,
+    "removed_badges": true,
+    "issue_policy_retained": true,
+    "user_auth_retained": true
+  },
+  "passed": true,
+  "verification": "Frontend build, 5 voice tests, server-rendered answer/failure sanity checks and deployed HTTP asset checks. No browser interaction or authenticated chat inference tested."
+}

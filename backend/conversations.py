@@ -16,6 +16,8 @@ from pydantic import BaseModel, ConfigDict
 from .auth import AuthUser, require_user
 from .generation import Generator
 from .models import ChatRequest, ChatResponse
+from .classification import classify
+from .followups import is_followup, contextual_question
 
 logger = logging.getLogger(__name__)
 
@@ -86,6 +88,24 @@ class ChatStore:
               from ipshakti.chat_turns where conversation_id=%s order by sequence''', (conversation_id,)).fetchall()
             return row
 
+    def followup_context(self, user_id, conversation_id, turn):
+        with self.repository.pool.connection() as conn:
+            self._owned(conn, user_id, conversation_id)
+            rows = conn.execute('''select p.id,p.question,p.jurisdiction,p.legal_as_of,p.input_type
+              from ipshakti.chat_turns p join ipshakti.chat_turns current_turn
+                on current_turn.conversation_id=p.conversation_id
+              where current_turn.id=%s and p.conversation_id=%s
+                and p.sequence<current_turn.sequence and p.status<>'generating'
+              order by p.sequence desc limit 4''', (turn.id,conversation_id)).fetchall()
+        for row in rows:
+            if is_followup(row['question']):
+                continue
+            if (row['jurisdiction'] != turn.jurisdiction or row['legal_as_of'] != turn.legal_as_of
+                    or row['input_type'] == 'label'):
+                return None
+            return row
+        return None
+
     def delete(self, user_id, conversation_id):
         with self.repository.pool.connection() as conn:
             if not conn.execute('delete from ipshakti.conversations where id=%s and user_id=%s returning id',
@@ -141,6 +161,7 @@ class ChatStore:
                 current_policy = getattr(getattr(self.repository, 'settings', None), 'retrieval_policy', 'baseline')
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
+                        and not is_followup(request.question)
                         and previous_policy == current_policy
                         and previous['answer'].get('language_status') != 'translation_unavailable'
                         and previous['facts'] == request.facts.model_dump() and previous['jurisdiction'] == request.jurisdiction
@@ -232,7 +253,21 @@ def conversation_router(store, service, settings):
             return cached
         started = perf_counter()
         try:
-            answer = service.chat(ChatRequest(**request.model_dump(exclude={'id'})))
+            payload = ChatRequest(**request.model_dump(exclude={'id'}))
+            if is_followup(request.question):
+                context = store.followup_context(user.id, conversation_id, request)
+                question = contextual_question(context['question'], request.question) if context else None
+                if question:
+                    answer = service.chat(payload.model_copy(update={'question':question}))
+                    answer.routing.update(followup_policy='recent_question_v1', followup_context_turn_id=str(context['id']))
+                    if answer.fact_notes:
+                        answer.fact_notes.append('Product details were read from the preceding user question in this conversation.')
+                else:
+                    answer = ChatResponse(status='abstained',message='Which product or legal question would you like to continue with? Please name it so I can check the right sources.',
+                        classification=classify(request.facts),jurisdiction=request.jurisdiction,
+                        corpus_release=settings.corpus_release,request_id=str(uuid4()),routing={'followup_status':'needs_reference'})
+            else:
+                answer = service.chat(payload)
         except Exception:
             store.finish(user.id, conversation_id, request.id, attempt, None, perf_counter()-started,
                          'This response was interrupted. Please retry.')

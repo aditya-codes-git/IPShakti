@@ -47,6 +47,7 @@ The chat presents unresolved items as a plain **Still to check** list. Numbered 
 - Quoted disease-management wording is a proposed-claim hint, not a legal classification or approval.
 - Ingredients alone never establish an authoritative formulation, recipe eligibility or approval.
 - Existing confirmed fields are preserved. Full cross-turn product corrections/conflict resolution remain Stage 4 work.
+- Short follow-ups such as “so now?” resolve against at most four preceding user questions in the owned saved conversation, within the same jurisdiction and legal date. Assistant answers are never used as legal authority. The expanded question retrieves fresh sources; the visible/saved user message stays unchanged. Missing, oversized or label-only references prompt a targeted topic question. No additional resolver-model call is used.
 - For food questions, provide bounded general rules with unresolved eligibility notes instead of blocking on the old form. Other product-route requests retain existing clarification safeguards.
 - The clarification UI displays requested missing fields and pre-fills server-used details. Coverage titles/notes and fact notes join the existing checked Hindi/Marathi translation flow; evidence and quotes remain unchanged.
 

@@ -102,6 +102,49 @@ def test_saved_turn_cache_is_invalidated_when_retrieval_policy_changes(db_store)
     assert new_attempt and cached is None
 
 
+def test_followup_context_is_private_scoped_and_excludes_future_turns(db_store):
+    store, _, (owner, stranger) = db_store
+    root = request(); store.create(owner, root)
+    attempt, _ = store.start(owner, root.conversation_id, root)
+    store.finish(owner, root.conversation_id, root.id, attempt, response().model_dump(mode='json'), .1)
+    followup = SavedTurnRequest(id=uuid4(), question='so now?')
+    attempt, _ = store.start(owner, root.conversation_id, followup)
+    assert store.followup_context(owner, root.conversation_id, followup)['id'] == root.id
+    with pytest.raises(HTTPException):
+        store.followup_context(stranger, root.conversation_id, followup)
+    assert store.followup_context(owner, root.conversation_id, followup.model_copy(update={'jurisdiction':'International'})) is None
+    from datetime import date
+    assert store.followup_context(owner, root.conversation_id, followup.model_copy(update={'legal_as_of':date(2025,1,1)})) is None
+    store.finish(owner, root.conversation_id, followup.id, attempt, response().model_dump(mode='json'), .1)
+    later = SavedTurnRequest(id=uuid4(), question='Explain Ayurveda Aahara labelling rules.')
+    later_attempt, _ = store.start(owner, root.conversation_id, later)
+    assert store.followup_context(owner, root.conversation_id, followup)['id'] == root.id
+    store.finish(owner, root.conversation_id, later.id, later_attempt, response().model_dump(mode='json'), .1)
+    retry, cached = store.start(owner, root.conversation_id, followup)
+    assert retry and cached is None
+
+
+def test_followup_api_retrieves_again_without_repeating_the_user_message(db_store):
+    store, _, (owner, _) = db_store
+    root = request(); store.create(owner, root)
+    attempt, _ = store.start(owner, root.conversation_id, root)
+    store.finish(owner, root.conversation_id, root.id, attempt, response().model_dump(mode='json'), .1)
+    pipeline = Mock(); pipeline.chat.return_value = response()
+    app = FastAPI(); app.include_router(conversation_router(store,pipeline,Settings(_env_file=None)))
+    app.dependency_overrides[require_user] = lambda:AuthUser(id=owner)
+    followup = SavedTurnRequest(id=uuid4(),question='so now?')
+    with TestClient(app) as client:
+        result = client.post(f'/api/conversations/{root.conversation_id}/turns',json=followup.model_dump(mode='json'))
+        assert result.status_code == 200 and result.json()['routing']['followup_policy'] == 'recent_question_v1'
+        assert root.question in pipeline.chat.call_args.args[0].question
+        assert store.get(owner, root.conversation_id)['turns'][-1]['question'] == 'so now?'
+        empty = CreateConversation(conversation_id=uuid4(),id=uuid4(),question='so now?')
+        store.create(owner,empty)
+        unresolved = client.post(f'/api/conversations/{empty.conversation_id}/turns',json=empty.model_dump(mode='json',exclude={'conversation_id'}))
+        assert unresolved.json()['routing']['followup_status'] == 'needs_reference'
+        assert pipeline.chat.call_count == 1
+
+
 def test_clarification_updates_existing_turn_and_keeps_order(db_store):
     store, _, (owner, _) = db_store
     payload = request(); store.create(owner, payload)

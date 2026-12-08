@@ -1,0 +1,591 @@
+{
+  "checked_at": "2026-12-08T14:08:13.047838+00:00",
+  "scope": "Engineering retrieval regression fixtures, not independent legal review or a held-out accuracy benchmark",
+  "limits": "Checks source-anchor recall on six engineering cases; not semantic relevance, answer quality, clinical/legal accuracy, or a held-out benchmark.",
+  "results": [
+    {
+      "case": "tea_category_claims_labels",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 2",
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 2 \u00b7 PDF pages 15\u201315",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 9 \u00b7 PDF pages 16\u201316",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 7 \u00b7 PDF pages 16\u201316",
+        "Order paragraph (b) \u00b7 PDF page 1"
+      ],
+      "issues": [
+        {
+          "id": "food_category",
+          "title": "Product category and recipe requirements",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_claims",
+          "title": "Proposed wording and disease-related claims",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 8,
+      "characters": 6235,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 3.02
+    },
+    {
+      "case": "tea_category_claims_labels",
+      "mode": "lexical",
+      "baseline_found": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 2",
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 2 \u00b7 PDF pages 15\u201315",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 9 \u00b7 PDF pages 16\u201316",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 14 \u00b7 PDF pages 17\u201317",
+        "Order paragraph (b) \u00b7 PDF page 1"
+      ],
+      "issues": [
+        {
+          "id": "food_category",
+          "title": "Product category and recipe requirements",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_claims",
+          "title": "Proposed wording and disease-related claims",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 8,
+      "characters": 6431,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 4.19
+    },
+    {
+      "case": "juice_claims_labels",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 9 \u00b7 PDF pages 16\u201316",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 10 \u00b7 PDF pages 16\u201316",
+        "Regulation 14 \u00b7 PDF pages 17\u201317",
+        "Regulation 5 \u00b7 PDF pages 16\u201316",
+        "Regulation 3 \u00b7 PDF pages 15\u201316"
+      ],
+      "issues": [
+        {
+          "id": "food_claims",
+          "title": "Proposed wording and disease-related claims",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 8,
+      "characters": 3941,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 1.56
+    },
+    {
+      "case": "juice_claims_labels",
+      "mode": "lexical",
+      "baseline_found": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 9 \u00b7 PDF pages 16\u201316",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 10 \u00b7 PDF pages 16\u201316",
+        "Regulation 5 \u00b7 PDF pages 16\u201316",
+        "Regulation 14 \u00b7 PDF pages 17\u201317"
+      ],
+      "issues": [
+        {
+          "id": "food_claims",
+          "title": "Proposed wording and disease-related claims",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 7,
+      "characters": 2672,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 2.69
+    },
+    {
+      "case": "direct_label_provision",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 14 \u00b7 PDF pages 17\u201317",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Regulation 2 \u00b7 PDF pages 15\u201315"
+      ],
+      "issues": [
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 5328,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 1.42
+    },
+    {
+      "case": "direct_label_provision",
+      "mode": "lexical",
+      "baseline_found": [
+        "Regulation 13"
+      ],
+      "required": [
+        "Regulation 13"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 8 \u00b7 PDF pages 16\u201316",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Regulation 14 \u00b7 PDF pages 17\u201317",
+        "Regulation 2 \u00b7 PDF pages 15\u201315"
+      ],
+      "issues": [
+        {
+          "id": "food_labels",
+          "title": "Checks before printing the label",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 5328,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 2.08
+    },
+    {
+      "case": "food_definition",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Regulation 3"
+      ],
+      "required": [
+        "Regulation 2",
+        "Regulation 3"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 2 \u00b7 PDF pages 15\u201315",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Order paragraph (b) \u00b7 PDF page 1",
+        "Regulation 10 \u00b7 PDF pages 16\u201316",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 12 \u00b7 PDF pages 16\u201316"
+      ],
+      "issues": [
+        {
+          "id": "food_category",
+          "title": "Product category and recipe requirements",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 5616,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 4.41
+    },
+    {
+      "case": "food_definition",
+      "mode": "lexical",
+      "baseline_found": [
+        "Regulation 3"
+      ],
+      "required": [
+        "Regulation 2",
+        "Regulation 3"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Regulation 2 \u00b7 PDF pages 15\u201315",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Order paragraph (b) \u00b7 PDF page 1",
+        "Regulation 9 \u00b7 PDF pages 16\u201316",
+        "Regulation 10 \u00b7 PDF pages 16\u201316",
+        "Regulation 5 \u00b7 PDF pages 16\u201316"
+      ],
+      "issues": [
+        {
+          "id": "food_category",
+          "title": "Product category and recipe requirements",
+          "topic": "food",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 4973,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 8.03
+    },
+    {
+      "case": "patent_provisions",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10"
+      ],
+      "required": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10 \u00b7 PDF pages 12\u201313 \u00b7 excerpt 1/2",
+        "Section 10 \u00b7 PDF pages 12\u201313 \u00b7 excerpt 2/2",
+        "Section 5 \u00b7 PDF pages 10\u201310",
+        "Section 21 \u00b7 PDF pages 19\u201319",
+        "Section 84 \u00b7 PDF pages 41\u201342 \u00b7 excerpt 2/2",
+        "Section 8 \u00b7 PDF pages 11\u201311"
+      ],
+      "issues": [
+        {
+          "id": "patent_1",
+          "title": "Explain Section 3(p)",
+          "topic": "patent",
+          "evidence_ids": [
+            "patents-3-p-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "patent_2",
+          "title": "Explain Section 3(e)",
+          "topic": "patent",
+          "evidence_ids": [
+            "patents-3-e-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "patent_3",
+          "title": "Explain Section 10",
+          "topic": "patent",
+          "evidence_ids": [
+            "phase1-dccb9293854ca3107c1b-screened-v1-10-1-phase1-v1",
+            "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 8,
+      "characters": 11452,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 3.38
+    },
+    {
+      "case": "patent_provisions",
+      "mode": "lexical",
+      "baseline_found": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10"
+      ],
+      "required": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10 \u00b7 PDF pages 12\u201313 \u00b7 excerpt 1/2",
+        "Section 10 \u00b7 PDF pages 12\u201313 \u00b7 excerpt 2/2",
+        "Section 149 \u00b7 PDF pages 63\u201363",
+        "Section 5 \u00b7 PDF pages 10\u201310"
+      ],
+      "issues": [
+        {
+          "id": "patent_1",
+          "title": "Explain Section 3(p)",
+          "topic": "patent",
+          "evidence_ids": [
+            "patents-3-p-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "patent_2",
+          "title": "Explain Section 3(e)",
+          "topic": "patent",
+          "evidence_ids": [
+            "patents-3-e-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "patent_3",
+          "title": "Explain Section 10",
+          "topic": "patent",
+          "evidence_ids": [
+            "phase1-dccb9293854ca3107c1b-screened-v1-10-1-phase1-v1",
+            "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 5310,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 4.49
+    },
+    {
+      "case": "pct_provisions",
+      "mode": "hybrid",
+      "baseline_found": [
+        "Article 27",
+        "Article 33"
+      ],
+      "required": [
+        "Article 27",
+        "Article 33"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Article 27",
+        "Article 33",
+        "Article 26 \u00b7 PDF pages 22\u201322",
+        "Article 58 \u00b7 PDF pages 46\u201347",
+        "Article 3",
+        "Article 34 \u00b7 PDF pages 28\u201330 \u00b7 excerpt 1/2"
+      ],
+      "issues": [
+        {
+          "id": "pct_1",
+          "title": "Explain Article 27",
+          "topic": "pct",
+          "evidence_ids": [
+            "pct-article-27-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "pct_2",
+          "title": "Explain Article 33",
+          "topic": "pct",
+          "evidence_ids": [
+            "pct-article-33-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 11025,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 1.78
+    },
+    {
+      "case": "pct_provisions",
+      "mode": "lexical",
+      "baseline_found": [
+        "Article 27",
+        "Article 33"
+      ],
+      "required": [
+        "Article 27",
+        "Article 33"
+      ],
+      "missing": [],
+      "selected_locators": [
+        "Article 27",
+        "Article 33",
+        "FAQ 1 \u00b7 What is the PCT?",
+        "Article 42 \u00b7 PDF pages 33\u201334",
+        "Article 58 \u00b7 PDF pages 46\u201347",
+        "Article 26 \u00b7 PDF pages 22\u201322"
+      ],
+      "issues": [
+        {
+          "id": "pct_1",
+          "title": "Explain Article 27",
+          "topic": "pct",
+          "evidence_ids": [
+            "pct-article-27-phase1-v1"
+          ],
+          "missing_anchors": []
+        },
+        {
+          "id": "pct_2",
+          "title": "Explain Article 33",
+          "topic": "pct",
+          "evidence_ids": [
+            "pct-article-33-phase1-v1"
+          ],
+          "missing_anchors": []
+        }
+      ],
+      "passages": 6,
+      "characters": 8090,
+      "passed": true,
+      "elapsed_from_case_start_seconds": 2.59
+    }
+  ],
+  "passed": true
+}

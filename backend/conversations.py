@@ -138,7 +138,10 @@ class ChatStore:
                     raise HTTPException(409, 'Message does not match this conversation.')
                 if previous['status'] == 'generating' and previous['recent']:
                     raise HTTPException(409, 'This message is still being answered. Please wait.')
+                current_policy = getattr(getattr(self.repository, 'settings', None), 'retrieval_policy', 'baseline')
+                previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
+                        and previous_policy == current_policy
                         and previous['answer'].get('language_status') != 'translation_unavailable'
                         and previous['facts'] == request.facts.model_dump() and previous['jurisdiction'] == request.jurisdiction
                         and previous['language'] == request.language

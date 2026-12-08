@@ -3,7 +3,7 @@ import re
 
 from pydantic import BaseModel, Field
 
-from .models import Evidence, GeneratedAnswer, GeneratedClaim
+from .models import Evidence, GeneratedAnswer, GeneratedClaim, PlannedGeneratedAnswer, PlannedGeneratedClaim
 
 
 class SpanClaim(BaseModel):
@@ -27,6 +27,24 @@ class SelectedSpanAnswer(BaseModel):
     claims: list[SelectedSpanClaim] = Field(max_length=5)
     limitations: list[str] = Field(max_length=0)
     abstain: bool
+
+
+class PlannedSpanClaim(SelectedSpanClaim):
+    issue_ids: list[str] = Field(min_length=1, max_length=2)
+
+
+class PlannedSpanAnswer(SelectedSpanAnswer):
+    claims: list[PlannedSpanClaim] = Field(max_length=8)
+
+
+def resolve_planned_answer(answer, spans, issue_ids):
+    claims = []
+    for claim in answer.claims:
+        if claim.supporting_quote_id not in spans or not set(claim.issue_ids) <= set(issue_ids):
+            raise ValueError('Unknown source span or issue ID.')
+        source_id, quote = spans[claim.supporting_quote_id]
+        claims.append(PlannedGeneratedClaim(text=claim.text, evidence_ids=[source_id], supporting_quote=quote, issue_ids=claim.issue_ids))
+    return PlannedGeneratedAnswer(claims=claims, limitations=[], abstain=answer.abstain)
 
 
 def resolve_selected_answer(answer: SelectedSpanAnswer, spans):

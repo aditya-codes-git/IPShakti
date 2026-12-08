@@ -1,0 +1,11 @@
+{
+  "review_status": "Engineering retrieval regression fixtures, not independent legal review or a held-out accuracy benchmark",
+  "cases": [
+    {"id":"tea_category_claims_labels","jurisdiction":"India","question":"I make herbal tea using tulsi and ashwagandha grown by local farmers. Can I sell it as Ayurveda Aahara and write ‘helps manage diabetes’ on the packet? What should I check before printing the labels?","required":["Regulation 2","Regulation 3","Regulation 8","Regulation 9","Regulation 12","Regulation 13"]},
+    {"id":"juice_claims_labels","jurisdiction":"India","question":"Before printing my Ayurveda Aahara juice label, what rules distinguish disease treatment claims from permitted health claims, and what label warnings are required?","required":["Regulation 8","Regulation 9","Regulation 12","Regulation 13"]},
+    {"id":"direct_label_provision","jurisdiction":"India","question":"Explain Ayurveda Aahara Regulation 13.","required":["Regulation 13"]},
+    {"id":"food_definition","jurisdiction":"India","question":"What is Ayurveda Aahara and what category requirements are specified?","required":["Regulation 2","Regulation 3"]},
+    {"id":"patent_provisions","jurisdiction":"India","question":"Compare Section 3(p), Section 3(e) and Section 10 of the Indian Patents Act.","required":["Section 3(p)","Section 3(e)","Section 10"]},
+    {"id":"pct_provisions","jurisdiction":"International","question":"Compare PCT Article 27 and Article 33.","required":["Article 27","Article 33"]}
+  ]
+}

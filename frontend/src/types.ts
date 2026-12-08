@@ -9,6 +9,9 @@ export type LabelExtraction = { details: LabelDetails; suggestions: FactSuggesti
 export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; legal_as_of?: string | null };
 export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string; provenance?: { snapshot_id?: string; version_id?: string; dates_verified?: boolean; effective_from?: string | null; effective_until?: string | null; tables?: unknown[] } };
 export type Answer = {
+  coverage?: { id: string; title: string; status: 'supported_points' | 'partial' | 'needs_information' | 'coverage_gap' | 'not_answered'; note: string; claim_indices: number[]; evidence_ids: string[] }[];
+  facts_used?: Facts | null;
+  fact_notes?: string[];
   review?: { product_name: string; scope: string; findings: { observation: string; status: string; explanation: string; evidence_ids: string[] }[] } | null;
   language?: 'en' | 'hi' | 'mr';
   language_status?: string;
@@ -25,7 +28,7 @@ export type Answer = {
   request_id: string;
   disclaimer: string;
   corpus_release: string;
-  retrieval?: { mode: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
+  retrieval?: { mode: string; policy?: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
 export type Turn = InputContext & { id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction; language?: AnswerLanguage };
 export type Health = { database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string; knowledge_enabled?: boolean };

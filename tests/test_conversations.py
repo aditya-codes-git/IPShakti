@@ -91,6 +91,17 @@ def test_saved_answer_roundtrip_and_duplicate_cache(db_store):
     assert store.start(owner, payload.conversation_id, payload) == (None, body)
 
 
+def test_saved_turn_cache_is_invalidated_when_retrieval_policy_changes(db_store):
+    store, _, (owner, _) = db_store
+    payload = request(); store.create(owner, payload)
+    attempt, _ = store.start(owner, payload.conversation_id, payload)
+    body = response().model_dump(mode='json')
+    store.finish(owner, payload.conversation_id, payload.id, attempt, body, 1)
+    store.repository.settings = Settings(_env_file=None, retrieval_policy='issues_v1')
+    new_attempt, cached = store.start(owner, payload.conversation_id, payload)
+    assert new_attempt and cached is None
+
+
 def test_clarification_updates_existing_turn_and_keeps_order(db_store):
     store, _, (owner, _) = db_store
     payload = request(); store.create(owner, payload)

@@ -7,7 +7,7 @@ import httpx
 from .config import Settings
 from .models import Evidence, GeneratedAnswer, ProductFacts, SupportCheck, VerifiedClaim
 from .corpus_profiles import PHASE1_RELEASE
-from .quote_spans import SelectedSpanAnswer, quote_packet, resolve_selected_answer, prompt_source
+from .quote_spans import SelectedSpanAnswer, PlannedSpanAnswer, quote_packet, resolve_selected_answer, resolve_planned_answer, prompt_source
 from .generation_recovery import ProviderRefusal, request_timeout, remember_provider_failure
 
 
@@ -26,7 +26,8 @@ def answer_json(text, model):
     answer = model.model_validate(value, strict=True)
     if bool(answer.claims) == answer.abstain:
         raise ValueError('An answer must contain claims or explicitly abstain, never both.')
-    fields = {'text', 'supporting_quote_id'} if model is SelectedSpanAnswer else {'text', 'evidence_ids', 'supporting_quote'}
+    fields = ({'text', 'supporting_quote_id', 'issue_ids'} if model is PlannedSpanAnswer else
+              {'text', 'supporting_quote_id'} if model is SelectedSpanAnswer else {'text', 'evidence_ids', 'supporting_quote'})
     if any(set(claim) != fields for claim in value['claims']):
         raise ValueError('Missing or extra claim fields.')
     return answer
@@ -218,7 +219,7 @@ class Generator:
         raise RuntimeError('Generation request exhausted its bounded attempts.')
 
     @observed('generation')
-    def generate(self, question: str, facts: ProductFacts, jurisdiction: str, evidence: list[Evidence], repair_feedback: list[str] | None = None) -> GeneratedAnswer:
+    def generate(self, question: str, facts: ProductFacts, jurisdiction: str, evidence: list[Evidence], repair_feedback: list[str] | None = None, question_plan: list[dict] | None = None) -> GeneratedAnswer:
         if self.settings.corpus_release == PHASE1_RELEASE:
             passages, spans = quote_packet(evidence)
             packet = {'question': question, 'user_reported_facts': facts.model_dump(),
@@ -244,14 +245,32 @@ For a question comparing two legal frameworks, explain their supported rules sep
 between the frameworks is not a reason to abstain when directly relevant general rules answer the distinction.
 For example, a statutory definition of a medicine category and a separate patent grant rule can be explained separately.
 Do not decide an individual product's eligibility. Avoid adding statutory cross-references that the claim does not need.'''
-            schema = SelectedSpanAnswer.model_json_schema()
-            schema['$defs']['SelectedSpanClaim']['properties']['supporting_quote_id']['enum'] = list(spans)
-            data = self._request(system, packet, schema, 1200)
+            answer_type = PlannedSpanAnswer if question_plan else SelectedSpanAnswer
+            schema = answer_type.model_json_schema()
+            claim_type = 'PlannedSpanClaim' if question_plan else 'SelectedSpanClaim'
+            schema['$defs'][claim_type]['properties']['supporting_quote_id']['enum'] = list(spans)
+            if question_plan:
+                system = system.replace('If the evidence supports general rules but not an individual decision, explain at most two directly relevant rules as general statements.',
+                    'If the evidence supports general rules but not an individual decision, explain the directly relevant rules for each requested issue without deciding individual eligibility.')
+                aliases = {source.id: f'e{i}' for i, source in enumerate(evidence, 1)}
+                packet['requested_issues'] = [{**issue, 'evidence_ids':[aliases[eid] for eid in issue['evidence_ids'] if eid in aliases]} for issue in question_plan]
+                schema['$defs'][claim_type]['properties']['issue_ids']['items']['enum'] = [issue['id'] for issue in question_plan]
+                system += '''\nAddress the requested issues separately. Attach only the applicable supplied issue_ids to each claim.
+Answer the user's proposed wording, category question and practical checks directly where the passages support that explanation.
+For a proposed disease-related label statement, discuss it against the cited claims rule; distinguish disease-treatment claims from health or disease-risk-reduction claims. Never deem the exact wording approved.
+State source-backed prerequisites before any labelling checklist; botanical ingredients alone do not establish eligibility.
+For a category issue, prioritize the definition and category/recipe prerequisites in at most two claims. Do not introduce separate age or manufacturing topics merely because they appear in the same general provision.
+For pre-printing label checks, prioritize the mandatory product designation, logo and dietary warning before secondary details. Preserve any applicability conditions. The application separately lists unresolved or omitted checks.
+Use concise practical check wording only for requirements explicitly present in the passages. Never invent a licence, approval, schedule entry or individual eligibility decision.
+Do not fill gaps with generic neighbouring rules. Unsupported issues may have no claims; the application will identify those gaps.
+Return at most eight narrow claims across the issues, not eight claims per issue.'''
+            data = self._request(system, packet, schema, 1500 if question_plan else 1200)
             candidate = data.get('candidates', [{}])[0]
             if candidate.get('finishReason') != 'STOP':
                 raise ValueError('Generation did not complete safely.')
             text = ''.join(p.get('text', '') for p in candidate.get('content', {}).get('parts', []) if not p.get('thought'))
-            return resolve_selected_answer(answer_json(text, SelectedSpanAnswer), spans)
+            parsed = answer_json(text, answer_type)
+            return (resolve_planned_answer(parsed, spans, [issue['id'] for issue in question_plan]) if question_plan else resolve_selected_answer(parsed, spans))
         packet = {'question': question, 'user_reported_facts': facts.model_dump(),
                   'jurisdiction': jurisdiction, 'evidence': [e.model_dump(exclude={'score'}) for e in evidence]}
         data = self._request(SYSTEM, packet, GeneratedAnswer.model_json_schema(), 1200)

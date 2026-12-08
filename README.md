@@ -8,6 +8,8 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 **Stage 2 knowledge system:** [source review, legal-date gates and publication](docs/knowledge-system.md) · [technical evidence](planning/stage2/README.md). New documents and table extractions remain candidates until separately reviewed and explicitly published. Existing technical screening is not legal approval.
 
+**Stage 3A/4A on staging:** [issue-based retrieval and answer coverage](docs/issue-retrieval.md) · [checks and remaining work](planning/stage3/README.md). Compound questions get separate source searches, visible unresolved checks and targeted clarification. This does not complete the full Stage 3/4 roadmap.
+
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 

@@ -68,6 +68,7 @@ def create_app(service=None):
     @app.get('/api/health')
     def health():
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
+                'retrieval_policy':settings.retrieval_policy,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],

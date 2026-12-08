@@ -15,6 +15,8 @@ from .languages import LanguageSupport, static_message
 from .model_routing import question_difficulty, select_providers
 from .generation_recovery import bounded_answer, ProviderRefusal, GenerationBudgetExceeded, AuditUnavailable, pause_for_retry, failure_kind, retry_delay
 from .generation import Generator
+from .question_planning import plan_issues, stated_facts, select_issue_evidence
+from .answer_coverage import claim_key, issue_coverage
 
 logger = logging.getLogger(__name__)
 retrieval_logger = logging.getLogger('uvicorn.error')
@@ -144,19 +146,29 @@ class ChatService:
 
     def _chat(self, request: ChatRequest, semantic_question: str | None = None) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
+        planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
         facts = request.facts if personal or not expanded else ProductFacts()
+        fact_notes = []
+        if planned and personal:
+            facts, fact_notes = stated_facts(request.question, facts)
+            if fact_notes and semantic_question:
+                fact_notes.append('These details were interpreted from the translated question; correct them if the translation changed your intent.')
         classification = classify(facts)
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
         topics = route_topics(request.question, request.jurisdiction, expanded)
+        issues, deferred = plan_issues(request.question, topics) if planned else ([], [])
+        if planned:
+            base.update(facts_used=facts, fact_notes=fact_notes)
+            base['retrieval']['policy'] = 'issues_v1'
         base['routing'] = {**question_difficulty(request.question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
         if not topics:
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
                                 ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
-        if personal and classification.missing_fields:
+        if personal and classification.missing_fields and not (planned and 'food' in topics):
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
         if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.nvidia_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:
@@ -167,12 +179,19 @@ class ChatService:
             query = request.question + ' ' + classification.category if personal else request.question
             started = time.monotonic()
             fallback_reason = None
+            queries = [request.question + '\nFocus: ' + issue.focus for issue in issues] if planned else [query]
+            semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
+                                for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:
-                vector = self.embedder.encode([semantic_question or query])[0]
+                vectors = self.embedder.encode(semantic_queries)
+                if len(vectors) != len(semantic_queries):
+                    raise ValueError('Embedding batch did not match planned queries.')
+                vector = vectors[0]
             except Exception as exc:
                 if self.settings.embedding_backend != 'cloudflare':
                     raise
                 vector = None
+                vectors = [None] * len(queries)
                 status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
                 fallback_reason = ('rate_limit_or_quota' if status == 429 else
                                    'timeout' if isinstance(exc, httpx.TimeoutException) else
@@ -180,13 +199,15 @@ class ChatService:
                 retrieval_logger.warning('retrieval_fallback request_id=%s provider=cloudflare model=%s reason=%s http_status=%s',
                                          base['request_id'], self.settings.embedding_model, fallback_reason, status)
             date_options={'legal_as_of':request.legal_as_of} if request.legal_as_of else {}
-            groups = [self.repository.search(query, vector,
+            groups = [self.repository.search(text, embedding,
+                      'International' if issue.topic == 'pct' else request.jurisdiction, issue.topic, **date_options)
+                      for issue, text, embedding in zip(issues, queries, vectors)] if planned else [self.repository.search(query, vector,
                       'International' if expanded and topic == 'pct' else request.jurisdiction, topic,**date_options)
                       for topic in topics]
             # Reserve evidence space for each requested topic. SQL RRF ranks within each topic.
             evidence = []
             seen = set()
-            for rank in range(6):
+            for rank in range(0 if planned else 6):
                 for group in groups:
                     if rank < len(group) and group[rank].id not in seen:
                         evidence.append(group[rank])
@@ -195,6 +216,10 @@ class ChatService:
                         break
                 if len(evidence) == 6:
                     break
+            issue_metadata, context_characters = [], 0
+            if planned:
+                evidence, issue_metadata, context_characters = select_issue_evidence(issues, groups)
+                base['coverage'] = issue_coverage(issues, issue_metadata, [], {}, deferred)
             mode = ('text_only' if vector is None else
                     'cloudflare_hybrid' if self.settings.embedding_backend == 'cloudflare' else 'local_hybrid')
             base['retrieval'] = {'mode': mode, 'embedding_model': self.settings.embedding_model if vector is not None else None,
@@ -204,6 +229,9 @@ class ChatService:
                                  'keyword_language': 'en', 'cross_language_query': semantic_question is not None,
                                  'knowledge_scope':'date_reviewed' if request.legal_as_of else 'dated_snapshot',
                                  'legal_as_of':request.legal_as_of.isoformat() if request.legal_as_of else None}
+            if planned:
+                base['retrieval'].update(policy='issues_v1', issues=issue_metadata, context_characters=context_characters,
+                                         context_limit=18000, passage_limit=8, deferred_issues=len(deferred))
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
@@ -217,6 +245,7 @@ class ChatService:
             fallback_reason = None
             base['routing']['attempts'] = []
             partial = False
+            claim_assignments = {}
             for index, generator in enumerate(providers):
                 provider = getattr(generator, 'provider', None)
                 base['routing']['used_provider'] = provider if isinstance(provider, str) else 'custom'
@@ -235,8 +264,12 @@ class ChatService:
                         diagnostic = {'provider': base['routing']['used_provider'], 'attempt': attempt + 1, 'stage': 'generation'}
                         base['routing']['attempts'].append(diagnostic)
                         try:
-                            generated = (generator.generate(request.question, facts, request.jurisdiction, evidence, repair_feedback=feedback)
-                                         if feedback else generator.generate(request.question, facts, request.jurisdiction, evidence))
+                            options = {}
+                            if feedback:
+                                options['repair_feedback'] = feedback
+                            if planned:
+                                options['question_plan'] = issue_metadata
+                            generated = generator.generate(request.question, facts, request.jurisdiction, evidence, **options)
                         except ProviderRefusal:
                             raise
                         except httpx.HTTPError as error:
@@ -253,6 +286,9 @@ class ChatService:
                                 continue
                             raise
                         diagnostic['outcome'] = 'generated'
+                        if planned:
+                            for claim in generated.claims:
+                                claim_assignments[claim_key(claim)] = getattr(claim, 'issue_ids', [])
                         claims, errors = verify(generated, evidence)
                         support_rejected = False
                         support_feedback = []
@@ -330,10 +366,14 @@ class ChatService:
                 return ChatResponse(**base,status='abstained',message='Source review status changed while this answer was being prepared. Please retry.',
                     limitations=['No generated explanation is shown because its evidence is no longer eligible.'])
             self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
+            support_partial = partial
+            if planned:
+                base['coverage'] = issue_coverage(issues, issue_metadata, claims, claim_assignments, deferred, evidence=evidence)
+                partial = partial or any(issue.status != 'supported_points' for issue in base['coverage'])
             base['routing']['answer_completeness'] = 'partial_verified' if partial else 'not_independently_assessed'
             return ChatResponse(**base, status='answered', message=('Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.' if partial else 'Source-backed orientation for your selected jurisdiction.'),
                                 claims=claims, evidence=[e for e in evidence if e.id in used],
-                                limitations=(['Unverified portions were omitted after bounded recovery. This response does not answer every part of the question.'] if partial else []) + generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
+                                limitations=(['Unverified portions were omitted after bounded recovery. This response does not answer every part of the question.'] if support_partial else ['Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.'] if partial else []) + generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
                                 next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
                                 evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:

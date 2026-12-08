@@ -98,6 +98,23 @@ class GeneratedAnswer(BaseModel):
     abstain: bool = False
 
 
+class PlannedGeneratedClaim(GeneratedClaim):
+    issue_ids: list[str] = Field(min_length=1, max_length=2)
+
+
+class PlannedGeneratedAnswer(GeneratedAnswer):
+    claims: list[PlannedGeneratedClaim] = Field(default_factory=list, max_length=8)
+
+
+class IssueCoverage(BaseModel):
+    id: str
+    title: str
+    status: Literal['supported_points', 'partial', 'needs_information', 'coverage_gap', 'not_answered']
+    note: str
+    claim_indices: list[int] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class SupportCheck(BaseModel):
     supported_claim_indices: list[int]
     unsupported_claim_indices: list[int]
@@ -120,6 +137,9 @@ class NextStep(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    coverage: list[IssueCoverage] = Field(default_factory=list)
+    facts_used: ProductFacts | None = None
+    fact_notes: list[str] = Field(default_factory=list)
     review: LabelReview | None = None
     language: Literal['en', 'hi', 'mr'] = 'en'
     language_status: str = 'original'

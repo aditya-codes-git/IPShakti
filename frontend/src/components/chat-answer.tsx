@@ -29,7 +29,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
 
   async function copyAnswer() {
     if (!answer) return;
-    const text = [answer.message, ...answer.claims.map(claim => claim.text), ...answer.evidence.map(source => `${source.title}, ${source.locator}\n${source.url}`)].join('\n\n');
+    const text = [answer.message, ...answer.claims.map(claim => claim.text), ...(answer.coverage ?? []).map(issue => `${issue.title}: ${issue.note}`), ...answer.evidence.map(source => `${source.title}, ${source.locator}\n${source.url}`)].join('\n\n');
     try { await navigator.clipboard.writeText(text); setCopied(true); setCopyError(false); }
     catch { setCopyError(true); }
   }
@@ -46,14 +46,18 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
           <p className={`answer-message ${count < answer.message.length ? 'is-writing' : ''}`}>{answer.message.slice(0, count)}</p>
 
           {answer.claims.map((claim, index) => {
+            const issue = answer.coverage?.find(item => item.claim_indices.includes(index));
+            const previousIssue = answer.coverage?.find(item => item.claim_indices.includes(index - 1));
             const start = answer.message.length + answer.claims.slice(0, index).reduce((sum, item) => sum + item.text.length, 0);
             const visible = Math.max(0, Math.min(claim.text.length, count - start));
-            return visible > 0 && <div className="claim" key={index}><p className={visible < claim.text.length ? 'is-writing' : ''}>{claim.text.slice(0, visible)}</p>{visible === claim.text.length && <motion.div className="citation-chips" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.28 }} style={{ overflow: "hidden" }}>{claim.evidence_ids.map(id => {
+            return visible > 0 && <div className="claim" key={index}>{issue && issue.id !== previousIssue?.id && <h3 className="claim-issue-heading">{issue.title}</h3>}<p className={visible < claim.text.length ? 'is-writing' : ''}>{claim.text.slice(0, visible)}</p>{visible === claim.text.length && <motion.div className="citation-chips" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ duration: reducedMotion ? 0 : 0.28 }} style={{ overflow: "hidden" }}>{claim.evidence_ids.map(id => {
             const source = answer.evidence.find(item => item.id === id);
             return source && <Button key={id} size="sm" variant="secondary" className="citation-button" onClick={() => onSource(source, answer.limitations)}><BookOpen size={13}/>{source.locator}<ArrowRight size={12}/></Button>;
           })}</motion.div>}</div>;
           })}
           {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.16, delayChildren: reducedMotion ? 0 : 0.08 } } }}>
+            {!!answer.coverage?.length && <motion.section className="issue-coverage response-reveal-section" variants={sectionReveal} aria-label="Answer coverage"><h3>Coverage and remaining checks</h3><p className="coverage-intro">A source-backed point is not confirmation that every requirement has been checked.</p>{answer.coverage.map(issue => <div className="coverage-item" key={issue.id}><div className="coverage-item-heading"><strong>{issue.title}</strong><Badge variant="outline">{({supported_points:'Supported points',partial:'Partial coverage',needs_information:'Details still needed',coverage_gap:'Source gap',not_answered:'Not answered'} as Record<string,string>)[issue.status]}</Badge></div><p>{issue.note}</p></div>)}</motion.section>}
+            {!!answer.fact_notes?.length && <motion.details className="question-fact-notes response-reveal-section" variants={sectionReveal}><summary>Details read from your question</summary>{answer.fact_notes.map((note,index) => <p key={index}>{note}</p>)}</motion.details>}
             {answer.review && <motion.section className="label-review-result response-reveal-section" variants={sectionReveal}><h3>Packaging review</h3><p className="review-scope">{answer.review.scope}</p>{answer.review.findings.map((finding,index) => <div className="review-finding" key={index}><Badge variant="outline">{({potential_issue:'Potential issue',needs_information:'Check details',observed:'Observed',not_checked:'Not checked'} as Record<string,string>)[finding.status] ?? 'Review note'}</Badge><strong>{finding.observation}</strong><p>{finding.explanation}</p><div className="citation-chips">{finding.evidence_ids.map(id => { const source = answer.evidence.find(item => item.id === id); return source && <Button key={id} size="sm" variant="secondary" onClick={() => onSource(source,answer.limitations)}><BookOpen size={13}/>{source.locator}</Button>; })}</div></div>)}</motion.section>}
             {answer.classification.category !== 'Not yet classified' && <motion.div className="response-reveal-section" variants={sectionReveal}><div className="classification"><span className="section-label">Provisional product route</span><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></div></motion.div>}
             {answer.evidence.length > 0 && <>

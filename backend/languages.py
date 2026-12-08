@@ -135,7 +135,9 @@ class LanguageSupport:
                 'message': static_message(answer.status, language) or answer.message})
         texts = [answer.message, answer.classification.category, answer.classification.rationale,
                  *[claim.text for claim in answer.claims], *answer.limitations,
-                 *[step.label for step in answer.next_steps], answer.disclaimer, answer.evidence_status]
+                 *[step.label for step in answer.next_steps],
+                 *[text for issue in answer.coverage for text in (issue.title, issue.note)],
+                 *answer.fact_notes, answer.disclaimer, answer.evidence_status]
         providers = self.providers()
         for index, provider in enumerate(providers):
             try:
@@ -165,11 +167,16 @@ class LanguageSupport:
                 limitations = translated[cursor:cursor + len(answer.limitations)]
                 cursor += len(answer.limitations)
                 steps = [step.model_copy(update={'label': text}) for step, text in zip(answer.next_steps, translated[cursor:cursor + len(answer.next_steps)])]
+                cursor += len(answer.next_steps)
+                coverage = [issue.model_copy(update={'title':translated[cursor + i * 2], 'note':translated[cursor + i * 2 + 1]}) for i, issue in enumerate(answer.coverage)]
+                cursor += len(answer.coverage) * 2
                 result = answer.model_copy(deep=True)
                 result.language = language; result.language_status = 'translated_checked'
                 result.message = translated[0]
                 result.classification = answer.classification.model_copy(update={'category': translated[1], 'rationale': translated[2]})
                 result.claims = claims; result.limitations = limitations; result.next_steps = steps
+                result.coverage = coverage
+                result.fact_notes = translated[cursor:cursor + len(answer.fact_notes)]
                 result.disclaimer = translated[-2]; result.evidence_status = translated[-1]
                 return result
             except Exception as error:

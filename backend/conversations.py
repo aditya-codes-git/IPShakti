@@ -165,6 +165,7 @@ class ChatStore:
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
                         and not contextual_turn(request.question)
+                        and previous['answer'].get('context', {}).get('intent') != 'followup'
                         and (not hasattr(self.repository, 'settings') or (previous['answer'].get('context', {}).get('version') == CONTEXT_VERSION
                              and previous['answer'].get('context', {}).get('answer_version') == ANSWER_VERSION
                              and previous['answer'].get('corpus_release') == self.repository.settings.corpus_release))
@@ -259,16 +260,20 @@ def conversation_router(store, service, settings):
             return cached
         started = perf_counter()
         try:
-            payload, snapshot, unresolved = resolve_context(request,
-                store.context_rows(user.id, conversation_id, request), settings.corpus_release)
-            payload = ChatRequest(**payload.model_dump(exclude={'id'}))
-            if unresolved:
-                language = dialogue_language(request.question, request.language)
-                answer = ChatResponse(status='abstained',message=reference_message(language, unresolved),language=language,
-                    classification=classify(payload.facts),jurisdiction=request.jurisdiction,
-                    corpus_release=settings.corpus_release,request_id=str(uuid4()),routing={'followup_status':unresolved})
+            rows = store.context_rows(user.id, conversation_id, request)
+            if request.label is None and callable(getattr(type(service), 'respond', None)):
+                answer, payload, snapshot = service.respond(request, rows)
             else:
-                answer = service.chat(payload)
+                payload, snapshot, unresolved = resolve_context(request,
+                    rows, settings.corpus_release)
+                payload = ChatRequest(**payload.model_dump(exclude={'id'}))
+                if unresolved:
+                    language = dialogue_language(request.question, request.language)
+                    answer = ChatResponse(status='abstained',message=reference_message(language, unresolved),language=language,
+                        classification=classify(payload.facts),jurisdiction=request.jurisdiction,
+                        corpus_release=settings.corpus_release,request_id=str(uuid4()),routing={'followup_status':unresolved})
+                else:
+                    answer = service.chat(payload)
             if answer.facts_used:
                 snapshot['facts'] = answer.facts_used.model_dump()
                 for field, value in snapshot['facts'].items():

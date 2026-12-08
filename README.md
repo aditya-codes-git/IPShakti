@@ -1,6 +1,6 @@
 # IPShakti
 
-Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
+Ayurveda IP and regulatory guidance assistant developed for the **Srujana AI competition**.
 
 **[Open live demo](https://ipshakti.onrender.com)** · [Setup guide](docs/setup.md) · [Deployment](deployment/README.md) · [Demo questions](planning/poc-demo-questions.md)
 
@@ -11,6 +11,8 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 **Stage 3A/4A on staging:** [issue-based retrieval and answer coverage](docs/issue-retrieval.md) · [checks and remaining work](planning/stage3/README.md). Compound questions get separate source searches, visible unresolved checks and targeted clarification. This does not complete the full Stage 3/4 roadmap.
 
 **Stage 4 context on staging:** [implementation and verification](planning/stage4/README.md). Bounded follow-ups, fact corrections/provenance, separate product contexts, saved-answer versioning and stale-answer warnings. Independent legal/native-language review and held-out quality gates remain pending.
+
+**Conversational routing on staging:** [how it works](docs/conversation-routing.md). Semantic intent/reference resolution handles unfamiliar follow-ups, verification requests and ordinary conversation. Legal explanations still retrieve and verify official evidence.
 
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.

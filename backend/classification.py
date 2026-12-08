@@ -12,7 +12,7 @@ def classify(facts: ProductFacts) -> Classification:
     if facts.intended_use in ('food', 'cosmetic') and facts.therapeutic_claims == 'unknown':
         return Classification(category='Classification needs clarification', rationale='Disease-treatment claims can affect the regulatory route.', missing_fields=['therapeutic_claims'])
     if facts.intended_use in ('food', 'cosmetic') and facts.therapeutic_claims == 'yes':
-        return Classification(category='Ambiguous product route', rationale='The intended category and therapeutic claims need expert reconciliation; this POC cannot resolve that conflict.')
+        return Classification(category='Ambiguous product route', rationale='The intended category and therapeutic claims need expert reconciliation; the available facts do not resolve that conflict.')
     if facts.intended_use == 'cosmetic':
         return Classification(category='Cosmetic candidate', rationale='Based on your stated cosmetic use and absence of therapeutic claims; ingredients and presentation still require review.')
     if facts.formulation_basis == 'unknown':
@@ -72,10 +72,11 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False) -> li
         topic = route(question, jurisdiction)
         return [] if topic == 'unsupported' else [topic]
     q = question.lower()
-    if re.search(r'\b(dose|dosage|pregnant|diagnos\w*|symptom\w*|patient|treat my|cure my|restricted tkdl|all tkdl records|guarantee\w*|latest|current law|as of|as at)\b', q):
+    if re.search(r'\b(dose|dosage|pregnant|diagnos\w*|symptom\w*|patient|treat my|cure my|restricted tkdl|all tkdl records|latest|current law|as of|as at)\b', q):
         return []
-    if re.search(r'\b(fees?|how much|percentage|calculate|export|trademark|trade mark|gi registration|design registration|eligible|eligibility|exempt\w*)\b', q):
-        return []
+    # Fee/eligibility/exception words are not a reason to discard an otherwise
+    # covered question. Retrieval and claim verification decide what is supportable;
+    # they must not invent a current fee or certify individual eligibility.
     topics = []
     if re.search(r'\b(pct|patent cooperation|international patent|worldwide patent|global patent)\b', q):
         topics.append('pct')

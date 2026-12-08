@@ -135,7 +135,7 @@ def test_followup_api_retrieves_again_without_repeating_the_user_message(db_stor
     followup = SavedTurnRequest(id=uuid4(),question='so now?')
     with TestClient(app) as client:
         result = client.post(f'/api/conversations/{root.conversation_id}/turns',json=followup.model_dump(mode='json'))
-        assert result.status_code == 200 and result.json()['routing']['followup_policy'] == 'conversation_v2'
+        assert result.status_code == 200 and result.json()['routing']['followup_policy'] == 'conversation_v3'
         assert root.question in pipeline.chat.call_args.args[0].question
         assert store.get(owner, root.conversation_id)['turns'][-1]['question'] == 'so now?'
         empty = CreateConversation(conversation_id=uuid4(),id=uuid4(),question='so now?')

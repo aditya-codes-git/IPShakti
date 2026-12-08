@@ -5,8 +5,8 @@ import re
 from .models import ProductFacts
 from .followups import is_followup, is_correction, new_product, normalized_text, acknowledgement
 
-CONTEXT_VERSION = 'conversation_v2'
-ANSWER_VERSION = 'checked_issues_v2'
+CONTEXT_VERSION = 'conversation_v3'
+ANSWER_VERSION = 'checked_issues_v3'
 MAX_HISTORY = 16
 MAX_QUESTION = 2800
 
@@ -31,8 +31,10 @@ def corrections(question):
     return result
 
 
-def resolve_context(request, rows, release):
+def resolve_context(request, rows, release, decision=None, reference=None):
     """Rows are owned, earlier turns only, newest first. Never accept client history."""
+    from uuid import uuid4
+    turn_id = str(getattr(request, 'id', None) or uuid4())
     rows = rows[:MAX_HISTORY]
     compatible = []
     for row in rows:
@@ -40,16 +42,18 @@ def resolve_context(request, rows, release):
                 or row['input_type'] == 'label'):
             break
         compatible.append(row)
-    dependent = contextual_turn(request.question) and not new_product(request.question)
+    dependent = (reference is not None) if decision is not None else contextual_turn(request.question) and not new_product(request.question)
     meaningful = [row for row in compatible if not acknowledgement(row['question'])]
     root = next((row for row in meaningful if not contextual_turn(row['question'])), None) if dependent else None
-    previous = meaningful[0] if meaningful else None
+    if decision is not None and reference is not None:
+        root = next((row for row in meaningful if row['id'] == reference['id']), None)
+    previous = root if decision is not None and root else meaningful[0] if meaningful else None
     empty = ProductFacts().model_dump()
     selected = request.facts.model_dump()
     facts = dict(empty)
     provenance = {}
     changes = []
-    product_id = str(request.id)
+    product_id = turn_id
     root_id = None
     sources = []
     question = request.question
@@ -92,17 +96,28 @@ def resolve_context(request, rows, release):
         for key, value in selected.items():
             if value != old.get(key):
                 if facts[key] != value:
-                    changes.append({'field':key,'before':facts[key],'after':value,'turn_id':str(request.id)})
-                    provenance[key] = {'turn_id':str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
+                    changes.append({'field':key,'before':facts[key],'after':value,'turn_id':turn_id})
+                    provenance[key] = {'turn_id':turn_id, 'source':'confirmed_form', 'uncertainty':'user_supplied'}
                 facts[key] = value
     for key, value in facts.items():
         if value != 'unknown' and key not in provenance:
-            provenance[key] = {'turn_id':root_id or str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
+            provenance[key] = {'turn_id':root_id or turn_id, 'source':'confirmed_form', 'uncertainty':'user_supplied'}
     for key, value in corrections(request.question).items():
         if facts[key] != value:
-            changes.append({'field':key,'before':facts[key],'after':value,'turn_id':str(request.id)})
+            changes.append({'field':key,'before':facts[key],'after':value,'turn_id':turn_id})
         facts[key] = value
-        provenance[key] = {'turn_id':str(request.id),'source':'explicit_user_correction','uncertainty':'user_supplied'}
+        provenance[key] = {'turn_id':turn_id,'source':'explicit_user_correction','uncertainty':'user_supplied'}
+    if decision is not None:
+        # Keep the actual current wording for scope/safety checks. A rewritten
+        # question is a retrieval aid, never permission to erase user intent.
+        question = decision.standalone_question + '\nCurrent user message (verbatim): ' + request.question
+        sources = [str(root['id'])] if root else []
+        reason = 'needs_reference' if dependent and root is None else None
+        if len(question) > MAX_QUESTION:
+            if dependent:
+                reason = 'context_too_long'
+            else:
+                question = request.question
     snapshot = {'version':CONTEXT_VERSION,'answer_version':ANSWER_VERSION,'product_id':product_id,
         'root_turn_id':root_id,'source_turn_ids':sources,'fact_provenance':provenance,'corrections':changes[-16:],
         'facts':facts,'jurisdiction':request.jurisdiction,'legal_as_of':str(request.legal_as_of) if request.legal_as_of else None,

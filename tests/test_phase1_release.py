@@ -39,7 +39,7 @@ def test_duplicate_and_missing_provisions_stop_build():
     ('What is a certificate of origin for cultivated medicinal plants?', 'India', ['biodiversity']),
     ('What does patent or proprietary medicine mean?', 'India', ['ayush']),
     ('Give the latest fees for my patent', 'India', []),
-    ('Is my herbal product exempt from ABS approval?', 'India', []),
+    ('Is my herbal product exempt from ABS approval?', 'India', ['biodiversity']),
     ('What dose should a patient take?', 'India', []),
     ('Explain section 3(p)', 'International', []),
 ])

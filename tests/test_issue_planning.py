@@ -194,6 +194,30 @@ def test_general_patent_orientation_does_not_demand_marketed_product_category():
     assert repository.search.called
 
 
+def test_semantically_resolved_legal_followup_is_not_rejected_by_old_reference_guard():
+    from uuid import uuid4
+    from backend.dialogue import DialogueDecision
+    from backend.models import ProductFacts
+    from backend.conversations import SavedTurnRequest
+    service, repository, _, _ = pipeline()
+    root={'id':uuid4(),'question':TEA,'jurisdiction':'India','legal_as_of':None,'input_type':'text',
+        'facts':ProductFacts().model_dump(),'answer':{}}
+    service.dialogue_interpreter=Mock()
+    service.dialogue_interpreter.decide.return_value=(DialogueDecision(kind='legal',related_turn='h0',
+        standalone_question='Explain Ayurveda Aahara food labelling rules.',response='',language='en'),root,{'provider':'fake'})
+    result,_,snapshot=service.respond(SavedTurnRequest(id=uuid4(),question='Can you simplify the answer?'),[root])
+    assert repository.search.called and snapshot['intent']=='followup'
+    assert result.routing.get('followup_status')!='needs_reference'
+
+
+def test_covered_questions_are_not_discarded_for_guarantee_or_exception_wording():
+    from backend.classification import route_topics
+    assert 'patent' in route_topics('Does that guarantee a patent?', 'India', True)
+    assert 'biodiversity' in route_topics('Explain biodiversity access exemptions and eligibility conditions.', 'India', True)
+    assert 'patent' in route_topics('Which patent provisions establish fees?', 'India', True)
+    assert not route_topics('What dosage will cure my diabetes?', 'India', True)
+
+
 def test_native_translation_preserves_issue_identity_claim_links_and_fact_values():
     from backend.languages import LanguageSupport
     service, _, _, _ = pipeline()

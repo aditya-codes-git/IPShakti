@@ -108,15 +108,20 @@ class ChatService:
                     raise AuditUnavailable(final_error) from final_error
         raise AuditUnavailable(failures[-1][1]) from failures[-1][1]
 
+    @bounded_answer
+    def respond(self, request, rows):
+        from .dialogue import respond
+        return respond(self, request, rows)
+
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
-        if acknowledgement(request.question):
+        if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
                 jurisdiction=request.jurisdiction, classification=classify(ProductFacts()),
                 corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()), routing={'question_intent':'acknowledgement'})
-        if is_followup(request.question):
+        if not resolved and is_followup(request.question):
             # The standalone endpoint has no trusted conversation history. Never send
             # an unresolved conversational reference through the legal scope classifier.
             language = dialogue_language(request.question, request.language)
@@ -183,7 +188,7 @@ class ChatService:
         classification_requested = bool(search(r'\b(?:classify|classification|which category|what category|which regulatory route|what regulatory route)\b', request.question, I))
         base['routing']['question_intent'] = 'product_classification' if classification_requested else 'legal_explanation'
         if not topics:
-            return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
+            return ChatResponse(**base, status='abstained', message='I couldn’t establish a verified answer for that specific point from the available sources. Please narrow the question or identify the rule or decision you want to check.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
                                 ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
         if personal and classification.missing_fields and not (planned and ('food' in topics or not classification_requested)):

@@ -157,4 +157,4 @@ class ChatResponse(BaseModel):
     corpus_release: str
     request_id: str
     retrieval: dict = Field(default_factory=dict)
-    disclaimer: str = 'Information for orientation, not legal advice. Classification is provisional; the POC corpus is limited and has not received independent legal review.'
+    disclaimer: str = 'Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review.'

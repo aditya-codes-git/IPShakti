@@ -101,7 +101,7 @@ def test_finalized_snapshot_records_exact_fact_and_evidence_basis():
     answer=ChatResponse(status='answered',message='Example',classification=Classification(category='Unclassified',rationale='General'),
         jurisdiction='India',corpus_release='release',request_id='test')
     finalize_snapshot(snapshot,answer,resolved.question)
-    assert snapshot['answer_version']=='checked_issues_v2'
+    assert snapshot['answer_version']=='checked_issues_v3'
     assert len(snapshot['resolved_question_sha256'])==len(snapshot['basis_hash'])==64
     assert snapshot['facts_used']==request.facts.model_dump()
 

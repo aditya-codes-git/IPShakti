@@ -33,7 +33,7 @@ def create_app(service=None):
         yield
         repository.close()
 
-    app = FastAPI(title='IPShakti POC', version='0.1.0', lifespan=lifespan)
+    app = FastAPI(title='IPShakti', version='0.1.0', lifespan=lifespan)
     app.state.chat_service = service or ChatService(
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
@@ -70,6 +70,7 @@ def create_app(service=None):
         from .conversation_context import CONTEXT_VERSION, ANSWER_VERSION
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
+                'dialogue_routing':'semantic_v1',
                 'retrieval_policy':settings.retrieval_policy,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
@@ -98,7 +99,8 @@ def create_app(service=None):
     @app.post('/api/chat', response_model=ChatResponse)
     def chat(request: ChatRequest, response: Response, user: AuthUser = Depends(require_user)):
         response.headers['Cache-Control'] = 'private, no-store'
-        return app.state.chat_service.chat(request)
+        pipeline = app.state.chat_service
+        return pipeline.respond(request, [])[0] if callable(getattr(type(pipeline), 'respond', None)) else pipeline.chat(request)
 
     @app.get('/api/auth/config')
     def auth_config(response: Response):

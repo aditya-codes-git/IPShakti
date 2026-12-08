@@ -4,8 +4,6 @@ Ayurveda IP and regulatory guidance POC for the **Srujana AI competition**.
 
 **[Open live demo](https://ipshakti.onrender.com)** · [Setup guide](docs/setup.md) · [Deployment](deployment/README.md) · [Demo questions](planning/poc-demo-questions.md)
 
-**Production-readiness Stage 1:** [protected staging preview](https://ipshakti-staging.onrender.com/) · [setup, verification and remaining gates](planning/stage1/README.md). Staging uses a separate Supabase database; production remains on `main`. For local staging, run `.\scripts\run_staging.ps1 -Build` after filling `.env.staging`.
-
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 

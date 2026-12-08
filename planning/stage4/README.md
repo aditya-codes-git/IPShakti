@@ -30,6 +30,7 @@ The user's staging database contained “so now” immediately after the herbal-
 - `tests/test_conversations.py`: actual staging PostgreSQL persistence, account isolation and saved-chat HTTP routing; synthetic users/chats are rolled back.
 - `tests/test_issue_planning.py`: unresolved standalone references do not call models; general patent orientation does not trigger an irrelevant form.
 - `live-context-answer.json`: local saved-chat HTTP route with test-auth override, **real** staging Supabase, Cloudflare BGE-M3, Groq generation and NVIDIA verification. All six checks passed. This is not an authenticated deployed-browser test.
+- `deployment-check.json`: final Render revision is live; deployed context/answer policies and actual UI feature markers passed HTTP checks. The asset filename differs from the local build, so verification inspected its contents rather than assuming identical build hashes.
 - Existing routing, recovery, strict schema, citations, language and source-control regression suites remain applicable.
 - `matched-language-cases.json`: unreviewed seeds, not qualified reviewer approval.
 
@@ -39,6 +40,7 @@ The provider trace in the live check accepted the first Groq draft and first NVI
 
 - Full backend regression run: **368 passed**, including opt-in rollback-only staging database checks.
 - Final context/issue-focused checks: **40 passed**. Frontend production build passed. The full suite ran before the final small reference-wording/localization edits; affected focused tests were rerun afterwards.
+- Final additional checks: **18 database conversation tests** and **21 context tests** passed, including old-cache invalidation and preservation of interpreted fact provenance. These overlap earlier counts and are not added to the full-suite count.
 - One real-provider saved-chat follow-up: all six checks passed.
 
 ## Remaining release gates

@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-08T18:01:27.879115+00:00",
+  "url": "https://ipshakti-staging.onrender.com/",
+  "application_commit": "ff2a4443416d9ca57b06d1c16ddfb713a16484e0",
+  "deploy_id": "dep-dcc4aletlv9c73eiadt0",
+  "deploy_status": "live",
+  "checks": {
+    "context_policy": true,
+    "answer_version": true,
+    "issue_retrieval": true,
+    "ui_correction_warning": true,
+    "protected_from_search": true
+  },
+  "bundles": [
+    "/assets/index-CRYL2jJM.js"
+  ],
+  "passed": true,
+  "scope": "Deployed HTTP configuration and frontend feature markers verified through private staging gate. No signed-in deployed chat inference was performed. Local saved-chat HTTP with real providers is recorded separately.",
+  "verification_note": "An initial comparison with the local Vite asset filename failed. The deployed asset has a different hash; its actual contents contain the latest product-context and immediate-warning code. No claim of byte-identical local/deployed bundles is made.",
+  "backend_suite": {
+    "passed": 368,
+    "note": "Full run before final small context/UI edits; affected focused tests and frontend build rerun afterwards."
+  },
+  "final_database_suite_passed": 18,
+  "final_context_suite_passed": 21,
+  "independent_legal_review": false,
+  "native_review": false
+}

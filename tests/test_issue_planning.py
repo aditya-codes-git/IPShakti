@@ -178,6 +178,22 @@ def test_medical_and_prohibited_scope_guards_still_run_before_planning():
     repository.search.assert_not_called(); embedder.encode.assert_not_called(); generator.generate.assert_not_called()
 
 
+def test_unresolved_followup_never_reaches_scope_or_models():
+    service, repository, embedder, generator = pipeline()
+    result = service.chat(ChatRequest(question='so now'))
+    assert result.routing['followup_status'] == 'needs_reference'
+    assert 'Which product or legal question' in result.message
+    repository.search.assert_not_called(); embedder.encode.assert_not_called(); generator.generate.assert_not_called()
+
+
+def test_general_patent_orientation_does_not_demand_marketed_product_category():
+    service, repository, _, _ = pipeline()
+    result = service.chat(ChatRequest(question='Can I patent my old herbal formulation?'))
+    assert result.status != 'clarification'
+    assert result.routing['question_intent'] == 'legal_explanation'
+    assert repository.search.called
+
+
 def test_native_translation_preserves_issue_identity_claim_links_and_fact_values():
     from backend.languages import LanguageSupport
     service, _, _, _ = pipeline()

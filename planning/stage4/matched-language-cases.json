@@ -1,0 +1,28 @@
+{
+  "review_status": "unreviewed_seed",
+  "independent_legal_review": false,
+  "native_review": false,
+  "cases": [
+    {
+      "id": "negation",
+      "en": "A patent does not by itself approve food classification or disease claims.",
+      "hi": "केवल पेटेंट मिलने से खाद्य वर्गीकरण या रोग संबंधी दावों की अनुमति नहीं मिलती।",
+      "mr": "केवळ पेटंट मिळाल्याने अन्न वर्गीकरण किंवा रोगविषयक दाव्यांना परवानगी मिळत नाही.",
+      "decisive": "Preserve does not; keep patent and regulatory approval separate."
+    },
+    {
+      "id": "uncertainty",
+      "en": "Food-category eligibility has not been established.",
+      "hi": "खाद्य श्रेणी की पात्रता स्थापित नहीं हुई है।",
+      "mr": "अन्न श्रेणीतील पात्रता सिद्ध झालेली नाही.",
+      "decisive": "Do not translate not established as approved or prohibited."
+    },
+    {
+      "id": "pinpoint",
+      "en": "Explain Section 3(p), including its conditions and exceptions.",
+      "hi": "Section 3(p) की शर्तों और अपवादों सहित व्याख्या करें।",
+      "mr": "Section 3(p) मधील अटी आणि अपवादांसह स्पष्टीकरण द्या.",
+      "decisive": "Preserve exact formal pinpoint and exceptions."
+    }
+  ]
+}

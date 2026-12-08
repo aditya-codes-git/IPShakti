@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Answer, AnswerLanguage, ConfirmedLabel, Facts, Jurisdiction } from '@/types';
 
 export type SavedChat = { id: string; title: string; title_status: 'pending' | 'ready' | 'fallback'; updated_at: string; local?: boolean };
-export type SavedChatDetail = SavedChat & { turns: { id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; language?: AnswerLanguage; legal_as_of?: string | null; input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
+export type SavedChatDetail = SavedChat & { turns: { context_notice?: string; id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; language?: AnswerLanguage; legal_as_of?: string | null; input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
 
 export function useChatHistory(client: SupabaseClient) {
   const [chats, setChats] = useState<SavedChat[]>([]);

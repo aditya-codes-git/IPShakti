@@ -1,0 +1,135 @@
+"""Bounded, user-sourced context. Assistant explanations never become legal evidence."""
+import hashlib
+import json
+import re
+from .models import ProductFacts
+from .followups import is_followup, is_correction, new_product, normalized_text, acknowledgement
+
+CONTEXT_VERSION = 'conversation_v2'
+ANSWER_VERSION = 'checked_issues_v2'
+MAX_HISTORY = 16
+MAX_QUESTION = 2800
+
+
+def contextual_turn(question):
+    return is_followup(question) or is_correction(question)
+
+
+def corrections(question):
+    """Only explicit correction statements override confirmed fields; never infer eligibility."""
+    result = {}
+    if not is_correction(question):
+        return result
+    text = normalized_text(question)
+    if re.search(r'\b(?:no|not|never|without|don.t|do not)\b.{0,40}\b(?:disease|therapeutic|treatment|medical)\s+claims?\b', text):
+        result['therapeutic_claims'] = 'no'
+    elif re.search(r'\b(?:i|we)\s+(?:do\s+)?(?:make|intend|plan|want).{0,35}\b(?:disease|therapeutic|treatment)\s+claims?\b', text):
+        result['therapeutic_claims'] = 'yes'
+    match = re.search(r'\b(?:intended use is|intend it as|sell it as|it is a|it.s a|i meant)\s+(?:an?\s+)?(food|medicine|cosmetic|research)\b', text)
+    if match:
+        result['intended_use'] = match[1]
+    return result
+
+
+def resolve_context(request, rows, release):
+    """Rows are owned, earlier turns only, newest first. Never accept client history."""
+    rows = rows[:MAX_HISTORY]
+    compatible = []
+    for row in rows:
+        if (row['jurisdiction'] != request.jurisdiction or row['legal_as_of'] != request.legal_as_of
+                or row['input_type'] == 'label'):
+            break
+        compatible.append(row)
+    dependent = contextual_turn(request.question) and not new_product(request.question)
+    meaningful = [row for row in compatible if not acknowledgement(row['question'])]
+    root = next((row for row in meaningful if not contextual_turn(row['question'])), None) if dependent else None
+    previous = meaningful[0] if meaningful else None
+    empty = ProductFacts().model_dump()
+    selected = request.facts.model_dump()
+    facts = dict(empty)
+    provenance = {}
+    changes = []
+    product_id = str(request.id)
+    root_id = None
+    sources = []
+    question = request.question
+    reason = None
+    if dependent:
+        if not root:
+            reason = 'needs_reference'
+        else:
+            root_id = str(root['id'])
+            prior_context = (previous.get('answer') or {}).get('context', {})
+            product_id = prior_context.get('product_id') or root_id
+            facts.update((previous.get('answer') or {}).get('facts_used') or previous.get('facts') or empty)
+            provenance.update(prior_context.get('fact_provenance', {}))
+            changes = list(prior_context.get('corrections', []))[-15:]
+            sources = [root_id]
+            # Preserve a few explicit user follow-ups, not assistant answers or unbounded summaries.
+            middle = [row for row in reversed(compatible) if row['id'] != root['id'] and contextual_turn(row['question'])][-3:]
+            sources += [str(row['id']) for row in middle]
+            question = root['question'] + ''.join('\nPrevious user follow-up: '+row['question'] for row in middle)
+            question += '\nCurrent user follow-up: ' + request.question
+            question += '\nRetrieve fresh official evidence for the current request. Previous assistant answers are not authority.'
+            question += '\nUse the supplied product facts as current user statements; older conflicting product details no longer apply.'
+            if is_correction(request.question):
+                question += '\nThe current explicit correction supersedes contradictory earlier product details. Do not assume the old details still apply.'
+            if len(question) > MAX_QUESTION:
+                reason = 'context_too_long'
+    else:
+        # A fresh product question cannot silently reuse the preceding product's form values.
+        old = (previous or {}).get('facts') or empty
+        facts.update({key:value for key,value in selected.items() if not previous or value != old.get(key)})
+        if not previous:
+            facts.update(selected)
+    if dependent and root:
+        old = previous.get('facts') or empty
+        for key, value in selected.items():
+            if value != old.get(key):
+                if facts[key] != value:
+                    changes.append({'field':key,'before':facts[key],'after':value,'turn_id':str(request.id)})
+                facts[key] = value
+                provenance[key] = {'turn_id':str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
+    for key, value in facts.items():
+        if value != 'unknown' and key not in provenance:
+            provenance[key] = {'turn_id':root_id or str(request.id), 'source':'confirmed_form', 'uncertainty':'user_supplied'}
+    for key, value in corrections(request.question).items():
+        if facts[key] != value:
+            changes.append({'field':key,'before':facts[key],'after':value,'turn_id':str(request.id)})
+        facts[key] = value
+        provenance[key] = {'turn_id':str(request.id),'source':'explicit_user_correction','uncertainty':'user_supplied'}
+    snapshot = {'version':CONTEXT_VERSION,'answer_version':ANSWER_VERSION,'product_id':product_id,
+        'root_turn_id':root_id,'source_turn_ids':sources,'fact_provenance':provenance,'corrections':changes[-16:],
+        'facts':facts,'jurisdiction':request.jurisdiction,'legal_as_of':str(request.legal_as_of) if request.legal_as_of else None,
+        'source_release':release,'intent':'followup' if dependent else 'independent_question',
+        'resolution':reason or ('resolved' if dependent else 'standalone')}
+    snapshot['basis_hash'] = hashlib.sha256(json.dumps({**snapshot,'question':question},sort_keys=True).encode()).hexdigest()
+    return request.model_copy(update={'question':question,'facts':ProductFacts(**facts)}), snapshot, reason
+
+
+def finalize_snapshot(snapshot, answer, question):
+    snapshot['facts_used'] = answer.facts_used.model_dump() if answer.facts_used else snapshot['facts']
+    snapshot['evidence_basis'] = [{'id':source.id,'version':source.version,'locator':source.locator,
+        'provenance':source.provenance} for source in answer.evidence]
+    snapshot['resolved_question_sha256'] = hashlib.sha256(question.encode()).hexdigest()
+    snapshot.pop('basis_hash', None)
+    snapshot['basis_hash'] = hashlib.sha256(json.dumps(snapshot,sort_keys=True,default=str).encode()).hexdigest()
+
+
+def history_notices(turns, current_release):
+    """Return read-time warnings without rewriting the historical answer or its facts."""
+    latest = {}
+    for turn in reversed(turns):
+        answer = turn.get('answer')
+        if not answer:
+            continue
+        snapshot = answer.get('context') or {}
+        product = snapshot.get('product_id')
+        later = latest.get(product) if product else None
+        if later and later.get('facts') != snapshot.get('facts'):
+            turn['context_notice'] = 'Product facts changed later in this chat. This answer reflects the earlier facts; ask again before relying on it.'
+        elif current_release and answer.get('corpus_release') != current_release:
+            turn['context_notice'] = 'The source release has changed. This saved answer has not been rechecked against the new release.'
+        if product and product not in latest:
+            latest[product] = snapshot
+    return turns

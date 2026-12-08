@@ -111,6 +111,19 @@ class ChatService:
     @observed('answer_pipeline')
     @bounded_answer
     def chat(self, request: ChatRequest) -> ChatResponse:
+        from .followups import is_followup, acknowledgement, reference_message, dialogue_language
+        if acknowledgement(request.question):
+            return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
+                jurisdiction=request.jurisdiction, classification=classify(ProductFacts()),
+                corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()), routing={'question_intent':'acknowledgement'})
+        if is_followup(request.question):
+            # The standalone endpoint has no trusted conversation history. Never send
+            # an unresolved conversational reference through the legal scope classifier.
+            language = dialogue_language(request.question, request.language)
+            return ChatResponse(status='abstained', message=reference_message(language), language=language,
+                jurisdiction=request.jurisdiction, classification=classify(request.facts),
+                corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
+                routing={'context_policy':'conversation_v2','followup_status':'needs_reference'})
         if request.legal_as_of and request.label is not None:
             return ChatResponse(status='abstained',message='Date-specific packaging review is not enabled. Ask a direct legal-date question instead.',
                 jurisdiction=request.jurisdiction,classification=classify(request.facts),
@@ -164,11 +177,16 @@ class ChatService:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
         base['routing'] = {**question_difficulty(request.question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
+        # Patent-rule explanations do not require a marketed-product classification.
+        # Only explicit route/classification requests need the corresponding form.
+        from re import search, I
+        classification_requested = bool(search(r'\b(?:classify|classification|which category|what category|which regulatory route|what regulatory route)\b', request.question, I))
+        base['routing']['question_intent'] = 'product_classification' if classification_requested else 'legal_explanation'
         if not topics:
             return ChatResponse(**base, status='abstained', message='This question is outside the checked POC coverage.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
                                 ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
-        if personal and classification.missing_fields and not (planned and 'food' in topics):
+        if personal and classification.missing_fields and not (planned and ('food' in topics or not classification_requested)):
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
         if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.nvidia_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:
@@ -404,6 +422,10 @@ class ChatService:
                 message = messages.get(reason, 'The answer pipeline could not complete this request. Please retry.')
                 if reason in ('rate_limited', 'provider_unavailable') and {'rate_limited', 'provider_unavailable'} <= reasons:
                     message = 'Rate limits and an answer-provider outage prevented a verified response. Please retry shortly.'
+                for issue in base.get('coverage', []):
+                    if issue.status == 'not_answered':
+                        issue.status = 'service_failure'
+                        issue.note = 'Sources were retrieved, but generation or verification was unavailable. This is not a finding about the legal merits.'
                 return ChatResponse(**base, status='unavailable', evidence=evidence,
                                     message=message,
                                     limitations=['No generated answer is shown because the answer providers could not complete the request.'])

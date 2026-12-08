@@ -40,6 +40,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
     {turn.label && <details className="confirmed-label"><summary>Confirmed label details{turn.label.product_name ? ` · ${turn.label.product_name}` : ''}</summary><p>{turn.label.label_text}</p><small>Photos were not retained. These are user-confirmed observations, not official legal sources.</small></details>}
     <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
       <div className="assistant-body">
+        {turn.context_notice && <p className="notice" role="status">{turn.context_notice}</p>}
         {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
           {intro && <p className={`answer-message ${count < intro.length ? 'is-writing' : ''}`}>{intro.slice(0, count)}</p>}
           {answer.claims.map((claim, index) => {

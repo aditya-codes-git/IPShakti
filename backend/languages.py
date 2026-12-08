@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .generation import Generator
 from .generation_recovery import ProviderRefusal
 from .models import ChatResponse, VerifiedClaim
+from .legal_glossary import glossary_instruction
 
 logger = logging.getLogger(__name__)
 NAMES = {'en': 'English', 'hi': 'Hindi', 'mr': 'Marathi'}
@@ -148,7 +149,8 @@ class LanguageSupport:
                     'exception, uncertainty, date and number. Do not add legal advice. Keep formal statutory pinpoints '
                     'such as Section 3(p), Article 33 and Rule 11 in their original English spelling and numbering. '
                     'Translate explanatory prose naturally; do not translate or invent source quotations or URLs. '
-                    'Output only JSON matching the schema.', {'texts': texts}, TranslatedTexts.model_json_schema(), 3000)
+                    'Terminology aids (preserve the context and never turn uncertainty into approval): ' + glossary_instruction(language) +
+                    '. Output only JSON matching the schema.', {'texts': texts}, TranslatedTexts.model_json_schema(), 3000)
                 translated = TranslatedTexts.model_validate(data).texts
                 if len(translated) != len(texts) or any(not text.strip() or len(text) > 6000 for text in translated):
                     raise ValueError('Translation structure mismatch')

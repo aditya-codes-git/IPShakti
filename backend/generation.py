@@ -291,6 +291,10 @@ When uncertain, mark unsupported. Return only the requested JSON.'''
         system += '''\nEach claim has an explicit zero-based index. Return those claim indices, never source IDs or source numbers.
 Partition every supplied index exactly once. This is a textual support audit, not independent legal certification.
 A technically checked snapshot can support an accurately attributed explanation; it cannot prove exhaustive or current legal validity.'''
+        system += '''\nCheck decisive applicability conditions and material exceptions of each individual claim.
+Do not reject a narrow, accurately attributed rule merely because other requested issues remain unanswered.
+Absence of an unrelated cross-reference is not evidence that this individual rule is unsupported.
+Never treat an assistant's earlier explanation or a user's assumption as legal authority.'''
         if expected_language != 'English':
             system += f'\nThe explanatory claims must be faithful {expected_language} translations supported by the original English sources. Mark a claim unsupported if it is in the wrong language or changes a negation, condition, exception, number or legal meaning. Original quotes and formal English statutory pinpoints may stay in English.'
         used = {eid for claim in claims for eid in claim.evidence_ids}

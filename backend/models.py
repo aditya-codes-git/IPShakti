@@ -56,7 +56,7 @@ class LabelReview(BaseModel):
 
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    question: str = Field(min_length=5, max_length=3000)
+    question: str = Field(min_length=1, max_length=3000, pattern=r'\S')
     jurisdiction: Jurisdiction = 'India'
     facts: ProductFacts = Field(default_factory=ProductFacts)
     language: AnswerLanguage = 'auto'
@@ -109,7 +109,7 @@ class PlannedGeneratedAnswer(GeneratedAnswer):
 class IssueCoverage(BaseModel):
     id: str
     title: str
-    status: Literal['supported_points', 'partial', 'needs_information', 'coverage_gap', 'not_answered']
+    status: Literal['supported_points', 'partial', 'needs_information', 'coverage_gap', 'not_answered', 'conflicting_authority', 'service_failure']
     note: str
     claim_indices: list[int] = Field(default_factory=list)
     evidence_ids: list[str] = Field(default_factory=list)
@@ -137,6 +137,7 @@ class NextStep(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    context: dict = Field(default_factory=dict)
     coverage: list[IssueCoverage] = Field(default_factory=list)
     facts_used: ProductFacts | None = None
     fact_notes: list[str] = Field(default_factory=list)

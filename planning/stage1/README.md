@@ -76,13 +76,14 @@ Prompts, answers, formula details, bearer tokens, user IDs and provider bodies a
 
 ## Remaining exit gates
 
-- [ ] Tests executed and reviewed; no failed or skipped required regression hidden.
-- [ ] Separate staging database/schema/index identity verified.
-- [ ] HTTPS staging preview deployed and gate/auth isolation verified.
-- [ ] Baseline measured against pinned code, corpus and model profile.
+- [x] Tests executed: 243 backend/database checks, 5 voice checks and frontend production build passed.
+- [x] Separate staging database/schema/index identity verified; four private tables have RLS enabled and no direct client SELECT grants.
+- [x] HTTPS staging preview deployed; team gate and missing-bearer rejection verified. Actual Google/user browser sign-in is still a manual acceptance gate.
+- [x] Baseline measured against pinned source hashes, corpus and model profile; five development cases used Cloudflare hybrid retrieval.
 - [ ] Independent legal review arranged and candidate expectations approved.
-- [ ] Threats triaged; credential rotation and rollback ownership assigned.
+- [x] Initial threat model, failure owners, release checklist and source rollback rehearsal prepared/recorded.
+- [ ] Previously disclosed private provider credentials rotated by account owners.
 
-Stage 1 is **not complete** until these gates are met.
+The engineering implementation is verified. Full Stage 1 sign-off remains open until the human gates above are met; this is not production/legal qualification.
 
 Engineering completion and independent legal approval are separate. The user deferred the reviewer; all 70 candidate cases stay unreviewed even when technical checks pass.

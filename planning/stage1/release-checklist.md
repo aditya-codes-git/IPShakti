@@ -25,6 +25,8 @@
 - This stage adds no application schema change beyond initializing existing versioned SQL in a separate database. An image rollback does not revert data or provider settings.
 - Before any later database migration, prove compatibility and backup/restore independently. Never delete production records to simulate rollback.
 
+The recorded Stage 1 rehearsal uses ordinary git reverts on the staging branch: verified initial release, verification-only candidate commit, exact previous source tree, then exact candidate tree again. Each selected deployment must be live before the next step; HTTP checks validate the restored gate/profile/index. This proves the source-based release recovery path. It does not simulate a functional failure, test Render's native image-rollback API or restore database data.
+
 ## Human acceptance
 
 - Email sign-in/signup/reset delivery and callbacks.

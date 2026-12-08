@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T08:57:37.939083+00:00",
-  "status": "engineering_verified_staging_live",
+  "updated_at": "2026-12-08T09:07:21.347737+00:00",
+  "status": "engineering_verified_human_signoff_pending",
   "branch": "codex/stage1-foundation",
   "production_modified": false,
   "staging_project_ref": "raduqtmoskgtedxikbgp",
@@ -37,10 +37,9 @@
     }
   ],
   "open_gates": [
-    "Independent legal review deferred by user",
+    "Independent legal review deferred by user; all 70 cases unreviewed",
     "Provider-owner rotation of previously chat-disclosed credentials",
-    "Staging Google OAuth configuration being arranged by user; real browser/email acceptance pending",
-    "Source-based staging rollback rehearsal in progress"
+    "User configuring staging Google OAuth; real browser/email/media acceptance pending"
   ],
   "staging_url": "https://ipshakti-staging.onrender.com",
   "staging_service_id": "srv-dcbsdb3rjlhs73ciq1lg",
@@ -48,5 +47,21 @@
   "initial_commit": "62cbae55f9f7655746003cd3fe5370c6e9360f8d",
   "local_http": "16/16 passed",
   "preview_http": "16/16 passed",
-  "injected_embedding_fallback": "2/2 passed; real staging text search and mocked generation"
+  "injected_embedding_fallback": "2/2 passed; real staging text search and mocked generation",
+  "production_commit_verified": "d82c63215980e909ee2a366a085d8ab92cbfcfd5",
+  "production_deploy_verified": "dep-dcbp5jutlv9c7386iih0",
+  "rollback_rehearsal": {
+    "method": "source-based git revert of a verification-only commit; no data rollback or injected functional regression",
+    "candidate_commit": "fa4349116df4a28096414be891f08f465b35a237",
+    "candidate_deploy": "dep-dcbsffc9v7es73ce36ng",
+    "rollback_commit": "3c69da7dda84db646d8ae182abe176e6d893588f",
+    "rollback_deploy": "dep-dcbsg6jrjlhs73cj2nl0",
+    "rollback_tree_matches_initial": true,
+    "rollback_http_checks_passed": true,
+    "restored_commit": "00cae297a20f297580f933abb7363e2f11de74fd",
+    "restored_deploy": "dep-dcbsh03m8hqs73b5f20g",
+    "restored_tree_matches_candidate": true,
+    "restored_deploy_verified": true,
+    "restored_http_checks_passed": true
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "target": "http://127.0.0.1:18081",
+  "checks": {
+    "process_probe": true,
+    "html_gate": true,
+    "api_gate": true,
+    "docs_gate": true,
+    "noindex": true,
+    "no_store": true,
+    "robots": true,
+    "wrong_password": true,
+    "gate_login": true,
+    "cookie_boundary": true,
+    "separate_auth_project": true,
+    "built_frontend_served": true,
+    "staging_profile": true,
+    "bearer_required": true,
+    "history_bearer_required": true,
+    "indexed_passages": true
+  },
+  "passed": true,
+  "limits": "No real account sign-in, inference or browser interaction tested by this HTTP check."
+}

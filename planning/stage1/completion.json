@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-08T08:57:37.939083+00:00",
-  "status": "engineering_verified_preview_pending",
+  "status": "engineering_verified_staging_live",
   "branch": "codex/stage1-foundation",
   "production_modified": false,
   "staging_project_ref": "raduqtmoskgtedxikbgp",
@@ -39,7 +39,14 @@
   "open_gates": [
     "Independent legal review deferred by user",
     "Provider-owner rotation of previously chat-disclosed credentials",
-    "Staging Google OAuth and real browser/email acceptance",
-    "Staging preview deployment and rollback rehearsal pending"
-  ]
+    "Staging Google OAuth configuration being arranged by user; real browser/email acceptance pending",
+    "Source-based staging rollback rehearsal in progress"
+  ],
+  "staging_url": "https://ipshakti-staging.onrender.com",
+  "staging_service_id": "srv-dcbsdb3rjlhs73ciq1lg",
+  "initial_deploy_id": "dep-dcbsdbrrjlhs73ciq3cg",
+  "initial_commit": "62cbae55f9f7655746003cd3fe5370c6e9360f8d",
+  "local_http": "16/16 passed",
+  "preview_http": "16/16 passed",
+  "injected_embedding_fallback": "2/2 passed; real staging text search and mocked generation"
 }

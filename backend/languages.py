@@ -203,6 +203,13 @@ class LanguageSupport:
                     'exception, uncertainty, date and number. Do not add legal advice. Keep formal statutory pinpoints '
                     'such as Section 3(p), Article 33 and Rule 11 in their original English spelling and numbering. '
                     'Translate every supplied prose string naturally, including headings and quoted terminology. '
+                    'Use conversational everyday language that a first-time small-business owner can understand. '
+                    'For Hindi, prefer common words such as दवा, बनाने का तरीका, सामग्री, सरकारी मान्यता वाली किताबें '
+                    'and आपके चुने हुए देश over औषधि, सूत्रीकरण, घटक, प्राधिकृत ग्रंथ and अधिकार क्षेत्र. '
+                    'Use short sentences. Explain unavoidable technical terms briefly in plain language in parentheses. '
+                    'For example, explain parenteral administration as इंजेक्शन जैसे तरीकों से दी जाने वाली दवा; '
+                    'do not reduce it to injections alone. Keep legal category names and statutory references accurate. '
+                    'Simplify wording only: never omit or broaden a condition, exclusion or uncertainty. '
                     'Original source excerpts and URLs are not supplied for translation; never invent them. '
                     'Terminology aids (preserve the context and never turn uncertainty into approval): ' + glossary_instruction(language) +
                     '. Output only JSON matching the schema.', {'texts': texts}, schema, 3000,

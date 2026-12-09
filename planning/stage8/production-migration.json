@@ -1,0 +1,11 @@
+{
+  "mode": "applied",
+  "stored_passages": 393,
+  "eligible_passages": 342,
+  "conversation_count": 6,
+  "turn_count": 6,
+  "vectors_preserved": true,
+  "registry_private": true,
+  "legal_approval": false,
+  "rollback": "Restore previous app commit and prior environment; retain expanded schema and data."
+}

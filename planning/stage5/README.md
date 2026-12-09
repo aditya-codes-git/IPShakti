@@ -2,6 +2,8 @@
 
 Engineering implementation on isolated staging. Production promotion and physical-device/legal/native review gates are separate.
 
+Live on [staging](https://ipshakti-staging.onrender.com/). [Deployment receipt](deployment-check.json) distinguishes deployed HTTP/configuration checks from local real-provider checks. Signed-in physical interaction remains pending.
+
 ## Implemented
 
 | Area | Result |

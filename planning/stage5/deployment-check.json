@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-09T05:06:46Z",
+  "environment": "staging",
+  "url": "https://ipshakti-staging.onrender.com/",
+  "app_commit": "da9af1167454468eadb889f28ece1a9e20de3c1b",
+  "deploy_id": "dep-dcce385bedkc73dskf00",
+  "deploy_status": "live",
+  "finished_at": "2026-12-09T05:06:30.628669Z",
+  "deployment_checks": {
+    "private_staging_gate": "passed",
+    "new_frontend_markers": "passed: search, rename, speech jobs, answer streaming",
+    "features": {"voice_input": true, "tts": true, "label_review": true, "fact_suggestions": true},
+    "response_streaming": "verified_ndjson_v1",
+    "chat_tools": "search_rename_pin_v1",
+    "speech_jobs": true,
+    "label_regions": true,
+    "embedding_backend": "cloudflare",
+    "dialogue_routing": "semantic_v1",
+    "context_policy": "conversation_v3",
+    "answer_version": "checked_issues_v3",
+    "unauthenticated_chat": 401,
+    "unauthenticated_speech_creation": 401,
+    "invalid_speech_capability": 404,
+    "startup": "complete; no ERROR entries in the inspected post-start window"
+  },
+  "local_checks": {
+    "backend_tests": 411,
+    "frontend_engine_tests": 16,
+    "frontend_production_build": "passed",
+    "real_provider_conversation_checks": "9/9 passed through local HTTP and isolated staging database",
+    "real_provider_media_checks": "6/6 passed through local HTTP and isolated staging database",
+    "test_auth": "overridden only in local smoke fixtures; never deployed"
+  },
+  "pending": [
+    "Signed-in deployed answer generation and microphone/speaker interaction",
+    "Physical Chrome, Edge, Android and iPhone acceptance matrix",
+    "First-audible latency percentile measurements",
+    "Independent legal and Hindi/Marathi native-language review"
+  ],
+  "production": "No changes applied or promoted"
+}

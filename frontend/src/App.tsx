@@ -437,7 +437,7 @@ export default function App() {
   </>;
 
   return <div className={`app-shell ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
-    <motion.aside className="sidebar" aria-label="Workspace navigation" initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : 64, flexBasis: sidebarOpen ? "var(--sidebar-width)" : 64 }} transition={chromeTransition}>
+    <motion.aside className="sidebar" aria-label="Workspace navigation" initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : "64px" }} transition={chromeTransition}>
       <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={chromeTransition}>{navigation}</motion.div>
       <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={chromeTransition}>
         <IconButton className="rail-brand" label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>

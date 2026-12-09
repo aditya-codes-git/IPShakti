@@ -27,7 +27,7 @@ create table if not exists ipshakti.chat_turns (
 );
 create index if not exists chat_turns_conversation_order_idx on ipshakti.chat_turns(conversation_id, sequence);
 alter table ipshakti.chat_turns add column if not exists language text not null default 'auto'
-  check (language in ('auto','en','hi','mr'));
+  check (language in ('auto','en','hi','hi-Latn','mr'));
 alter table ipshakti.chat_turns add column if not exists input_type text not null default 'text'
   check (input_type in ('text','voice','label'));
 alter table ipshakti.chat_turns add column if not exists input_context jsonb;

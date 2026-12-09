@@ -1,6 +1,6 @@
 export type Jurisdiction = 'India' | 'International';
 export type Theme = 'light' | 'dark';
-export type AnswerLanguage = 'auto' | 'en' | 'hi' | 'mr';
+export type AnswerLanguage = 'auto' | 'en' | 'hi' | 'hi-Latn' | 'mr';
 export type Facts = { intended_use: string; formulation_basis: string; therapeutic_claims: string };
 export type LabelRegion={id:string;image_index:number;text:string;readability:'clear'|'uncertain'|'unreadable';x:number;y:number;width:number;height:number};
 export type LabelDetails = { regions?:LabelRegion[]; product_name: string; label_text: string; ingredients: string[]; claims: string[]; warnings: string[]; uncertain_fields: string[]; language: AnswerLanguage };
@@ -15,7 +15,7 @@ export type Answer = {
   facts_used?: Facts | null;
   fact_notes?: string[];
   review?: { product_name: string; scope: string; rule_pack_status?:'source_guidance'|'reviewer_approved'; findings: { observation: string; status: string; explanation: string; observed_text?:string; observation_source?:string; rule_locators?:string[]; region_ids?:string[]; missing_evidence?:string[]; evidence_ids: string[] }[] } | null;
-  language?: 'en' | 'hi' | 'mr';
+  language?: 'en' | 'hi' | 'hi-Latn' | 'mr';
   language_status?: string;
   routing?: { dialogue?: {kind?: string}; difficulty?: string; preferred_provider?: string; used_provider?: string; model?: string; capacity_fallback?: boolean; quality_escalation?: boolean; source_excerpt_fallback?: boolean; input_language?: string; requested_language?: string; reasons?: string[] };
   status: string;

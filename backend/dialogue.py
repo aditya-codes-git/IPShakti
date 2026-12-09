@@ -16,7 +16,7 @@ class DialogueDecision(BaseModel):
     related_turn: str | None
     standalone_question: str = Field(max_length=1800)
     response: str = Field(max_length=1600)
-    language: Literal['en', 'hi', 'mr']
+    language: Literal['en', 'hi', 'hi-Latn', 'mr']
 
 
 SYSTEM = '''Interpret the latest message in IPShakti, a conversational Ayurveda/IP/regulatory assistant.
@@ -46,7 +46,9 @@ Latest is a greeting: kind=general, related_turn=null, respond with a natural gr
 Latest says only 'that one' with no history: kind=clarify, related_turn=null, ask which item.
 related_turn is an exact supplied history key when continuing that topic/product; null for a new product,
 new subject or ordinary small talk. Never inherit unrelated product facts. Use requested_language, or the
-current user's language when auto. Output exactly the schema. Do not answer a legal question in this step.'''
+current user's language when auto. Match script too: Romanized Hindi or Hinglish means hi-Latn;
+Devanagari Hindi means hi. For hi-Latn, write conversational Hindi in Latin letters with natural English terms.
+An explicit requested language takes precedence. Output exactly the schema. Do not answer a legal question in this step.'''
 
 
 def compatible_history(request, rows):
@@ -85,7 +87,7 @@ class DialogueInterpreter:
                 break
             history.append(item);aliases[key]=row;remaining-=size
         history.reverse()
-        order = ('groq','nvidia') if request.language in ('hi','mr') or needs_normalization(request.question) else ('nvidia','groq')
+        order = ('groq','nvidia') if request.language in ('hi','hi-Latn','mr') or needs_normalization(request.question) else ('nvidia','groq')
         errors=[]
         for name in order:
             if name not in self.providers:
@@ -183,6 +185,7 @@ def respond(service, request, rows):
         evidence=[]
         if decision.kind=='verification':
             texts={
+                'hi-Latn':'Sources mein diye official documents kholkar har claim ko uske quoted passage aur Section se compare karein. Authority, date aur version bhi dekhein. Citations answer ko check karne mein madad karte hain; ye har explanation ke sahi hone ya kanoon ke current hone ki guarantee nahi hain. Ye product ya ingredients ka certificate bhi nahi hain.',
                 'en':'You can check my explanation against the cited official documents: open the source, compare the quoted passage and pinpoint with each claim, and check its issuing authority, date and version. Citations make an answer traceable; they do not guarantee that every interpretation is correct or that the law is current. They also do not certify a product or its ingredients.',
                 'hi':'मेरे स्पष्टीकरण को उद्धृत आधिकारिक दस्तावेज़ों से जाँचें: स्रोत खोलें, हर कथन की उद्धृत अंश और धारा से तुलना करें, और जारी करने वाले प्राधिकरण, तारीख तथा संस्करण को जाँचें। उद्धरण उत्तर जाँचने योग्य बनाते हैं; वे हर व्याख्या के सही या कानून के अद्यतन होने की गारंटी नहीं हैं। वे उत्पाद या उसके अवयवों को भी प्रमाणित नहीं करते।',
                 'mr':'माझे स्पष्टीकरण दिलेल्या अधिकृत दस्तऐवजांशी तपासा: स्रोत उघडा, प्रत्येक विधानाची उद्धृत उतारा आणि कलमाशी तुलना करा, तसेच जारी करणारे प्राधिकरण, तारीख आणि आवृत्ती तपासा. संदर्भांमुळे उत्तर तपासता येते; प्रत्येक अर्थ अचूक किंवा कायदा अद्ययावत असल्याची हमी मिळत नाही. ते उत्पादन किंवा त्यातील घटकांचे प्रमाणपत्रही देत नाहीत.'}

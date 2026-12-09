@@ -4,7 +4,7 @@ from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Jurisdiction = Literal['India', 'International']
-AnswerLanguage = Literal['auto', 'en', 'hi', 'mr']
+AnswerLanguage = Literal['auto', 'en', 'hi', 'hi-Latn', 'mr']
 
 
 class ProductFacts(BaseModel):
@@ -176,7 +176,7 @@ class ChatResponse(BaseModel):
     facts_used: ProductFacts | None = None
     fact_notes: list[str] = Field(default_factory=list)
     review: LabelReview | None = None
-    language: Literal['en', 'hi', 'mr'] = 'en'
+    language: Literal['en', 'hi', 'hi-Latn', 'mr'] = 'en'
     language_status: str = 'original'
     routing: dict = Field(default_factory=dict)
     status: Literal['answered', 'clarification', 'abstained', 'unavailable']

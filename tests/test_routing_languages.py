@@ -278,3 +278,24 @@ def test_native_regulation_label_is_not_mistaken_for_rule():
     from backend.languages import statutory_references
     assert statutory_references('विनियम 8') == statutory_references('Regulation 8')
     assert statutory_references('नियम 11') == statutory_references('Rule 11')
+
+
+def test_hinglish_translation_keeps_roman_script_and_checked_sources():
+    original=english_response()
+    payload=translated_payload(original)
+    payload['texts']=['Sources ke basis par jawab.', 'Abhi category clear nahi', 'General explanation hai.',
+        'Section 3(p) ke hisaab se traditional knowledge ko patent se exclude kiya gaya hai.']+['Legal check zaroori hai.']*len(original.limitations)+['Official website']*len(original.next_steps)+['Ye legal advice nahi hai.','Selected sources']
+    provider=Mock();provider._request.return_value=envelope(payload);provider.check_support.return_value=True
+    language=LanguageSupport(Settings(_env_file=None));language.providers=lambda:[provider]
+    result=language.localize(original,'hi-Latn')
+    assert result.language=='hi-Latn' and result.language_status=='translated_checked'
+    assert result.claims[0].supporting_quote==original.claims[0].supporting_quote
+    assert provider.check_support.call_args.kwargs['expected_language']=='conversational Hinglish written in Latin script'
+
+
+def test_auto_normalization_recognizes_hinglish_and_explicit_override():
+    language=LanguageSupport(Settings(_env_file=None));provider=Mock()
+    provider._request.return_value=envelope({'language':'hi','response_language':'hi-Latn','english_question':'What does Section 3(p) mean?'})
+    language.providers=lambda:[provider]
+    assert language.normalize('Section 3(p) ka matlab kya hai?', 'auto')[2]=='hi-Latn'
+    assert language.normalize('Section 3(p) ka matlab kya hai?', 'en')[2]=='en'

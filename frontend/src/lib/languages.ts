@@ -1,7 +1,7 @@
 import type { AnswerLanguage } from '@/types';
 
 export const languageOptions: { value: AnswerLanguage; label: string }[] = [
-  { value: 'auto', label: 'Auto' }, { value: 'en', label: 'English' }, { value: 'hi', label: 'हिन्दी' }, { value: 'mr', label: 'मराठी' },
+  { value: 'auto', label: 'Auto (match input)' }, { value: 'en', label: 'English' }, { value: 'hi', label: 'हिन्दी' }, { value: 'hi-Latn', label: 'Hinglish' }, { value: 'mr', label: 'मराठी' },
 ];
 export function savedLanguage(value: unknown): AnswerLanguage {
   return typeof value === 'string' && languageOptions.some(option => option.value === value) ? value as AnswerLanguage : 'auto';

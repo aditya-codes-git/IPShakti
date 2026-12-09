@@ -297,6 +297,8 @@ Absence of an unrelated cross-reference is not evidence that this individual rul
 Never treat an assistant's earlier explanation or a user's assumption as legal authority.'''
         if expected_language != 'English':
             system += f'\nThe explanatory claims must be faithful {expected_language} translations supported by the original English sources. Mark a claim unsupported if it is in the wrong language or changes a negation, condition, exception, number or legal meaning. Original quotes and formal English statutory pinpoints may stay in English.'
+            if 'Hinglish' in expected_language:
+                system += '\nHinglish intentionally uses Latin-script Hindi with English terms. Do not require Devanagari or reject natural English legal terms merely because this is mixed language. All legal conditions and exceptions still must be preserved.'
         used = {eid for claim in claims for eid in claim.evidence_ids}
         sources = [e for e in evidence if e.id in used]
         aliases = {e.id: f's{i}' for i, e in enumerate(sources, 1)}

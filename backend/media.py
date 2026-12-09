@@ -195,7 +195,7 @@ class MediaService:
         suffix = audio_format(audio, mime)
         fields = {'model':self.settings.speech_model,'response_format':'verbose_json','temperature':'0'}
         if language != 'auto':
-            fields['language'] = language
+            fields['language'] = 'hi' if language == 'hi-Latn' else language
         result = self.request('transcribe', self.settings.speech_model, data=fields,
             files={'file':('recording.'+suffix,audio,mime.split(';')[0])})
         if not isinstance(result.get('text'), str) or len(result['text']) > 3000:

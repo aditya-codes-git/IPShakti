@@ -80,7 +80,7 @@ def create_app(service=None):
                 'retrieval_policy':settings.retrieval_policy,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
-                'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'mr'],
+                'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'hi-Latn', 'mr'],
                 'media_configured': bool(settings.groq_api_key), 'speech_model': settings.speech_model,
                 'vision_model': settings.vision_model, 'facts_model': settings.facts_model,
                 'tts_model': settings.tts_model, 'tts_languages': ['en'],

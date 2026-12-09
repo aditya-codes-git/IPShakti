@@ -61,6 +61,6 @@ export function useRecorder(api:MediaApi,onTranscript:(text:string,warnings:stri
     transcript:(text,warnings)=>transcript.current(text,warnings)});
   useEffect(()=>{if(!engine.current)engine.current=new VoiceRecorder(api,{state:setState,seconds:setSeconds,level:setLevel,error:setError,transcript:(text,warnings)=>transcript.current(text,warnings)});setSupported(!!navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder!=='undefined'&&window.isSecureContext);
     return ()=>{engine.current?.dispose();engine.current=null;};},[]);
-  return {state,seconds,level,error,supported,start:(language:AnswerLanguage)=>{stopSpeech();return engine.current!.start(language);},
+  return {state,seconds,level,error,supported,start:(language:AnswerLanguage)=>{stopSpeech();return engine.current!.start(language==='hi-Latn'?'hi':language);},
     stop:()=>engine.current?.stop(),cancel:()=>engine.current?.cancel(),clearError:()=>setError('')};
 }

@@ -1,0 +1,10 @@
+{
+  "scope": "Local release code using production Render environment, actual Cloudflare API and production Supabase; not a signed-in request served by Render.",
+  "dimensions": 1024,
+  "normalized": true,
+  "eligible_passages": 342,
+  "hybrid_results": 2,
+  "keyword_results": 2,
+  "model": "@cf/baai/bge-m3",
+  "revision": "cloudflare-bge-m3-normalized-1024-v1"
+}

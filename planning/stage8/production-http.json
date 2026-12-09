@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "release_health": true,
+    "cloudflare_configured": true,
+    "dedicated_language": true,
+    "issues_retrieval": true,
+    "hinglish": true,
+    "anonymous_chat_blocked": true,
+    "anonymous_history_blocked": true,
+    "anonymous_operations_blocked": true,
+    "source_manifest": true,
+    "frontend": true,
+    "assets": true
+  },
+  "readiness": {
+    "ready": false,
+    "indexed_chunks": 342,
+    "model_loaded": false,
+    "embedding_ready": false,
+    "generation_live_tested": false,
+    "last_successful_answer_at": null
+  },
+  "passed": true,
+  "scope": "Public production HTTP and configuration checks only. No signed-in generation or Google login exercised."
+}

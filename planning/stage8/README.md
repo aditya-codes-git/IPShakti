@@ -44,3 +44,30 @@ separately; a successful deployment alone is not market-readiness certification.
 
 Migration receipts: `production-rehearsal.json`, `production-migration.json`.
 Deployment verification is recorded separately after Render reports live.
+
+## Release result
+
+- Production commit `80f070a0d0dd5ec5af2221f82fe285125b89b800` is live.
+- Render deploy: `dep-dccpi3l9el5s73cm909g`.
+- Full backend suite: **419 passed, 29 skipped**. Frontend build passed.
+  Skips are opt-in database tests; production migration preservation was checked
+  separately against the actual database.
+- Public health, source manifest, frontend assets and anonymous API restrictions
+  passed. Startup logs confirm Cloudflare BGE-M3 is configured.
+- A local probe using actual production Render environment values called
+  Cloudflare successfully (normalized 1,024 dimensions) and exercised both
+  PostgreSQL hybrid and keyword retrieval, with 342 eligible passages.
+- Render did not queue the pushed commit automatically during observation, so
+  one explicit commit-pinned deployment was triggered through its API.
+
+### Remaining live acceptance
+
+Sign in at https://ipshakti.onrender.com/ and test an English question, then a
+Hinglish follow-up, saved-chat reopening and voice input. Google login and
+signed-in inference were not exercised by the agent. Readiness currently reports
+342 indexed passages but `generation_live_tested=false`: a newly started process
+cannot report end-to-end readiness until an actual successful answer runs.
+This is recorded as an outstanding check, not hidden as a passing inference test.
+
+Receipts: `production-deployment.json`, `production-http.json`,
+`production-retrieval-check.json`. Earlier staging failures remain in `stage7`.

@@ -1,0 +1,12 @@
+{
+  "service": "srv-dc8jr3om7kps73djt0ag",
+  "commit": "80f070a0d0dd5ec5af2221f82fe285125b89b800",
+  "deploy_id": "dep-dccpi3l9el5s73cm909g",
+  "status": "live",
+  "finished_at": "2026-12-09T18:09:10.259716Z",
+  "startup_log_cloudflare_configured": true,
+  "backend_tests": {"passed": 419, "skipped": 29},
+  "frontend_build": "passed",
+  "public_http_checks": "passed",
+  "signed_in_generation_verified": false
+}

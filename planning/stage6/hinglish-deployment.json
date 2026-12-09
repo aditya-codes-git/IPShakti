@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-09T06:51:54.842835+00:00",
+  "commit": "d6ae140d5bfebac55f24b7c2dd902c52ad3a1ce4",
+  "service": "srv-dcbsdb3rjlhs73ciq1lg",
+  "deploy_id": "dep-dccfkfnlot8c73couck0",
+  "checks": {
+    "environment_staging": true,
+    "hinglish_enabled": true,
+    "cloudflare_configured": true,
+    "verified_streaming": true
+  },
+  "scope": "Protected deployed health configuration; signed-in user answer/device checks remain pending. Production unchanged."
+}

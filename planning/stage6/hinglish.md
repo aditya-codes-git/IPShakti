@@ -8,4 +8,4 @@ Focused language/dialogue/context checks: 86 passed. Frontend production build p
 
 Apply `database/hinglish.sql` before deploying; it only expands the allowed saved-turn language values and preserves existing rows. Equivalent migration: `supabase/migrations/20261209020000_hinglish.sql`. Staging migration applied. Production unchanged.
 
-Deployment pending: Render connector and CLI are unavailable in this agent session. Push the branch, then deploy existing staging service `srv-dcbsdb3rjlhs73ciq1lg` from `codex/stage1-foundation`. Do not create a service or deploy production. Verify `/api/health` includes `hi-Latn`, then ask a new Hinglish question using Auto.
+Deployment completed through the privately configured Render API fallback. Commit `d6ae140d5bfebac55f24b7c2dd902c52ad3a1ce4` is live on staging; deployment `dep-dccfkfnlot8c73couck0`. Protected health confirms `hi-Latn` in supported answer languages. See `hinglish-deployment.json`. Production unchanged. Signed-in answer/device acceptance remains pending.

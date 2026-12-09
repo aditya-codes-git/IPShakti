@@ -6,7 +6,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
-from .languages import read_object, needs_normalization, language_generator
+from .languages import read_object, needs_normalization, language_generator, match_hindi_script
 from .telemetry import observed
 
 
@@ -101,6 +101,7 @@ class DialogueInterpreter:
                     'app_capabilities':['Source-backed explanations of indexed patent, PCT, Ayurveda food/medicine and biodiversity provisions',
                         'English, Hindi and Marathi','Saved private conversations','Inspect cited passages and original documents']},DialogueDecision.model_json_schema(),900)
                 decision=DialogueDecision.model_validate(data)
+                decision=decision.model_copy(update={'language':match_hindi_script(request.question,decision.language,request.language)})
                 if decision.related_turn is not None and decision.related_turn not in aliases:
                     raise ValueError('Unknown history reference')
                 if decision.kind=='clarify' and (legal_signal(request.question) or

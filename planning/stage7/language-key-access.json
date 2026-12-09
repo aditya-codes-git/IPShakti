@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-09T14:13:31.891608+00:00",
+  "distinct_from_main_key": true,
+  "model_discovery_http_status": 200,
+  "model": "openai/gpt-oss-120b",
+  "model_available": true,
+  "organization_separation": "User reports a different account; not independently verified by model discovery.",
+  "secrets_logged": false
+}

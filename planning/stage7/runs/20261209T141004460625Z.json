@@ -1,0 +1,399 @@
+{
+  "checked_at": "2026-12-09T14:10:04.415485+00:00",
+  "commit": "a757aaf96dfb8fd307696281ceaf64978d5933bb",
+  "source_fingerprint": "5e86f537308f82928fa7ae5e1126908ae5c66a878c25afedaede1be69c198efe",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+  "scope": "Local updated pipeline with real staging database/providers and synthetic in-memory history; not deployed signed-in HTTP or legal/native approval.",
+  "review_status": "unreviewed",
+  "results": [
+    {
+      "id": "hinglish",
+      "passed": false,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": false,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": false,
+          "elapsed_ms": 52166,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "70c06db5-0d09-44a5-ab7f-8e026ca11371",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "ayush-3-a-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(a) · PDF page 6",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "2d33a469fa8733f5555e279281537f7485778fa69df11f7b72aec19d9c01b246",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "3a66775b78695b1b9c683c7893b929fc935e949f857ba1e9fde6a95d93debf9d",
+              "basis_hash": "e2363328bc4146ea154704c512160977aa432ab219c47b7e7df29d4603120030"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "दवा परिभाषाएँ",
+                "status": "supported_points",
+                "note": "सत्यापित बिंदु इस मुद्दे को संबोधित करते हैं; व्यापक कवरेज और व्यक्तिगत कानूनी लागू करने की प्रमाणिकता नहीं है।",
+                "claim_indices": [
+                  0,
+                  1
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1",
+                  "ayush-3-a-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "hi",
+            "language_status": "translated_checked",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "groq",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "openai/gpt-oss-120b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "hi",
+              "requested_language": "hi",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "स्रोत-आधारित आपके चयनित क्षेत्र के लिए अभिविन्यास।",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "नहीं किया गया वर्गीकरण",
+              "provisional": true,
+              "rationale": "उत्पाद मार्ग चुनने से पहले अभिप्राय की आवश्यकता है।",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"पेटेंट या स्वामित्व वाली दवा\" का अर्थ है, आयुर्वेद, सिद्ध या ऊना तिब्ब के चिकित्सा प्रणाली के संबंध में, प्रथम अनुसूची में निर्दिष्ट प्राधिकृत पुस्तकों में वर्णित सूत्रों में उल्लिखित केवल घटकों वाले सभी निर्माण, इंजेक्शन जैसे तरीकों से दी जाने वाली दवा को छोड़कर।",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              },
+              {
+                "text": "\"पेटेंट या स्वामित्व वाली दवा\" एक नियामक वर्गीकरण है और यह स्वयं यह संकेत नहीं देता कि दवा को पेटेंट दिया गया है।",
+                "evidence_ids": [
+                  "ayush-3-a-phase1-v1"
+                ],
+                "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.0170213,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "ayush-3-a-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(a) · PDF page 6",
+                "text": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.01,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "2d33a469fa8733f5555e279281537f7485778fa69df11f7b72aec19d9c01b246",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "अयुष संकलन के माध्यम से दिसंबर 2016 तक चयनित प्रावधान ऐतिहासिक हैं। वर्तमान लाइसेंसिंग आवश्यकताओं के रूप में उनका उपयोग न करें।",
+              "उद्धरण आईडी और उद्धृत अंशों को स्वचालित रूप से जांचा गया, उसके बाद एक त्रुटिपूर्ण मॉडल-सहायता जांच की गई। कानूनी व्याख्या और पूर्णता की अभी भी स्वतंत्र समीक्षा की आवश्यकता है।"
+            ],
+            "next_steps": [
+              {
+                "label": "आयुष मंत्रालय · आधिकारिक पोर्टल",
+                "url": "https://ayush.gov.in/"
+              }
+            ],
+            "evidence_status": "आंशिक · दिनांकित स्रोत स्नैपशॉट",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "c9feee06-a114-4ad8-981a-07472a2d3fc6",
+            "retrieval": {
+              "mode": "text_only",
+              "embedding_model": null,
+              "dimensions": null,
+              "passages": 2,
+              "fallback_reason": "timeout",
+              "latency_ms": 10610,
+              "topics": [
+                "ayush"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": true,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 875,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "अभिविन्यास के लिए जानकारी, कानूनी सलाह नहीं। वर्गीकरण अस्थायी है; सूचकांकित स्रोत स्वतंत्र कानूनी समीक्षा प्राप्त नहीं हुए हैं।"
+          },
+          "usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 999.0,
+              "x-ratelimit-remaining-tokens": 6723.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 860,
+              "output_tokens": 142,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 998.0,
+              "x-ratelimit-remaining-tokens": 6845.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 330,
+              "output_tokens": 218,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 999.0,
+              "x-ratelimit-remaining-tokens": 5705.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1886,
+              "output_tokens": 226,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1149,
+              "output_tokens": 22,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 997.0,
+              "x-ratelimit-remaining-tokens": 6950.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 639,
+              "output_tokens": 1105,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 996.0,
+              "x-ratelimit-remaining-tokens": 4407.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2139,
+              "output_tokens": 334,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 637,
+              "output_tokens": 447,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2309,
+              "output_tokens": 38,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

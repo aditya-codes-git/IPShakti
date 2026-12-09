@@ -1,0 +1,160 @@
+{
+  "checked_at": "2026-12-09T14:11:14.012084+00:00",
+  "commit": "a757aaf96dfb8fd307696281ceaf64978d5933bb",
+  "source_fingerprint": "b6c0c72f9410683b3437c3e63c8217a16b76bb20d1a237d5b881c96b16ed366f",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+  "scope": "Local updated pipeline with real staging database/providers and synthetic in-memory history; not deployed signed-in HTTP or legal/native approval.",
+  "review_status": "unreviewed",
+  "results": [
+    {
+      "id": "hinglish",
+      "passed": false,
+      "turns": [
+        {
+          "checks": {
+            "disposition": false,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": false,
+            "official_source_links": false,
+            "roman_script_claims": true
+          },
+          "passed": false,
+          "elapsed_ms": 21750,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "ff5a4679-cac6-41d3-94d2-58816e6b1938",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [],
+              "resolved_question_sha256": "3a66775b78695b1b9c683c7893b929fc935e949f857ba1e9fde6a95d93debf9d",
+              "basis_hash": "311ccdebef51a5845efafaebf5c8796f9df1d0f31cd7bbff39e05d39e40adc65"
+            },
+            "coverage": [],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "hi-Latn",
+            "language_status": "system_message",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": null,
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "input_language": "hi",
+              "requested_language": "hi-Latn",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "unavailable",
+            "message": "Service abhi available nahi hai. Thodi der baad dobara try karein.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [],
+            "evidence": [],
+            "limitations": [
+              "No generated legal answer is being shown. Retrieved passages alone do not establish how the law applies to your product. Retry shortly; use the request ID when reporting a problem."
+            ],
+            "next_steps": [],
+            "evidence_status": "Insufficient",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "02e39651-f50d-4742-bb43-74342e52408a",
+            "retrieval": {
+              "mode": "not_run",
+              "policy": "issues_v1"
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 995.0,
+              "x-ratelimit-remaining-tokens": 6240.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 860,
+              "output_tokens": 142,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 994.0,
+              "x-ratelimit-remaining-tokens": 5995.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 330,
+              "output_tokens": 218,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

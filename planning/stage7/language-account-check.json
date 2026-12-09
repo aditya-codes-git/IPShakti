@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-09T14:12:39.790560+00:00",
+  "checks": {
+    "target_hinglish": true,
+    "translation_checked": false,
+    "language_hinglish": false,
+    "quotes_unchanged": true,
+    "claims_preserved": true,
+    "dedicated_usage_recorded": true
+  },
+  "passed": false,
+  "scope": "Local dedicated-account normalization and translation/fidelity audit on previously checked synthetic answer; no database required. Not end-to-end deployed inference or native review."
+}

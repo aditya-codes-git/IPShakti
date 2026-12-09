@@ -41,6 +41,19 @@ def needs_normalization(question, include_language_request=True):
     return len(romanized) >= 2 or any(word in {'batao','bataiye','samjhao','sanga','sangte','mhanje','shakto','shakte','kaay'} for word in romanized)
 
 
+def match_hindi_script(question, language, requested_language):
+    """Pin Hindi script to the current input when Auto has no explicit script request."""
+    if requested_language != 'auto':
+        return requested_language
+    if language not in ('hi','hi-Latn'):
+        return language
+    if re.search(r'\bhinglish\b|\b(?:roman|latin)[ -]?(?:script|hindi)\b',question,re.I):
+        return 'hi-Latn'
+    if re.search(r'\b(?:in|into)\s+(?:simple\s+)?hindi\b|\bhindi\s+(?:me|mein)\b',question,re.I):
+        return 'hi'
+    return 'hi' if re.search(r'[\u0900-\u097f]',question) else 'hi-Latn'
+
+
 def read_object(generator, system, packet, schema, tokens):
     envelope = generator._request(system, packet, schema, tokens)
     candidate = envelope.get('candidates', [{}])[0]
@@ -201,7 +214,7 @@ class LanguageSupport:
                 normalized = NormalizedQuestion.model_validate(data)
                 if normalized.language == 'other' or needs_normalization(normalized.english_question, include_language_request=False):
                     raise ValueError('Supported English normalization unavailable')
-                target = normalized.response_language if requested_language == 'auto' else requested_language
+                target = match_hindi_script(question,normalized.response_language,requested_language)
                 return normalized.english_question, normalized.language, target
             except Exception as error:
                 if index + 1 == len(providers) or not fallback_allowed(error):

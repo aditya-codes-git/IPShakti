@@ -10,6 +10,19 @@ from backend.languages import LanguageSupport, language_generator
 from backend.telemetry import trace_request
 
 
+@pytest.mark.parametrize('question,detected,selected,expected',[
+    ('Dava ka matlab kya hai?','hi','auto','hi-Latn'),
+    ('दवा का मतलब क्या है?','hi-Latn','auto','hi'),
+    ('Explain it in Hindi','hi','auto','hi'),
+    ('Simple Hindi mein samjhao','hi','auto','hi'),
+    ('Hinglish mein samjhao','hi','auto','hi-Latn'),
+    ('Dava kya hai?','hi','en','en'),
+    ('What is a patent?','en','auto','en')])
+def test_hindi_script_matches_input_without_overriding_explicit_preferences(question,detected,selected,expected):
+    from backend.languages import match_hindi_script
+    assert match_hindi_script(question,detected,selected)==expected
+
+
 def test_dedicated_language_key_never_replaces_answer_or_media_settings():
     settings=Settings(_env_file=None,groq_api_key='synthetic-main',groq_language_api_key='synthetic-language')
     selected=LanguageSupport(settings).providers()[0]

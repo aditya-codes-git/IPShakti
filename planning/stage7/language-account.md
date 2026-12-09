@@ -29,3 +29,7 @@ The dedicated credential differs from the main key, returned HTTP 200 from Groq 
 A live acceptance run found an intermittent planner script mismatch (Romanized Hindi mapped to Devanagari). Auto now deterministically matches Hindi script to the current input unless a language/script is explicitly requested; explicit preferences still win. 75 focused language/dialogue/account tests passed, and the full backend suite passed 413 with 29 DB checks skipped (earlier DB results are recorded separately).
 
 Live failures remain visible: one full case returned a staging PoolTimeout before retrieval; another isolated dedicated-account translation passed shape/reference checks but failed semantic fidelity and retained checked English. See `language-account-check.json` and the timestamped run reports. Account separation is implemented; translation availability is not yet a passed release gate. No failed result was replaced with a success claim.
+
+## Staging deployment
+
+Activated on existing staging service in deployment `dep-dccm4hmtlv9c73dih840`, app commit `25e9ec55698bc129f4974684da068fa5e32d6825`. Protected health confirms `dedicated_language_configured=true` and Hinglish support. The key was transferred directly from private local dotenv into one Render environment variable without being printed or committed. See `language-account-deployment.json` for configuration evidence. This does not mark the failed fidelity/end-to-end quality gates passed. Production unchanged.

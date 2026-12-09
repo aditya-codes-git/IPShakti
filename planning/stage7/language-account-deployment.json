@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-09T14:15:34.613112+00:00",
+  "commit": "25e9ec55698bc129f4974684da068fa5e32d6825",
+  "deploy_id": "dep-dccm4hmtlv9c73dih840",
+  "deploy_status": "live",
+  "checks": {
+    "staging": true,
+    "dedicated_language_configured": true,
+    "hinglish_supported": true
+  },
+  "passed": true,
+  "scope": "Deployed configuration check. Real key/model access checked locally. Live translation fidelity and full pipeline remain open gates in language-account-check.json and runs. Production unchanged."
+}

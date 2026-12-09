@@ -17,3 +17,7 @@
 - A superseded mixed-language run was stopped when a 120B translation audit timed out; its partial terminal output is not counted as a complete acceptance report.
 
 These are local code checks against staging sources/providers. Signed-in deployed inference, native/legal approval, concurrency capacity and physical speech latency remain separate gates. Provider quotas and outages can still produce a clearly labelled fallback. Production remains unchanged.
+
+## Staging release
+
+Live app commit `c338a05955036041555f83c45fdb1d919a1302a1`, deployment `dep-dccnf16q1p3s738p7b0g`. Protected health confirms the dedicated language account and GPT-OSS 20B language model; deployed readiness reads 342 eligible passages. See `stage7b-deployment.json`. Full pipeline checks above were local real-provider checks, not signed-in deployed inference. Production unchanged.

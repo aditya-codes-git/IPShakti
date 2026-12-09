@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-09T15:46:32.394981+00:00",
+  "commit": "c338a05955036041555f83c45fdb1d919a1302a1",
+  "deploy_id": "dep-dccnf16q1p3s738p7b0g",
+  "checks": {
+    "staging": true,
+    "dedicated_language_key": true,
+    "language_model_20b": true,
+    "eligible_database_count": true,
+    "private_api_cache": true
+  },
+  "passed": true,
+  "scope": "Deployed staging configuration and database read. Language/connection-recovery acceptance ran through local code against real providers/staging. Signed-in deployed inference and native/legal review remain separate. Production unchanged."
+}

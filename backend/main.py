@@ -15,7 +15,8 @@ from .service import ChatService
 from .corpus_profiles import PHASE1_RELEASE
 from .auth import AuthUser, public_auth_config, require_user
 from .conversations import ChatStore, conversation_router
-from .media import media_router
+from .media import media_router, MediaService
+from .speech_jobs import SpeechJobs, speech_job_router
 from .telemetry import trace_request, log_trace
 from .staging import staging_gate
 from .knowledge import KnowledgeStore, knowledge_router
@@ -58,11 +59,15 @@ def create_app(service=None):
                 return response
             finally:
                 route = getattr(request.scope.get('route'), 'path', 'unmatched')
-                log_trace(trace, environment=settings.app_env, operation=route,
-                    http_status=status, elapsed_ms=(perf_counter()-started)*1000)
+                if not request.scope.get('ipshakti_stream_metrics'):
+                    log_trace(trace, environment=settings.app_env, operation=route,
+                        http_status=status, elapsed_ms=(perf_counter()-started)*1000)
 
-    app.include_router(conversation_router(ChatStore(repository), app.state.chat_service, settings))
+    chat_store=ChatStore(repository)
+    app.include_router(conversation_router(chat_store, app.state.chat_service, settings))
     app.include_router(media_router(settings))
+    app.include_router(speech_job_router(settings,SpeechJobs(chat_store,MediaService(settings),
+        validator=repository.evidence_still_eligible if settings.knowledge_enabled else None)))
     app.include_router(knowledge_router(KnowledgeStore(repository),settings))
 
     @app.get('/api/health')
@@ -71,6 +76,7 @@ def create_app(service=None):
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
                 'dialogue_routing':'semantic_v1',
+                'response_streaming':'verified_ndjson_v1','speech_jobs':True,'chat_tools':'search_rename_pin_v1','label_regions':True,
                 'retrieval_policy':settings.retrieval_policy,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),

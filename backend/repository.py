@@ -2,6 +2,7 @@ from .telemetry import observed
 import json
 import re
 from threading import Lock
+from contextlib import nullcontext
 
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
@@ -69,13 +70,13 @@ class Repository:
         return [self.settings.corpus_release]+([self.settings.knowledge_extra_release]
             if self.settings.knowledge_enabled and self.settings.knowledge_extra_release else [])
 
-    def evidence_still_eligible(self,ids,legal_as_of=None):
+    def evidence_still_eligible(self,ids,legal_as_of=None,*,connection=None):
         if not self.settings.knowledge_enabled:return True
         from .knowledge import eligibility_sql
         sql='''select c.id from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
           where c.id=any(%(ids)s) and c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
             and s.review_status='technical_checked' and s.active'''+eligibility_sql(legal_as_of)
-        with self.pool.connection() as conn:
+        with (nullcontext(connection) if connection is not None else self.pool.connection()) as conn:
             rows=conn.execute(sql,{'ids':list(ids),'releases':self.releases(),
                 'revision':self.settings.embedding_revision,'legal_as_of':legal_as_of}).fetchall()
         return {r['id'] for r in rows}==set(ids)

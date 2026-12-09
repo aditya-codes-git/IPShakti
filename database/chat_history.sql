@@ -8,11 +8,14 @@ create table if not exists ipshakti.conversations (
   updated_at timestamptz not null default now()
 );
 create index if not exists conversations_owner_recent_idx on ipshakti.conversations(user_id, updated_at desc, id);
+alter table ipshakti.conversations add column if not exists pinned_at timestamptz;
+create index if not exists conversations_owner_pinned_recent_idx
+  on ipshakti.conversations(user_id, pinned_at desc nulls last, updated_at desc, id);
 create table if not exists ipshakti.chat_turns (
   id uuid primary key,
   conversation_id uuid not null references ipshakti.conversations(id) on delete cascade,
   sequence bigint generated always as identity,
-  question text not null check (length(question) between 5 and 3000),
+  question text not null check (length(btrim(question)) between 1 and 3000),
   jurisdiction text not null check (jurisdiction in ('India','International')),
   facts jsonb not null,
   answer jsonb,

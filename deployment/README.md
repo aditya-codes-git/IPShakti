@@ -31,3 +31,7 @@ Free Render compute can sleep after 15 idle minutes and shares monthly free inst
 Reapply the additive `database/chat_history.sql` update before deploying: it adds `input_type` and `input_context` to saved turns. The team database has received this update. Existing chats and ownership policies are preserved.
 
 Media uses the existing private `GROQ_API_KEY`; optional model overrides are listed in `.env.example`. Pillow is included for image validation and metadata removal. No local audio, vision or embedding model weights are added. Read [feature limits and checks](../docs/voice-packaging.md).
+
+## Phase 5 staging release
+
+Apply `database/chat_tools.sql` before this backend. It preserves chats, adds pin metadata and aligns short-question validation. See [migration, configuration, evidence and rollback](../planning/stage5/README.md). Speech/audio remains transient; no persistent disk or local GPU model is introduced.

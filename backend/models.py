@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Jurisdiction = Literal['India', 'International']
 AnswerLanguage = Literal['auto', 'en', 'hi', 'mr']
@@ -14,6 +14,22 @@ class ProductFacts(BaseModel):
     therapeutic_claims: Literal['unknown', 'yes', 'no'] = 'unknown'
 
 
+class LabelRegion(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    id:str=Field(default='',max_length=24)
+    image_index:int=Field(ge=0,le=1)
+    text:str=Field(default='',max_length=500)
+    readability:Literal['clear','uncertain','unreadable']='uncertain'
+    x:float=Field(ge=0,le=1);y:float=Field(ge=0,le=1)
+    width:float=Field(gt=0,le=1);height:float=Field(gt=0,le=1)
+
+    @model_validator(mode='after')
+    def inside_image(self):
+        if self.x+self.width>1.001 or self.y+self.height>1.001:
+            raise ValueError('Region must stay inside the image.')
+        return self
+
+
 class LabelDetails(BaseModel):
     model_config = ConfigDict(extra='forbid')
     product_name: str = Field(default='', max_length=160)
@@ -23,6 +39,18 @@ class LabelDetails(BaseModel):
     warnings: list[Annotated[str, Field(max_length=500)]] = Field(default_factory=list, max_length=8)
     uncertain_fields: list[Annotated[str, Field(max_length=300)]] = Field(default_factory=list, max_length=12)
     language: AnswerLanguage = 'auto'
+    regions:list[LabelRegion]=Field(default_factory=list,max_length=24)
+
+    @model_validator(mode='after')
+    def region_text_is_observed(self):
+        ids=[region.id for region in self.regions]
+        if len(ids)!=len(set(ids)) or any(not ident for ident in ids):
+            raise ValueError('Photo regions need unique IDs.')
+        text=' '.join(self.label_text.split()).casefold()
+        for region in self.regions:
+            if region.readability!='unreadable' and (not region.text.strip() or ' '.join(region.text.split()).casefold() not in text):
+                raise ValueError('Readable region text must occur in the confirmed label text.')
+        return self
 
 
 class ConfirmedLabel(LabelDetails):
@@ -46,12 +74,18 @@ class LabelFinding(BaseModel):
     status: Literal['potential_issue', 'needs_information', 'observed', 'not_checked']
     explanation: str
     evidence_ids: list[str] = Field(default_factory=list)
+    observed_text:str=''
+    observation_source:Literal['user_confirmed_text','user_reported_facts','not_observed']='not_observed'
+    rule_locators:list[str]=Field(default_factory=list)
+    region_ids:list[str]=Field(default_factory=list)
+    missing_evidence:list[str]=Field(default_factory=list)
 
 
 class LabelReview(BaseModel):
     product_name: str
     scope: str
     findings: list[LabelFinding] = Field(default_factory=list)
+    rule_pack_status:Literal['source_guidance','reviewer_approved']='source_guidance'
 
 
 class ChatRequest(BaseModel):

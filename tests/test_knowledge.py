@@ -19,6 +19,18 @@ from backend.knowledge import KnowledgeStore,eligibility_sql,knowledge_router
 from backend.knowledge_models import ReviewDecision,SourceCandidate,StructuredTable,TableReview,identity
 
 
+def test_source_recheck_reuses_transaction_without_another_pool_checkout():
+    from backend.repository import Repository
+    repository=Repository(Settings(_env_file=None,knowledge_enabled=True))
+    repository._pool=Mock()
+    repository._pool.connection.side_effect=AssertionError('Nested checkout would exhaust the pool')
+    connection=Mock()
+    connection.execute.return_value.fetchall.return_value=[{'id':'current'}]
+    assert repository.evidence_still_eligible({'current'},connection=connection)
+    assert not repository.evidence_still_eligible({'revoked'},connection=connection)
+    repository._pool.connection.assert_not_called()
+
+
 @pytest.mark.parametrize('url',['http://ipindia.gov.in/x','https://ipindia.gov.in.evil.test/x',
     'https://127.0.0.1/x','https://user:password@ipindia.gov.in/x','https://ipindia.gov.in:8443/x'])
 def test_official_source_boundary(url):

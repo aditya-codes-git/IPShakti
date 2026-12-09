@@ -30,6 +30,11 @@ def main():
             existing = conn.execute("select table_schema, table_name from information_schema.tables where table_schema='ipshakti'").fetchall()
             print(f'Inspected target project: {len(existing)} existing IPShakti tables.', flush=True)
             conn.execute((ROOT / 'database' / ('chat_history.sql' if args.chat_history else 'schema.sql')).read_text(encoding='utf-8'))
+            if args.chat_history:
+                conn.execute((ROOT/'database/chat_tools.sql').read_text(encoding='utf-8'))
+                invalid=conn.execute('select count(*) from ipshakti.chat_turns where length(btrim(question)) not between 1 and 3000').fetchone()[0]
+                if not invalid:conn.execute('alter table ipshakti.chat_turns validate constraint chat_turns_question_check')
+                else:print(f'Preserved {invalid} legacy non-conforming questions; new writes use the updated constraint.')
             vector_version = conn.execute("select extversion from pg_extension where extname='vector'").fetchone()[0]
             print(f'Private schema applied. pgvector {vector_version}; transaction committed on successful exit.')
     except Exception as exc:

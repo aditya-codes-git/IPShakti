@@ -39,6 +39,8 @@ def trace_request():
 
 @contextmanager
 def stage(name):
+    from .progress import publish
+    publish(name)
     trace = current_trace.get()
     started = perf_counter()
     outcome = 'ok'

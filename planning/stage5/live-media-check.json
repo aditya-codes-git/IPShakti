@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-09T04:35:09.234307+00:00",
+  "checks": {
+    "orpheus_wav": true,
+    "whisper_question": true,
+    "vision_observes_warning": true,
+    "vision_regions_available": true,
+    "suggestions_supported": true,
+    "no_invented_formulation": true
+  },
+  "passed": true,
+  "measurements": {
+    "first_segment_roundtrip_ms": 1446,
+    "audio_bytes": 145990,
+    "transcript": "What does traditional knowledge mean?",
+    "region_count": 5,
+    "extraction_uncertainties": [],
+    "suggested_facts": {
+      "intended_use": "food",
+      "formulation_basis": "unknown",
+      "therapeutic_claims": "no"
+    }
+  },
+  "scope": "Local authenticated media HTTP routes with test auth override, real Groq Orpheus/Whisper/vision/fact models, synthetic image and speech. Storage in isolated staging rolled back. No actual microphone, acoustic continuity, physical device or independently reviewed rule-pack validation."
+}

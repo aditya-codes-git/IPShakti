@@ -300,6 +300,83 @@ def test_saved_language_roundtrip_and_language_change_invalidates_cache(db_store
     assert store.get(owner, payload.conversation_id)['turns'][0]['language'] == 'hi'
 
 
+def test_search_rename_and_pin_are_owned_and_override_generated_titles(db_store):
+    from backend.conversations import UpdateConversation
+    store,conn,(owner,stranger)=db_store
+    first=request();second=request();hidden=request()
+    store.create(owner,first);store.create(owner,second);store.create(stranger,hidden)
+    updated=store.update(owner,first.conversation_id,UpdateConversation(title='Ayurveda label checklist',pinned=True))
+    assert updated['title_status']=='ready' and updated['pinned_at'] is not None
+    assert store.list(owner)['conversations'][0]['id']==first.conversation_id
+    assert [row['id'] for row in store.list(owner,query='LABEL')['conversations']]==[first.conversation_id]
+    assert store.list(owner,query='%')['conversations']==[]  # Search is literal, not SQL wildcard syntax.
+    with pytest.raises(HTTPException):store.update(stranger,first.conversation_id,UpdateConversation(title='Stolen'))
+    assert store.get(owner,first.conversation_id)['pinned_at'] is not None
+    store.update(owner,first.conversation_id,UpdateConversation(pinned=False))
+    assert store.get(owner,first.conversation_id)['pinned_at'] is None
+    # Late title generation cannot overwrite a user-chosen title.
+    assert conn.execute("update ipshakti.conversations set title='Auto title' where id=%s and title_status='pending'",(first.conversation_id,)).rowcount==0
+
+
+def test_short_conversational_replies_roundtrip_in_storage(db_store):
+    store,_,(owner,_)=db_store
+    payload=request().model_copy(update={'question':'why'})
+    store.create(owner,payload)
+    attempt,_=store.start(owner,payload.conversation_id,payload)
+    store.finish(owner,payload.conversation_id,payload.id,attempt,response().model_dump(mode='json'),.1)
+    assert store.get(owner,payload.conversation_id)['turns'][0]['question']=='why'
+
+
+def test_speech_answer_query_is_owned_and_requires_a_completed_turn(db_store):
+    store,_,(owner,stranger)=db_store;payload=request();store.create(owner,payload)
+    with pytest.raises(HTTPException):store.speech_answer(owner,payload.id)
+    attempt,_=store.start(owner,payload.conversation_id,payload)
+    store.finish(owner,payload.conversation_id,payload.id,attempt,response().model_dump(mode='json'),.1)
+    assert store.speech_answer(owner,payload.id)['request_id']=='saved-response'
+    with pytest.raises(HTTPException):store.speech_answer(stranger,payload.id)
+
+
+def test_cached_answer_rechecks_revocation_even_when_source_release_is_unchanged(db_store):
+    from backend.conversation_context import CONTEXT_VERSION,ANSWER_VERSION
+    store,_,(owner,_)=db_store
+    store.repository.settings=SimpleNamespace(knowledge_enabled=True,retrieval_policy='baseline',corpus_release='test-release')
+    store.repository.evidence_still_eligible=Mock(return_value=False)
+    payload=request();store.create(owner,payload);attempt,_=store.start(owner,payload.conversation_id,payload)
+    body=response().model_dump(mode='json');body['context']={'version':CONTEXT_VERSION,'answer_version':ANSWER_VERSION}
+    body['claims']=[{'text':'An earlier checked rule.','evidence_ids':['revoked'],'supporting_quote':'An earlier checked source passage.'}]
+    store.finish(owner,payload.conversation_id,payload.id,attempt,body,.1)
+    retry,cached=store.start(owner,payload.conversation_id,payload)
+    assert retry is not None and cached is None
+    args,kwargs=store.repository.evidence_still_eligible.call_args
+    assert args==({'revoked'},None)
+    assert kwargs['connection'] is not None
+
+
+def test_progress_stream_only_emits_stage_names_then_final_server_answer(db_store,monkeypatch):
+    import json
+    from backend.telemetry import stage
+    store,_,(owner,stranger)=db_store
+    root=request();store.create(owner,root)
+    def chat(_):
+        with stage('retrieval'):pass
+        with stage('support_verification'):pass
+        return response()
+    pipeline=Mock();pipeline.chat.side_effect=chat
+    app=FastAPI();app.include_router(conversation_router(store,pipeline,Settings(_env_file=None)))
+    app.dependency_overrides[require_user]=lambda:AuthUser(id=owner)
+    body=root.model_dump(mode='json',exclude={'conversation_id'})
+    with TestClient(app) as client:
+        result=client.post(f'/api/conversations/{root.conversation_id}/turns?stream=true',json=body)
+        assert result.status_code==200 and result.headers['content-type'].startswith('application/x-ndjson')
+        events=[json.loads(line) for line in result.text.splitlines()]
+        assert events[-1]['type']=='answer' and events[-1]['answer']['request_id']=='saved-response'
+        progress=[event for event in events if event['type']=='progress']
+        assert {event['stage'] for event in progress}>={'retrieving','verifying','saving'}
+        assert all(set(event)=={'type','stage'} for event in progress)
+        app.dependency_overrides[require_user]=lambda:AuthUser(id=stranger)
+        assert client.post(f'/api/conversations/{root.conversation_id}/turns?stream=true',json=body).status_code==404
+
+
 def test_old_answer_contract_and_changed_source_release_invalidate_cache(db_store):
     from backend.conversation_context import CONTEXT_VERSION, ANSWER_VERSION
     store, _, (owner, _) = db_store

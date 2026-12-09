@@ -9,7 +9,7 @@ import type { Evidence, Turn } from '@/types';
 export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak }: {
   turn: Turn; onQuestions: () => void;
   onSource: (source: Evidence, notes?: string[]) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
-  speaking?: boolean; onSpeak?: () => void;
+  speaking?: boolean; onSpeak?: (claimIndex?:number) => void;
 }) {
   const reducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
@@ -30,7 +30,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
 
   async function copyAnswer() {
     if (!answer) return;
-    const text = [intro, ...answer.claims.map(claim => claim.text), ...(answer.coverage ?? []).map(issue => `${issue.title}: ${issue.note}`), ...answer.evidence.map(source => `${source.title}, ${source.locator}\n${source.url}`)].filter(Boolean).join('\n\n');
+    const text = [intro, ...answer.claims.map(claim => claim.text), ...(answer.coverage ?? []).map(issue => `${issue.title}: ${issue.note}`), ...(answer.review?[answer.review.scope,...answer.review.findings.map(item=>[item.observation,item.observed_text,item.explanation,...(item.missing_evidence??[])].filter(Boolean).join('\n'))]:[]), ...answer.evidence.map(source => `${source.title}, ${source.locator}\n${source.url}`)].filter(Boolean).join('\n\n');
     try { await navigator.clipboard.writeText(text); setCopied(true); setCopyError(false); }
     catch { setCopyError(true); }
   }
@@ -54,12 +54,12 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
                 const sourceIndex = answer.evidence.findIndex(item => item.id === id);
                 const source = answer.evidence[sourceIndex];
                 return source && <button key={id} type="button" className="citation-number" title={`${source.locator} · ${source.title}`} aria-label={`View source ${sourceIndex + 1}: ${source.locator}`} onClick={() => onSource(source, answer.limitations)}>{sourceIndex + 1}</button>;
-              })}</motion.span>}</p>
+              })}{onSpeak&&(answer.language??'en')==='en'&&<button type="button" className="paragraph-speech" aria-label={`Read paragraph ${index+1} aloud`} onClick={()=>onSpeak(index)}><Volume2 size={14}/></button>}</motion.span>}</p>
             </div>;
           })}
           {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : .08 } } }}>
             {remaining.length > 0 && <motion.section className="answer-remaining response-reveal-section" variants={sectionReveal} aria-label="Unresolved checks"><h3>Still to check</h3><ul>{remaining.map(issue => <li key={issue.id}><strong>{issue.title}</strong><p>{issue.note}</p></li>)}</ul></motion.section>}
-            {answer.review && <motion.section className="label-review-result response-reveal-section" variants={sectionReveal}><h3>Packaging review</h3><p className="review-scope">{answer.review.scope}</p>{answer.review.findings.map((finding, index) => <div className="review-finding" key={index}><span className="review-finding-status">{({potential_issue:'Potential issue',needs_information:'Check details',observed:'Observed',not_checked:'Not checked'} as Record<string,string>)[finding.status] ?? 'Review note'}</span><strong>{finding.observation}</strong><p>{finding.explanation}</p><div className="citation-chips">{finding.evidence_ids.map(id => { const source = answer.evidence.find(item => item.id === id); return source && <Button key={id} size="sm" variant="secondary" onClick={() => onSource(source, answer.limitations)}><BookOpen size={13}/>{source.locator}</Button>; })}</div></div>)}</motion.section>}
+            {answer.review && <motion.section className="label-review-result response-reveal-section" variants={sectionReveal}><h3>Packaging review</h3><p className="review-scope">{answer.review.scope}</p>{answer.review.rule_pack_status==='source_guidance'&&<p className="settings-help">Source guidance only. No independently approved checklist has been applied.</p>}{answer.review.findings.map((finding, index) => <div className="review-finding" key={index}><span className="review-finding-status">{({potential_issue:'Potential issue',needs_information:'Check details',observed:'Observed',not_checked:'Not checked'} as Record<string,string>)[finding.status] ?? 'Review note'}</span><strong>{finding.observation}</strong><p>{finding.explanation}</p>{finding.observed_text&&<blockquote><small>Confirmed label text</small><p>{finding.observed_text}</p></blockquote>}{finding.observation_source==='user_reported_facts'&&<p className="settings-help">Based on product details you supplied; exact printed wording was not established.</p>}{!!finding.region_ids?.length&&<p className="settings-help">Photo references: {finding.region_ids.join(', ')}. Photos were not retained.</p>}{!!finding.missing_evidence?.length&&<ul>{finding.missing_evidence.map((item,i)=><li key={i}>{item}</li>)}</ul>}<div className="citation-chips">{finding.evidence_ids.map(id => { const source = answer.evidence.find(item => item.id === id); return source && <Button key={id} size="sm" variant="secondary" onClick={() => onSource(source, answer.limitations)}><BookOpen size={13}/>{source.locator}</Button>; })}</div></div>)}</motion.section>}
             {(answer.classification.category !== 'Not yet classified' || !!answer.fact_notes?.length) && <motion.details className="answer-context response-reveal-section" open={!answer.coverage?.length} variants={sectionReveal}><summary>Product context<ChevronDown size={14}/></summary>{answer.classification.category !== 'Not yet classified' && <><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></>}{answer.fact_notes?.map((note, index) => <p key={index}>{note}</p>)}</motion.details>}
             {answer.evidence.length > 0 && <motion.div className="answer-reference-area response-reveal-section" variants={sectionReveal}>
               <div className="answer-reference-bar"><Button variant="ghost" size="sm" className="sources-toggle" aria-expanded={sourcesOpen} aria-controls={sourcePanelId} onClick={() => setSourcesOpen(value => !value)}><BookOpen size={15}/>{answer.status === 'answered' ? 'Sources' : 'Retrieved sources'} · {answer.evidence.length}<ChevronDown size={14} className={sourcesOpen ? 'chevron-open' : ''}/></Button>
@@ -71,12 +71,12 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
             {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><Button variant="outline" disabled={busy} onClick={onQuestions}>Answer product questions<ArrowRight size={16}/></Button></motion.div>}
             <motion.div className="response-reveal-section" variants={sectionReveal}><div className="answer-footer"><div className="answer-actions">
               {(answer.claims.length > 0 || !!intro) && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={copied ? 'Answer copied' : 'Copy answer'} onClick={() => void copyAnswer()}>{copied ? <Check size={16}/> : <Copy size={16}/>}</Button></TooltipTrigger><TooltipContent>{copied ? 'Copied' : 'Copy answer'}</TooltipContent></Tooltip>}
-              {onSpeak && answer.status === 'answered' && answer.claims.length > 0 && (answer.language ?? 'en') === 'en' && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={speaking ? 'Stop reading answer' : 'Read answer aloud'} onClick={onSpeak}>{speaking ? <Square size={15}/> : <Volume2 size={17}/>}</Button></TooltipTrigger><TooltipContent>{speaking ? 'Stop' : 'Read aloud'}</TooltipContent></Tooltip>}
+              {onSpeak && answer.status === 'answered' && (answer.claims.length > 0 || ['general','verification'].includes(answer.routing?.dialogue?.kind??'')) && (answer.language ?? 'en') === 'en' && <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={speaking ? 'Stop reading answer' : 'Read answer aloud'} onClick={()=>onSpeak?.()}>{speaking ? <Square size={15}/> : <Volume2 size={17}/>}</Button></TooltipTrigger><TooltipContent>{speaking ? 'Stop' : 'Read aloud'}</TooltipContent></Tooltip>}
               {(answer.status === 'unavailable' || answer.language_status === 'translation_unavailable') && <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}><RotateCcw size={14}/>Retry</Button>}
             </div></div></motion.div>
           </motion.div>}
           {copyError && <p className="copy-error" role="status">Clipboard unavailable. Select the answer text to copy it.</p>}
-        </> : <div className="thinking" role="status"><span className="thinking-dots"><i/><i/><i/></span>Checking context and sources…</div>}
+        </> : <div className="thinking" role="status"><span className="thinking-dots"><i/><i/><i/></span>{turn.progress || 'Preparing your response…'}</div>}
         {turn.error && <Button variant="outline" size="sm" disabled={busy} className="retry-button" onClick={onRetry}><RotateCcw size={14}/>Try again</Button>}
       </div>
     </article>

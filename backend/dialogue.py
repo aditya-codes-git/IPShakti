@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
 from .languages import read_object, needs_normalization
+from .telemetry import observed
 
 
 class DialogueDecision(BaseModel):
@@ -67,6 +68,7 @@ class DialogueInterpreter:
         self.settings = settings
         self.providers = {name:Generator(settings, name) for name in ('nvidia','groq') if getattr(settings,name+'_api_key')}
 
+    @observed('dialogue_interpretation')
     def decide(self, request, rows):
         rows = compatible_history(request, rows)
         aliases = {}

@@ -14,6 +14,8 @@ Ayurveda IP and regulatory guidance assistant developed for the **Srujana AI com
 
 **Conversational routing on staging:** [how it works](docs/conversation-routing.md). Semantic intent/reference resolution handles unfamiliar follow-ups, verification requests and ordinary conversation. Legal explanations still retrieve and verify official evidence.
 
+**Combined reliability + Phase 5:** [features, evidence and migration](planning/stage5/README.md) · [device/reviewer acceptance matrix](planning/stage5/acceptance-matrix.md). Adds chat search/rename/pin, actual processing stages, safer recording, owned-answer speech sessions and photo-linked label observations. Physical-device and independent review gates are not marked complete.
+
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 

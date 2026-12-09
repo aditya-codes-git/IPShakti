@@ -2,16 +2,18 @@
 from .telemetry import observed
 import json
 import logging
+import asyncio
 from datetime import datetime, timezone
 from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import StreamingResponse
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, ConfigDict
+from starlette.concurrency import run_in_threadpool
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .auth import AuthUser, require_user
 from .generation import Generator
@@ -22,6 +24,7 @@ from .conversation_context import (CONTEXT_VERSION, ANSWER_VERSION, MAX_HISTORY,
     contextual_turn, resolve_context, history_notices, finalize_snapshot)
 
 logger = logging.getLogger(__name__)
+_answer_tasks=set()
 
 
 class SavedTurnRequest(ChatRequest):
@@ -37,6 +40,18 @@ class ClearHistoryRequest(BaseModel):
     confirmation: Literal['DELETE ALL CHATS']
 
 
+class UpdateConversation(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    title: str | None = Field(default=None, min_length=1, max_length=80)
+    pinned: bool | None = None
+
+    @model_validator(mode='after')
+    def has_change(self):
+        if self.title is None and self.pinned is None:
+            raise ValueError('Provide a title or pin change.')
+        return self
+
+
 def prompt_title(question):
     return ' '.join(question.split())[:80] or 'New conversation'
 
@@ -45,20 +60,49 @@ class ChatStore:
     def __init__(self, repository):
         self.repository = repository
 
-    def list(self, user_id, offset=0):
+    def cache_sources_current(self,answer,legal_as_of,connection):
+        if not getattr(getattr(self.repository,'settings',None),'knowledge_enabled',False):return True
+        ids={eid for claim in answer.get('claims',[]) for eid in claim.get('evidence_ids',[])}
+        return not ids or self.repository.evidence_still_eligible(ids,legal_as_of,connection=connection)
+
+    def list(self, user_id, offset=0, query=''):
         with self.repository.pool.connection() as conn:
             rows = conn.execute('''select id, title,
               case when title_status='pending' and created_at < now()-interval '2 minutes'
-                then 'fallback' else title_status end as title_status, updated_at
-              from ipshakti.conversations where user_id=%s order by updated_at desc, id limit 51 offset %s''',
-              (user_id, offset)).fetchall()
+                then 'fallback' else title_status end as title_status, updated_at, pinned_at
+              from ipshakti.conversations where user_id=%s and (%s='' or strpos(lower(title),lower(%s))>0)
+              order by pinned_at desc nulls last, updated_at desc, id limit 51 offset %s''',
+              (user_id, query, query, offset)).fetchall()
             return {'conversations': rows[:50], 'has_more': len(rows) > 50}
+
+    def update(self, user_id, conversation_id, request):
+        with self.repository.pool.connection() as conn:
+            row=conn.execute('''update ipshakti.conversations set title=coalesce(%s,title),
+              title_status=case when %s::text is not null then 'ready' else title_status end,
+              pinned_at=case when %s::boolean is null then pinned_at when %s then coalesce(pinned_at,now()) else null end,
+              updated_at=now() where id=%s and user_id=%s returning id,title,title_status,updated_at,pinned_at''',
+              (request.title,request.title,request.pinned,request.pinned,conversation_id,user_id)).fetchone()
+            if not row:
+                raise HTTPException(404,'Conversation not found.')
+            return row
+
+    def speech_answer(self, user_id, turn_id):
+        with self.repository.pool.connection() as conn:
+            row=conn.execute('''select t.answer,t.legal_as_of from ipshakti.chat_turns t join ipshakti.conversations c on c.id=t.conversation_id
+              where t.id=%s and c.user_id=%s and t.status='complete' ''',(turn_id,user_id)).fetchone()
+            if not row or not row['answer']:
+                raise HTTPException(404,'Completed answer not found.')
+            return {**row['answer'],'_speech_legal_as_of':row['legal_as_of']}
+
+    def assert_owned(self, user_id, conversation_id):
+        with self.repository.pool.connection() as conn:
+            self._owned(conn,user_id,conversation_id)
 
     @observed('conversation_create')
     def create(self, user_id, request):
         with self.repository.pool.connection() as conn:
             row = conn.execute('''insert into ipshakti.conversations(id,user_id,title) values (%s,%s,%s)
-              on conflict (id) do nothing returning id,title,title_status,updated_at''',
+              on conflict (id) do nothing returning id,title,title_status,updated_at,pinned_at''',
               (request.conversation_id, user_id, prompt_title(request.question))).fetchone()
             if row:
                 conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context,legal_as_of)
@@ -75,7 +119,7 @@ class ChatStore:
 
     @staticmethod
     def _owned(conn, user_id, conversation_id, lock=False):
-        row = conn.execute('''select id,title,title_status,updated_at from ipshakti.conversations
+        row = conn.execute('''select id,title,title_status,updated_at,pinned_at from ipshakti.conversations
           where id=%s and user_id=%s''' + (' for update' if lock else ''), (conversation_id, user_id)).fetchone()
         if not row:
             raise HTTPException(404, 'Conversation not found.')
@@ -126,7 +170,7 @@ class ChatStore:
         encode = lambda value: json.dumps(jsonable_encoder(value), ensure_ascii=False)
         with self.repository.pool.connection() as conn:
             with conn.cursor(name='chat_export_' + uuid4().hex) as cursor:
-                cursor.execute('''select c.id,c.title,c.created_at,c.updated_at,t.id as turn_id,
+                cursor.execute('''select c.id,c.title,c.created_at,c.updated_at,c.pinned_at,t.id as turn_id,
                   t.question,t.jurisdiction,t.facts,t.language,t.input_type,t.input_context as label,t.legal_as_of,t.answer,t.error,t.seconds,t.status
                   from ipshakti.conversations c left join ipshakti.chat_turns t on t.conversation_id=c.id
                   where c.user_id=%s order by c.created_at,c.id,t.sequence''', (user_id,))
@@ -137,7 +181,7 @@ class ChatStore:
                     if row['id'] != previous:
                         if previous is not None:
                             yield ']},'
-                        yield encode({key: row[key] for key in ('id','title','created_at','updated_at')})[:-1] + ',"turns":['
+                        yield encode({key: row[key] for key in ('id','title','created_at','updated_at','pinned_at')})[:-1] + ',"turns":['
                         previous = row['id']; has_turn = False
                     if row['turn_id']:
                         if has_turn:
@@ -174,7 +218,8 @@ class ChatStore:
                         and previous['facts'] == request.facts.model_dump() and previous['jurisdiction'] == request.jurisdiction
                         and previous['language'] == request.language
                         and previous['legal_as_of'] == request.legal_as_of
-                        and previous['input_context'] == (request.label.model_dump() if request.label else None)):
+                        and previous['input_context'] == (request.label.model_dump() if request.label else None)
+                        and self.cache_sources_current(previous['answer'],request.legal_as_of,conn)):
                     return None, previous['answer']
             if conn.execute('''select 1 from ipshakti.chat_turns where conversation_id=%s and id<>%s
               and status='generating' and updated_at > now()-interval '3 minutes' limit 1''', (conversation_id, request.id)).fetchone():
@@ -226,8 +271,8 @@ def conversation_router(store, service, settings):
     router = APIRouter(prefix='/api/conversations', dependencies=[Depends(private_response)])
 
     @router.get('')
-    def listing(user: AuthUser = Depends(require_user), offset: int = Query(default=0, ge=0)):
-        return store.list(user.id, offset)
+    def listing(user: AuthUser = Depends(require_user), offset: int = Query(default=0, ge=0), q: str = Query(default='',max_length=100)):
+        return store.list(user.id, offset, q.strip())
 
     @router.post('', status_code=201)
     def create(request: CreateConversation, background_tasks: BackgroundTasks, user: AuthUser = Depends(require_user)):
@@ -253,8 +298,11 @@ def conversation_router(store, service, settings):
     def delete(conversation_id: UUID, user: AuthUser = Depends(require_user)):
         store.delete(user.id, conversation_id)
 
-    @router.post('/{conversation_id}/turns', response_model=ChatResponse)
-    def send(conversation_id: UUID, request: SavedTurnRequest, user: AuthUser = Depends(require_user)):
+    @router.patch('/{conversation_id}')
+    def update(conversation_id: UUID, request: UpdateConversation, user: AuthUser = Depends(require_user)):
+        return store.update(user.id,conversation_id,request)
+
+    def answer_turn(conversation_id: UUID, request: SavedTurnRequest, user: AuthUser):
         attempt, cached = store.start(user.id, conversation_id, request)
         if cached is not None:
             return cached
@@ -292,6 +340,65 @@ def conversation_router(store, service, settings):
             raise HTTPException(503, 'This response was interrupted. Please retry.') from None
         store.finish(user.id, conversation_id, request.id, attempt, answer.model_dump(mode='json'), perf_counter()-started)
         return answer
+
+    @router.post('/{conversation_id}/turns', response_model=ChatResponse)
+    async def send(conversation_id: UUID, request: SavedTurnRequest, http_request: Request,
+                   stream: bool = Query(default=False), user: AuthUser = Depends(require_user)):
+        if not stream:
+            return await run_in_threadpool(answer_turn,conversation_id,request,user)
+        # Establish the owner boundary before starting an HTTP 200 stream.
+        await run_in_threadpool(store.assert_owned,user.id,conversation_id)
+        from .progress import progress_updates
+        from .telemetry import current_trace,log_trace
+        loop=asyncio.get_running_loop();queue=asyncio.Queue(maxsize=32)
+        state={'active':True,'last':None}
+        trace=current_trace.get();started=perf_counter()
+        def emit(event):
+            if not state['active'] or loop.is_closed():return
+            def deliver():
+                if not state['active']:return
+                if queue.full():queue.get_nowait()
+                queue.put_nowait(event)
+            try:loop.call_soon_threadsafe(deliver)
+            except RuntimeError:pass  # Reader's event loop may have closed after disconnect.
+        def stage_update(stage):
+            if stage!=state['last']:
+                state['last']=stage;emit({'type':'progress','stage':stage})
+        def work():
+            status=200
+            try:
+                with progress_updates(stage_update):
+                    answer=answer_turn(conversation_id,request,user)
+                if trace is not None:
+                    result=answer.model_dump(mode='json') if isinstance(answer,ChatResponse) else answer
+                    trace.context['application_status']=result.get('status')
+                    trace.context['dialogue_kind']=result.get('routing',{}).get('dialogue',{}).get('kind')
+                emit({'type':'answer','answer':answer.model_dump(mode='json') if isinstance(answer,ChatResponse) else answer})
+            except HTTPException as error:
+                status=error.status_code;emit({'type':'error','message':str(error.detail),'status':status})
+            except Exception:
+                status=503;emit({'type':'error','message':'The response was interrupted. Please retry.','status':503})
+            finally:
+                if trace is not None:
+                    trace.context['response_transport']='verified_answer_stream'
+                    log_trace(trace,environment=settings.app_env,operation='/api/conversations/{conversation_id}/turns',
+                        http_status=status,elapsed_ms=(perf_counter()-started)*1000)
+        http_request.scope['ipshakti_stream_metrics']=True
+        task=asyncio.create_task(run_in_threadpool(work));_answer_tasks.add(task)
+        task.add_done_callback(_answer_tasks.discard)
+        async def events():
+            try:
+                while True:
+                    try:event=await asyncio.wait_for(queue.get(),15)
+                    except asyncio.TimeoutError:event={'type':'heartbeat'}
+                    yield json.dumps(event,ensure_ascii=False)+'\n'
+                    if event['type'] in ('answer','error'):break
+            finally:
+                # A disconnected reader cannot publish partial claims. The bounded
+                # worker can finish saving the answer for subsequent chat restoration.
+                state['active']=False
+        return StreamingResponse(events(),media_type='application/x-ndjson',headers={
+            'Cache-Control':'private, no-store','X-Accel-Buffering':'no'})
 
     return router
 

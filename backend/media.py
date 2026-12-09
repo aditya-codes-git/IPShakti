@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from .auth import AuthUser, require_user
-from .models import AnswerLanguage, FactSuggestions, LabelExtraction
+from .models import AnswerLanguage, FactSuggestions, LabelExtraction, LabelRegion
 
 logger = logging.getLogger('uvicorn.error')
 AUDIO_LIMIT = 5 * 1024 * 1024
@@ -204,9 +204,18 @@ class MediaService:
         if isinstance(duration, (int,float)) and duration > 65:
             raise HTTPException(422, 'Recording is too long. Keep voice questions within 60 seconds.')
         segments = result.get('segments') or []
+        if not isinstance(segments,list) or any(not isinstance(segment,dict) for segment in segments):
+            raise HTTPException(503,'Transcription details could not be read safely. Retry or type your question.')
         if segments and all(segment.get('no_speech_prob', 0) > .8 for segment in segments):
             raise HTTPException(422, 'No clear speech was found. Try again or type your question.')
-        return {'text': result['text'].strip(), 'language':result.get('language'), 'review_required': True}
+        if not result['text'].strip():
+            raise HTTPException(422,'No clear speech was found. Try again or type your question.')
+        uncertainties=[]
+        for segment in segments:
+            if (isinstance(segment.get('avg_logprob'),(int,float)) and segment['avg_logprob'] < -1 or
+                    isinstance(segment.get('compression_ratio'),(int,float)) and segment['compression_ratio'] > 2.4):
+                uncertainties.append('Some words were unclear. Check legal references, botanical names and numbers before sending.');break
+        return {'text': result['text'].strip(), 'language':result.get('language'), 'review_required': True,'uncertainties':uncertainties}
 
     @observed('label_extraction')
     def extract(self, images):
@@ -218,8 +227,25 @@ class MediaService:
             'use unknown unless explicit label wording supports a value. For each non-unknown fact, supporting_text must quote an exact '
             'substring of label_text. Do not infer a new formulation from patent/proprietary wording or infer eligibility from ingredients. '
             'An unreadable label_text may say "No readable label text" but must have an uncertainty explaining it.')
+        system+=(' Include at most 12 relevant text regions with image_index (0 or 1), normalized x/y/width/height (0 to 1), '
+            'exact observed text and readability clear/uncertain/unreadable. Regions are navigation aids, never proof of compliance. '
+            'Use empty regions rather than inventing locations. Printed licence numbers and logos are observations, not verified credentials.')
         try:
-            result = LabelExtraction.model_validate(self.object(self.settings.vision_model, system, content, LabelExtraction.model_json_schema(), 2500))
+            data=self.object(self.settings.vision_model, system, content, LabelExtraction.model_json_schema(), 3500)
+            raw_regions=data.get('details',{}).pop('regions',[]) if isinstance(data,dict) and isinstance(data.get('details'),dict) else []
+            result = LabelExtraction.model_validate(data)
+            regions=[];invalid=not isinstance(raw_regions,list) or len(raw_regions)>24
+            for raw in raw_regions[:24] if isinstance(raw_regions,list) else []:
+                try:
+                    region=LabelRegion.model_validate(raw)
+                    observed=' '.join(region.text.split()).casefold()
+                    if region.image_index>=len(images) or (region.readability!='unreadable' and (not observed or observed not in ' '.join(result.details.label_text.split()).casefold())):
+                        raise ValueError('Unconfirmed region')
+                    region.id=f'r{len(regions)+1}';regions.append(region)
+                except (ValidationError,ValueError):invalid=True
+            result.details.regions=regions
+            if invalid and len(result.details.uncertain_fields)<12:
+                result.details.uncertain_fields.append('Some photo locations could not be confirmed. Inspect the complete packaging.')
             result.suggestions = supported_suggestions(result.suggestions, result.details.label_text)
             return result
         except ValidationError:

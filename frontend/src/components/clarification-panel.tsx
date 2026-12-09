@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { MessageCircleQuestion, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProductFacts } from '@/components/product-facts';
@@ -12,7 +13,16 @@ export function ClarificationPanel({ facts, onChange, onSubmit, onDismiss, busy,
   fields?: string[];
 }) {
   const reducedMotion = useReducedMotion();
+  const panel=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const previous=document.activeElement as HTMLElement|null;
+    const element=panel.current;
+    const frame=requestAnimationFrame(()=>panel.current?.querySelector<HTMLElement>('[role="combobox"],select,input')?.focus({preventScroll:true}));
+    return ()=>{cancelAnimationFrame(frame);if((element?.contains(document.activeElement)||document.activeElement===document.body)&&previous?.isConnected){const target=previous===document.body?document.getElementById('question'):previous;target?.focus({preventScroll:true});}};
+  },[]);
   return <motion.section className="question-panel-clip" aria-labelledby="product-question-title"
+    ref={panel}
+    onKeyDown={event=>{if(event.key==='Escape'&&!busy&&!suggesting){event.stopPropagation();onDismiss();}}}
     initial={{ height: 0, opacity: 0, y: reducedMotion ? 0 : 16 }}
     animate={{ height: 'auto', opacity: 1, y: 0 }}
     exit={{ height: 0, opacity: 0, y: reducedMotion ? 0 : 12 }}

@@ -113,5 +113,22 @@ def review_label(service, request):
         findings.append(LabelFinding(observation=copy['unclear'] + ': ' + '; '.join(label.uncertain_fields),status='needs_information',explanation=copy['unclear_note']))
     if not findings:
         findings.append(LabelFinding(observation=label.product_name or copy['unclear'],status='not_checked',explanation=copy['not_checked']))
-    answer.review = LabelReview(product_name=label.product_name,scope=copy['scope'],findings=findings)
+    normalized=' '.join(label.label_text.split()).casefold()
+    sources={source.id:source for source in answer.evidence}
+    for finding in findings:
+        if finding.observation==copy['warning'] and 'only for dietary use' in normalized:
+            finding.observed_text='ONLY FOR DIETARY USE';finding.observation_source='user_confirmed_text'
+        elif finding.observation==copy['claims']:
+            visible=[text for text in label.claims if ' '.join(text.split()).casefold() in normalized]
+            finding.observed_text='; '.join(visible)
+            finding.observation_source='user_confirmed_text' if visible else 'user_reported_facts'
+            if not visible:finding.missing_evidence.append('Exact printed claim wording was not established in the confirmed label text.')
+        if finding.status=='needs_information':
+            finding.missing_evidence.append('Inspect the complete packaging and any unreadable areas; a photo cannot establish absence.')
+        finding.rule_locators=[sources[eid].locator for eid in finding.evidence_ids if eid in sources]
+        if finding.observed_text:
+            target=' '.join(finding.observed_text.split()).casefold()
+            finding.region_ids=[region.id for region in label.regions if region.readability!='unreadable' and region.text.strip() and
+                (' '.join(region.text.split()).casefold() in target or target in ' '.join(region.text.split()).casefold())]
+    answer.review = LabelReview(product_name=label.product_name,scope=copy['scope'],findings=findings,rule_pack_status='source_guidance')
     return answer

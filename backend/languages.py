@@ -59,6 +59,10 @@ def match_hindi_script(question, language, requested_language):
         return 'mr'
     if len(hindi_markers)>=2 and len(marathi_markers)<2:
         return 'hi'
+    roman_hindi=set(re.findall(r'\b(?:kya|kaise|mera|meri|mere|mujhe|hai|hain|nahi|batao|bataiye|samjhao|chahiye)\b',question,re.I))
+    roman_marathi=re.search(r'\b(?:mala|majhya|ahe|aahe|sanga|sangte|mhanje|shakto|shakte|kaay)\b',question,re.I)
+    if len(roman_hindi)>=2 and not roman_marathi and not re.search(r'[\u0900-\u097f]',question):
+        return 'hi-Latn'
     if language not in ('hi','hi-Latn'):
         return language
     return 'hi' if re.search(r'[\u0900-\u097f]',question) else 'hi-Latn'
@@ -129,13 +133,19 @@ def checked_translation(data, answer, texts, language):
         raise TranslationOutputError('empty_text')
     claims = []
     for original, text in zip(answer.claims, translated[3:3 + len(answer.claims)]):
-        script_ok = (not re.search(r'[\u0900-\u097f]', text) and
-            bool(re.search(r'\b(?:hai|hain|kya|matlab|aur|lekin|nahi|ko|ka|ki|ke|hota|hoti)\b', text, re.I))) if language == 'hi-Latn' else bool(re.search(r'[\u0900-\u097f]', text))
+        # A checklist item can be a natural imperative without "hai/ka/ki".
+        # Check Latin script per claim and language markers across the whole
+        # explanation; the separate semantic audit still checks every claim.
+        script_ok = not re.search(r'[\u0900-\u097f]', text) if language == 'hi-Latn' else bool(re.search(r'[\u0900-\u097f]', text))
         if (Counter(re.findall(r'\d+', canonical_digits(original.text))) != Counter(re.findall(r'\d+', canonical_digits(text)))
                 or statutory_references(original.text) != statutory_references(text)
                 or not script_ok or re.search(r'https?://', text)):
             raise TranslationOutputError('claim_integrity')
         claims.append(VerifiedClaim(text=text, evidence_ids=original.evidence_ids, supporting_quote=original.supporting_quote))
+    if language=='hi-Latn' and claims and not re.search(
+            r'\b(?:hai|hain|kya|matlab|aur|lekin|nahi|ko|ka|ki|ke|hota|hoti|mein|par|likhein|lagayein|rakhein|karein|chahiye)\b',
+            ' '.join(claim.text for claim in claims),re.I):
+        raise TranslationOutputError('claim_integrity')
     return translated, claims
 
 

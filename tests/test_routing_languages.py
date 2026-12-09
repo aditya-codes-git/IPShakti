@@ -304,6 +304,18 @@ def test_persistent_fidelity_failure_never_displays_rejected_translation():
     assert provider.check_support.call_count==provider._request.call_count==2
 
 
+def test_hinglish_checklist_imperative_is_not_rejected_for_missing_hai():
+    from backend.languages import checked_translation, TranslationOutputError
+    original=english_response()
+    payload=translated_payload(original)
+    payload['texts'][3]='Section 3(p) par traditional knowledge exclusion check karein.'
+    _,claims=checked_translation(payload,original,payload['texts'],'hi-Latn')
+    assert claims and claims[0].supporting_quote==original.claims[0].supporting_quote
+    payload['texts'][3]='Section 3(p) excludes traditional knowledge.'
+    with pytest.raises(TranslationOutputError):
+        checked_translation(payload,original,payload['texts'],'hi-Latn')
+
+
 def test_hinglish_translation_keeps_roman_script_and_checked_sources():
     original=english_response()
     payload=translated_payload(original)

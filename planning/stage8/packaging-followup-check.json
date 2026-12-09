@@ -1,0 +1,9 @@
+{
+  "status": "answered",
+  "language": "hi-Latn",
+  "language_status": "translated_checked",
+  "retrieval_mode": "cloudflare_hybrid",
+  "claims": 8,
+  "used_provider": "nvidia",
+  "scope": "Patched local code, synthetic history, real providers and production database. No signed-in deployed request."
+}

@@ -117,7 +117,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=()) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -155,7 +155,8 @@ class ChatService:
                 language=target, language_status='normalization_unavailable', jurisdiction=request.jurisdiction,
                 classification=classify(ProductFacts()), corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         normalized = request.model_copy(update={'question': question})
-        answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None)
+        answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None,
+                            context_topics=context_topics if resolved else ())
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         result = self.languages.localize(answer, output_language)
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
@@ -164,7 +165,7 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return result
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=()) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
@@ -178,7 +179,7 @@ class ChatService:
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
-        topics = route_topics(request.question, request.jurisdiction, expanded)
+        topics = route_topics(request.question, request.jurisdiction, expanded, context_topics=context_topics)
         issues, deferred = plan_issues(request.question, topics) if planned else ([], [])
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)

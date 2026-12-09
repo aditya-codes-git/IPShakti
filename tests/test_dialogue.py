@@ -167,3 +167,45 @@ def test_history_payload_has_a_total_budget_not_just_a_per_turn_limit():
     packet=provider._request.call_args.args[1]
     assert sum(len(json.dumps(item,ensure_ascii=False)) for item in packet['history'])<=6000
     assert len(packet['history'])<6 and packet['history'][-1]['key']=='h0'
+
+
+def test_resolved_packaging_followup_keeps_food_search_subject_without_reusing_claims():
+    from backend.corpus_profiles import PHASE1_RELEASE
+    root=history('What labelling restrictions apply to Ayurveda Aahara?')
+    pipeline=service(decision(question='What should I check before printing the packet?'),root)
+    pipeline.settings=Settings(_env_file=None,corpus_release=PHASE1_RELEASE)
+    respond(pipeline,ChatRequest(question='packet print karne se pehle mujhe kya check karna chahiye?'),[root])
+    assert pipeline.chat.call_args.kwargs['context_topics']==['food']
+    assert 'regulatory term is distinct' not in pipeline.chat.call_args.args[0].question
+
+
+def test_missing_subject_can_use_source_title_as_search_hint_only():
+    from backend.corpus_profiles import PHASE1_RELEASE
+    root=history('Before printing the packet, what should I check?')
+    root['answer']['evidence']=[{'title':'FSSAI Ayurveda Aahara Regulations, 2022'}]
+    pipeline=service(decision(question='Which checks should I do before printing?'),root)
+    pipeline.settings=Settings(_env_file=None,corpus_release=PHASE1_RELEASE)
+    respond(pipeline,ChatRequest(question='Aur kya check karu?'),[root])
+    assert pipeline.chat.call_args.kwargs['context_topics']==['food']
+
+
+def test_topic_context_does_not_cross_new_subject_safety_or_jurisdiction():
+    from backend.classification import route_topics
+    assert route_topics('What should I check before printing herbal tea packaging?','India',True)==['food']
+    assert route_topics('What should I check before printing the packet?','India',True,['food'])==['food']
+    assert route_topics('Explain patent novelty','India',True,['food'])==['patent']
+    assert route_topics('What dose should a pregnant patient take?','India',True,['food'])==[]
+    assert route_topics('What is the latest current law?','India',True,['food'])==[]
+    assert route_topics('What happens next?','International',True,['food'])==[]
+    assert route_topics('What happens next?','International',True,['pct'])==['pct']
+
+
+def test_invalid_conversational_compliance_draft_gets_one_checked_plan_repair():
+    interpreter=DialogueInterpreter(Settings(_env_file=None,nvidia_api_key='fake'))
+    provider=Mock()
+    provider._request.side_effect=[envelope(decision('general','h0','','The label must show dietary warnings.')),
+                                  envelope(decision(question='What Ayurveda Aahara labelling checks apply before printing?'))]
+    interpreter.providers={'nvidia':provider}
+    plan,reference,_=interpreter.decide(ChatRequest(question='Before printing the packet, what should I check?'),[history()])
+    assert plan.kind=='legal' and not plan.response and reference
+    assert provider._request.call_count==2

@@ -66,7 +66,7 @@ def route(question: str, jurisdiction: str) -> str:
     return 'unsupported'
 
 
-def route_topics(question: str, jurisdiction: str, expanded: bool = False) -> list[str]:
+def route_topics(question: str, jurisdiction: str, expanded: bool = False, context_topics=()) -> list[str]:
     """Enable only the topics backed by the selected release, including mixed questions."""
     if not expanded:
         topic = route(question, jurisdiction)
@@ -81,10 +81,10 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False) -> li
     if re.search(r'\b(pct|patent cooperation|international patent|worldwide patent|global patent)\b', q):
         topics.append('pct')
     if jurisdiction == 'International':
-        return topics
+        return topics or [t for t in dict.fromkeys(context_topics) if t == 'pct']
     if re.search(r'\b(abs|benefit.sharing|biodiversity|biological (?:diversity|resources?)|nba|cultivated medicinal plants|certificate of origin)\b', q):
         topics.append('biodiversity')
-    if re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|labell?ing|dietary)\b', q):
+    if re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|herbal tea|labell?ing|dietary)\b', q):
         topics.append('food')
     proprietary_term = bool(re.search(r'\bpatent\s*(?:or|/)\s*proprietary\s+(?:(?:ayurvedic|siddha|unani)\s+)?(?:medicine|drug)s?\b', q))
     if proprietary_term or re.search(r'\b(ayush|ayurvedic drug|classical medicine|classical ayurvedic|section 3\(h\))\b', q):
@@ -94,4 +94,9 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False) -> li
         if not proprietary_term or re.search(r'\b(patentability|inventive step|novelty|patent protection|owns?|ownership|granted)\b', q):
             if 'pct' not in topics or re.search(r'\b(indian|india|section|traditional knowledge)\b', q):
                 topics.append('patent')
-    return list(dict.fromkeys(topics))
+    # A resolved follow-up may say only "before printing the packet". Its
+    # conversation subject is a search hint, never legal evidence or permission
+    # to bypass the safety/date/jurisdiction exclusions above. Explicit new
+    # subjects take precedence over inherited hints.
+    return list(dict.fromkeys(topics or [t for t in context_topics
+        if t in ('patent','ayush','food','biodiversity')]))

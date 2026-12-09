@@ -17,7 +17,10 @@ from backend.telemetry import trace_request
     ('Simple Hindi mein samjhao','hi','auto','hi'),
     ('Hinglish mein samjhao','hi','auto','hi-Latn'),
     ('Dava kya hai?','hi','en','en'),
-    ('What is a patent?','en','auto','en')])
+    ('What is a patent?','en','auto','en'),
+    ('packet print karne se pehle mujhe kya check karna chahiye?','en','auto','hi-Latn'),
+    ('packet print karne se pehle mujhe kya check karna chahiye?','hi','en','en'),
+    ('Mala kay check karave lagel?','mr','auto','mr')])
 def test_hindi_script_matches_input_without_overriding_explicit_preferences(question,detected,selected,expected):
     from backend.languages import match_hindi_script
     assert match_hindi_script(question,detected,selected)==expected

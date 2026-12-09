@@ -19,3 +19,7 @@ Validation: production frontend build; four sidebar/branding rendered-markup che
 The actual scroller alignment and mobile/desktop focus behaviour should also be checked manually in the deployed app.
 
 No backend, database, authentication protocol or answer-generation changes are part of this release.
+
+Release commit `5cea8d997b44f564a49e8cb2ce850d61307171d4` is live on staging and production.
+Production checks confirmed the new sidebar bundle, byte-matching logo/favicon PNGs, and the retained
+`product_context_v1` clarification gate. Deployment receipt: `sidebar-deployment.json`.

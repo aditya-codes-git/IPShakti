@@ -1,0 +1,22 @@
+[
+  {
+    "environment": "staging",
+    "service": "srv-dcbsdb3rjlhs73ciq1lg",
+    "commit": "5cea8d997b44f564a49e8cb2ce850d61307171d4",
+    "deploy_id": "dep-dccqr83rjlhs739venj0",
+    "status": "live",
+    "finished_at": "2026-12-09T19:36:53.711486Z"
+  },
+  {
+    "environment": "production",
+    "service": "srv-dc8jr3om7kps73djt0ag",
+    "commit": "5cea8d997b44f564a49e8cb2ce850d61307171d4",
+    "deploy_id": "dep-dccqr8dg1s2s73fhk1g0",
+    "status": "live",
+    "finished_at": "2026-12-09T19:36:53.453844Z",
+    "sidebar_bundle_verified": true,
+    "logo_verified": true,
+    "favicon_verified": true,
+    "clarification_gate_retained": true
+  }
+]

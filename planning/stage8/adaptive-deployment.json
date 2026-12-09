@@ -1,0 +1,29 @@
+{
+  "commit": "9baebf09014bc3b8669efb5bc7f391d4c27f956d",
+  "staging": {
+    "service": "srv-dcbsdb3rjlhs73ciq1lg",
+    "deploy_id": "dep-dccqajd9el5s73cp43s0",
+    "status": "live",
+    "finished_at": "2026-12-09T19:01:42.443788Z",
+    "feature_verified": true,
+    "anonymous_history_blocked": true
+  },
+  "tests": {
+    "backend_passed": 442,
+    "backend_skipped": 30,
+    "staging_database_passed": 25,
+    "question_frontend_passed": 7,
+    "frontend_build": "passed"
+  },
+  "signed_in_browser_check": false,
+  "production": {
+    "service": "srv-dc8jr3om7kps73djt0ag",
+    "deploy_id": "dep-dccqbqe1egvs73e78qng",
+    "status": "live",
+    "finished_at": "2026-12-09T19:03:56.793531Z",
+    "feature_verified": true,
+    "anonymous_history_blocked": true,
+    "frontend_verified": true,
+    "source_count": 342
+  }
+}

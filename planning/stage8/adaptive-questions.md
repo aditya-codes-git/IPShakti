@@ -50,6 +50,15 @@ question choices and old assistant explanations never become official legal evid
 
 ## Validation
 
+- Release commit: `9baebf09014bc3b8669efb5bc7f391d4c27f956d`, live on production and staging.
+- Backend: **442 passed, 30 skipped**. Separate opt-in rollback-only staging persistence/isolation run:
+  **25 passed**. These are overlapping suites, not additive counts of unique tests.
+- Frontend build passed. Seven question/markup checks and existing voice/chat regressions passed.
+- Final real-provider flow asked three selectable questions, then produced a verified hybrid-retrieval
+  answer without a second question round.
+- Production health advertises `clarification=adaptive_v1`; the updated frontend bundle, 342-passage
+  manifest and anonymous history rejection were checked. Receipt: `adaptive-deployment.json`.
+
 - Backend regression suite, private staging rollback-only persistence/isolation checks, frontend question tests,
   existing voice/chat tests and production build were run. Exact results accompany the release receipt.
 - `adaptive-trigger-check.json`: real-provider vague product prompt produces tailored selectable questions;

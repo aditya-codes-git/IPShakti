@@ -13,7 +13,7 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ('DATABASE_URL','GROQ_API_KEY','NVIDIA_API_KEY','GEMINI_API_KEY',
-           'CLOUDFLARE_API_TOKEN','STAGING_ACCESS_TOKEN','RENDER_API_KEY')
+           'CLOUDFLARE_API_TOKEN','STAGING_ACCESS_TOKEN','RENDER_API_KEY','GROQ_LANGUAGE_API_KEY')
 PATTERNS = {'groq_key':re.compile(r'gsk_[A-Za-z0-9]{35,}'),
             'nvidia_key':re.compile(r'nvapi-[A-Za-z0-9_-]{40,}'),
             'google_key':re.compile(r'AIza[A-Za-z0-9_-]{30,}'),

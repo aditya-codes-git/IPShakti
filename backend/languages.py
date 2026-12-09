@@ -161,6 +161,13 @@ def language_style(language):
         'For example, explain parenteral administration as इंजेक्शन जैसे तरीकों से दी जाने वाली दवा; ')
 
 
+def language_generator(settings):
+    key = settings.groq_language_api_key
+    separate = bool(key and key != settings.groq_api_key)
+    selected = settings.model_copy(update={'groq_api_key':key}) if key else settings
+    return Generator(selected, provider='groq', quota_scope='groq_language' if separate else 'groq')
+
+
 class LanguageSupport:
     def __init__(self, settings):
         self.settings = settings
@@ -168,7 +175,12 @@ class LanguageSupport:
     def providers(self):
         # Lightning's model card does not claim Hindi/Marathi support. Prefer
         # GPT-OSS for language work; normal English legal reasoning still uses Nemotron.
-        return [Generator(self.settings, provider=name) for name in ('groq', 'nvidia') if getattr(self.settings, name + '_api_key')]
+        providers = []
+        if self.settings.groq_language_api_key or self.settings.groq_api_key:
+            providers.append(language_generator(self.settings))
+        if self.settings.nvidia_api_key:
+            providers.append(Generator(self.settings, provider='nvidia'))
+        return providers
 
     @observed('normalization')
     def normalize(self, question, requested_language):

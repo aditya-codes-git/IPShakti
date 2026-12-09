@@ -6,7 +6,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
-from .languages import read_object, needs_normalization
+from .languages import read_object, needs_normalization, language_generator
 from .telemetry import observed
 
 
@@ -87,13 +87,16 @@ class DialogueInterpreter:
                 break
             history.append(item);aliases[key]=row;remaining-=size
         history.reverse()
-        order = ('groq','nvidia') if request.language in ('hi','hi-Latn','mr') or needs_normalization(request.question) else ('nvidia','groq')
+        language_work = request.language in ('hi','hi-Latn','mr') or needs_normalization(request.question)
+        order = ('groq','nvidia') if language_work else ('nvidia','groq')
         errors=[]
         for name in order:
-            if name not in self.providers:
+            dedicated = name=='groq' and language_work and self.settings.groq_language_api_key
+            if name not in self.providers and not dedicated:
                 continue
             try:
-                data=read_object(self.providers[name],SYSTEM,{'current_message':request.question,
+                generator = language_generator(self.settings) if dedicated else self.providers[name]
+                data=read_object(generator,SYSTEM,{'current_message':request.question,
                     'requested_language':request.language,'history':history,
                     'app_capabilities':['Source-backed explanations of indexed patent, PCT, Ayurveda food/medicine and biodiversity provisions',
                         'English, Hindi and Marathi','Saved private conversations','Inspect cited passages and original documents']},DialogueDecision.model_json_schema(),900)

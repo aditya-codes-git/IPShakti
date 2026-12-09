@@ -91,6 +91,7 @@ def create_app(service=None):
                 'generation_configured': bool(settings.groq_api_key or settings.nvidia_api_key), 'embedding_pinned': bool(settings.embedding_revision),
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'hi-Latn', 'mr'],
                 'media_configured': bool(settings.groq_api_key), 'speech_model': settings.speech_model,
+                'dedicated_language_configured':bool(settings.groq_language_api_key),
                 'vision_model': settings.vision_model, 'facts_model': settings.facts_model,
                 'tts_model': settings.tts_model, 'tts_languages': ['en'],
                 'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,

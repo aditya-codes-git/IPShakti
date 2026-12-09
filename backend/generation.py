@@ -104,11 +104,12 @@ Respond in English. Do not produce promotional or medical advice. Return JSON ma
 
 
 class Generator:
-    def __init__(self, settings: Settings, provider: str = 'groq'):
+    def __init__(self, settings: Settings, provider: str = 'groq', *, quota_scope: str | None = None):
         if provider not in ('groq', 'gemini', 'nvidia'):
             raise ValueError('Unknown answer provider.')
         self.settings = settings
         self.provider = provider
+        self.quota_scope = quota_scope or provider
         self.last_model_version = None
         self.last_provider = None
 
@@ -153,18 +154,18 @@ class Generator:
 
     def _request_groq(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = self._groq_payload(system, packet, schema, output_tokens)
-        with httpx.Client(timeout=httpx.Timeout(request_timeout(self.provider), connect=5)) as client:
+        with httpx.Client(timeout=httpx.Timeout(request_timeout(self.quota_scope), connect=5)) as client:
             response = client.post('https://api.groq.com/openai/v1/chat/completions',
                                    headers={'Authorization': f'Bearer {self.settings.groq_api_key}'}, json=payload)
-            provider_response(self.provider, response)
+            provider_response(self.quota_scope, response)
             try:
                 validate_provider_response(response)
             except httpx.HTTPStatusError as error:
-                remember_provider_failure(self.provider, error)
+                remember_provider_failure(self.quota_scope, error)
                 raise
             data = response.json()
         content = completion_content(data)
-        provider_usage(self.provider, 'generation', data.get('usage'))
+        provider_usage(self.quota_scope, 'generation', data.get('usage'))
         self.last_provider = 'groq'
         self.last_model_version = data.get('model')
         # Normalize transport envelopes only. Existing Pydantic, exact-quote and

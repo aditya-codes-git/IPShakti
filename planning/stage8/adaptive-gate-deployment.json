@@ -1,0 +1,20 @@
+[
+  {
+    "environment": "staging",
+    "service": "srv-dcbsdb3rjlhs73ciq1lg",
+    "commit": "dfeda514fff5278bf3f0dc18b428f613656c6fbb",
+    "deploy_id": "dep-dccqhim1egvs73e809v0",
+    "status": "live",
+    "finished_at": "2026-12-09T19:16:09.406813Z"
+  },
+  {
+    "environment": "production",
+    "service": "srv-dc8jr3om7kps73djt0ag",
+    "commit": "dfeda514fff5278bf3f0dc18b428f613656c6fbb",
+    "deploy_id": "dep-dccqhipksfps73d5bn9g",
+    "status": "live",
+    "finished_at": "2026-12-09T19:16:09.220918Z",
+    "gate_verified": true,
+    "answer_version": "checked_issues_v5"
+  }
+]

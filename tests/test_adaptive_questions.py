@@ -57,6 +57,27 @@ def test_incorrect_successful_legal_plan_cannot_skip_product_context_gate():
     pipeline.chat.assert_not_called()
 
 
+def test_http_chat_returns_question_payload_during_planner_failure(monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend import main
+    from backend.auth import require_user,AuthUser
+    from backend.service import ChatService
+    settings=Settings(_env_file=None)
+    monkeypatch.setattr(main,'get_settings',lambda:settings)
+    repository,embedder,generator=Mock(),Mock(),Mock()
+    pipeline=ChatService(settings,repository,embedder,generator)
+    pipeline.dialogue_interpreter=Mock()
+    pipeline.dialogue_interpreter.decide.side_effect=ValueError('malformed provider JSON')
+    app=main.create_app(pipeline)
+    app.dependency_overrides[require_user]=lambda:AuthUser(id=uuid4())
+    with TestClient(app) as client:
+        response=client.post('/api/chat',json={'question':'Which regulatory category does my Ayurvedic product fall under, and can I sell it as a medicine?'})
+    assert response.status_code==200
+    assert response.json()['status']=='clarification' and len(response.json()['clarification_questions'])==4
+    embedder.encode.assert_not_called()
+    generator.generate.assert_not_called()
+
+
 def test_product_gate_preserves_supplied_details_and_does_not_question_definitions():
     from backend.clarifications import product_questions
     assert not product_questions(ChatRequest(question='What does Ayurveda Aahara mean?'))

@@ -30,6 +30,14 @@ Regression tests force planner parse failures, timeouts and a wrong successful l
 that source/answer generation is not called before the questions are returned. The cache answer version
 is `checked_issues_v5` so earlier incorrect results are not reused by a retried request.
 
+Repair commit `dfeda514fff5278bf3f0dc18b428f613656c6fbb` is live on production and staging.
+The full backend suite passed 446 tests (30 opt-in skips); the subsequently added HTTP failure-path
+case also passed in the focused 19-case adaptive suite. It posts the exact product question through
+the real chat endpoint with mocked authentication and a deliberately invalid planner, and receives
+four questions without embedding or generation calls. This is local API fault injection, not a
+signed-in production browser test. Production health confirms `clarification_gate=product_context_v1`
+and `answer_version=checked_issues_v5`. Receipt: `adaptive-gate-deployment.json`.
+
 The semantic conversation planner asks for missing facts that change an answer, such as a product's form,
 intended use, claims or formulation basis. It receives the selected jurisdiction, confirmed facts and bounded
 owned history. It must not ask users to choose the legal category they are asking the app to determine.

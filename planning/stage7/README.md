@@ -1,5 +1,7 @@
 # Stage 7: production hardening
 
+First engineering batch is live on [staging](https://ipshakti-staging.onrender.com/), app commit `856860a08baf4675f6008f7c056a770f6a8306e0`. [Deployed checks](deployment-check.json) passed for health markers, eligible inventory, headers and unauthorized operator access. Readiness was correctly false immediately after restart: no checked answer had run in the new process. Signed-in operator access remains unverified in deployed HTTP. Production promotion is not authorized by this evidence.
+
 ## Implemented in this release
 
 | Area | Behavior |
@@ -51,7 +53,7 @@ The original Stage 1 holdout remains separate and was not used in these new deve
 - Staging inventory: **342 eligible/indexed passages, 13 scoped source records**. This is not 13 distinct legal instruments.
 - `database-check.json`: all four checks passed. Private tables had RLS enabled, browser roles had no schema/table access, and source withdrawal reduced the eligible count inside the rollback transaction.
 - `../stage1/secret-audit.json`: zero current-file matches and zero history categories. Previously disclosed keys still require owner rotation; a clean scan does not revoke them.
-- Live-provider development evaluation: **3 of 4 scenarios passed**. Follow-up chain, compound question and source-injection scenario passed their engineering gates. Hinglish failed after Groq returned a provider error and NVIDIA fallback failed translation integrity checks; checked English was retained. See the recorded run rather than treating this as a passed release gate.
+- Live-provider development evaluation: **3 of 4 scenarios passed**. Follow-up chain, compound question and source-injection scenario passed their engineering gates. Hinglish failed after Groq returned **HTTP 429** and NVIDIA fallback failed translation integrity checks; checked English was retained. See the recorded run rather than treating this as a passed release gate.
 
 The first run's saved synthetic responses were subsequently rechecked for exact quote occurrence and two-issue compound coverage, without additional inference. The initial run predates the runner's new source-fingerprint field; later runs record a code fingerprint as well as Git commit and corpus profile.
 

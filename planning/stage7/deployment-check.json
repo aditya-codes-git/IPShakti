@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-09T13:17:28.019307+00:00",
+  "commit": "856860a08baf4675f6008f7c056a770f6a8306e0",
+  "deploy_id": "dep-dccl96c9v7es73d6i3d0",
+  "deploy_status": "live",
+  "checks": {
+    "staging": true,
+    "operations_version": true,
+    "eligible_readiness": true,
+    "unauthenticated_operator_denied": true,
+    "invalid_session_denied": true,
+    "nosniff": true,
+    "deny_framing": true,
+    "private_api_cache": true,
+    "eligible_passages_present": true
+  },
+  "passed": true,
+  "readiness": {
+    "ready": false,
+    "indexed_chunks": 342,
+    "model_loaded": false,
+    "embedding_ready": false,
+    "generation_live_tested": false,
+    "last_successful_answer_at": null
+  },
+  "scope": "Deployed staging health/readiness/security headers and unauthorized route checks. Signed-in admin monitoring not exercised. Readiness needs a successful checked answer since process start; configuration alone does not assert provider readiness. Production unchanged."
+}

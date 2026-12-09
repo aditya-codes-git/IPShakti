@@ -1,0 +1,23 @@
+{
+  "forced_failure_checks": [
+    {
+      "mode": "invalid_planner",
+      "status": "clarification",
+      "questions": 4,
+      "generation_calls": 0
+    },
+    {
+      "mode": "wrong_legal_plan",
+      "status": "clarification",
+      "questions": 4,
+      "generation_calls": 0
+    }
+  ],
+  "localized_questions": {
+    "en": 4,
+    "hi": 4,
+    "hi-Latn": 4,
+    "mr": 4
+  },
+  "scope": "Local deterministic tests force production failure paths; no provider inference or signed-in browser session."
+}

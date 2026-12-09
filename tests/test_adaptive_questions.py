@@ -38,6 +38,34 @@ def test_vague_product_question_asks_dynamic_questions_before_any_source_or_answ
     pipeline.chat.assert_not_called()
 
 
+@pytest.mark.parametrize('failure',[ValueError('invalid planner JSON'),TimeoutError('planner timeout')])
+def test_product_request_cannot_fall_into_definition_retrieval_when_planning_fails(failure):
+    pipeline=service(decision())
+    # Timeout transports are handled as HTTP errors by the actual interpreter.
+    import httpx
+    pipeline.dialogue_interpreter.decide.side_effect=(httpx.ReadTimeout('timeout') if isinstance(failure,TimeoutError) else failure)
+    result,_,_=respond(pipeline,ChatRequest(question='Which regulatory category does my Ayurvedic product fall under, and can I sell it as a medicine?'),[])
+    assert result.status=='clarification' and len(result.clarification_questions)==4
+    assert result.routing['dialogue_fallback']=='missing_product_details'
+    pipeline.chat.assert_not_called()
+
+
+def test_incorrect_successful_legal_plan_cannot_skip_product_context_gate():
+    pipeline=service(decision('legal',None,'Explain Ayurvedic medicine definitions.',''))
+    result,_,_=respond(pipeline,ChatRequest(question='Which regulatory category does my Ayurvedic product fall under, and can I sell it as a medicine?'),[])
+    assert result.status=='clarification' and len(result.clarification_questions)==4
+    pipeline.chat.assert_not_called()
+
+
+def test_product_gate_preserves_supplied_details_and_does_not_question_definitions():
+    from backend.clarifications import product_questions
+    assert not product_questions(ChatRequest(question='What does Ayurveda Aahara mean?'))
+    request=ChatRequest(question='Which category does my herbal tea fall under? It is intended for daily food use, without disease claims. The recipe is unknown.')
+    assert not product_questions(request)
+    partial=ChatRequest(question='Which category does my syrup fall under?',facts=ProductFacts(intended_use='medicine',therapeutic_claims='no'))
+    assert [q.id for q in product_questions(partial)]==['basis']
+
+
 def test_semantic_legal_decision_does_not_reopen_the_legacy_three_field_form():
     pipeline=service(decision('legal',None,'Explain the definition of Ayurveda Aahara.',''))
     respond(pipeline,ChatRequest(question='What does Ayurveda Aahara mean?'),[])

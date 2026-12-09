@@ -213,7 +213,7 @@ def respond(service, request, rows):
     from .classification import classify, route_topics
     from .models import ChatRequest, ChatResponse, ProductFacts, Evidence
     from .corpus_profiles import PHASE1_RELEASE
-    from .clarifications import resolve_reply
+    from .clarifications import resolve_reply, product_questions
     request,clarification_parent=resolve_reply(request,rows)
     def result(answer,payload,snapshot):
         if answer.facts_used:
@@ -243,6 +243,17 @@ def respond(service, request, rows):
             jurisdiction=request.jurisdiction,classification=classify(ProductFacts()),corpus_release=service.settings.corpus_release,
             request_id=str(uuid4()),routing={'failure_stage':'dialogue_refusal'}),payload,snapshot)
     except (httpx.HTTPError,ValueError):
+        questions = product_questions(request) if clarification_parent is None else []
+        if questions:
+            payload,snapshot,_=resolve_context(request,[],service.settings.corpus_release)
+            language=match_hindi_script(request.question,'en',request.language)
+            answer=ChatResponse(status='clarification',language=language,
+                message=static_message('clarification',language) or 'A few product details are needed before I can assess that.',
+                clarification_questions=questions,facts_used=request.facts,jurisdiction=request.jurisdiction,
+                classification=classify(request.facts),corpus_release=service.settings.corpus_release,
+                request_id=str(uuid4()),routing={'dialogue_fallback':'missing_product_details','dialogue':{'kind':'clarify'},
+                    'clarification_gate':'product_context_v1'})
+            return result(answer,payload,snapshot)
         # An explicit standalone domain question can still use checked retrieval
         # during a planner outage. Ambiguous references must not be guessed.
         from .followups import is_followup
@@ -256,6 +267,12 @@ def respond(service, request, rows):
             jurisdiction=request.jurisdiction,classification=classify(ProductFacts()),corpus_release=service.settings.corpus_release,
             request_id=str(uuid4()),routing={'failure_stage':'dialogue_interpretation'})
         return result(answer,payload,snapshot)
+    questions=product_questions(request,reference) if clarification_parent is None else []
+    if questions and decision.kind!='clarify':
+        # A successful but incorrect legal plan cannot bypass the same gate that
+        # protects the outage fallback. Preserve model-tailored questions otherwise.
+        decision=decision.model_copy(update={'kind':'clarify','questions':questions,'response':''})
+        diagnostic['clarification_gate']='product_context_v1'
     payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,reference)
     diagnostic['kind']=decision.kind
     if clarification_parent is not None:

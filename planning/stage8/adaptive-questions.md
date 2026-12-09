@@ -12,6 +12,24 @@
 
 ## Trigger and boundaries
 
+### Product-context guard repair
+
+A production trace exposed a missing failure-path test: both planner outputs failed validation,
+then the standalone retrieval fallback answered the user's product-category request with general
+medicine definitions. The first live-provider success did not prove reliable triggering.
+
+`backend/clarifications.py::product_questions` now independently checks individual product-category
+requests for missing description, intended use, proposed claims and formulation information.
+Valid model-tailored questions remain preferred. Invalid-planner fallbacks and incorrect successful
+legal plans must ask the missing details instead of bypassing this guard. The safe fallback uses
+field-specific questions in English, Hindi, Hinglish or Marathi. Existing supplied details are retained;
+general definitions and legal-regime relationship questions do not enter this product gate.
+Verified submitted clarification batches still proceed to conditional retrieval without another round.
+
+Regression tests force planner parse failures, timeouts and a wrong successful legal plan, and assert
+that source/answer generation is not called before the questions are returned. The cache answer version
+is `checked_issues_v5` so earlier incorrect results are not reused by a retried request.
+
 The semantic conversation planner asks for missing facts that change an answer, such as a product's form,
 intended use, claims or formulation basis. It receives the selected jurisdiction, confirmed facts and bounded
 owned history. It must not ask users to choose the legal category they are asking the app to determine.

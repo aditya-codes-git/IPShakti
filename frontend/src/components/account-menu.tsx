@@ -10,13 +10,13 @@ export function accountName(user: User) {
   return user.email?.split('@')[0] || 'Your account';
 }
 
-export function AccountMenu({ user, onSettings, onSignOut }: { user: User; onSettings: () => void; onSignOut: () => Promise<void> }) {
+export function AccountMenu({ user, onSettings, onSignOut, compact = false }: { user: User; onSettings: () => void; onSignOut: () => Promise<void>; compact?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const name = accountName(user);
   const initials = name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
   return <div className="account-menu-wrapper">
-    <DropdownMenu.Root><DropdownMenu.Trigger className="account-trigger" aria-label="Open account menu" disabled={busy}>
+    <DropdownMenu.Root><DropdownMenu.Trigger className={`account-trigger ${compact ? 'account-trigger-compact' : ''}`} aria-label="Open account menu" title={compact ? name : undefined} aria-busy={busy} disabled={busy}>
       <span className="account-avatar" aria-hidden="true">{initials}</span><span className="account-identity"><strong>{name}</strong><small>{user.email}</small></span>{busy ? <LoaderCircle size={17} className="spin"/> : <Ellipsis size={18}/>}
     </DropdownMenu.Trigger><DropdownMenu.Portal><DropdownMenu.Content side="top" align="start" sideOffset={8} className="account-dropdown">
       <DropdownMenu.Label className="account-menu-label">{user.email}</DropdownMenu.Label><DropdownMenu.Separator className="account-menu-separator"/>

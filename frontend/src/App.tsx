@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, Leaf, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2, Pin, Search, Pause, Play, Mic, Square, ImagePlus, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, SquarePen, PanelLeftOpen, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2, Pin, Search, Pause, Play, Mic, Square, ImagePlus, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,7 +11,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { clarificationSummary } from '@/lib/clarifications';
-import { ChatTools } from '@/components/chat-tools';
+import { SidebarHistory } from '@/components/sidebar-history';
+import { Brand, BrandMark } from '@/components/brand';
 import { DeleteChatDialog } from '@/components/delete-chat-dialog';
 import { AccountMenu } from '@/components/account-menu';
 import { AccountSettings } from '@/components/account-settings';
@@ -29,10 +30,10 @@ const examples = [
   { label: 'Explore international filing', detail: 'Understand the PCT framework', question: 'Does a PCT application give me a worldwide patent?', Icon: Globe2, jurisdiction: 'International' as Jurisdiction },
 ];
 
-function IconButton({ label, onClick, children, className = '', disabled = false }: {
-  label: string; onClick: React.MouseEventHandler<HTMLButtonElement>; children: React.ReactNode; className?: string; disabled?: boolean;
+function IconButton({ label, onClick, children, className = '', disabled = false, buttonRef }: {
+  label: string; onClick: React.MouseEventHandler<HTMLButtonElement>; children: React.ReactNode; className?: string; disabled?: boolean; buttonRef?: React.Ref<HTMLButtonElement>;
 }) {
-  return <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={label} onClick={onClick} className={className} disabled={disabled}>{children}</Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>;
+  return <Tooltip><TooltipTrigger asChild><Button ref={buttonRef} variant="ghost" size="icon" aria-label={label} onClick={onClick} className={className} disabled={disabled}>{children}</Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>;
 }
 
 const authorityDemos: Record<string, { scope: string; question: string; jurisdiction: Jurisdiction }> = {
@@ -101,6 +102,9 @@ export default function App() {
   const [coverageOpen, setCoverageOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [chatSearchOpen, setChatSearchOpen] = useState(false);
+  const chatSearchInput = useRef<HTMLInputElement>(null);
+  const chatSearchButton = useRef<HTMLButtonElement>(null);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const [questionsOpen, setQuestionsOpen] = useState(false);
   const questionDrafts = useRef<Record<string,QuestionDraft>>({});
@@ -398,27 +402,56 @@ export default function App() {
     setSourceOpen(true);
   }
 
+  function expandSidebar() {
+    setSidebarOpen(true);
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.desktop-sidebar-toggle')?.focus({preventScroll:true}));
+  }
+  function collapseSidebar() {
+    setSidebarOpen(false);
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.sidebar-rail [aria-label="Expand sidebar"]')?.focus({preventScroll:true}));
+  }
+  function openChatSearch() {
+    setSidebarOpen(true); setChatSearchOpen(true);
+    requestAnimationFrame(() => chatSearchInput.current?.focus({preventScroll:true}));
+  }
+  function closeChatSearch() {
+    setChatSearchOpen(false); history.setQuery('');
+    requestAnimationFrame(() => chatSearchButton.current?.focus({preventScroll:true}));
+  }
   const navigation = <>
-    <div className="sidebar-brand"><a className="brand" href="/" aria-label="IPShakti home"><span className="brand-mark"><Leaf size={22}/></span>IPShakti<span className="brand-dot">.</span></a><IconButton className="desktop-sidebar-toggle" label="Collapse sidebar" onClick={() => setSidebarOpen(false)}><PanelLeftClose size={18}/></IconButton></div>
-    <Button variant="outline" className="new-chat" disabled={busy} onClick={() => reset()}><MessageSquarePlus size={18}/>New conversation<span className="new-chat-shortcut">+</span></Button>
-    <div className="sidebar-scroll"><span className="section-label nav-label">Workspace</span><Button variant="ghost" className="nav-item active" onClick={() => { setMobileMenuOpen(false); inputRef.current?.focus({ preventScroll: true }); }}><MessageSquare size={18}/>Guidance assistant</Button><Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setCoverageOpen(true); }}><BookOpen size={18}/>Sources & coverage</Button>{(knowledgeAccess.admin || knowledgeAccess.legal_reviewer) && <Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setKnowledgeOpen(true); }}><ShieldCheck size={18}/>Source review</Button>}
-    <span className="section-label nav-label history-label">Your chats</span>
-    <label className="chat-search"><Search size={15}/><input type="search" aria-label="Search chat titles" placeholder="Search chats" maxLength={100} value={history.query} onChange={event=>history.setQuery(event.target.value)}/></label>
-    {history.loading && <p className="history-note">Loading chats…</p>}
-    {history.error && <button className="history-note" onClick={() => void history.refresh()}>{history.error}</button>}
-    {history.chats.map(chat => <div className={`saved-chat ${activeChat === chat.id ? 'selected' : ''}`} key={chat.id}><button className="saved-chat-open" disabled={busy} onClick={() => void openChat(chat.id)} title={chat.title} aria-current={activeChat === chat.id ? 'page' : undefined}>{chat.pinned_at?<Pin size={15}/>:<MessageSquare size={15}/>}<span>{chat.title}</span>{chat.local && <small>Unsaved</small>}{!chat.local && chat.title_status === 'pending' && <LoaderCircle size={12} className="spin"/>}</button><ChatTools chat={chat} disabled={busy||!!chat.local} onUpdate={change=>history.update(chat.id,change)} onDelete={element=>{deleteFocus.current=element;setDeleteError('');setPendingDelete(chat);}}/></div>)}
-    {!history.loading && !history.error && history.chats.length === 0 && <p className="history-note">{history.query?'No chats match this title.':'Your chats will appear here.'}</p>}
-    {history.hasMore && <Button variant="ghost" size="sm" onClick={() => void history.refresh(history.chats.filter(chat => !chat.local).length)}>Load more</Button>}
+    <div className="sidebar-brand"><Brand/><div className="sidebar-brand-actions"><IconButton label="Search conversations" buttonRef={chatSearchButton} onClick={openChatSearch}><Search size={18}/></IconButton><IconButton className="desktop-sidebar-toggle" label="Collapse sidebar" onClick={collapseSidebar}><PanelLeftClose size={18}/></IconButton></div></div>
+    <nav className="sidebar-actions" aria-label="Chat tools">
+      <Button variant="ghost" className="nav-item new-chat" disabled={busy} onClick={() => reset()}><SquarePen size={19}/>New chat</Button>
+      <Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setCoverageOpen(true); }}><BookOpen size={18}/>Sources & coverage</Button>
+      {(knowledgeAccess.admin || knowledgeAccess.legal_reviewer) && <Button variant="ghost" className="nav-item" onClick={() => { setMobileMenuOpen(false); setKnowledgeOpen(true); }}><ShieldCheck size={18}/>Source review</Button>}
+    </nav>
+    {chatSearchOpen && <div className="sidebar-search-wrap"><div className="chat-search"><Search size={15}/><input ref={chatSearchInput} type="search" aria-label="Search chat titles" placeholder="Search conversations" maxLength={100} value={history.query} onChange={event => history.setQuery(event.target.value)} onKeyDown={event => {if(event.key==='Escape'){event.stopPropagation();closeChatSearch();}}}/><button aria-label="Close chat search" onClick={closeChatSearch}><X size={15}/></button></div></div>}
+    <div className="sidebar-scroll" role="region" aria-label="Saved conversations" tabIndex={0}>
+      {history.loading && <p className="history-note" role="status">Loading chats…</p>}
+      {history.error && <button className="history-note" onClick={() => void history.refresh()}>{history.error}</button>}
+      <SidebarHistory chats={history.chats} activeId={activeChat} query={history.query} busy={busy} onOpen={id => void openChat(id)} onUpdate={(id,change) => history.update(id,change)} onDelete={(chat,element) => {deleteFocus.current=element;setDeleteError('');setPendingDelete(chat);}}/>
+      {!history.loading && !history.error && history.chats.length === 0 && <p className="history-note">{history.query?'No matching conversations.':'Your conversations will appear here.'}</p>}
+      {history.hasMore && <Button className="history-load-more" variant="ghost" size="sm" onClick={() => void history.refresh(history.chats.filter(chat => !chat.local).length)}>Load more</Button>}
     </div>
     <div className="account-footer"><AccountMenu user={session.user} onSettings={() => { setMobileMenuOpen(false); setSettingsOpen(true); }} onSignOut={signOut}/></div>
   </>;
 
   return <div className={`app-shell ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
-    <motion.aside className="sidebar" aria-label="Workspace navigation" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : 0, flexBasis: sidebarOpen ? "var(--sidebar-width)" : 0 }} transition={chromeTransition}><motion.div className="sidebar-inner" initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -20 }} transition={chromeTransition}>{navigation}</motion.div></motion.aside>
+    <motion.aside className="sidebar" aria-label="Workspace navigation" initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : 64, flexBasis: sidebarOpen ? "var(--sidebar-width)" : 64 }} transition={chromeTransition}>
+      <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={chromeTransition}>{navigation}</motion.div>
+      <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={chromeTransition}>
+        <IconButton className="rail-brand" label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
+        <IconButton label="New chat" disabled={busy} onClick={() => reset()}><SquarePen size={20}/></IconButton>
+        <IconButton label="Search conversations" onClick={openChatSearch}><Search size={20}/></IconButton>
+        <IconButton label="Sources & coverage" onClick={() => setCoverageOpen(true)}><BookOpen size={20}/></IconButton>
+        {(knowledgeAccess.admin || knowledgeAccess.legal_reviewer) && <IconButton label="Source review" onClick={() => setKnowledgeOpen(true)}><ShieldCheck size={20}/></IconButton>}
+        <div className="rail-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
+      </motion.div>
+    </motion.aside>
     <main className="main-panel">
       <motion.header className="chat-header" initial={false} animate={{ height: compact ? 56 : 'var(--expanded-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
       <div className="topbar">
-        <div className="topbar-title"><IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton>{!sidebarOpen && <IconButton label="Expand sidebar" className="desktop-expand" onClick={() => setSidebarOpen(true)}><Menu size={20}/></IconButton>}<div><h1>IPShakti<span className="title-suffix"> Assistant</span></h1><p aria-hidden={compact}>Ayurveda innovation guidance</p></div></div>
+        <div className="topbar-title"><IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton><div><h1>IPShakti<span className="title-suffix"> Assistant</span></h1><p aria-hidden={compact}>Ayurveda innovation guidance</p></div></div>
         <div className="topbar-actions">{legalAsOf && <Badge variant="outline">As of {legalAsOf}</Badge>}<div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue/></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>
       </div>
 

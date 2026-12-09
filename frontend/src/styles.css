@@ -76,7 +76,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .app-shell { display: flex; height: 100dvh; max-height: 100dvh; min-height: 0; width: 100%; overflow: hidden; background: var(--background); }
 .sidebar { --sidebar-width: 276px; flex: 0 0 var(--sidebar-width); width: var(--sidebar-width); height: 100%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 0; border-right: 1px solid var(--border); background: var(--sidebar); }
 .sidebar-inner { width: var(--sidebar-width); height: 100%; min-height: 0; display: flex; flex-direction: column; flex-shrink: 0; padding: 23px 16px 0; }
-.sidebar-collapsed .sidebar { border-right-width: 0; pointer-events: none; }
+.sidebar-collapsed .sidebar-inner { pointer-events: none; }
 .sidebar-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; padding: 0 4px; margin-bottom: 27px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 650; letter-spacing: -1px; white-space: nowrap; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--primary-foreground); background: var(--primary); }
@@ -692,3 +692,58 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 @media(prefers-reduced-motion:reduce){.thinking-dots i,.spin{animation:none!important}}
 
 .paragraph-speech{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin-left:4px;vertical-align:middle;border-radius:6px;color:var(--muted-foreground)}.paragraph-speech:hover,.paragraph-speech:focus-visible{background:var(--muted);color:var(--foreground)}
+/* Conversation navigation: fixed tools/account, one edge-aligned history scroller. */
+.sidebar { --sidebar-width: 280px; position: relative; }
+.sidebar-inner { position: absolute; inset: 0 auto 0 0; padding: 0; }
+.sidebar-brand { min-height: 76px; padding: 14px 12px 12px 16px; margin: 0; gap: 8px; }
+.brand { gap: 8px; font-size: 23px; letter-spacing: -.8px; font-weight: 650; }
+.brand-symbol { display: block; width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; }
+.dark .brand-symbol { filter: invert(1); }
+.sidebar-brand-actions { display: flex; gap: 2px; }
+.sidebar-brand-actions button { width: 30px; height: 32px; color: var(--muted-foreground); border-radius: 8px; }
+.sidebar-actions { flex: 0 0 auto; padding: 0 8px 12px; }
+.sidebar-actions .nav-item { height: 40px; margin: 1px 0; padding: 0 12px; gap: 11px; border-radius: 9px; color: var(--foreground); font-size: 14px; font-weight: 450; }
+.sidebar-actions .new-chat { background: transparent; border: 0; box-shadow: none; font-weight: 500; }
+.sidebar-actions .nav-item:hover { background: var(--hover); }
+.sidebar-search-wrap { flex-shrink: 0; padding: 0 12px 8px; }
+.sidebar-search-wrap .chat-search { margin: 0; padding: 8px 10px; gap: 7px; background: var(--background); }
+.sidebar-search-wrap .chat-search input { font-size: 13px; }
+.sidebar-search-wrap .chat-search>svg { flex-shrink: 0; }
+.sidebar-search-wrap .chat-search button { display: grid; place-items: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px; }
+.sidebar-search-wrap .chat-search button:hover { background: var(--hover); }
+.sidebar-scroll { flex: 1 1 0; padding: 4px 6px 16px 8px; margin: 0; scrollbar-gutter: stable; scrollbar-color: transparent transparent; }
+.sidebar-scroll:hover, .sidebar-scroll:focus-within { scrollbar-color: var(--border) transparent; }
+.sidebar-scroll::-webkit-scrollbar { width: 6px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb { border-radius: 8px; background: transparent; }
+.sidebar-scroll:hover::-webkit-scrollbar-thumb, .sidebar-scroll:focus-within::-webkit-scrollbar-thumb { background: var(--border); }
+.sidebar-scroll::-webkit-scrollbar-button { display: none; height: 0; }
+.sidebar-scroll:focus-visible { outline: 1px solid var(--border); outline-offset: -2px; }
+.sidebar-chat-group + .sidebar-chat-group { margin-top: 24px; }
+.sidebar-group-label { margin: 9px 12px 9px; font-size: 12px; line-height: 20px; font-weight: 550; color: var(--muted-foreground); }
+.sidebar-scroll .saved-chat { border-radius: 8px; margin: 1px 0; min-height: 39px; padding-right: 4px; }
+.sidebar-scroll .saved-chat-open { padding: 9px 12px; gap: 7px; min-height: 39px; font-size: 14px; font-weight: 400; line-height: 21px; }
+.sidebar-scroll .saved-chat-menu { width: 28px; height: 30px; }
+.sidebar-scroll .history-note { font-size: 13px; line-height: 1.6; }
+.history-load-more { margin: 10px 8px 0; font-size: 13px; }
+.sidebar .account-footer, .mobile-sidebar .account-footer { margin: 0; padding: 8px 8px max(10px,env(safe-area-inset-bottom)); border: 0; background: var(--sidebar); }
+.account-trigger { padding: 8px; gap: 10px; border-radius: 10px; }
+.account-avatar { flex-basis: 32px; height: 32px; width: 32px; font-size: 12px; }
+.account-identity { gap: 2px; }
+.account-identity small { font-size: 11px; }
+.sidebar-rail { position: absolute; inset: 0 auto 0 0; width: 64px; padding: 16px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.sidebar-rail>button { width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0; color: var(--foreground); }
+.sidebar-rail .rail-brand { margin-bottom: 12px; }
+.rail-brand .brand-symbol { width: 30px; height: 30px; }
+.rail-brand>svg { display: none; }
+.rail-brand:hover .brand-symbol, .rail-brand:focus-visible .brand-symbol { display: none; }
+.rail-brand:hover>svg, .rail-brand:focus-visible>svg { display: block; }
+.rail-account { margin-top: auto; width: 44px; }
+.account-trigger-compact { width: 44px; height: 44px; padding: 6px; justify-content: center; }
+.account-trigger-compact .account-identity, .account-trigger-compact>svg { display: none; }
+.mobile-sidebar { padding: 0; }
+.mobile-sidebar .sidebar-brand { padding-right: 48px; }
+.auth-brand .brand-symbol { width: 40px; height: 40px; }
+@media (max-width: 1150px) { .sidebar { --sidebar-width: 260px; } }
+@media (hover:none) { .sidebar-scroll .saved-chat-menu { opacity: 1; } }
+@media (forced-colors:active) { .sidebar-scroll { scrollbar-color: auto; } }

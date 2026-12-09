@@ -1,6 +1,7 @@
 import { Fragment, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
-import { Leaf, LoaderCircle } from 'lucide-react';
+import { LoaderCircle } from 'lucide-react';
+import { Brand } from '@/components/brand';
 import { Button } from '@/components/ui/button';
 
 type AuthContextValue = { client: SupabaseClient; session: Session };
@@ -23,7 +24,7 @@ function getClient() {
 }
 
 function AuthLayout({ children }: { children: ReactNode }) {
-  return <main className="auth-page"><section className="auth-card"><a className="brand auth-brand" href="/"><span className="brand-mark"><Leaf size={22}/></span>IPShakti<span className="brand-dot">.</span></a>{children}</section></main>;
+  return <main className="auth-page"><section className="auth-card"><Brand className="auth-brand"/>{children}</section></main>;
 }
 
 function recoveryFlag(value?: boolean) {

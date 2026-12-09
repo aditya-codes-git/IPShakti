@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test:voice": "node --test tests/voice.test.mjs tests/phase5.test.mjs",
+    "test:questions": "node tests/run-question-ui.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1"

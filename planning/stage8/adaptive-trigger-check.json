@@ -1,0 +1,47 @@
+[
+  {
+    "prompt": "Which regulatory category does my Ayurvedic product fall under, and can I sell it as a medicine?",
+    "kind": "clarify",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Is the product a tablet, capsule, powder, liquid, or topical preparation?",
+        "options": [
+          "Tablet",
+          "Capsule",
+          "Powder",
+          "Liquid",
+          "Topical"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "What is the primary intended use of the product?",
+        "options": [
+          "General health maintenance",
+          "Specific disease treatment",
+          "Symptom relief",
+          "Cosmetic use",
+          "Other"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Does the product contain any ingredients that are listed in the Ayurvedic Pharmacopoeia or are derived from a recognized Ayurvedic text?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    ],
+    "language": "en",
+    "provider": "groq"
+  },
+  {
+    "prompt": "What does Ayurveda Aahara mean?",
+    "kind": "legal",
+    "questions": [],
+    "language": "en",
+    "provider": "groq"
+  }
+]

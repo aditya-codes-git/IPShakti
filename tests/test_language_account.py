@@ -20,7 +20,8 @@ from backend.telemetry import trace_request
     ('What is a patent?','en','auto','en'),
     ('packet print karne se pehle mujhe kya check karna chahiye?','en','auto','hi-Latn'),
     ('packet print karne se pehle mujhe kya check karna chahiye?','hi','en','en'),
-    ('Mala kay check karave lagel?','mr','auto','mr')])
+    ('Mala kay check karave lagel?','mr','auto','mr'),
+    ('What does Ayurveda Aahara mean?','hi-Latn','auto','en')])
 def test_hindi_script_matches_input_without_overriding_explicit_preferences(question,detected,selected,expected):
     from backend.languages import match_hindi_script
     assert match_hindi_script(question,detected,selected)==expected

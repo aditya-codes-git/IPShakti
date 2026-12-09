@@ -117,7 +117,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False, context_topics=()) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -156,7 +156,7 @@ class ChatService:
                 classification=classify(ProductFacts()), corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         normalized = request.model_copy(update={'question': question})
         answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None,
-                            context_topics=context_topics if resolved else ())
+                            context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False)
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         result = self.languages.localize(answer, output_language)
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
@@ -165,7 +165,7 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return result
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=()) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
@@ -194,7 +194,7 @@ class ChatService:
             return ChatResponse(**base, status='abstained', message='I couldn’t establish a verified answer for that specific point from the available sources. Please narrow the question or identify the rule or decision you want to check.',
                                 limitations=([*PHASE1_LIMITS.values(), 'Individual approval, exemption and eligibility decisions, current fees, export approvals and medical advice are not enabled.'] if expanded else
                                 ['Current coverage: selected Indian patent and PCT provisions, AYUSH drug definitions, FSSAI Ayurveda Aahara definition and NBA biodiversity objectives. Licensing, ABS decisions, fees, export approvals and medical advice are not enabled.']))
-        if personal and classification.missing_fields and not (planned and ('food' in topics or not classification_requested)):
+        if not skip_fact_form and personal and classification.missing_fields and not (planned and ('food' in topics or not classification_requested)):
             return ChatResponse(**base, status='clarification', message='A little more product context is needed before product-specific guidance.',
                                 limitations=['Select the requested product facts below. Do not disclose a confidential formula.'])
         if not self.settings.database_url or not (self.settings.groq_api_key or self.settings.nvidia_api_key or self.settings.gemini_api_key) or not self.settings.embedding_revision:

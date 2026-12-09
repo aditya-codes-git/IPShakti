@@ -1,13 +1,19 @@
 """Semantic dialogue planning. History resolves language; it never establishes law."""
-from typing import Literal
+from typing import Literal, Annotated
 import json
 import re
 import httpx
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from .models import ClarificationQuestion
+from .classification import needs_product_facts
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
-from .languages import read_object, needs_normalization, language_generator, match_hindi_script
+from .languages import read_object, needs_normalization, language_generator, match_hindi_script, static_message
 from .telemetry import observed
+
+
+class PlannedQuestion(ClarificationQuestion):
+    options: list[Annotated[str,Field(min_length=1,max_length=100)]] = Field(min_length=2,max_length=5)
 
 
 class DialogueDecision(BaseModel):
@@ -17,6 +23,15 @@ class DialogueDecision(BaseModel):
     standalone_question: str = Field(max_length=1800)
     response: str = Field(max_length=1600)
     language: Literal['en', 'hi', 'hi-Latn', 'mr']
+    questions: list[PlannedQuestion] = Field(default_factory=list, max_length=4)
+
+    @model_validator(mode='after')
+    def question_contract(self):
+        if len({item.id for item in self.questions}) != len(self.questions):
+            raise ValueError('Question IDs must be unique.')
+        if self.questions and self.kind != 'clarify':
+            raise ValueError('Only clarification plans may contain questions.')
+        return self
 
 
 class InvalidHistoryReference(ValueError):
@@ -42,9 +57,33 @@ For general, answer naturally in response, without pretending to have checked le
 For app-help replies, describe only supplied capabilities. Never advertise unsupported regulatory categories
 or imply that the app grants patents, approvals or certificates.
 Do not put legal, regulatory, medical or compliance advice in general responses.
-Choose clarify only if an essential referent cannot be resolved from history. Ask one useful question in response;
+Choose clarify when essential product facts or a referent are missing or contradictory.
+For a product-specific classification or permission-to-sell question, do not guess the product type,
+intended use, formulation basis or marketing claims. Ask only facts that change the requested answer.
+Return 1–4 tailored questions in questions, each with a unique short id, question and 2–5 short relevant options.
+If a reference cannot be resolved and no meaningful options exist, leave questions empty and ask one free-text question in response.
+Use simple everyday words and keep each question focused. Questions and options must match the requested language.
+Ask one fact per question. Never bundle product type, use and claims into one question or option.
+If several independent facts are missing, use 2–4 questions rather than one combined question.
+Do not ask users to pick the legal category they are asking you to determine. Ask for observable facts:
+for example a drink, tablets, powder or skin cream; what it is used for; what the packaging will claim.
+For formulation basis, ask whether a recipe comes from a recognised Ayurvedic book, has been changed,
+is new, or is unknown. Never equate proprietary with patented or ask for 'patented ingredient blends'.
+Always allow free text and uncertainty; the UI supplies those controls.
+Do not add 'Not sure' or 'Other' options yourself; the UI already provides uncertainty and typed answers.
+Do not request confidential formulas, exact recipes, personal health data or unnecessary identity details.
+Ask questions, not legal assertions.
+Do not repeat facts already supplied in the current message or relevant history. General definitions and
+legal explanations need no questionnaire. Missing evidence is not missing product information.
+If the user already says a detail is unknown, retain that uncertainty instead of asking the same detail again.
+For example, classifying 'my Ayurvedic product' needs its product type and intended claims;
+explaining the meaning of Ayurveda Aahara should go directly to legal retrieval.
+If clarification_completed is true, use the answers, including uncertainty, and choose legal. Do not
+repeat those questions or start another round. Use conditional source-backed explanations when the
+user is unsure. Never treat uncertainty as eligibility, approval, permission to sell or patentability.
+Ask one useful question in response only for an unresolved reference;
 do not make a legal assertion. Do not ask product-classification questions for a general definition.
-If you can already write a standalone legal question naming the relevant term, choose legal, NOT clarify.
+If a general definition is clear, choose legal. A named product with missing decisive facts may still need questions.
 Do not ask the user to confirm the question they just asked. In particular:
 History discusses patent/proprietary Ayurvedic medicine; latest asks what that term means:
 kind=legal, related_turn=its history key, standalone_question=What is the regulatory definition of patent or proprietary Ayurvedic medicine?, response=empty.
@@ -78,7 +117,7 @@ class DialogueInterpreter:
         self.providers = {name:Generator(settings, name) for name in ('nvidia','groq') if getattr(settings,name+'_api_key')}
 
     @observed('dialogue_interpretation')
-    def decide(self, request, rows):
+    def decide(self, request, rows, *, clarification_parent=None):
         rows = compatible_history(request, rows)
         aliases = {}
         history = []
@@ -88,33 +127,51 @@ class DialogueInterpreter:
             answer = row.get('answer') or {}
             item={'key':key,'user':row['question'][:800],
                 'assistant_context_only':{'message':answer.get('message','')[:160],
-                    'points':[claim['text'][:250] for claim in answer.get('claims',[])[:2]]}}
+                    'points':[claim['text'][:250] for claim in answer.get('claims',[])[:2]]},
+                'asked_questions':answer.get('clarification_questions', [])[:4]}
             size=len(json.dumps(item,ensure_ascii=False))
             if size>remaining:
                 break
             history.append(item);aliases[key]=row;remaining-=size
         history.reverse()
         language_work = request.language in ('hi','hi-Latn','mr') or needs_normalization(request.question)
-        order = ('groq','nvidia') if language_work else ('nvidia','groq')
+        # The dedicated small structured-output model handles conversation plans;
+        # answer generation still follows the existing difficulty-based routing.
+        dedicated_planning = bool(self.settings.groq_language_api_key)
+        order = ('groq','nvidia') if language_work or dedicated_planning else ('nvidia','groq')
         errors=[]
         for name,repair in [(name,repair) for name in order for repair in (False,True)]:
             if repair and (not errors or errors[-1]['provider']!=name or errors[-1]['outcome']!='invalid_plan'):
                 continue
-            dedicated = name=='groq' and language_work and self.settings.groq_language_api_key
+            dedicated = name=='groq' and (language_work or dedicated_planning) and self.settings.groq_language_api_key
             if name not in self.providers and not dedicated:
                 continue
             try:
                 generator = language_generator(self.settings) if dedicated else self.providers[name]
-                system=SYSTEM + ('\nYour previous plan was invalid. Return the exact schema. Resolve the subject from history; all compliance/label advice must use legal with response empty and a focused English retrieval question.' if repair else '')
+                system=SYSTEM + ('\nYour previous plan was invalid. Return the exact schema. Resolve the subject from history. Use clarify with tailored questions for missing decisive facts; otherwise compliance advice requires legal, response empty and a focused English retrieval question.' if repair else '')
                 data=read_object(generator,system,{'current_message':request.question,
+                    'clarification_completed':clarification_parent is not None,
+                    'original_question':clarification_parent['question'] if clarification_parent else None,
+                    'confirmed_facts':request.facts.model_dump(),
+                    'jurisdiction':request.jurisdiction,'legal_as_of':str(request.legal_as_of) if request.legal_as_of else None,
                     'requested_language':request.language,'history':history,
                     'app_capabilities':['Source-backed explanations of indexed patent, PCT, Ayurveda food/medicine and biodiversity provisions',
-                        'English, Hindi and Marathi','Saved private conversations','Inspect cited passages and original documents']},DialogueDecision.model_json_schema(),900)
+                        'English, Hindi and Marathi','Saved private conversations','Inspect cited passages and original documents']},DialogueDecision.model_json_schema(),1800)
                 decision=DialogueDecision.model_validate(data)
                 decision=decision.model_copy(update={'language':match_hindi_script(request.question,decision.language,request.language)})
+                # A definition names a term, not an unspecified product. A model
+                # must not turn it into a product eligibility questionnaire.
+                definition=bool(re.search(r'^\s*(?:what does\b.{1,180}\bmean\b|(?:what is|what are)\s+(?:the\s+)?definitions?\b|define\b)',request.question,re.I))
+                if decision.kind=='clarify' and definition and not needs_product_facts(request.question) and legal_signal(request.question):
+                    decision=decision.model_copy(update={'kind':'legal','questions':[],
+                        'standalone_question':request.question,'response':''})
                 if decision.related_turn is not None and decision.related_turn not in aliases:
                     raise InvalidHistoryReference('Unknown history reference')
-                if decision.kind=='clarify' and (legal_signal(request.question) or
+                if clarification_parent is not None:
+                    if not decision.standalone_question.strip() or len(decision.standalone_question)>1000:
+                        raise ValueError('After clarification, provide a focused retrieval question under 1000 characters.')
+                    decision=decision.model_copy(update={'kind':'legal','questions':[],'response':''})
+                if decision.kind=='clarify' and not decision.questions and not needs_product_facts(request.question) and (legal_signal(request.question) or
                         decision.related_turn is not None and legal_signal(decision.standalone_question)):
                     # Try the checked legal pipeline before demanding confirmation of
                     # an already explicit domain question. Missing product decisions
@@ -125,7 +182,7 @@ class DialogueInterpreter:
                         raise ValueError('Missing legal retrieval question')
                     # Never publish a planner's incidental draft legal explanation.
                     decision=decision.model_copy(update={'response':''})
-                if decision.kind in ('general','clarify') and not decision.response.strip():
+                if decision.kind in ('general','clarify') and not decision.response.strip() and not decision.questions:
                     raise ValueError('Missing conversational response')
                 reference=aliases.get(decision.related_turn)
                 if decision.kind=='general' and reference and ((reference.get('answer') or {}).get('evidence') or legal_signal(reference['question'])):
@@ -156,6 +213,8 @@ def respond(service, request, rows):
     from .classification import classify, route_topics
     from .models import ChatRequest, ChatResponse, ProductFacts, Evidence
     from .corpus_profiles import PHASE1_RELEASE
+    from .clarifications import resolve_reply
+    request,clarification_parent=resolve_reply(request,rows)
     def result(answer,payload,snapshot):
         if answer.facts_used:
             snapshot['facts']=answer.facts_used.model_dump()
@@ -168,7 +227,11 @@ def respond(service, request, rows):
         return result(service.chat(request),request,snapshot)
     interpreter=getattr(service,'dialogue_interpreter',None) or DialogueInterpreter(service.settings)
     try:
-        decision,reference,diagnostic=interpreter.decide(request,rows)
+        decision,reference,diagnostic=(interpreter.decide(request,rows,clarification_parent=clarification_parent)
+            if clarification_parent is not None else interpreter.decide(request,rows))
+        if clarification_parent is not None:
+            reference=clarification_parent
+            decision=decision.model_copy(update={'kind':'legal','questions':[],'response':''})
     except GenerationBudgetExceeded:
         payload,snapshot,_=resolve_context(request,[],service.settings.corpus_release)
         return result(ChatResponse(status='unavailable',message='Conversation processing reached this request’s recovery deadline. Please retry.',
@@ -195,11 +258,15 @@ def respond(service, request, rows):
         return result(answer,payload,snapshot)
     payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,reference)
     diagnostic['kind']=decision.kind
+    if clarification_parent is not None:
+        snapshot['clarification']={'turn_id':str(clarification_parent['id']),
+            'answers':[item.model_dump() for item in request.clarification_reply.answers],
+            'uncertainty':'user_supplied_not_independently_verified'}
     if unresolved:
         decision=decision.model_copy(update={'kind':'clarify','response':'Which specific term or point should I continue with? Please restate it briefly so the relevant context fits.'})
     if decision.kind=='legal':
         payload=payload.model_copy(update={'language':decision.language})
-        options={'resolved':True}
+        options={'resolved':True,'skip_fact_form':True}
         if reference:
             # Resolve only the search subject from the owned, compatible history.
             # Do not reuse old generated claims as evidence or bypass retrieval.
@@ -210,6 +277,13 @@ def respond(service, request, rows):
             if subjects:
                 options['context_topics']=subjects
         answer=service.chat(ChatRequest(**payload.model_dump(exclude={'id'})), **options)
+    elif decision.kind=='clarify':
+        questions=decision.questions or [ClarificationQuestion(id='context',question=decision.response[:160],options=[])]
+        answer=ChatResponse(status='clarification',message=static_message('clarification',decision.language) or 'A few details will help me answer your question.',
+            clarification_questions=questions,language=decision.language,jurisdiction=request.jurisdiction,
+            classification=classify(payload.facts),facts_used=payload.facts,
+            corpus_release=service.settings.corpus_release,request_id=str(uuid4()),
+            evidence_status='Not applicable — awaiting user details')
     else:
         message=decision.response
         evidence=[]

@@ -20,4 +20,7 @@ const formCopy: Record<string, Record<string, string>> = {
     'Disease prevention or treatment claims?': 'रोगप्रतिबंध किंवा उपचाराचे दावे?', 'Yes': 'होय', 'No': 'नाही', 'Continue': 'पुढे जा', 'Keep confidential details private.': 'गोपनीय माहिती शेअर करू नका.',
   },
 };
+Object.assign(formCopy.hi, { 'Question': 'सवाल', 'of': '/', 'Back': 'पीछे', 'Next': 'अगला', 'Get answer': 'जवाब पाएँ', 'Not sure': 'पता नहीं', 'Or type your answer': 'या अपना जवाब लिखें', 'A short answer is enough': 'छोटा जवाब काफी है' });
+Object.assign(formCopy.mr, { 'Question': 'प्रश्न', 'of': '/', 'Back': 'मागे', 'Next': 'पुढे', 'Get answer': 'उत्तर मिळवा', 'Not sure': 'माहीत नाही', 'Or type your answer': 'किंवा तुमचे उत्तर लिहा', 'A short answer is enough': 'थोडक्यात उत्तर पुरेसे आहे' });
+formCopy['hi-Latn'] = { 'IPShakti has a question': 'IPShakti ko thodi jaankari chahiye', 'Share a few product details to continue your answer.': 'Sahi jawab ke liye ye details bata dein.', 'Question': 'Sawaal', 'of': '/', 'Back': 'Peechhe', 'Next': 'Agla', 'Get answer': 'Jawab dekhein', 'Not sure': 'Pata nahi', 'Or type your answer': 'Ya apna jawab likhein', 'A short answer is enough': 'Chhota jawab kaafi hai', 'Keep confidential details private.': 'Apni secret formula share na karein.' };
 export function languageText(language: string | undefined, text: string) { return formCopy[language ?? 'en']?.[text] ?? text; }

@@ -93,7 +93,7 @@ def create_app(service=None):
         from .conversation_context import CONTEXT_VERSION, ANSWER_VERSION
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
-                'dialogue_routing':'semantic_v1',
+                'dialogue_routing':'semantic_v1','clarification':'adaptive_v1',
                 'operations':'bounded_v1','source_readiness':'eligible_v1',
                 'response_streaming':'verified_ndjson_v1','speech_jobs':True,'chat_tools':'search_rename_pin_v1','label_regions':True,
                 'retrieval_policy':settings.retrieval_policy,

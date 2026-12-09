@@ -29,6 +29,10 @@ Ayurveda IP and regulatory guidance assistant developed for the **Srujana AI com
 
 ## What works
 
+**Adaptive questions:** [flow, safeguards and verification](planning/stage8/adaptive-questions.md).
+Missing product facts trigger 1–4 tailored questions above the composer, with choices, typed answers and Back/Next.
+General definitions skip the questionnaire. Replies are saved as product details rather than repeating the original prompt.
+
 | Feature | What you can do |
 |---|---|
 | Accounts | Google sign-in, email signup/login, email confirmation, password reset and sign-out. |

@@ -51,6 +51,10 @@ def match_hindi_script(question, language, requested_language):
         return 'en'
     if re.search(r'\b(?:in|into)\s+(?:simple\s+)?hindi\b|\bhindi\s+(?:me|mein)\b',question,re.I):
         return 'hi'
+    if re.search(r'\b(?:in|into)\s+(?:simple\s+)?marathi\b|\bmarathi\s+(?:me|mein|madhe)\b',question,re.I):
+        return 'mr'
+    if not needs_normalization(question,include_language_request=False):
+        return 'en'
     # Shared Devanagari script alone cannot identify Hindi versus Marathi.
     # Only override a model guess with at least two distinct grammatical markers.
     marathi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:काय|आहेत|आहे|म्हणजे|सांगा|सांगते|शकतो|शकते|करावे)(?![\u0900-\u097f])',question))

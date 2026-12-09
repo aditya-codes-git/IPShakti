@@ -42,6 +42,33 @@ def db_store():
         conn.rollback(); conn.close()
 
 
+def test_adaptive_reply_is_saved_reopened_and_owner_isolated(db_store):
+    from backend.models import ClarificationQuestion
+    from backend.clarifications import resolve_reply
+    store,_,users=db_store
+    owner,stranger=users
+    conversation_id=uuid4();parent_id=uuid4()
+    root=CreateConversation(conversation_id=conversation_id,id=parent_id,
+        question='Which category does my Ayurvedic product fall under?')
+    store.create(owner,root)
+    attempt,_=store.start(owner,conversation_id,root)
+    question=ClarificationQuestion(id='type',question='What kind of product is it?',options=['A drink','A cream'])
+    store.finish(owner,conversation_id,parent_id,attempt,
+        {'status':'clarification','language':'en','clarification_questions':[question.model_dump()]},.1)
+    child=SavedTurnRequest(id=uuid4(),question='Product details supplied: A drink.',
+        clarification_reply={'turn_id':parent_id,'answers':[{'question_id':'type','answer':'A drink'}]})
+    attempt,_=store.start(owner,conversation_id,child)
+    rows=store.context_rows(owner,conversation_id,child)
+    resolved,parent=resolve_reply(child,rows)
+    assert parent['id']==parent_id and 'A drink' in resolved.question
+    store.finish(owner,conversation_id,child.id,attempt,{'status':'answered','context':{}},.1)
+    reopened=store.get(owner,conversation_id)['turns'][-1]
+    assert reopened['label'] is None
+    assert reopened['clarification_reply']['answers'][0]['answer']=='A drink'
+    with pytest.raises(HTTPException) as error:store.get(stranger,conversation_id)
+    assert error.value.status_code==404
+
+
 def request():
     return CreateConversation(conversation_id=uuid4(), id=uuid4(), question='What does Section 3(p) say about traditional knowledge?')
 

@@ -1,14 +1,14 @@
 import { readAnswerStream } from './answer-stream.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Answer, AnswerLanguage, ConfirmedLabel, Facts, Jurisdiction } from '@/types';
+import type { Answer, AnswerLanguage, ConfirmedLabel, Facts, Jurisdiction, InputContext } from '@/types';
 
 export type SavedChat = { id: string; title: string; title_status: 'pending' | 'ready' | 'fallback'; updated_at: string; pinned_at?: string | null; local?: boolean };
 export function sortChats(chats: SavedChat[]) {
   return [...chats].sort((a,b) => Number(!!b.pinned_at)-Number(!!a.pinned_at) ||
     (Date.parse(b.pinned_at || b.updated_at)-Date.parse(a.pinned_at || a.updated_at)) || a.id.localeCompare(b.id));
 }
-export type SavedChatDetail = SavedChat & { turns: { context_notice?: string; id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; language?: AnswerLanguage; legal_as_of?: string | null; input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
+export type SavedChatDetail = SavedChat & { turns: { clarification_reply?: InputContext['clarification_reply']; context_notice?: string; id: string; question: string; jurisdiction: Jurisdiction; facts: Facts; language?: AnswerLanguage; legal_as_of?: string | null; input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; answer: Answer | null; error: string | null; seconds: number | null; status: string; recent: boolean }[] };
 
 export function useChatHistory(client: SupabaseClient) {
   const [chats, setChats] = useState<SavedChat[]>([]);

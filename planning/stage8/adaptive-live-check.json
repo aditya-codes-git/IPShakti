@@ -1,0 +1,10 @@
+{
+  "scope": "Local final code with synthetic history and real staging providers/database. No signed-in deployed browser session.",
+  "first_status": "clarification",
+  "question_count": 3,
+  "all_questions_have_choices": true,
+  "final_status": "answered",
+  "final_questions": 0,
+  "claims": 1,
+  "retrieval_mode": "cloudflare_hybrid"
+}

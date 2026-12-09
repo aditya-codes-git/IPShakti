@@ -59,7 +59,11 @@ def test_general_conversation_and_dynamic_clarification_do_not_require_product_f
     for kind,message in [('general','Hello! What would you like to discuss?'),('clarify','Which manufacturer are you referring to?')]:
         pipeline=service(decision(kind,None,'',message))
         result,_,snapshot=respond(pipeline,ChatRequest(question='Hello'),[])
-        assert result.message==message and result.classification.category=='Not yet classified'
+        assert result.classification.category=='Not yet classified'
+        if kind=='clarify':
+            assert result.status=='clarification' and result.clarification_questions[0].question==message
+        else:
+            assert result.message==message
         assert snapshot['root_turn_id'] is None
         pipeline.chat.assert_not_called()
 

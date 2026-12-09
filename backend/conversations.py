@@ -52,6 +52,12 @@ class UpdateConversation(BaseModel):
         return self
 
 
+def input_context(request):
+    if request.clarification_reply is not None:
+        return {'clarification_reply': request.clarification_reply.model_dump(mode='json')}
+    return request.label.model_dump() if request.label else None
+
+
 def prompt_title(question):
     return ' '.join(question.split())[:80] or 'New conversation'
 
@@ -108,7 +114,7 @@ class ChatStore:
                 conn.execute('''insert into ipshakti.chat_turns(id,conversation_id,question,jurisdiction,facts,language,input_type,input_context,legal_as_of)
                   values (%s,%s,%s,%s,%s,%s,%s,%s,%s)''', (request.id, request.conversation_id, request.question,
                   request.jurisdiction, Jsonb(request.facts.model_dump()), request.language, request.input_type,
-                  Jsonb(request.label.model_dump()) if request.label else None,request.legal_as_of))
+                  Jsonb(input_context(request)) if input_context(request) is not None else None,request.legal_as_of))
                 return row, True
             row = self._owned(conn, user_id, request.conversation_id)
             first = conn.execute('select id,question from ipshakti.chat_turns where conversation_id=%s order by sequence limit 1',
@@ -133,6 +139,10 @@ class ChatStore:
               updated_at > now()-interval '3 minutes' as recent
               from ipshakti.chat_turns where conversation_id=%s order by sequence''', (conversation_id,)).fetchall()
             history_notices(row['turns'], getattr(getattr(self.repository, 'settings', None), 'corpus_release', None))
+            for turn in row['turns']:
+                if turn['input_type'] != 'label' and isinstance(turn.get('label'), dict) and 'clarification_reply' in turn['label']:
+                    turn['clarification_reply'] = turn['label']['clarification_reply']
+                    turn['label'] = None
             return row
 
     def context_rows(self, user_id, conversation_id, turn):
@@ -218,7 +228,7 @@ class ChatStore:
                         and previous['facts'] == request.facts.model_dump() and previous['jurisdiction'] == request.jurisdiction
                         and previous['language'] == request.language
                         and previous['legal_as_of'] == request.legal_as_of
-                        and previous['input_context'] == (request.label.model_dump() if request.label else None)
+                        and previous['input_context'] == input_context(request)
                         and self.cache_sources_current(previous['answer'],request.legal_as_of,conn)):
                     return None, previous['answer']
             if conn.execute('''select 1 from ipshakti.chat_turns where conversation_id=%s and id<>%s
@@ -229,7 +239,7 @@ class ChatStore:
               jurisdiction=excluded.jurisdiction,facts=excluded.facts,status='generating',attempt_id=excluded.attempt_id,
               language=excluded.language,input_type=excluded.input_type,input_context=excluded.input_context,legal_as_of=excluded.legal_as_of,answer=null,error=null,seconds=null,updated_at=now()''',
               (request.id, conversation_id, request.question, request.jurisdiction, Jsonb(request.facts.model_dump()), request.language,
-               request.input_type, Jsonb(request.label.model_dump()) if request.label else None,request.legal_as_of, attempt))
+               request.input_type, Jsonb(input_context(request)) if input_context(request) is not None else None,request.legal_as_of, attempt))
             conn.execute('update ipshakti.conversations set updated_at=now() where id=%s and user_id=%s', (conversation_id, user_id))
         return attempt, None
 
@@ -334,6 +344,9 @@ def conversation_router(store, service, settings):
                 answer.routing.update(followup_policy=CONTEXT_VERSION, followup_context_turn_id=snapshot['root_turn_id'])
             logging.getLogger('uvicorn.error').info('conversation_context_complete request_id=%s policy=%s resolution=%s references=%s',
                 answer.request_id, CONTEXT_VERSION, snapshot['resolution'], len(snapshot['source_turn_ids']))
+        except HTTPException as error:
+            store.finish(user.id, conversation_id, request.id, attempt, None, perf_counter()-started, str(error.detail))
+            raise
         except Exception:
             store.finish(user.id, conversation_id, request.id, attempt, None, perf_counter()-started,
                          'This response was interrupted. Please retry.')

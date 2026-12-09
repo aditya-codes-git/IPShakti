@@ -7,9 +7,13 @@ export type LabelDetails = { regions?:LabelRegion[]; product_name: string; label
 export type ConfirmedLabel = LabelDetails & { confirmed: true };
 export type FactSuggestions = { facts: Facts; supporting_text: Record<string, string> };
 export type LabelExtraction = { details: LabelDetails; suggestions: FactSuggestions };
-export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; legal_as_of?: string | null };
+export type ClarificationQuestion = { id: string; question: string; options: string[]; help?: string };
+export type ClarificationAnswer = { question_id: string; answer: string };
+export type QuestionDraft = { index: number; answers: Record<string,string>; custom: Record<string,string> };
+export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: ConfirmedLabel | null; legal_as_of?: string | null; clarification_reply?: {turn_id: string; answers: ClarificationAnswer[]} };
 export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string; provenance?: { snapshot_id?: string; version_id?: string; dates_verified?: boolean; effective_from?: string | null; effective_until?: string | null; tables?: unknown[] } };
 export type Answer = {
+  clarification_questions?: ClarificationQuestion[];
   context?: { version?: string; product_id?: string; facts?: Facts; answer_version?: string };
   coverage?: { id: string; title: string; status: 'supported_points' | 'partial' | 'needs_information' | 'coverage_gap' | 'not_answered' | 'conflicting_authority' | 'service_failure'; note: string; claim_indices: number[]; evidence_ids: string[] }[];
   facts_used?: Facts | null;

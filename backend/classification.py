@@ -87,7 +87,7 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False, conte
     if re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|herbal tea|labell?ing|dietary)\b', q):
         topics.append('food')
     proprietary_term = bool(re.search(r'\bpatent\s*(?:or|/)\s*proprietary\s+(?:(?:ayurvedic|siddha|unani)\s+)?(?:medicine|drug)s?\b', q))
-    if proprietary_term or re.search(r'\b(ayush|ayurvedic drug|classical medicine|classical ayurvedic|section 3\(h\))\b', q):
+    if proprietary_term or re.search(r'\b(ayush|ayurvedic drug|ayurvedic medicine|ayurvedic product|classical medicine|classical ayurvedic|section 3\(h\))\b', q):
         topics.append('ayush')
     if re.search(r'\b(patent|patentable|patentability|traditional knowledge|prior.art|tkdl|section (?:2|3|6|10|39|48)|inventive step|novelty|protect\w*)\b', q):
         # "patent or proprietary medicine" is a drug-law term, not patent ownership.

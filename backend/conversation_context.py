@@ -6,7 +6,7 @@ from .models import ProductFacts
 from .followups import is_followup, is_correction, new_product, normalized_text, acknowledgement
 
 CONTEXT_VERSION = 'conversation_v3'
-ANSWER_VERSION = 'checked_issues_v3'
+ANSWER_VERSION = 'checked_issues_v4'
 MAX_HISTORY = 16
 MAX_QUESTION = 2800
 

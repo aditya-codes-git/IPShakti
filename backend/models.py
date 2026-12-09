@@ -1,5 +1,6 @@
 from typing import Annotated, Literal
 from datetime import date
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -12,6 +13,37 @@ class ProductFacts(BaseModel):
     intended_use: Literal['unknown', 'medicine', 'food', 'cosmetic', 'research'] = 'unknown'
     formulation_basis: Literal['unknown', 'authoritative_unchanged', 'authoritative_modified', 'new', 'purified_fraction'] = 'unknown'
     therapeutic_claims: Literal['unknown', 'yes', 'no'] = 'unknown'
+
+
+class ClarificationQuestion(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    id: str = Field(min_length=1, max_length=40, pattern=r'^[a-zA-Z0-9_-]+$')
+    question: str = Field(min_length=5, max_length=160)
+    options: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(default_factory=list, max_length=5)
+
+    @model_validator(mode='after')
+    def unique_choices(self):
+        if len({value.casefold() for value in self.options}) != len(self.options):
+            raise ValueError('Question choices must be distinct.')
+        return self
+
+
+class ClarificationAnswer(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    question_id: str = Field(min_length=1, max_length=40)
+    answer: str = Field(min_length=1, max_length=250)
+
+
+class ClarificationReply(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    turn_id: UUID
+    answers: list[ClarificationAnswer] = Field(min_length=1, max_length=4)
+
+    @model_validator(mode='after')
+    def unique_answers(self):
+        if len({item.question_id for item in self.answers}) != len(self.answers):
+            raise ValueError('Answer each question once.')
+        return self
 
 
 class LabelRegion(BaseModel):
@@ -97,6 +129,13 @@ class ChatRequest(BaseModel):
     input_type: Literal['text', 'voice', 'label'] = 'text'
     label: ConfirmedLabel | None = None
     legal_as_of: date | None = None
+    clarification_reply: ClarificationReply | None = None
+
+    @model_validator(mode='after')
+    def clarification_is_text(self):
+        if self.clarification_reply is not None and (self.label is not None or self.input_type == 'label'):
+            raise ValueError('Submit product answers separately from a label review.')
+        return self
 
 
 class Classification(BaseModel):
@@ -171,6 +210,7 @@ class NextStep(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    clarification_questions: list[ClarificationQuestion] = Field(default_factory=list, max_length=4)
     context: dict = Field(default_factory=dict)
     coverage: list[IssueCoverage] = Field(default_factory=list)
     facts_used: ProductFacts | None = None

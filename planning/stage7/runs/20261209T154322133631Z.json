@@ -1,0 +1,330 @@
+{
+  "checked_at": "2026-12-09T15:43:22.029025+00:00",
+  "commit": "458d8df7d0257e4f296a21f330b3c758b599dbd3",
+  "source_fingerprint": "f4645aeb67761a5b3d662292afae513de88aba8f49ed7e3acb1f95cad6edf747",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+  "scope": "Local updated pipeline with real staging database/providers and synthetic in-memory history; not deployed signed-in HTTP or legal/native approval.",
+  "review_status": "unreviewed",
+  "results": [
+    {
+      "id": "hindi",
+      "passed": true,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 19914,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "5319ca93-bae5-4ede-82bf-30a302fba807",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "patents-3-p-phase1-v1",
+                  "version": "Official web snapshot 2026-12-03",
+                  "locator": "Section 3(p)",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "903cf594b8e540b5b0de3acd10dacdac5fa78a995994974dc7a656abe0fdf195",
+                    "snapshot_id": "305a274f711cf97813fe347cefc8b5dcd363e9c488e16b3e789816eb528ae8b8",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "276f46602ae31d9f4ab18fe3f9e2206f62cd3be0d1b67d2a7606b7292ae0ba57",
+              "basis_hash": "f371230a4a4cc580fefe893da98ee650186b486e11643dce86d25776b4272642"
+            },
+            "coverage": [
+              {
+                "id": "patent_1",
+                "title": "Section 3(p) को समझाएँ",
+                "status": "supported_points",
+                "note": "सत्यापित बिंदु इस मुद्दे को संबोधित करते हैं; व्यापक कवरेज और व्यक्तिगत कानूनी लागूता प्रमाणित नहीं है।",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "patents-3-p-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "hi",
+            "language_status": "translated_checked",
+            "routing": {
+              "difficulty": "normal",
+              "preferred_provider": "nvidia",
+              "reasons": [
+                "single_topic_explanation"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "nvidia",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "nvidia",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "hi",
+              "requested_language": "hi",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "आपके चुने हुए क्षेत्र के लिए स्रोत-आधारित दिशा-निर्देश।",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "अभी तक वर्गीकृत नहीं किया गया",
+              "provisional": true,
+              "rationale": "उत्पाद मार्ग चुनने से पहले इच्छित उपयोग की आवश्यकता है।",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "Section 3(p) उन आविष्कारों को बाहर करता है जो वास्तव में पारंपरिक ज्ञान हैं या जो पारंपरिक रूप से ज्ञात घटकों के गुणों को एकत्रित/दोहराते हैं।",
+                "evidence_ids": [
+                  "patents-3-p-phase1-v1"
+                ],
+                "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+              }
+            ],
+            "evidence": [
+              {
+                "id": "patents-3-p-phase1-v1",
+                "title": "Patents Act, 1970 · What are not inventions",
+                "locator": "Section 3(p)",
+                "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+                "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+                "jurisdiction": "India",
+                "version": "Official web snapshot 2026-12-03",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "903cf594b8e540b5b0de3acd10dacdac5fa78a995994974dc7a656abe0fdf195",
+                  "snapshot_id": "305a274f711cf97813fe347cefc8b5dcd363e9c488e16b3e789816eb528ae8b8",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Patents Act का समेकन 1 अगस्त 2024 तक और अंतिम AYUSH परीक्षा दिशानिर्देश 2025 के अनुसार। बाद के संशोधन और व्यक्तिगत पेटेंट योग्यताएँ स्थापित नहीं हुई हैं।",
+              "उद्धरण आईडी और उद्धृत अंश स्वचालित रूप से जाँचे गए, उसके बाद एक त्रुटिपूर्ण मॉडल-सहायता प्राप्त समर्थन जाँच। कानूनी व्याख्या और पूर्णता के लिए अभी भी स्वतंत्र समीक्षा आवश्यक है।"
+            ],
+            "next_steps": [
+              {
+                "label": "IP India · आधिकारिक पेटेंट खोज प्रवेश बिंदु",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL जानकारी और पहुँच",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "आंशिक · तिथि-युक्त स्रोत स्नैपशॉट्स",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "d4430eca-c82e-4f9e-8479-c24f8738bdb5",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 6,
+              "fallback_reason": null,
+              "latency_ms": 2141,
+              "topics": [
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": true,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "patent_1",
+                  "title": "Explain Section 3(p)",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "patents-3-p-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 3011,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "सूचना दिशा-निर्देश के लिए है, कानूनी सलाह नहीं। वर्गीकरण प्रारंभिक है; अनुक्रमित स्रोत सीमित हैं और स्वतंत्र कानूनी समीक्षा प्राप्त नहीं हुई है।"
+          },
+          "usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 985.0,
+              "x-ratelimit-remaining-tokens": 6734.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 855,
+              "output_tokens": 109,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 984.0,
+              "x-ratelimit-remaining-tokens": 7198.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 323,
+              "output_tokens": 82,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 3410,
+              "output_tokens": 84,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 588,
+              "output_tokens": 19,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 983.0,
+              "x-ratelimit-remaining-tokens": 6813.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 601,
+              "output_tokens": 358,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 982.0,
+              "x-ratelimit-remaining-tokens": 5500.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1525,
+              "output_tokens": 198,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

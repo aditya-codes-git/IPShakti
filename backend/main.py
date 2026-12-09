@@ -4,6 +4,9 @@ import logging
 from time import perf_counter
 
 from fastapi import Depends, FastAPI, Response
+from fastapi.responses import JSONResponse
+from psycopg import OperationalError
+from psycopg_pool import PoolTimeout, TooManyRequests
 from fastapi.staticfiles import StaticFiles
 
 from .config import ROOT, get_settings
@@ -30,6 +33,8 @@ def create_app(service=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        if service is None and settings.database_url:
+            repository.pool  # Start warming one connection without blocking app startup.
         logging.getLogger('uvicorn.error').info('retrieval_configuration backend=%s model=%s release=%s cloudflare_configured=%s',
             settings.embedding_backend, settings.embedding_model, settings.corpus_release,
             bool(settings.cloudflare_account_id and settings.cloudflare_api_token))
@@ -37,6 +42,11 @@ def create_app(service=None):
         repository.close()
 
     app = FastAPI(title='IPShakti', version='0.1.0', lifespan=lifespan)
+    async def database_unavailable(request, error):
+        logging.getLogger('uvicorn.error').warning('database_unavailable exception_type=%s',type(error).__name__)
+        return JSONResponse(status_code=503,content={'detail':'Database temporarily unavailable. Retry shortly; reopen the chat to check saved messages.'},headers={'Retry-After':'5','Cache-Control':'private, no-store'})
+    for error_type in (OperationalError,PoolTimeout,TooManyRequests):
+        app.add_exception_handler(error_type,database_unavailable)
     app.state.chat_service = service or ChatService(
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
@@ -92,6 +102,7 @@ def create_app(service=None):
                 'model_routing': 'difficulty_rules_v1', 'answer_languages': ['en', 'hi', 'hi-Latn', 'mr'],
                 'media_configured': bool(settings.groq_api_key), 'speech_model': settings.speech_model,
                 'dedicated_language_configured':bool(settings.groq_language_api_key),
+                'language_model':settings.groq_language_model if settings.groq_language_api_key else settings.groq_model,
                 'vision_model': settings.vision_model, 'facts_model': settings.facts_model,
                 'tts_model': settings.tts_model, 'tts_languages': ['en'],
                 'corpus_release': settings.corpus_release, 'embedding_backend': settings.embedding_backend,

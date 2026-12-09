@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-09T15:39:47.506729+00:00",
+  "checks": {
+    "source_count_preserved": true,
+    "closed_connection_replaced": true,
+    "pool_bounded": true
+  },
+  "stats": {
+    "requests_num": 3,
+    "requests_queued": 1,
+    "connections_num": 3,
+    "connections_ms": 1812,
+    "requests_wait_ms": 921,
+    "usage_ms": 1061,
+    "returns_bad": 1,
+    "pool_min": 1,
+    "pool_max": 3,
+    "pool_size": 2,
+    "pool_available": 1,
+    "requests_waiting": 0
+  },
+  "scope": "Local staging repository; closed only this test process own client connection, then read again. No DB writes. This proves recovery from a closed client connection, not all Supabase outages.",
+  "passed": true
+}

@@ -39,6 +39,7 @@ def main():
     settings=Settings(_env_file=ROOT/'.env.staging')
     if settings.app_env!='staging':raise SystemExit('Isolated staging settings required.')
     repo=Repository(settings)
+    repo.pool  # Match deployed startup: warm a connection while interpretation runs.
     service=ChatService(settings,repo,create_embedder(settings),Generator(settings,'groq'),Generator(settings,'nvidia'),fallback_only_capacity=True)
     results=[]
     try:

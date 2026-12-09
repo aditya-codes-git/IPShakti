@@ -1,0 +1,21 @@
+{
+  "scope": "Latest per-case engineering results across successive local revisions; not a single final deployed acceptance run.",
+  "cases": {
+    "hinglish": {
+      "run": "20261209T153859114460Z.json",
+      "passed": true
+    },
+    "marathi": {
+      "run": "20261209T154113279932Z.json",
+      "passed": true
+    },
+    "followup-chain": {
+      "run": "20261209T154016226599Z.json",
+      "passed": true
+    },
+    "hindi": {
+      "run": "20261209T154322133631Z.json",
+      "passed": true
+    }
+  }
+}

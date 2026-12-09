@@ -1,0 +1,1032 @@
+{
+  "checked_at": "2026-12-09T15:40:16.133919+00:00",
+  "commit": "458d8df7d0257e4f296a21f330b3c758b599dbd3",
+  "source_fingerprint": "2b0190cf8e216efe647ec7604ba1c5ffa31508289bfc39fd666d4643379d24e4",
+  "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+  "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+  "scope": "Local updated pipeline with real staging database/providers and synthetic in-memory history; not deployed signed-in HTTP or legal/native approval.",
+  "review_status": "unreviewed",
+  "results": [
+    {
+      "id": "marathi",
+      "passed": false,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": false,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": false,
+          "elapsed_ms": 10765,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "21b55440-4b6b-4c00-950f-052683ee78e1",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "patents-3-p-phase1-v1",
+                  "version": "Official web snapshot 2026-12-03",
+                  "locator": "Section 3(p)",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "903cf594b8e540b5b0de3acd10dacdac5fa78a995994974dc7a656abe0fdf195",
+                    "snapshot_id": "305a274f711cf97813fe347cefc8b5dcd363e9c488e16b3e789816eb528ae8b8",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "bd2f5ff2fa7647095100b1b13348f2a922b6065e8e760f9a599abd76ab903651",
+              "basis_hash": "44ed7a635e70eb9d8775eb5622f2930cbab542293ca58a1cf1f9808493da2507"
+            },
+            "coverage": [
+              {
+                "id": "patent_1",
+                "title": "Section 3(p) को समझाएँ",
+                "status": "supported_points",
+                "note": "सत्यापित बिंदु इस मुद्दे को संबोधित करते हैं; व्यापक कवरेज और व्यक्तिगत कानूनी प्रयोज्यता प्रमाणित नहीं है।",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "patents-3-p-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "hi",
+            "language_status": "translated_checked",
+            "routing": {
+              "difficulty": "normal",
+              "preferred_provider": "nvidia",
+              "reasons": [
+                "single_topic_explanation"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "nvidia",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "nvidia",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "mr",
+              "requested_language": "hi",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "आपके चुने हुए क्षेत्र के लिए स्रोत-आधारित दिशा-निर्देश।",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "अभी तक वर्गीकृत नहीं किया गया",
+              "provisional": true,
+              "rationale": "उत्पाद मार्ग चुनने से पहले इच्छित उपयोग की आवश्यकता है।",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "Section 3(p) उन आविष्कारों को बाहर करता है जो वास्तव में पारंपरिक ज्ञान हैं या जो पारंपरिक रूप से ज्ञात घटकों के ज्ञात गुणों को एकत्रित/दोहरे करते हैं।",
+                "evidence_ids": [
+                  "patents-3-p-phase1-v1"
+                ],
+                "supporting_quote": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+              }
+            ],
+            "evidence": [
+              {
+                "id": "patents-3-p-phase1-v1",
+                "title": "Patents Act, 1970 · What are not inventions",
+                "locator": "Section 3(p)",
+                "text": "(p) an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+                "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+                "jurisdiction": "India",
+                "version": "Official web snapshot 2026-12-03",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "903cf594b8e540b5b0de3acd10dacdac5fa78a995994974dc7a656abe0fdf195",
+                  "snapshot_id": "305a274f711cf97813fe347cefc8b5dcd363e9c488e16b3e789816eb528ae8b8",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Patents Act का समेकन 1 अगस्त 2024 तक और अंतिम AYUSH परीक्षा दिशानिर्देश 2025 के अनुसार। बाद के संशोधन और व्यक्तिगत पेटेंट योग्यता स्थापित नहीं हुई है।",
+              "उद्धरण आईडी और उद्धृत अंश स्वचालित रूप से जाँचे गए, उसके बाद एक त्रुटिपूर्ण मॉडल-सहायता प्राप्त समर्थन जाँच। कानूनी व्याख्या और पूर्णता अभी भी स्वतंत्र समीक्षा की आवश्यकता है।"
+            ],
+            "next_steps": [
+              {
+                "label": "IP India · आधिकारिक पेटेंट खोज प्रवेश बिंदु",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL जानकारी और पहुँच",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "आंशिक · तिथि-युक्त स्रोत स्नैपशॉट्स",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "daeff6ff-a581-4421-8dfa-6dfcd63026fd",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 6,
+              "fallback_reason": null,
+              "latency_ms": 1656,
+              "topics": [
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": true,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "patent_1",
+                  "title": "Explain Section 3(p)",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "patents-3-p-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 4280,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "सूचना दिशा-निर्देश के लिए है, कानूनी सलाह नहीं। वर्गीकरण प्रारंभिक है; अनुक्रमित स्रोत सीमित हैं और स्वतंत्र कानूनी समीक्षा प्राप्त नहीं हुई है।"
+          },
+          "usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 995.0,
+              "x-ratelimit-remaining-tokens": 6733.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 854,
+              "output_tokens": 129,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 994.0,
+              "x-ratelimit-remaining-tokens": 6450.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 322,
+              "output_tokens": 99,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 3749,
+              "output_tokens": 84,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 588,
+              "output_tokens": 19,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 993.0,
+              "x-ratelimit-remaining-tokens": 6391.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 601,
+              "output_tokens": 361,
+              "characters": null
+            },
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 992.0,
+              "x-ratelimit-remaining-tokens": 4919.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1530,
+              "output_tokens": 179,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "followup-chain",
+      "passed": true,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 11214,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "9cc1ae7d-f980-460c-95c7-3724cdc56968",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "a87b973773e3cc40c773bcc8cb74b1554c68dbad43507c827291a73f32e5d526",
+              "basis_hash": "f5b6ee8d80bfa01116ad71bda2e5e4d1302feab5a14197bcb0092cc86db9e259"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "Medicine definitions",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ]
+              },
+              {
+                "id": "patent",
+                "title": "Patent rules",
+                "status": "not_answered",
+                "note": "Sources were retrieved, but no explanation for this issue passed all answer checks.",
+                "claim_indices": [],
+                "evidence_ids": []
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multiple_legal_topics",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "groq",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "openai/gpt-oss-120b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "partial_verified",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"patent or proprietary medicine\" means, in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine, all formulations containing only ingredients mentioned in the formulae described in the authoritative books of those systems specified in the First Schedule, excluding medicines administered by the parenteral route.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              },
+              {
+                "text": "The definition in the Drugs and Cosmetics Act does not refer to a patent being granted; it characterises a category of medicines based on their formulation, not on any patent status.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.",
+              "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+              "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "Ministry of Ayush · official portal",
+                "url": "https://ayush.gov.in/"
+              },
+              {
+                "label": "IP India · official patent search entry point",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL information and access",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "dc4e2c6e-9a01-4d8a-9eea-16acdc16f55e",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 8,
+              "fallback_reason": null,
+              "latency_ms": 2859,
+              "topics": [
+                "ayush",
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "patent",
+                  "title": "Patent rules",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-82-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-99-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 6214,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 910,
+              "output_tokens": 45,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 998.0,
+              "x-ratelimit-remaining-tokens": 3157.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 4394,
+              "output_tokens": 389,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 958,
+              "output_tokens": 22,
+              "characters": null
+            }
+          ]
+        },
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "context_resolved": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 6629,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "9cc1ae7d-f980-460c-95c7-3724cdc56968",
+              "root_turn_id": "47bce994-004b-440e-b0ab-a06e83dfc7ee",
+              "source_turn_ids": [
+                "47bce994-004b-440e-b0ab-a06e83dfc7ee"
+              ],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "followup",
+              "resolution": "resolved",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "1845fe173df88d1e0bede53fc3343df77b584f9061f6046e166587bb981a0adc",
+              "basis_hash": "da9b1d7006774d214d0289953ae9b0d27cdb5a45368bb65a20020949825716a3"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "Medicine definitions",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "groq",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "openai/gpt-oss-120b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Source-backed orientation for your selected jurisdiction.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"Patent or proprietary medicine\" means, in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine, all formulations containing only ingredients mentioned in the formulae described in the authoritative books specified in the First Schedule, but does not include a medicine administered by the parenteral route.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "Ministry of Ayush · official portal",
+                "url": "https://ayush.gov.in/"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "b5647173-5725-4ab5-be79-e777df967130",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 2,
+              "fallback_reason": null,
+              "latency_ms": 1281,
+              "topics": [
+                "ayush"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 875,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1050,
+              "output_tokens": 47,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 997.0,
+              "x-ratelimit-remaining-tokens": 2194.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1878,
+              "output_tokens": 191,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 789,
+              "output_tokens": 19,
+              "characters": null
+            }
+          ]
+        },
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 16272,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "9cc1ae7d-f980-460c-95c7-3724cdc56968",
+              "root_turn_id": "47bce994-004b-440e-b0ab-a06e83dfc7ee",
+              "source_turn_ids": [
+                "47bce994-004b-440e-b0ab-a06e83dfc7ee"
+              ],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "followup",
+              "resolution": "resolved",
+              "dialogue_kind": "verification",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "3a72726042a6ee0cf9077cd185ad8f078357eb7861f156916ca97185c7518dd6",
+              "basis_hash": "c0f475defc35158b786eeaf5364c4d24c91fcc3d243c4d66b755bd5d517853f4"
+            },
+            "coverage": [],
+            "facts_used": null,
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "verification"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "You can check my explanation against the cited official documents: open the source, compare the quoted passage and pinpoint with each claim, and check its issuing authority, date and version. Citations make an answer traceable; they do not guarantee that every interpretation is correct or that the law is current. They also do not certify a product or its ingredients.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [],
+            "next_steps": [],
+            "evidence_status": "Reference links only",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "36be2362-979e-42c6-82e4-79ee8b53fb85",
+            "retrieval": {},
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1142,
+              "output_tokens": 49,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

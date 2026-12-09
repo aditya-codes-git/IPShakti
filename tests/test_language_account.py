@@ -23,11 +23,27 @@ def test_hindi_script_matches_input_without_overriding_explicit_preferences(ques
     assert match_hindi_script(question,detected,selected)==expected
 
 
+def test_marathi_grammar_is_not_misclassified_just_because_script_is_devanagari():
+    from backend.languages import match_hindi_script
+    question='पारंपरिक ज्ञानाबद्दल Section 3(p) काय सांगते?'
+    assert match_hindi_script(question,'hi','auto')=='mr'
+    assert match_hindi_script(question,'hi','hi')=='hi'
+
+
+def test_native_hindi_grammar_overrides_an_english_guess_but_not_user_preference():
+    from backend.languages import match_hindi_script
+    question='पारंपरिक ज्ञान के बारे में Section 3(p) क्या कहता है?'
+    assert match_hindi_script(question,'en','auto')=='hi'
+    assert match_hindi_script(question,'hi','mr')=='mr'
+
+
 def test_dedicated_language_key_never_replaces_answer_or_media_settings():
     settings=Settings(_env_file=None,groq_api_key='synthetic-main',groq_language_api_key='synthetic-language')
     selected=LanguageSupport(settings).providers()[0]
     assert selected.settings.groq_api_key=='synthetic-language'
     assert selected.quota_scope=='groq_language'
+    assert selected.settings.groq_model=='openai/gpt-oss-20b'
+    assert settings.groq_model=='openai/gpt-oss-120b'
     assert Generator(settings).settings.groq_api_key=='synthetic-main'
     assert settings.groq_api_key=='synthetic-main'
 

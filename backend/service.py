@@ -5,6 +5,8 @@ import uuid
 import time
 from datetime import datetime, timezone
 import httpx
+from psycopg import OperationalError
+from psycopg_pool import PoolTimeout, TooManyRequests
 
 from .classification import classify, needs_product_facts, route_topics, asks_legal_relationship
 from .corpus_profiles import PHASE1_RELEASE, PHASE1_LIMITS
@@ -400,6 +402,11 @@ class ChatService:
                                 next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
                                 evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:
+            if isinstance(exc,(OperationalError,PoolTimeout,TooManyRequests)):
+                base['routing'].update(failure_stage='database',failure_reason='database_unavailable')
+                logger.warning('database_retrieval_unavailable request_id=%s exception_type=%s',base['request_id'],type(exc).__name__)
+                return ChatResponse(**base,status='unavailable',message='The source database is temporarily unavailable. Please retry shortly.',
+                    evidence=evidence,limitations=['No generated legal answer is shown because source retrieval could not complete.'])
             if evidence and (isinstance(exc, (httpx.HTTPError, ValueError, GenerationBudgetExceeded, AuditUnavailable))):
                 reason = failure_kind(exc)
                 base['routing']['failure_reason'] = reason

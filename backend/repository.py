@@ -53,8 +53,9 @@ class Repository:
             if self._pool is None:
                 if not self.settings.database_url:
                     raise RuntimeError('Database is not configured.')
-                self._pool = ConnectionPool(self.settings.database_url, min_size=0, max_size=3,
-                                            timeout=10, kwargs={'connect_timeout': 10, 'sslmode': 'require', 'row_factory': dict_row}, open=True)
+                self._pool = ConnectionPool(self.settings.database_url, min_size=1, max_size=3,
+                                            timeout=15, max_waiting=8, check=ConnectionPool.check_connection,
+                                            kwargs={'connect_timeout': 10, 'sslmode': 'require', 'row_factory': dict_row}, open=True)
         return self._pool
 
     def close(self):

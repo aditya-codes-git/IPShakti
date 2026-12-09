@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     gemini_model: str = 'gemini-3.1-flash-lite'
     groq_api_key: str = ''
     groq_language_api_key: str = ''
+    groq_language_model: str = 'openai/gpt-oss-20b'
     groq_model: str = 'openai/gpt-oss-120b'
     nvidia_api_key: str = ''
     nvidia_model: str = 'nvidia/nemotron-3.5-lightning-30b-a3b'

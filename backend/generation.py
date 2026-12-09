@@ -338,6 +338,8 @@ still require faithful meaning and the requested language.'''
         partition_valid = sorted(check.supported_claim_indices + check.unsupported_claim_indices) == list(range(len(claims)))
         if report is not None and partition_valid:
             report.update(supported=check.supported_claim_indices, unsupported=check.unsupported_claim_indices)
+            if translation_pairs is not None:
+                report.update(translations_faithful=check.translations_faithful,language_correct=check.language_correct)
         if feedback is not None and check.unsupported_claim_indices:
             feedback.append('The independent support check rejected these claims from the previous attempt: ' +
                 json.dumps([claims[i].text for i in check.unsupported_claim_indices if 0 <= i < len(claims)]))

@@ -283,6 +283,27 @@ def test_native_regulation_label_is_not_mistaken_for_rule():
     assert statutory_references('नियम 11') == statutory_references('Rule 11')
 
 
+def test_fidelity_rejection_gets_one_checked_correction():
+    original=english_response();provider=Mock()
+    provider._request.return_value=envelope(translated_payload(original))
+    provider.check_support.side_effect=[False,True]
+    language=LanguageSupport(Settings(_env_file=None));language.providers=lambda:[provider]
+    result=language.localize(original,'mr')
+    assert result.language_status=='translated_checked'
+    assert provider.check_support.call_count==2 and provider._request.call_count==2
+    assert 'previous translation failed fidelity' in provider._request.call_args.args[0]
+    assert result.claims[0].supporting_quote==original.claims[0].supporting_quote
+
+
+def test_persistent_fidelity_failure_never_displays_rejected_translation():
+    original=english_response();provider=Mock()
+    provider._request.return_value=envelope(translated_payload(original));provider.check_support.return_value=False
+    language=LanguageSupport(Settings(_env_file=None));language.providers=lambda:[provider]
+    result=language.localize(original,'mr')
+    assert result.language_status=='translation_unavailable' and result.claims==original.claims
+    assert provider.check_support.call_count==provider._request.call_count==2
+
+
 def test_hinglish_translation_keeps_roman_script_and_checked_sources():
     original=english_response()
     payload=translated_payload(original)

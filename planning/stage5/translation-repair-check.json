@@ -57,5 +57,14 @@
       },
       "passed": true
     }
-  ]
+  ],
+  "deployment": {
+    "environment": "staging",
+    "commit": "c1297a6e7994601e44e8ec497b8134ef8db5a504",
+    "deploy_id": "dep-dcce9gutlv9c73cqf60g",
+    "status": "live",
+    "finished_at": "2026-12-09T05:19:33.886844Z",
+    "protected_health_check": "passed",
+    "signed_in_deployed_translation": "not exercised; real-provider replays ran locally"
+  }
 }

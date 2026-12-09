@@ -4,6 +4,12 @@ Engineering implementation on isolated staging. Production promotion and physica
 
 Live on [staging](https://ipshakti-staging.onrender.com/). [Deployment receipt](deployment-check.json) distinguishes deployed HTTP/configuration checks from local real-provider checks. Signed-in physical interaction remains pending.
 
+### Hindi follow-up repair
+
+The reported Hindi follow-up reached translation, but malformed provider output and validation failure caused the explicit English fallback. Translation now enforces the exact number of prose strings and permits one correction per provider for invalid JSON, incomplete output, count or claim-integrity errors. HTTP quota/auth failures and explicit safety refusals are not retried. Multilingual fidelity audits have a 1,200-token output allowance instead of the 300-token English audit allowance. Original source quotes, citations and semantic support checks remain mandatory.
+
+Regression checks: 84 language/context/dialogue tests and 65 generation/verification recovery tests passed. [Live translation replay](translation-repair-check.json) passed Hindi and Marathi for the actual reported answer, including Groq-only checks without NVIDIA fallback. These are local provider replays, not signed-in deployed or independent native/legal review. Future provider outages can still produce the clearly labelled English fallback.
+
 ## Implemented
 
 | Area | Result |

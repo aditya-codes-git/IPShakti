@@ -196,6 +196,7 @@ def test_translation_audit_requires_fidelity_and_correct_language(faithful, lang
         translation_pairs=[{'original':'Not legal advice','translated':'हा कायदेशीर सल्ला नाही'}]) is expected
     packet = provider._request.call_args.args[1]
     assert 'translation_pairs' in packet
+    assert provider._request.call_args.args[3] == 1200
 
 
 def test_native_text_sent_readably_not_as_unicode_escape_sequences():
@@ -223,6 +224,54 @@ def test_translation_json_format_correction_is_bounded():
     language = LanguageSupport(Settings(_env_file=None)); language.providers = lambda: [provider]
     assert language.localize(original, 'mr').language_status == 'translation_unavailable'
     assert provider._request.call_count == 2
+
+
+@pytest.mark.parametrize('failure', ['wrong_count', 'wrong_language', 'incomplete', 'provider_json_invalid'])
+def test_translation_repairs_output_once_before_checked_audit(failure):
+    original = english_response()
+    good = translated_payload(original)
+    bad = {'texts': list(good['texts'])}
+    bad['texts'].pop()
+    if failure == 'wrong_language':
+        bad = {'texts': list(good['texts'])}
+        bad['texts'][3] = original.claims[0].text
+    first = envelope(bad)
+    if failure == 'incomplete':
+        first = ValueError('Incomplete or empty provider completion.')
+    if failure == 'provider_json_invalid':
+        first = httpx.HTTPStatusError('invalid JSON', request=httpx.Request('POST','https://provider.invalid'),
+            response=httpx.Response(400,json={'error':{'code':'json_validate_failed'}}))
+    provider = Mock(); provider._request.side_effect = [first, envelope(good)]; provider.check_support.return_value = True
+    language = LanguageSupport(Settings(_env_file=None)); language.providers = lambda: [provider]
+    result = language.localize(original, 'mr')
+    assert result.language_status == 'translated_checked'
+    assert provider._request.call_count == 2
+    provider.check_support.assert_called_once()
+    second = provider._request.call_args_list[1].args
+    assert second[2]['properties']['texts']['minItems'] == len(good['texts'])
+    assert second[2]['properties']['texts']['maxItems'] == len(good['texts'])
+    assert second[3] > provider._request.call_args_list[0].args[3]
+    assert result.claims[0].supporting_quote == original.claims[0].supporting_quote
+
+
+@pytest.mark.parametrize('status', [400,401,429,503])
+def test_translation_http_failure_does_not_duplicate_same_provider_request(status):
+    original = english_response()
+    provider=Mock(); provider._request.side_effect=httpx.HTTPStatusError('private provider body',
+        request=httpx.Request('POST','https://provider.invalid'),response=httpx.Response(status,json={'error':{'code':'other'}}))
+    language=LanguageSupport(Settings(_env_file=None)); language.providers=lambda:[provider]
+    result=language.localize(original,'hi')
+    assert result.language_status=='translation_unavailable'
+    provider._request.assert_called_once(); provider.check_support.assert_not_called()
+
+
+def test_translation_refusal_never_retries_or_switches_provider():
+    from backend.generation_recovery import ProviderRefusal
+    provider=Mock();provider._request.side_effect=ProviderRefusal('Declined')
+    other=Mock()
+    language=LanguageSupport(Settings(_env_file=None));language.providers=lambda:[provider,other]
+    assert language.localize(english_response(),'hi').language_status=='translation_unavailable'
+    provider._request.assert_called_once();other._request.assert_not_called()
 
 
 def test_native_regulation_label_is_not_mistaken_for_rule():

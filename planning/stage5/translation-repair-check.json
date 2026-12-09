@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-09T05:17:58.621824+00:00",
+  "scope": "Actual reported saved staging answer replayed through the local translation path with live provider translation and support audits; read-only database lookup. Not signed-in deployed inference or native/legal review.",
+  "results": [
+    {
+      "language": "hi",
+      "checks": {
+        "translated_checked": true,
+        "requested_language": true,
+        "claim_count_preserved": true,
+        "quotes_and_citations_unchanged": true,
+        "evidence_unchanged": true,
+        "coverage_count_preserved": true,
+        "no_english_fallback_notice": true
+      },
+      "passed": true,
+      "elapsed_ms": 9415
+    },
+    {
+      "language": "mr",
+      "checks": {
+        "translated_checked": true,
+        "requested_language": true,
+        "claim_count_preserved": true,
+        "quotes_and_citations_unchanged": true,
+        "evidence_unchanged": true,
+        "coverage_count_preserved": true,
+        "no_english_fallback_notice": true
+      },
+      "passed": true,
+      "elapsed_ms": 16766
+    }
+  ],
+  "passed": true,
+  "groq_without_fallback": [
+    {
+      "language": "hi",
+      "provider": "groq_only_no_fallback",
+      "checks": {
+        "translated_checked": true,
+        "requested_language": true,
+        "claim_count_preserved": true,
+        "quotes_and_citations_unchanged": true,
+        "evidence_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "language": "mr",
+      "provider": "groq_only_no_fallback",
+      "checks": {
+        "translated_checked": true,
+        "requested_language": true,
+        "claim_count_preserved": true,
+        "quotes_and_citations_unchanged": true,
+        "evidence_unchanged": true
+      },
+      "passed": true
+    }
+  ]
+}

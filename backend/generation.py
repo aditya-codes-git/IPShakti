@@ -314,7 +314,10 @@ Never treat an assistant's earlier explanation or a user's assumption as legal a
         wire_schema = schema.model_json_schema()
         for field in ('supported_claim_indices', 'unsupported_claim_indices'):
             wire_schema['properties'][field]['items']['enum'] = list(range(len(claims)))
-        candidate = self._request(system, packet, wire_schema, 300).get('candidates', [{}])[0]
+        # Multilingual fidelity checks compare all prose pairs as well as sources.
+        # The English-only audit allowance can truncate a reasoning model before
+        # it finishes the required JSON, despite an otherwise valid translation.
+        candidate = self._request(system, packet, wire_schema, 1200 if translation_pairs is not None else 300).get('candidates', [{}])[0]
         if candidate.get('finishReason') != 'STOP':
             return False
         text = ''.join(p.get('text', '') for p in candidate.get('content', {}).get('parts', []) if not p.get('thought'))

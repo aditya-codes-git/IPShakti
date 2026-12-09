@@ -20,11 +20,13 @@ from .speech_jobs import SpeechJobs, speech_job_router
 from .telemetry import trace_request, log_trace
 from .staging import staging_gate
 from .knowledge import KnowledgeStore, knowledge_router
+from .operations import Operations, operations_router
 
 
 def create_app(service=None):
     settings = get_settings()
     repository = Repository(settings)
+    operations = Operations(repository)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -41,7 +43,7 @@ def create_app(service=None):
         fallback_only_capacity=True)
     @app.middleware('http')
     async def request_measurements(request, call_next):
-        with trace_request() as trace:
+        with trace_request(sink=operations.record) as trace:
             started = perf_counter()
             status = 500
             try:
@@ -53,6 +55,11 @@ def create_app(service=None):
                     response = await call_next(request)
                 status = response.status_code
                 response.headers['X-Request-ID'] = trace.request_id
+                response.headers['X-Content-Type-Options'] = 'nosniff'
+                response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+                response.headers['X-Frame-Options'] = 'DENY'
+                if request.url.path.startswith('/api/'):
+                    response.headers.setdefault('Cache-Control', 'private, no-store')
                 if settings.app_env == 'staging':
                     response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
                     response.headers['Cache-Control'] = 'private, no-store'
@@ -69,6 +76,7 @@ def create_app(service=None):
     app.include_router(speech_job_router(settings,SpeechJobs(chat_store,MediaService(settings),
         validator=repository.evidence_still_eligible if settings.knowledge_enabled else None)))
     app.include_router(knowledge_router(KnowledgeStore(repository),settings))
+    app.include_router(operations_router(settings,operations))
 
     @app.get('/api/health')
     def health():
@@ -76,6 +84,7 @@ def create_app(service=None):
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
                 'dialogue_routing':'semantic_v1',
+                'operations':'bounded_v1','source_readiness':'eligible_v1',
                 'response_streaming':'verified_ndjson_v1','speech_jobs':True,'chat_tools':'search_rename_pin_v1','label_regions':True,
                 'retrieval_policy':settings.retrieval_policy,
                 'features': {name: getattr(settings, 'feature_'+name) for name in ('voice_input','tts','label_review','fact_suggestions')}, 'database_configured': bool(settings.database_url),
@@ -92,9 +101,10 @@ def create_app(service=None):
     @app.get('/api/readiness')
     def readiness():
         try:
-            count = repository.count()
+            snapshot = operations.inventory()
+            count = snapshot['eligible_passages']
             service = app.state.chat_service
-            return {'ready': count > 0 and bool(service.last_successful_answer_at),
+            return {'ready': count is not None and count > 0 and bool(service.last_successful_answer_at),
                     'indexed_chunks': count, 'model_loaded': app.state.chat_service.embedder._model is not None,
                     'embedding_ready': getattr(service.embedder, 'ready', service.embedder._model is not None),
                     'generation_live_tested': bool(service.last_successful_answer_at),
@@ -106,7 +116,13 @@ def create_app(service=None):
     def chat(request: ChatRequest, response: Response, user: AuthUser = Depends(require_user)):
         response.headers['Cache-Control'] = 'private, no-store'
         pipeline = app.state.chat_service
-        return pipeline.respond(request, [])[0] if callable(getattr(type(pipeline), 'respond', None)) else pipeline.chat(request)
+        result = pipeline.respond(request, [])[0] if callable(getattr(type(pipeline), 'respond', None)) else pipeline.chat(request)
+        from .telemetry import current_trace
+        trace = current_trace.get()
+        if trace is not None:
+            trace.context.update(application_status=result.status,language_status=result.language_status,
+                retrieval_mode=result.retrieval.get('mode'))
+        return result
 
     @app.get('/api/auth/config')
     def auth_config(response: Response):

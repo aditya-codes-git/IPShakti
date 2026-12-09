@@ -372,6 +372,8 @@ def conversation_router(store, service, settings):
                 if trace is not None:
                     result=answer.model_dump(mode='json') if isinstance(answer,ChatResponse) else answer
                     trace.context['application_status']=result.get('status')
+                    trace.context['language_status']=result.get('language_status')
+                    trace.context['retrieval_mode']=result.get('retrieval',{}).get('mode')
                     trace.context['dialogue_kind']=result.get('routing',{}).get('dialogue',{}).get('kind')
                 emit({'type':'answer','answer':answer.model_dump(mode='json') if isinstance(answer,ChatResponse) else answer})
             except HTTPException as error:

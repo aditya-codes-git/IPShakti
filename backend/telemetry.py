@@ -13,6 +13,7 @@ from uuid import uuid4
 
 @dataclass
 class Trace:
+    sink: object = field(default=None, repr=False)
     request_id: str = field(default_factory=lambda: str(uuid4()))
     stages: list = field(default_factory=list)
     providers: list = field(default_factory=list)
@@ -28,8 +29,8 @@ current_trace: ContextVar[Trace | None] = ContextVar('ipshakti_trace', default=N
 
 
 @contextmanager
-def trace_request():
-    trace = Trace()
+def trace_request(sink=None):
+    trace = Trace(sink=sink)
     token = current_trace.set(trace)
     try:
         yield trace
@@ -130,6 +131,12 @@ def provider_response(provider, response):
 
 
 def log_trace(trace, *, environment, operation, http_status, elapsed_ms):
-    logging.getLogger('uvicorn.error').info('request_metrics %s', json.dumps({
+    report = {
         **trace.report(), 'environment': environment, 'operation': operation,
-        'http_status': http_status, 'elapsed_ms': round(elapsed_ms, 2)}, separators=(',', ':')))
+        'http_status': http_status, 'elapsed_ms': round(elapsed_ms, 2)}
+    logging.getLogger('uvicorn.error').info('request_metrics %s', json.dumps(report, separators=(',', ':')))
+    if trace.sink is not None:
+        try:
+            trace.sink(report)
+        except Exception:
+            logging.getLogger('uvicorn.error').warning('operations_summary_update_failed')

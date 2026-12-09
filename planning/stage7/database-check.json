@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-09T13:12:17.798664+00:00",
+  "checks": {
+    "private_roles_have_no_direct_access": true,
+    "all_private_tables_rls_enabled": true,
+    "inventory_matches_eligible_count": true,
+    "readiness_excludes_revoked_source": true
+  },
+  "passed": true,
+  "private_tables_checked": 11,
+  "eligible_before": 342,
+  "eligible_during_rollback_probe": 340,
+  "permission_findings": [],
+  "scope": "Isolated staging transaction; source deactivation rolled back. No production writes or persistent source changes. Does not prove every account or Auth lifecycle property."
+}

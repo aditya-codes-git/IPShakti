@@ -16,6 +16,8 @@ Ayurveda IP and regulatory guidance assistant developed for the **Srujana AI com
 
 **Combined reliability + Phase 5:** [features, evidence and migration](planning/stage5/README.md) · [device/reviewer acceptance matrix](planning/stage5/acceptance-matrix.md). Adds chat search/rename/pin, actual processing stages, safer recording, owned-answer speech sessions and photo-linked label observations. Physical-device and independent review gates are not marked complete.
 
+**Stage 7 hardening:** [operator status, security evidence and quality gates](planning/stage7/README.md). Adds private operational summaries, eligibility-aware source readiness and reproducible synthetic acceptance cases. Known quality failures remain explicit; this is not production-release approval.
+
 > **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 

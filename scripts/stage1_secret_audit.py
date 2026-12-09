@@ -13,7 +13,7 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = ('DATABASE_URL','GROQ_API_KEY','NVIDIA_API_KEY','GEMINI_API_KEY',
-           'CLOUDFLARE_API_TOKEN','STAGING_ACCESS_TOKEN')
+           'CLOUDFLARE_API_TOKEN','STAGING_ACCESS_TOKEN','RENDER_API_KEY')
 PATTERNS = {'groq_key':re.compile(r'gsk_[A-Za-z0-9]{35,}'),
             'nvidia_key':re.compile(r'nvapi-[A-Za-z0-9_-]{40,}'),
             'google_key':re.compile(r'AIza[A-Za-z0-9_-]{30,}'),
@@ -22,7 +22,7 @@ PATTERNS = {'groq_key':re.compile(r'gsk_[A-Za-z0-9]{35,}'),
 
 def main():
     known = {}
-    for filename in ('.env','.env.staging'):
+    for filename in ('.env','.env.staging','.env.render'):
         for key,value in dotenv_values(ROOT/filename).items():
             if key in PRIVATE and value and len(value) >= 20:
                 known.setdefault(key,set()).add(value)

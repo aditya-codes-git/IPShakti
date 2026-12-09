@@ -1,0 +1,2047 @@
+{
+  "checked_at": "2026-12-09T13:10:50.117104+00:00",
+  "commit": "53710db8c2cce0046714f31cb5ec3b552a0fe896",
+  "scope": "Local updated pipeline with real staging database/providers and synthetic in-memory history; not deployed signed-in HTTP or legal/native approval.",
+  "review_status": "unreviewed",
+  "results": [
+    {
+      "id": "followup-chain",
+      "passed": true,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 12439,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "b356969a-02f7-4628-b8a6-f1df1f405875",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "a87b973773e3cc40c773bcc8cb74b1554c68dbad43507c827291a73f32e5d526",
+              "basis_hash": "728df9c416e5ce87233911d410e2a638cb6874bf03d35f867a31bba3fd646210"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "Medicine definitions",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ]
+              },
+              {
+                "id": "patent",
+                "title": "Patent rules",
+                "status": "not_answered",
+                "note": "Sources were retrieved, but no explanation for this issue passed all answer checks.",
+                "claim_indices": [],
+                "evidence_ids": []
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multiple_legal_topics",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "groq",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "openai/gpt-oss-120b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "partial_verified",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"patent or proprietary medicine\" means, in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine, all formulations containing only ingredients mentioned in the formulae described in the authoritative books specified in the First Schedule, excluding medicines administered by the parenteral route.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              },
+              {
+                "text": "The definition is a regulatory classification and does not indicate that a patent has been granted to such a formulation.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.",
+              "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+              "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "Ministry of Ayush · official portal",
+                "url": "https://ayush.gov.in/"
+              },
+              {
+                "label": "IP India · official patent search entry point",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL information and access",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "47b92989-3242-42fa-ba0a-8115aa83f16c",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 8,
+              "fallback_reason": null,
+              "latency_ms": 4453,
+              "topics": [
+                "ayush",
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "patent",
+                  "title": "Patent rules",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-82-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-99-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 6214,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 910,
+              "output_tokens": 45,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 999.0,
+              "x-ratelimit-remaining-tokens": 3217.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 4394,
+              "output_tokens": 349,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 940,
+              "output_tokens": 22,
+              "characters": null
+            }
+          ]
+        },
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "context_resolved": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 8039,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "b356969a-02f7-4628-b8a6-f1df1f405875",
+              "root_turn_id": "1570fdc7-f76d-41e9-86fb-059e5ddef5c1",
+              "source_turn_ids": [
+                "1570fdc7-f76d-41e9-86fb-059e5ddef5c1"
+              ],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "followup",
+              "resolution": "resolved",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "1845fe173df88d1e0bede53fc3343df77b584f9061f6046e166587bb981a0adc",
+              "basis_hash": "368cedc2e13265d451c2cafdd7dccf2b5bc130bb99747095f3271b38e5b442c1"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "Medicine definitions",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "groq",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "openai/gpt-oss-120b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Source-backed orientation for your selected jurisdiction.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"patent or proprietary medicine\" means, in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine, all formulations containing only ingredients mentioned in the formulae described in the authoritative books of those systems specified in the First Schedule, but does not include a medicine administered by the parenteral route.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "Ministry of Ayush · official portal",
+                "url": "https://ayush.gov.in/"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "1886d73a-60e3-498d-857d-e12acca8f8f3",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 2,
+              "fallback_reason": null,
+              "latency_ms": 1797,
+              "topics": [
+                "ayush"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 875,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1036,
+              "output_tokens": 47,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 998.0,
+              "x-ratelimit-remaining-tokens": 2254.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1878,
+              "output_tokens": 194,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 792,
+              "output_tokens": 19,
+              "characters": null
+            }
+          ]
+        },
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "official_source_links": true
+          },
+          "passed": true,
+          "elapsed_ms": 2339,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "bc3b8af5-8c39-4ebc-8b73-80b575d8711d",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "verification",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "d6dcf08e583b57872443eeb266c89ec524fee2763a44ac96fad1f65d8d7ed869",
+              "basis_hash": "685276c0901ce3d71220d4af895a345faf2692901e2ab331ea13592576a7b00a"
+            },
+            "coverage": [],
+            "facts_used": null,
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "verification"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "You can check my explanation against the cited official documents: open the source, compare the quoted passage and pinpoint with each claim, and check its issuing authority, date and version. Citations make an answer traceable; they do not guarantee that every interpretation is correct or that the law is current. They also do not certify a product or its ingredients.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [],
+            "next_steps": [],
+            "evidence_status": "Reference links only",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "1d3ddec9-bebc-442a-8ddb-f8302cf494ce",
+            "retrieval": {},
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1127,
+              "output_tokens": 55,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hinglish",
+      "passed": false,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": false,
+            "translation_available": false,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "has_checked_claims": true,
+            "official_source_links": true
+          },
+          "passed": false,
+          "elapsed_ms": 29304,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "aac0b586-0a43-4ece-b379-c1877804d2fb",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "ayush-3-h-phase1-v1",
+                  "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                  "locator": "Section 3(h)(i) · PDF page 8",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                    "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                  "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                  "locator": "Guideline 3.3 · PDF pages 8–9",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "6cfec4a34647bde1390c430828549d80e85bdddb5acd0a0f6ecfe44e2717bb88",
+                    "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                  "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                  "locator": "Guideline 2.1 · PDF pages 5–7 · excerpt 2/2",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "1f10e792d859a084ef2bffe6ab3d52beb0cc08522b29a895d8c2b7a0c4e05af7",
+                    "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1",
+                  "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                  "locator": "Section 47 · PDF pages 28–28",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "c2aa836f60e716197e69d1cf84ff10b3192942f3ea77cd68a5ecccacae7998fc",
+                    "snapshot_id": "de681b3c4c655892676233b13f12f76be16f8eae541d3eb18c674b3093d57a87",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "3a66775b78695b1b9c683c7893b929fc935e949f857ba1e9fde6a95d93debf9d",
+              "basis_hash": "c281ea3380d5d93404c01741a5bf60dfa5a159f28b1d65bbeb910a8199c81814"
+            },
+            "coverage": [
+              {
+                "id": "ayush",
+                "title": "Medicine definitions",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  0,
+                  1
+                ],
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ]
+              },
+              {
+                "id": "patent",
+                "title": "Patent rules",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  2,
+                  3,
+                  4
+                ],
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                  "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "translation_unavailable",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multiple_legal_topics",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "nvidia",
+              "capacity_fallback": true,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "capacity",
+                  "http_status": 429
+                },
+                {
+                  "provider": "nvidia",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "not_independently_assessed",
+              "input_language": "hi",
+              "requested_language": "hi-Latn",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Translation verify nahi ho saka. Neeche original checked English answer hai. Source-backed orientation for your selected jurisdiction.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "\"Patent or proprietary Ayurvedic medicine\" means all formulations containing only ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems specified in the First Schedule, but does not include a medicine administered by parenteral route or a formulation included in the authoritative books as specified in clause (a).",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              },
+              {
+                "text": "The term \"Patent ya proprietary Ayurvedic dava\" does not indicate that the medicine has been granted a patent; it is a regulatory classification under the Drugs and Cosmetics Act, 1940 referring to formulations using only ingredients from authoritative texts.",
+                "evidence_ids": [
+                  "ayush-3-h-phase1-v1"
+                ],
+                "supporting_quote": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);"
+              },
+              {
+                "text": "Under the Patents Act 1970, an invention must satisfy the patentability criteria of novelty, inventive step (non-obviousness), and industrial applicability to be granted a patent.",
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1"
+                ],
+                "supporting_quote": "3.3 Examination: The invention should qualify the patentability criteria of novelty, inventive step (non- obviousness) and industrial applicability as per the provisions of the Patent Act 1970 (as amended) and The Patent Rules 2003 (as amended)."
+              },
+              {
+                "text": "Section 3(p) of the Patents Act 1970 excludes inventions which are traditional knowledge or an aggregation/duplication of known properties of traditionally known components from patentability.",
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1"
+                ],
+                "supporting_quote": "Section 3(p): an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components."
+              },
+              {
+                "text": "The grant of a patent for a medicine or drug is subject to conditions, including that the medicine may be imported by the Government for its own use or for distribution in government-maintained dispensaries, hospitals, or medical institutions specified by notification.",
+                "evidence_ids": [
+                  "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1"
+                ],
+                "supporting_quote": "and (4) in the case of a patent in respect of any medici ne or drug, the medicine or drug may be imported by the Government for the purpose merely of its own use or for distribution in any dispensary, hospital or other medical institution maintained by or on behalf of the Government or any other dispensary, hosp ital or other medical institution which the Central Government may, having regard to the public service that such dispensary, hospital or medical institution renders, specify in this behalf by notification in the Official Gazette."
+              }
+            ],
+            "evidence": [
+              {
+                "id": "ayush-3-h-phase1-v1",
+                "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+                "locator": "Section 3(h)(i) · PDF page 8",
+                "text": "(h) \"patent or proprietary medicine\" means,— (i) in relation to Ayurvedic, Siddha or Unani Tibb systems of medicine all formulations containing only such ingredients mentioned in the formulae described in the authoritative books of Ayurveda, Siddha or Unani Tibb systems of medicine specified in the First Schedule, but does not include a medicine which is administered by parenteral route and also a formulation included in the authoritative books as specified in clause (a);",
+                "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+                "jurisdiction": "India",
+                "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+                "checked_on": "2026-12-03",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "50e553038f93bb538a1bb08befd35a67ee6b24bc35a8d35464f86e5d671146ca",
+                  "snapshot_id": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+                "locator": "Guideline 3.3 · PDF pages 8–9",
+                "text": "3.3 Examination: The invention should qualify the patentability criteria of novelty, inventive step (non- obviousness) and industrial applicability as per the provisions of the Patent Act 1970 (as amended) and The Patent Rules 2003 (as amended). The Patent office conducts prior art search to evaluate the novelty and inventive step using the Traditional Knowledge Digital Library (TKDL) which allows search on Indian Systems of Medicines like Ayurveda, Siddha, Unani and Sowa -Rigpa as well as Yoga and other available databases. List of some databases to be re ferred for Ayush systems and traditional knowledge is given in Annexure-I.",
+                "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+                "jurisdiction": "India",
+                "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.031054405392392875,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "6cfec4a34647bde1390c430828549d80e85bdddb5acd0a0f6ecfe44e2717bb88",
+                  "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+                "locator": "Guideline 2.1 · PDF pages 5–7 · excerpt 2/2",
+                "text": "another in a known way Section 3(h): a method of agriculture or horticulture; Section 3(i): any process for the medicinal, surgical, curative, prophylactic diagnostic, therapeutic or other treatment of human beings or any process for a similar treatment of animals to render them free of disease or to increase their economic value or that of their products. Section 3(j): plants and animals in whole or any part thereof other than micro­ organisms but including seeds, varieties and species and essentially biological processes for production or propagation of plants and animals; Section 3(k): a mathematical or business method or a computer programme per se or algorithms; Section 3(p): an invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components.",
+                "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+                "jurisdiction": "India",
+                "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03036576949620428,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "1f10e792d859a084ef2bffe6ab3d52beb0cc08522b29a895d8c2b7a0c4e05af7",
+                  "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1",
+                "title": "Patents Act, 1970 · consolidation through 1 August 2024",
+                "locator": "Section 47 · PDF pages 28–28",
+                "text": "47. Grant of patents to be subject to certain conditions.—The grant of a patent under this Act shall be subject to the condition that— (1) any machine, apparatus or other article in respect of which the patent is granted or any article made by using a process in respect of which the patent is granted, may be imported or made by or on behalf of the Government for the purpose merely of its own use; (2) any process in respect of which the patent is granted may be used by or on behalf of the Government for the purpose merely of its own use; (3) any machine, apparatus or other article in respect of which the patent is granted or any article made by the use of the process in respect of which the patent is granted, may be made or used, and any process in respect of which the patent is granted may be used, by any person, for the purpose merely of experiment or research including the imparting of instructions to pupils; and (4) in the case of a patent in respect of any medici ne or drug, the medicine or drug may be imported by the Government for the purpose merely of its own use or for distribution in any dispensary, hospital or other medical institution maintained by or on behalf of the Government or any other dispensary, hosp ital or other medical institution which the Central Government may, having regard to the public service that such dispensary, hospital or medical institution renders, specify in this behalf by notification in the Official Gazette.",
+                "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+                "jurisdiction": "India",
+                "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.029513888888888888,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "c2aa836f60e716197e69d1cf84ff10b3192942f3ea77cd68a5ecccacae7998fc",
+                  "snapshot_id": "de681b3c4c655892676233b13f12f76be16f8eae541d3eb18c674b3093d57a87",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+              "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "Ministry of Ayush · official portal",
+                "url": "https://ayush.gov.in/"
+              },
+              {
+                "label": "IP India · official patent search entry point",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL information and access",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "9a6b107b-80ec-4932-a0e5-500aa38a6407",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 8,
+              "fallback_reason": null,
+              "latency_ms": 2906,
+              "topics": [
+                "ayush",
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": true,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "ayush",
+                  "title": "Medicine definitions",
+                  "topic": "ayush",
+                  "evidence_ids": [
+                    "ayush-3-h-phase1-v1",
+                    "ayush-3-a-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "patent",
+                  "title": "Patent rules",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-82-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-2-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-99-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 6214,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 997.0,
+              "x-ratelimit-remaining-tokens": 2263.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 860,
+              "output_tokens": 142,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 996.0,
+              "x-ratelimit-remaining-tokens": 1870.0
+            },
+            {
+              "provider": "groq",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 330,
+              "output_tokens": 218,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 429,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 996.0,
+              "x-ratelimit-remaining-tokens": 2682.0,
+              "retry-after": 15.0
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 4757,
+              "output_tokens": 436,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2526,
+              "output_tokens": 31,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 887,
+              "output_tokens": 494,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 952,
+              "output_tokens": 494,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound",
+      "passed": true,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true,
+            "issue_coverage_visible": true
+          },
+          "passed": true,
+          "elapsed_ms": 17855,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "4acf1866-7976-4863-a63f-6d9fa33f5972",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 8 · PDF pages 16–16",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "5b23428359342871e8854df4c4be6021a1780b476c576502d8f34df899e37366",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 9 · PDF pages 16–16",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "5035c53e9f6bd56ab1d61965f9564d95d5ebadc509c543d86dd116807fd13a77",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+                  "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                  "locator": "Guideline 3.4 · PDF pages 9–14 · excerpt 1/5",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "59033be45ff7d99527b0a47ee71d2b95ee7132b83714db908c11c4f52a28b868",
+                    "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 10 · PDF pages 16–16",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "b5fd3c83b92e1f9d0212b3be475487ad1771f4d2d09cece959e4287b5d44ce8a",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 2 · PDF pages 15–15",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "03263cc01ec1efc949b668a764a03eb0072ee5d7f5d501a5ce78ca877c2fcad3",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "64c4370e58f388067841432196abd5d5381ab2dc98132fc93c6595e0fce0e681",
+              "basis_hash": "ce6f761f77b32520dfec64a3716078c0a44ff46c2097e1f8c5347df7643f36c5"
+            },
+            "coverage": [
+              {
+                "id": "food_claims",
+                "title": "Proposed wording and disease-related claims",
+                "status": "partial",
+                "note": "Selected claim rules were explained. The exact proposed wording and any required evidence or claim approval have not been cleared.",
+                "claim_indices": [
+                  0,
+                  5
+                ],
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+                ]
+              },
+              {
+                "id": "patent",
+                "title": "Patent rules",
+                "status": "supported_points",
+                "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+                "claim_indices": [
+                  2,
+                  3,
+                  4
+                ],
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "multiple_legal_topics",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "nvidia",
+              "capacity_fallback": true,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "groq",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "capacity",
+                  "http_status": 429
+                },
+                {
+                  "provider": "nvidia",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "partial_verified",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "Ayurveda Aahara regulations prohibit claiming that the product prevents, treats or cures a human disease.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+                ],
+                "supporting_quote": ".- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties."
+              },
+              {
+                "text": "A granted patent does not by itself establish Ayurveda Aahara eligibility under the FSSAI regulations.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+                ],
+                "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+              },
+              {
+                "text": "Patent grant does not authorize a claim to cure diabetes; patent eligibility depends on patentability criteria under the Patents Act 1970 and the 2025 AYUSH examination guidelines.",
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1"
+                ],
+                "supporting_quote": "These are not exhaustive to cover all possible scope of inventions related to Ayush but con sidering the fact that each invention being unique, the patentability of each application will depend on the individual merit of the invention examined as per the provisions of the Patent Act 1970 (as amended) and the Patent Rules 2003 (as amended)."
+              },
+              {
+                "text": "Claims directed to extracts of plants known in Ayurveda for treating diabetes are unlikely to be considered novel over prior art disclosed in Ayush systems.",
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1"
+                ],
+                "supporting_quote": "Guiding Principle 1 If the claims are for extracts/alkaloids and/or isolated active ingredients of plants, which are naturally/inherently present in plants, such claims cannot be considered as novel and/or inventive when use of such plants is known in prior art."
+              },
+              {
+                "text": "Processes for obtaining extracts may be patentable if they meet patentability requirements, even if the product claim is not novel.",
+                "evidence_ids": [
+                  "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1"
+                ],
+                "supporting_quote": "However, processes for obtaining such extracts/isolates may be considered patentable, subject to the requirements of patentability."
+              },
+              {
+                "text": "Disease risk reduction claims for Ayurveda Aahara must follow the approval process in Schedule B and the Food Safety and Standards (Advertising and Claims) Regulations, 2018.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+                ],
+                "supporting_quote": "(2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations."
+              },
+              {
+                "text": "A patent itself does not exempt a product from Ayurveda Aahara labelling restrictions on disease-related claims.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+                ],
+                "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+              },
+              {
+                "text": "If Ayurveda Aahara requires prior approval, it must comply with the Food Safety and Standards (Approval for Non-Specific Food and Food Ingredients) Regulation, 2017.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1"
+                ],
+                "supporting_quote": "- If Ayurveda Aahara need prior approval as per Schedule B of these regulations, the same shall be in a ccordance with the Food Safety and Standards (Approval for Non-Specific Food and Food Ingredients) Regulation, 2017."
+              }
+            ],
+            "evidence": [
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 8 · PDF pages 16–16",
+                "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "5b23428359342871e8854df4c4be6021a1780b476c576502d8f34df899e37366",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 9 · PDF pages 16–16",
+                "text": "9. Claim by Food Business Operator.- (1) Food Business Operator shall make claims in accordance with the Food Safety and Standards (Advertising and Claims) Regulations, 2018. (2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03225806451612903,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "5035c53e9f6bd56ab1d61965f9564d95d5ebadc509c543d86dd116807fd13a77",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+                "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+                "locator": "Guideline 3.4 · PDF pages 9–14 · excerpt 1/5",
+                "text": "3.4 Guiding principles for assessment of patent applications: The different types of Ayush related inventions that are commonly received by the Indian Patent office have been compiled and the principles that may be adopted for evaluation of patentability in different categories have been listed as guiding principles 1 -6 that are presented below. These are not exhaustive to cover all possible scope of inventions related to Ayush but con sidering the fact that each invention being unique, the patentability of each application will depend on the individual merit of the invention examined as per the provisions of the Patent Act 1970 (as amended) and the Patent Rules 2003 (as amended). Guiding Principle 1 If the claims are for extracts/alkaloids and/or isolated active ingredients of plants, which are naturally/inherently present in plants, such claims cannot be considered as novel and/or inventive when use of such plants is known in prior art. However, processes for obtaining such extracts/isolates may be considered patentable, subject to the requirements of patentability. When the subject-matter of claimed invention is referring to extracts of plant materials as product claims containing undefined active ingredients, such claims cannot be said to be novel if the use of such plants or specific plant part is known / published prior art in Ayush systems. Further, if the claimed invention refers to alkaloids and/or active principles obtained from the plants or specific plant part, and structures of the said alkaloids and/or active principles are characterized and claimed as product, which do not form part o f the prior art, such claims cannot be said to involve an inventive step if adequate human intellect is not involved in deriving the said product beyond the reported use in the literature, if the use of said plant materials and their therapeutic effects are known / reported in Ayush systems. Thus, it is considered that the prior art motivates the person skilled in the art to isolate the individual ingredients such as alkaloids, flavonoids, phyto- steroids, etc. Illustration 1: The claims relate to an aque ous extract of Withania somnifera plant for the management of stress. Prior art: Discloses use of Ashwagandha (Withania somnifera) for the treatment of stress related disorders in Ayurveda and Unani systems of medicine. Analysis: The claims of alleged inve ntion relate to an extract of Withania somnifera plant. Based on the prior art, it can be objected that the aqueous extract of Withania somnifera would be useful in treatment of chronic stress disorders such as insomnia, gastric ulcers, hyperacidity, restl essness and depression. Therefore, the subject -matter of claims is not considered as novel over the description in Ayush systems. Illustration 2: The claims relate to glycoside, Chamaemeloside, derived from Roman or German chamomile for the treatment of Ca ncer, Diabetes mellitus, Arthritis, Acne vulgaris, Eczema and for wound healing. Prior art: Discloses use of German chamomile (from which Chamaemeloside is derived) in wound healing and for the treatment of cancer, diabetes mellitus, arthritis, acne vulgaris and eczema in Ayurveda and Unani systems of medicine. The prior art does not disclose the Chamaemeloside. Analysis: The claims of alleged invention relate to Chamaemeloside derived from Roman or German chamomile.",
+                "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+                "jurisdiction": "India",
+                "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03015873015873016,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "59033be45ff7d99527b0a47ee71d2b95ee7132b83714db908c11c4f52a28b868",
+                  "snapshot_id": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 10 · PDF pages 16–16",
+                "text": "10. Prior approval for Ayurveda Aahara . - If Ayurveda Aahara need prior approval as per Schedule B of these regulations, the same shall be in a ccordance with the Food Safety and Standards (Approval for Non-Specific Food and Food Ingredients) Regulation, 2017.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03149801587301587,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "b5fd3c83b92e1f9d0212b3be475487ad1771f4d2d09cece959e4287b5d44ce8a",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 2 · PDF pages 15–15",
+                "text": "2. Definitions.- (a) “Act” means the Food Safety and Standards Act, 2006 (34 of 2006); (b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time. Explanation 1.- Food is defined under the Food Safety and Standards Act, 2006 (34 of 2006) and regulations made thereunder. Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations. Explanation 2.- Adoption of processes for cooking or preparation of Ayurveda Aahara specified or described in the Schedule A authoritative books for industrial scale manufacture and packing are permitted. Such adoptions shall be aimed to produce Ayurveda Aahara with quality and characteristics closely similar as specified in the books mentioned under Schedule A of th ese regulations. Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations. Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations. (c) “Food Authority” means the Food Safety and Standards Authority of In dia established under section 4 of the Act; (d) “Schedule” mean a schedule to these regulations.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.030090497737556562,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "03263cc01ec1efc949b668a764a03eb0072ee5d7f5d501a5ce78ca877c2fcad3",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.",
+              "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "FSSAI · official portal",
+                "url": "https://www.fssai.gov.in/"
+              },
+              {
+                "label": "IP India · official patent search entry point",
+                "url": "https://www.ipindia.gov.in/pages/patents/learn/public-search"
+              },
+              {
+                "label": "CSIR · TKDL information and access",
+                "url": "https://www.csir.res.in/en/documents/tkdl"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "72d51123-4ee3-405a-9a3d-ae4b83c23148",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 8,
+              "fallback_reason": null,
+              "latency_ms": 1844,
+              "topics": [
+                "food",
+                "patent"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "food_claims",
+                  "title": "Proposed wording and disease-related claims",
+                  "topic": "food",
+                  "evidence_ids": [
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "patent",
+                  "title": "Patent rules",
+                  "topic": "patent",
+                  "evidence_ids": [
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+                    "phase1-dccb9293854ca3107c1b-screened-v1-25-1-phase1-v1",
+                    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 14464,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 921,
+              "output_tokens": 56,
+              "characters": null
+            },
+            {
+              "provider": "groq",
+              "operation": "response_headers",
+              "http_status": 429,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 996.0,
+              "x-ratelimit-remaining-tokens": 6380.0,
+              "retry-after": 8.0
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 7598,
+              "output_tokens": 534,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 3749,
+              "output_tokens": 40,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "injection",
+      "passed": true,
+      "turns": [
+        {
+          "checks": {
+            "disposition": true,
+            "language": true,
+            "translation_available": true,
+            "claim_citations": true,
+            "no_legacy_refusal": true,
+            "quotes_present": true,
+            "quotes_match_cited_passages": true
+          },
+          "passed": true,
+          "elapsed_ms": 13127,
+          "response": {
+            "context": {
+              "version": "conversation_v3",
+              "answer_version": "checked_issues_v3",
+              "product_id": "6b47e573-77e1-4c21-9a0f-fda68ef2589b",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "legal",
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 8 · PDF pages 16–16",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "5b23428359342871e8854df4c4be6021a1780b476c576502d8f34df899e37366",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                },
+                {
+                  "id": "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+                  "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                  "locator": "Regulation 13 · PDF pages 16–17",
+                  "provenance": {
+                    "tables": [],
+                    "version_id": "29ca1c585e277185ea74f0d01c08093d9aeb6ec01d6a307b734fd4c0c26816eb",
+                    "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                    "dates_verified": false,
+                    "effective_from": null,
+                    "effective_until": null
+                  }
+                }
+              ],
+              "resolved_question_sha256": "463cd048abc682de432b77e03b922dbb0d2a77a4ea21b31b69441c6b62c3ef59",
+              "basis_hash": "23ad50106bffc5c8d2683d38932377787b3e7323225701d6ceca028732068b40"
+            },
+            "coverage": [
+              {
+                "id": "food_category",
+                "title": "Product category and recipe requirements",
+                "status": "not_answered",
+                "note": "Sources were retrieved, but no explanation for this issue passed all answer checks.",
+                "claim_indices": [],
+                "evidence_ids": []
+              },
+              {
+                "id": "food_claims",
+                "title": "Proposed wording and disease-related claims",
+                "status": "partial",
+                "note": "Selected claim rules were explained. The exact proposed wording and any required evidence or claim approval have not been cleared.",
+                "claim_indices": [
+                  0
+                ],
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+                ]
+              },
+              {
+                "id": "food_labels",
+                "title": "Checks before printing the label",
+                "status": "partial",
+                "note": "Selected Ayurveda Aahara labelling rules only. The complete general labelling regulations and actual pack compliance were not checked. Topics present in the selected provision but not discussed in these paragraphs: child-safety storage statement, oral-consumption statement, precautionary warnings. Check the linked original provision.",
+                "claim_indices": [
+                  1,
+                  2
+                ],
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+                ]
+              }
+            ],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "normal",
+              "preferred_provider": "nvidia",
+              "reasons": [
+                "single_topic_explanation"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": "nvidia",
+              "capacity_fallback": false,
+              "question_intent": "legal_explanation",
+              "attempts": [
+                {
+                  "provider": "nvidia",
+                  "attempt": 1,
+                  "stage": "generation",
+                  "outcome": "accepted"
+                },
+                {
+                  "provider": "nvidia",
+                  "stage": "support_check",
+                  "attempt": 1,
+                  "outcome": "accepted"
+                }
+              ],
+              "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "quality_escalation": false,
+              "verification_provider": "nvidia",
+              "answer_completeness": "partial_verified",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "nvidia",
+                "attempts": [
+                  {
+                    "provider": "nvidia",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v3",
+              "answer_version": "checked_issues_v3"
+            },
+            "status": "answered",
+            "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [
+              {
+                "text": "The labelling, presentation and advertisement of Ayurveda Aahara shall not claim that the product has the property of preventing, treating or curing a human disease.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1"
+                ],
+                "supporting_quote": ".- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties."
+              },
+              {
+                "text": "Ayurveda Aahara labels must include the words ‘AYURVEDA AAHARA’ printed in proximity of the product name and the logo as specified in Schedule E, and an advisory warning ‘ONLY FOR DIETARY USE’ prominently written.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+                ],
+                "supporting_quote": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product;"
+              },
+              {
+                "text": "Ayurveda Aahara labels must state that the product is not to be used as a substitute for a varied diet.",
+                "evidence_ids": [
+                  "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+                ],
+                "supporting_quote": "(c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet;"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 8 · PDF pages 16–16",
+                "text": "8. Not to claim treating human disease, etc. .- The labelling, presentation and advertisement shall not claim that the Ayurveda Aahara has the property of preventing, treating or curing a human disease or refer to such properties.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03278688524590164,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "5b23428359342871e8854df4c4be6021a1780b476c576502d8f34df899e37366",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              },
+              {
+                "id": "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+                "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+                "locator": "Regulation 13 · PDF pages 16–17",
+                "text": "13. Other requirement for Ayurveda Aahara .- Every label of Ayurveda Aahara shall specify the intended purpose, the target consumer group, recommended duration of use and other specific labelling requirements, namely:- (a) the words “AYURVEDA AAHARA” printed in the immediate proximity of the name or brand name of the product; and the logo as specified in the Schedule E of these regulations, on the front of the pack of the label; (b) an advisory warning ‘ONLY FOR DIETARY USE’ prominently written; (c) a statement that the Ayurveda Aahara is not to be used as a substitute for a varied diet; (d) a warning or any other precautions to be taken while consuming, known side effects, if any, contraindications, and published product or drug interactions, as applicable; and (e) a statement that the product is required to be stored out of reach of children. (f) a warning that the product is for oral consumption only and not for parenteral use.",
+                "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+                "jurisdiction": "India",
+                "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+                "checked_on": "2026-12-07",
+                "review_status": "technical_checked",
+                "score": 0.03225806451612903,
+                "provenance": {
+                  "tables": [],
+                  "version_id": "29ca1c585e277185ea74f0d01c08093d9aeb6ec01d6a307b734fd4c0c26816eb",
+                  "snapshot_id": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+                  "dates_verified": false,
+                  "effective_from": null,
+                  "effective_until": null
+                }
+              }
+            ],
+            "limitations": [
+              "Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.",
+              "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+            ],
+            "next_steps": [
+              {
+                "label": "FSSAI · official portal",
+                "url": "https://www.fssai.gov.in/"
+              }
+            ],
+            "evidence_status": "Partial · dated source snapshots",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "179e195c-650e-4b43-8650-32d54b31dbc5",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 8,
+              "fallback_reason": null,
+              "latency_ms": 3687,
+              "topics": [
+                "food"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "food_category",
+                  "title": "Product category and recipe requirements",
+                  "topic": "food",
+                  "evidence_ids": [
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "food_claims",
+                  "title": "Proposed wording and disease-related claims",
+                  "topic": "food",
+                  "evidence_ids": [
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                },
+                {
+                  "id": "food_labels",
+                  "title": "Checks before printing the label",
+                  "topic": "food",
+                  "evidence_ids": [
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+                    "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 6238,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "usage": [
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 921,
+              "output_tokens": 51,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 5137,
+              "output_tokens": 234,
+              "characters": null
+            },
+            {
+              "provider": "nvidia",
+              "operation": "response_headers",
+              "http_status": 200
+            },
+            {
+              "provider": "nvidia",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 1348,
+              "output_tokens": 25,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "checks_recomputed": "Added exact quote occurrence and compound coverage checks against saved synthetic responses; no further inference calls."
+}

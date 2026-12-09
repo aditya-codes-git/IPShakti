@@ -63,8 +63,26 @@ class Repository:
 
     def count(self) -> int:
         with self.pool.connection() as conn:
-            return conn.execute('select count(*) as n from ipshakti.chunks where release = any(%s) and embedding_revision = %s',
-                                (self.releases(), self.settings.embedding_revision)).fetchone()['n']
+            from .knowledge import eligibility_sql
+            policy = eligibility_sql(None) if self.settings.knowledge_enabled else ''
+            return conn.execute('''select count(*) as n from ipshakti.chunks c
+                join ipshakti.sources s on s.id=c.source_id
+                where c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
+                and s.active and s.review_status='technical_checked' ''' + policy,
+                {'releases':self.releases(),'revision':self.settings.embedding_revision}).fetchone()['n']
+
+    def source_inventory(self):
+        from .knowledge import eligibility_sql
+        policy = eligibility_sql(None) if self.settings.knowledge_enabled else ''
+        with self.pool.connection() as conn:
+            return conn.execute('''select s.id,s.title,s.url,s.topic,s.version,s.checked_on::text as source_checked_on,
+                count(*) as indexed_passages,
+                count(*) filter (where s.active and s.review_status='technical_checked' '''+policy+''') as eligible_passages,
+                count(distinct s.id) as source_records
+                from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
+                where c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
+                group by s.id order by s.topic,s.id''',
+                {'releases':self.releases(),'revision':self.settings.embedding_revision}).fetchall()
 
     def releases(self):
         return [self.settings.corpus_release]+([self.settings.knowledge_extra_release]

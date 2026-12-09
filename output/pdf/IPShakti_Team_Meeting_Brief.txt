@@ -1,0 +1,229 @@
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+Meeting briefing
+
+10 December 2026 · 11:00 AM IST
+
+Purpose: understand your part, select the strongest points and build your own short explanation. These are speaking notes, not a script.
+
+Speaking order
+
+Everyone should know these four facts
+
+• <b>IPShakti is the product.</b> Srujana AI is the competition.
+
+• It helps Ayurveda innovators understand selected IP and regulatory questions using traceable official sources.
+
+• It combines document retrieval with AI explanation. It is not trained from scratch on our legal documents.
+
+• One running example: a herbal-tea maker asks about product category, a proposed health claim and what to check on the label.
+
+How to use this brief
+
+Keep your section focused. Avoid repeating the next person’s details. Follow the order above; Aditya presents last and handles the demo and deeper questions.
+
+Presentation framing: describe the complete intended feature set. Neha’s historical baseline is verified from Git. Before the meeting, Aditya must confirm which features are live; independent legal approval and flawless reliability must not be claimed.
+
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+1 / Shivani
+
+Core problem statement
+
+Your job: explain who faces the problem, why it matters and what IPShakti is trying to solve.
+
+The problem in plain language
+
+An Ayurveda researcher or small manufacturer may have a useful product idea but struggle to find and understand the relevant patent, food, medicine and biodiversity information. The material sits across different authorities and uses technical language.
+
+Important points
+
+• <b>Users:</b> researchers, startups, small manufacturers, practitioners and IP professionals.
+
+• <b>Confusion:</b> questions about protecting an idea, choosing a product route and making label claims involve different checks.
+
+• <b>Fragmentation:</b> relevant passages can come from IP India, WIPO, Ministry of AYUSH, FSSAI and the National Biodiversity Authority.
+
+• <b>Language barrier:</b> official documents can be difficult for people who prefer simple Hindi, Hinglish or Marathi.
+
+• <b>Trust gap:</b> a confident AI answer alone is difficult to verify without the original source and relevant passage.
+
+What our solution aims to provide
+
+A conversational assistant that understands the question, finds relevant official passages, explains the supported points simply, and lets the user inspect the evidence. If information is missing, it asks a useful question or states the limit.
+
+Example to build your explanation around
+
+A small herbal-tea maker asks: “Can I sell this as Ayurveda Aahara, and what should I check before printing the packet?” Show why one question can involve product details, classification and labelling sources.
+
+Keep your scope clear
+
+Do not say the app grants patents, issues licences or certifies products. Introduce the need; Harshal will explain the workflow.
+
+<b>Handoff topic:</b> how IPShakti turns a question into an answer the user can trace back to documents.
+
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+2 / Harshal
+
+How the project works
+
+Your job: explain the flow clearly. You do not need to explain code or every model parameter.
+
+The six-step flow
+
+<b>1. User asks</b> — Type, speak or submit a label photo. Choose language/jurisdiction when needed.
+
+<b>2. Understand</b> — Identify the topic, use relevant chat context and ask for missing product facts.
+
+<b>3. Retrieve</b> — Find relevant official passages by meaning and by keywords.
+
+<b>4. Explain</b> — An AI model builds an answer from the retrieved evidence.
+
+<b>5. Check</b> — Validate citations, exact quotes and claim support; check translation fidelity.
+
+<b>6. Show evidence</b> — Display the explanation, source references and full-document links.
+
+Three terms you should understand
+
+• <b>BGE-M3:</b> an embedding model. It turns a question or passage into numbers that help compare meaning. It does not write the final answer.
+
+• <b>Hybrid search:</b> semantic similarity plus PostgreSQL keyword search. RRF combines their rankings.
+
+• <b>RAG:</b> retrieve relevant material first, then generate an answer using that material. The source collection can be updated without training a new LLM.
+
+Important supporting flows
+
+• Voice is transcribed into editable text, then follows the same answer pipeline. English replies can be read aloud.
+
+• A label photo becomes editable extracted text. Findings use confirmed observations and separately retrieved rules.
+
+• Follow-ups use the user’s conversation context; previous AI answers are not treated as new legal evidence.
+
+• If hosted embeddings fail, keyword retrieval can continue. Provider fallback still has to pass verification.
+
+<b>Handoff topic:</b> what this workflow makes useful and whether it is practical to operate.
+
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+3 / Swanandi
+
+Impact and feasibility
+
+Your job: explain the practical value and why the architecture is workable.
+
+Expected impact
+
+• <b>Easier starting point:</b> users can ask in everyday language instead of first knowing the correct legal section.
+
+• <b>Less manual searching:</b> relevant passages from several authorities appear in one place.
+
+• <b>More traceable decisions:</b> users can inspect the cited passage and original document before taking the next step.
+
+• <b>Broader access:</b> English, Hindi, Hinglish and Marathi text support makes explanations easier to approach. Voice input supports users who prefer speaking.
+
+• <b>Earlier issue spotting:</b> product questions and label observations can reveal what still needs checking before a launch or expert consultation.
+
+Why implementation is feasible
+
+• Uses existing AI APIs and official documents; there is no need to train a large foundation model.
+
+• Supabase stores source passages, vectors and account-owned conversations. Cloudflare runs BGE-M3 remotely.
+
+• The lightweight web/API app can run on free Render without loading the large embedding model into its 512 MB instance.
+
+• Modular retrieval, language, generation and media components allow focused updates.
+
+• A staging environment allows changes to be checked separately before production release.
+
+Limits to describe honestly
+
+Free hosting and API quotas can cause cold starts, slower responses or temporary unavailability. Document coverage and freshness need ongoing review. The app helps users understand sources; expert legal review remains important.
+
+How we should measure impact
+
+Track whether users find the right source, understand the explanation, resolve their next step and need fewer unnecessary clarifications. These are proposed measures—not completed user-study results or proven savings.
+
+<b>Handoff topic:</b> how the team moved from the first proof of concept toward this broader system.
+
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+4 / Neha
+
+Progress since the last meeting
+
+Your job: establish the 4 December baseline first, then explain the major improvements. You do not need to recount every commit.
+
+Context: what existed at the last meeting
+
+<b>Cutoff checked:</b> 4 December 2026, 11:00 AM IST. The latest commit before that cutoff was <b>08a15b7</b>, at 10:22 AM IST. Its README recorded a small, working guidance POC.
+
+• <b>Data:</b> 17 selected passages from 6 documents and 5 authorities.
+
+• <b>Retrieval:</b> Cloudflare-hosted BGE-M3 plus Supabase vector/keyword search; keyword fallback was available.
+
+• <b>Answers:</b> Groq GPT-OSS 120B with NVIDIA capacity fallback; citations, quotes and full-source links.
+
+• <b>Interface:</b> light/dark chat, gradual answer display and product clarification questions.
+
+• <b>Deployment:</b> an initial free Render deployment; hosted embeddings solved the local-model memory problem.
+
+What was added after that baseline
+
+• <b>Broader evidence:</b> the selected release grew from 17 to 342 passages, covering 12 distinct source documents in 13 scoped records. The authorities remain five.
+
+• <b>More usable conversations:</b> accounts, private saved chats, titles, search/rename/pin, follow-ups and product-context handling.
+
+• <b>More access modes:</b> multilingual text, editable voice transcription, English speech and label-photo extraction/review.
+
+• <b>Stronger engineering:</b> question-difficulty routing, richer recovery, source-review lifecycle, isolated staging, security checks and operational metrics.
+
+The progress message to communicate
+
+The project has moved from proving that retrieval and cited answers work to a much broader user-facing system. Aditya will explain the implementation, demonstrate the accepted release and state any remaining release checks.
+
+<b>Evidence:</b> cutoff README at 08a15b7; Cloudflare activation 1f0e685 (3 Dec, 8:25 PM IST); later scope/features from the current repository. Commits establish code history, not independent legal approval.
+
+<b>Handoff topic:</b> implementation choices, demonstration and questions—Aditya speaks last.
+
+IPShakti  /  TEAM PRESENTATION BRIEF
+
+5 / Aditya
+
+Implementation, demo and questions
+
+Your job: connect the product story to the implementation, demonstrate the accepted release and handle deeper questions.
+
+Implementation points
+
+• <b>UI/API:</b> React + TypeScript + Vite; FastAPI/Python backend; Inter typography and animated, responsive chat.
+
+• <b>Accounts/data:</b> Supabase Auth and PostgreSQL/pgvector, with account ownership checks for saved chats.
+
+• <b>Retrieval:</b> Cloudflare BGE-M3, matching 1,024-dimensional embeddings, keyword search and RRF fusion. Never mix different embedding profiles.
+
+• <b>Reasoning:</b> Nemotron for ordinary questions; GPT-OSS 120B for complex work, with bounded correction and provider fallback. A separate Groq credential now serves language tasks.
+
+• <b>Media:</b> Whisper transcription; Orpheus English playback; Qwen label extraction; GPT-OSS 20B fact suggestions.
+
+• <b>Operations:</b> source review/eligibility, isolated staging, request metrics, admin-only summaries and reproducible acceptance cases.
+
+Suggested demo sequence
+
+Start with a clear question and show a citation/full PDF. Ask a follow-up in the same chat. Show language matching, then one voice or label example. Show saved-chat controls only if time permits. Use the release you actually verified before the meeting.
+
+Questions you should be ready to handle
+
+• <b>Why not ordinary ChatGPT?</b> Our value is the curated evidence, retrieval, source/version controls, product context and traceable workflow—not ownership of a unique base model.
+
+• <b>Why Cloudflare?</b> The local BGE-M3 model is too heavy for free Render memory; hosted inference keeps the web service lightweight.
+
+• <b>How much data?</b> 342 active selected passages; 6,453 collected candidates are not all active or approved.
+
+• <b>What if a provider fails?</b> Bounded recovery and keyword fallback exist; source and translation checks are still required.
+
+Private pre-meeting check
+
+Latest engineering evidence: 413 backend tests passed, 29 DB checks skipped in that run; earlier focused DB checks are separate. Dedicated language credentials are deployed on staging. Translation-fidelity and database-timeout failures were still recorded in the latest live checks. Confirm the final live status before claiming these are resolved. Legal/native review, load testing and backup-restore proof are not completed approvals.
+
+<b>Finish:</b> summarize demonstrated behavior, explain remaining limits accurately, then lead questions.

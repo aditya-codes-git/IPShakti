@@ -197,6 +197,9 @@ def test_translation_audit_requires_fidelity_and_correct_language(faithful, lang
     packet = provider._request.call_args.args[1]
     assert 'translation_pairs' in packet
     assert provider._request.call_args.args[3] == 1200
+    instruction = provider._request.call_args.args[0]
+    assert 'AFTER the English answer has already passed its source-support gate' in instruction
+    assert 'Reject any added legal conclusion' in instruction
 
 
 def test_native_text_sent_readably_not_as_unicode_escape_sequences():

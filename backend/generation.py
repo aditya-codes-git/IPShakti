@@ -313,6 +313,16 @@ Never treat an assistant's earlier explanation or a user's assumption as legal a
             schema = TranslationSupportCheck
             packet['translation_pairs'] = translation_pairs
             system += '\nAlso compare EVERY original/translated text pair, including disclaimers and limitations. Set translations_faithful=true only if every pair preserves its meaning, negations, qualifications, dates and numbers, without additions or omissions. Set language_correct=true only if the translations are in the required language. Do not infer these flags just from the presence of Devanagari characters.'
+            system += '''\nThis is the localization gate AFTER the English answer has already passed its source-support gate.
+The original prose is the semantic baseline for translation, not a new legal authority.
+For this gate, partition each translated claim by whether it faithfully preserves the corresponding
+already-checked original claim, including every condition, qualification, exception and uncertainty.
+Do not turn a translation check into another decision about an unchanged original claim's legal merit.
+Reject any added legal conclusion, stronger assurance, omitted exception or changed meaning.
+The supplied source passages and exact quotes remain unchanged context; they must not be translated or fabricated.
+Every translated claim is in translation_pairs beginning at position 3, in the same order as claims.
+Mark unsupported any claim that fails fidelity to its original. All prose pairs, including limitations,
+still require faithful meaning and the requested language.'''
         wire_schema = schema.model_json_schema()
         for field in ('supported_claim_indices', 'unsupported_claim_indices'):
             wire_schema['properties'][field]['items']['enum'] = list(range(len(claims)))

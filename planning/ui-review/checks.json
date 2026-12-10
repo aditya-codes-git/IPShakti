@@ -1,0 +1,22 @@
+{
+  "mode": "Isolated local browser fixtures; NOT production or model-quality verification",
+  "checks": [
+    "Home: composer in hero; source metrics deduplicate snapshots and use API data",
+    "Desktop home: no horizontal overflow; send/voice/upload visible",
+    "Desktop chat: no horizontal overflow; send/voice/upload visible",
+    "Desktop: collapsed 64px rail, saved chat restore, evidence selection/hide/show, exact source drawer, dark mode",
+    "Existing label upload and account-settings dialogs open from their original controls",
+    "Mobile home: no horizontal overflow; send/voice/upload visible",
+    "Mobile chat: no horizontal overflow; send/voice/upload visible",
+    "Mobile: navigation drawer, source bottom sheet, language selector",
+    "320px chat: no horizontal overflow; send/voice/upload visible",
+    "768px chat: no horizontal overflow; send/voice/upload visible",
+    "1024px chat: no horizontal overflow; send/voice/upload visible",
+    "Mobile clarification: no horizontal overflow; send/voice/upload visible",
+    "Inline adaptive questions: navigation, choices, original turn reference and final submission preserved",
+    "Animated response: no horizontal overflow; send/voice/upload visible",
+    "Standard motion: word reveal completes before evidence appears; reduced-motion cases also passed",
+    "No browser runtime errors"
+  ],
+  "errors": []
+}

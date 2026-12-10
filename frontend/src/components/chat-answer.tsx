@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, BookOpen, Check, ChevronDown, Copy, ExternalLink, FileText, RotateCcw, Volume2, Square } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,10 +6,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useAnswerReveal } from '@/lib/use-answer-reveal';
 import type { Evidence, Turn } from '@/types';
 
-export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak }: {
+export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak, onRevealComplete }: {
   turn: Turn; onQuestions: () => void;
   onSource: (source: Evidence, notes?: string[]) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
   speaking?: boolean; onSpeak?: (claimIndex?:number) => void;
+  onRevealComplete?: (turnId: string) => void;
 }) {
   const reducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
@@ -20,6 +21,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   // Hide only the generic success preamble, never partial-answer or failure notices.
   const intro = answer?.status === 'answered' && answer.message === 'Source-backed orientation for your selected jurisdiction.' ? '' : answer?.message ?? '';
   const { count, finished } = useAnswerReveal(answer, turn.restored ? true : reducedMotion, intro);
+  useEffect(() => { if (finished && answer) onRevealComplete?.(turn.id); }, [finished, answer, turn.id, onRevealComplete]);
   const sectionReveal = {
     hidden: { height: 0, opacity: 0, y: 4 },
     visible: { height: 'auto', opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : .25 } },

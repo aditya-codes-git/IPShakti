@@ -41,3 +41,4 @@ test('the collapsed rail retains the real account menu instead of a decorative a
   const html=renderToStaticMarkup(<AccountMenu compact user={user} onSettings={noop} onSignOut={async()=>{}}/>);
   assert.match(html,/account-trigger-compact/);assert.match(html,/Open account menu/);assert.match(html,/DU/);
 });
+import './research-workspace.test';

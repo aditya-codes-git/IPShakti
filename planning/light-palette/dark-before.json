@@ -1,0 +1,52 @@
+{
+  "body": {
+    "background": "rgb(0, 0, 0)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".native-app": {
+    "background": "rgb(0, 0, 0)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".sidebar": {
+    "background": "rgb(13, 13, 13)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(245, 245, 245) rgba(0, 0, 0, 0) rgb(245, 245, 245) rgb(245, 245, 245)",
+    "shadow": "none"
+  },
+  ".main-panel": {
+    "background": "rgb(0, 0, 0)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".composer": {
+    "background": "rgb(23, 23, 23)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".user-bubble": {
+    "background": "rgb(23, 23, 23)",
+    "color": "rgb(245, 245, 245)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".native-new-research": {
+    "background": "rgb(18, 104, 232)",
+    "color": "rgb(255, 255, 255)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "rgba(18, 104, 232, 0.09) 0px 4px 12px 0px"
+  },
+  ".native-navigation [aria-current=page]": {
+    "background": "rgb(32, 32, 32)",
+    "color": "rgb(160, 194, 255)",
+    "border": "rgb(38, 38, 38)",
+    "shadow": "none"
+  },
+  ".native-entry-points>button": null,
+  ".native-search-field": null
+}

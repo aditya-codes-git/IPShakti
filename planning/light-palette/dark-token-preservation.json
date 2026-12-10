@@ -1,0 +1,28 @@
+{
+  "existing_dark_tokens": {
+    "background": "#000000",
+    "foreground": "#f5f5f5",
+    "primary": "#84afff",
+    "primary-foreground": "#101010",
+    "sidebar": "#0d0d0d",
+    "muted": "#171717",
+    "muted-foreground": "#a1a1a1",
+    "subtle": "#a1a1a1",
+    "hover": "#202020",
+    "border": "#262626",
+    "ring": "#94b8ff",
+    "bubble": "#171717",
+    "native-canvas": "#000000",
+    "native-reading": "#000000",
+    "native-conversation": "#000000",
+    "native-selected": "#202020",
+    "native-blue": "#a0c2ff",
+    "native-purple": "#bba7f5",
+    "native-orange": "#efbf86",
+    "task-blue": "#91b8ff",
+    "task-red": "#f38794",
+    "task-orange": "#eab371",
+    "native-shadow": "0 14px 40px #0002"
+  },
+  "all_preserved": true
+}

@@ -58,3 +58,7 @@ this release and must not be represented as complete.
 ## Confirmed refinement constraints (2026-12-10)
 
 Use a connected application shell without outer viewport padding or pane gaps. Keep the light reading surface white and the sidebar a distinct neutral. Dark surfaces use black and neutral greys, retaining blue only as an interactive accent. User messages are right-aligned, contained and normally sized; assistant answers remain document-like. All workspace functionality and the animated intelligence symbol remain intact.
+
+## Confirmed light palette refinement
+
+Retain the faint blue conversation and coordinate surrounding light materials through cool semantic tokens. Use a darker cool sidebar, near-white canvas, white elevated surfaces, pale blue user/selected states and saturated action blue. Preserve the existing dark appearance and all layout and interaction behavior.

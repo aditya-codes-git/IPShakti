@@ -3,21 +3,21 @@ name: IPShakti Native Research Workspace
 description: Private research workspaces with readable answers and inspectable evidence.
 colors:
   background: "#ffffff"
-  foreground: "#20212a"
-  primary: "#1268e8"
+  foreground: "#1d2433"
+  primary: "#1671e8"
   primary-foreground: "#ffffff"
-  sidebar: "#f2f2f2"
-  muted: "#f5f5f5"
-  muted-foreground: "#626674"
-  subtle: "#6d7180"
-  hover: "#e9edf6"
-  border: "#e5e5e5"
-  ring: "#5479c0"
-  native-canvas: "#ffffff"
+  sidebar: "#e9edf5"
+  muted: "#edf1f8"
+  muted-foreground: "#536277"
+  subtle: "#536277"
+  hover: "#e4ebf5"
+  border: "#dce2ec"
+  ring: "#1262cf"
+  native-canvas: "#f5f7fb"
   native-reading: "#ffffff"
   native-conversation: "#f8faff"
-  native-selected: "#e6ebf3"
-  native-blue: "#1262cf"
+  native-selected: "#dce6fa"
+  native-blue: "#125ec0"
   native-purple: "#7556cb"
   native-orange: "#a65d17"
   task-blue: "#387fe8"
@@ -44,6 +44,8 @@ colors:
   dark-task-blue: "#91b8ff"
   dark-task-red: "#f38794"
   dark-task-orange: "#eab371"
+  control-border: "#7c8da5"
+  action-solid-hover: "#0f62d1"
 typography:
   display:
     fontFamily: "'Inter Variable', 'Inter', sans-serif"
@@ -147,9 +149,9 @@ Operate mode uses compact controls and real workspace rows. Read mode keeps user
 
 ## Colors
 
-The conversation pane alone uses a barely blue-tinted light surface (#f8faff), requested by the user. Home, other destinations, composer and evidence keep their existing surfaces. Dark conversation remains neutral black.
+The conversation retains its user-selected faint blue tint. The light system coordinates through cool canvas, sidebar, bubble, selection and divider tokens. Composer, evidence, dialogs, popovers and elevated rows stay predominantly white. Dark colors are unchanged. Secondary text and interactive links use deeper tones than the initial reference to remain AA-readable on selected surfaces.
 
-Neutral white or true-black surfaces keep research legible; action blue carries interaction, lavender identifies intelligence, and orange marks caution or ordinary non-research work. Frontmatter values are extracted from the native stylesheet; `dark-` entries map the same roles in dark mode.
+Cool light materials and preserved true-black dark surfaces keep research legible; action blue carries interaction, lavender identifies intelligence, and orange marks caution or ordinary non-research work. Frontmatter values are extracted from the native stylesheet; `dark-` entries map the same roles in dark mode.
 
 ### Primary
 
@@ -164,7 +166,7 @@ Neutral white or true-black surfaces keep research legible; action blue carries 
 
 ### Neutral
 
-- **Canvas / Reading Sheet:** the reading surface is white in light mode and black in dark mode; the sidebar uses a distinct neutral surface without a floating frame.
+- **Canvas / Reading Sheet:** light destination canvases use cool near-white paper, the conversation keeps its faint blue tint, and elevated surfaces stay white. The darker cool sidebar remains distinct without a floating frame. Dark materials remain unchanged.
 - **Muted / Hover / Selected:** small surface changes disclose interactivity without adding nested card chrome.
 - **Foreground / Muted Foreground / Subtle:** primary text, supporting copy and compact metadata respectively; borders separate documents and rows.
 

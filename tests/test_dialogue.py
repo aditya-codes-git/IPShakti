@@ -213,3 +213,50 @@ def test_invalid_conversational_compliance_draft_gets_one_checked_plan_repair():
     plan,reference,_=interpreter.decide(ChatRequest(question='Before printing the packet, what should I check?'),[history()])
     assert plan.kind=='legal' and not plan.response and reference
     assert provider._request.call_count==2
+
+
+@pytest.mark.parametrize('question',[
+    'what is ayurveda aahara?', 'What is a patent?', "What's Ayurveda Aahara?",
+    'What are intellectual property rights?', 'Explain Ayurveda Aahara.',
+    'What does Ayurveda Aahara mean?', 'Define patent or proprietary Ayurvedic medicine.',
+])
+def test_general_definitions_override_invented_product_questions(question):
+    from backend.dialogue import PlannedQuestion
+    interpreter=DialogueInterpreter(Settings(_env_file=None,nvidia_api_key='fake'))
+    wrong=decision('clarify',None,'','')
+    wrong.questions=[PlannedQuestion(id='use',question='Is it food or medicine?',options=['Food','Medicine','Not sure'])]
+    provider=Mock();provider._request.return_value=envelope(wrong);interpreter.providers={'nvidia':provider}
+    plan,reference,_=interpreter.decide(ChatRequest(question=question),[])
+    assert plan.kind=='legal' and plan.questions==[] and plan.response==''
+    assert plan.standalone_question==question and reference is None
+
+
+@pytest.mark.parametrize('question',[
+    'What is the regulatory category of my Ayurvedic product?',
+    'What is the regulatory category of Gulkand under FSSAI?',
+    'Explain whether my formulation qualifies as Ayurveda Aahara.',
+    'What is this Ayurvedic product?', 'Explain this Ayurveda Aahara claim.',
+])
+def test_individual_assessments_still_allow_product_clarification(question):
+    from backend.dialogue import PlannedQuestion
+    interpreter=DialogueInterpreter(Settings(_env_file=None,nvidia_api_key='fake'))
+    wrong=decision('clarify',None,'','')
+    wrong.questions=[PlannedQuestion(id='use',question='How will your product be used?',options=['Food','Medicine','Not sure'])]
+    provider=Mock();provider._request.return_value=envelope(wrong);interpreter.providers={'nvidia':provider}
+    plan,_,_=interpreter.decide(ChatRequest(question=question),[])
+    assert plan.kind=='clarify' and plan.questions
+
+
+def test_named_definition_uses_checked_answers_without_inheriting_an_old_product():
+    from backend.dialogue import PlannedQuestion
+    interpreter=DialogueInterpreter(Settings(_env_file=None,nvidia_api_key='fake'))
+    wrong=decision('clarify','h0','','')
+    wrong.questions=[PlannedQuestion(id='use',question='Is Ayurveda Aahara food or medicine?',options=['Food','Medicine'])]
+    provider=Mock();provider._request.return_value=envelope(wrong);interpreter.providers={'nvidia':provider}
+    pipeline=service(wrong);pipeline.dialogue_interpreter=interpreter
+    request=ChatRequest(question='what is ayurveda aahara?')
+    result,payload,_=respond(pipeline,request,[history('Which category does my herbal product fall under?')])
+    assert result.status=='answered' and result.clarification_questions==[]
+    pipeline.chat.assert_called_once()
+    assert payload.question.startswith(request.question)
+    assert 'my herbal product' not in payload.question

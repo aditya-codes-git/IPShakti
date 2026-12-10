@@ -5,6 +5,7 @@ import re
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .models import ClarificationQuestion
+from .followups import is_followup
 from .classification import needs_product_facts
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
@@ -108,7 +109,7 @@ def compatible_history(request, rows):
 
 
 def legal_signal(text):
-    return bool(re.search(r'\b(?:patent\w*|ayurved\w*|aahara|fssai|ayush|biodiversity|legal|law|regulat\w*|licen[cs]\w*|dosage|dose|diabetes|medical|trademark|copyright|compliance)\b', text, re.I))
+    return bool(re.search(r'\b(?:intellectual.property|ipr|pct|patent\w*|ayurved\w*|aahara|fssai|ayush|biodiversity|legal|law|regulat\w*|licen[cs]\w*|dosage|dose|diabetes|medical|trademark|copyright|compliance)\b', text, re.I))
 
 
 class DialogueInterpreter:
@@ -161,10 +162,13 @@ class DialogueInterpreter:
                 decision=decision.model_copy(update={'language':match_hindi_script(request.question,decision.language,request.language)})
                 # A definition names a term, not an unspecified product. A model
                 # must not turn it into a product eligibility questionnaire.
-                definition=bool(re.search(r'^\s*(?:what does\b.{1,180}\bmean\b|(?:what is|what are)\s+(?:the\s+)?definitions?\b|define\b)',request.question,re.I))
-                if decision.kind=='clarify' and definition and not needs_product_facts(request.question) and legal_signal(request.question):
+                definition=bool(re.search(r"^\s*(?:what does\b.{1,180}\bmean\b|(?:what is|what are|what['’]s)\s+|define\b|explain\b)",request.question,re.I))
+                assessment=bool(re.search(r'\b(?:categor(?:y|ies)|classif\w*|eligib\w*|qualif\w*)\b',request.question,re.I))
+                if decision.kind=='clarify' and definition and not assessment and not needs_product_facts(request.question) and legal_signal(request.question) and (not is_followup(request.question) or decision.related_turn is not None):
                     decision=decision.model_copy(update={'kind':'legal','questions':[],
                         'standalone_question':request.question,'response':''})
+                    if not is_followup(request.question):
+                        decision=decision.model_copy(update={'related_turn':None})
                 if decision.related_turn is not None and decision.related_turn not in aliases:
                     raise InvalidHistoryReference('Unknown history reference')
                 if clarification_parent is not None:

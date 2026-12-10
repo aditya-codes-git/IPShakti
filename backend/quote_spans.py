@@ -92,10 +92,24 @@ def prompt_source(source: Evidence, ident: str):
     packet['id'] = ident
     packet['review_status'] = source.review_status
     context = {key: source.provenance[key] for key in ('effective_from', 'effective_until', 'dates_verified') if key in source.provenance}
-    tables = [table['artifact'] for table in source.provenance.get('tables', [])
-              if table.get('review_state') == 'legal_reviewed' and 'artifact' in table]
+    tables = []
+    ocr_pages = []
+    for table in source.provenance.get('tables', []):
+        if table.get('review_state') != 'legal_reviewed' or 'artifact' not in table:
+            continue
+        artifact = table['artifact']
+        # OCR geometry is useful in source review, not a second copy of every
+        # already supplied quote row in the model prompt. Never omit cells whose
+        # exact text is absent from the passage; normal structured tables remain.
+        if (artifact.get('extraction_method', '').startswith('Windows.Media.Ocr')
+                and artifact.get('cells') and all(cell['text'] in source.text for cell in artifact['cells'])):
+            ocr_pages.append(artifact['page'])
+        else:
+            tables.append(artifact)
     if tables:
         context['reviewed_tables'] = tables
+    if ocr_pages:
+        context['reviewed_ocr_pages'] = sorted(set(ocr_pages))
     if context:
         packet['provenance'] = context
     return packet

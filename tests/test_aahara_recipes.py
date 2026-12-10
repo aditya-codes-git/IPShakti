@@ -174,3 +174,18 @@ def test_pdf_page_citations_come_from_archived_version_not_printed_page_guesses(
     assert result.locator.endswith('PDF page 54')
     assert result.url==row['url'] and row['locator']=='Recipe 05.1 · Gulkand'
     assert evidence_from_row(result.model_dump()).locator==result.locator
+
+
+def test_prompt_preserves_all_recipe_text_without_duplicate_ocr_geometry():
+    from backend.models import Evidence
+    from backend.quote_spans import prompt_source
+    record=next(r for r in manifest()['records'] if r.get('recipe_id')=='05.1')
+    source=Evidence(id='recipe',title='FSSAI',locator=record['locator'],text=record['text'],
+        url='https://www.fssai.gov.in/example.pdf',jurisdiction='India',version='snapshot',checked_on='2026-12-10',
+        provenance={'tables':[{'review_state':'legal_reviewed','artifact':t} for t in record['tables']]})
+    packet=prompt_source(source,'e1')
+    assert packet['text']==record['text']
+    assert packet['provenance']['reviewed_ocr_pages']==[54]
+    assert 'reviewed_tables' not in packet['provenance']
+    source.provenance['tables'][0]['artifact']['cells'][0]['text']='A distinct condition absent from the source text.'
+    assert prompt_source(source,'e1')['provenance']['reviewed_tables']

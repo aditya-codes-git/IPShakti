@@ -1,0 +1,8 @@
+{
+  "status": "live",
+  "commit": "45bc268c1701dc6c328e9b3dc4b8fd485a090242",
+  "deploy_id": "dep-dcddpiutlv9c73bhe310",
+  "health": "200",
+  "unsigned_private_api": "401",
+  "browser": "actual staging assets with isolated account/API fixtures; no live provider/user data"
+}

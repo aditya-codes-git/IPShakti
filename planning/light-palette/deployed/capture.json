@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "target": "staging",
+      "state": "live sign-in",
+      "title": "IPShakti · Ayurveda innovation guidance",
+      "assets": [
+        "https://ipshakti-staging.onrender.com/assets/index-BiV9KzB2.js"
+      ]
+    },
+    {
+      "target": "staging",
+      "state": "deployed semantic light palette",
+      "palette": {
+        ".main-panel": "rgb(248, 250, 255)",
+        ".sidebar": "rgb(233, 237, 245)",
+        ".composer": "rgb(255, 255, 255)",
+        ".user-bubble": "rgb(228, 235, 247)",
+        ".native-navigation [aria-current=page]": "rgb(220, 230, 250)"
+      }
+    },
+    {
+      "target": "staging",
+      "state": "remote assets with isolated API/auth fixtures",
+      "questionVisible": 1,
+      "font": "\"Inter Variable\", Inter, sans-serif"
+    },
+    {
+      "target": "staging",
+      "state": "deployed light palette verified; Inter loaded; neutral dark preserved; mobile composer contained",
+      "verified": true
+    }
+  ],
+  "errors": [],
+  "scope": "Actual remote assets; UI fixture interception for authenticated app; no OAuth sign-in, actual user session or provider call."
+}

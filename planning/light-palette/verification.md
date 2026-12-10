@@ -24,3 +24,7 @@ Solid actions, hover colors, surfaces, control borders, shadows and scrims use s
 ## Limits
 
 Screenshots and browser interactions use isolated account/API fixtures, not actual user research or live legal answers. No physical microphone, new OAuth completion or provider inference was invoked for this palette-only task. Existing unrelated user modifications remain untouched and excluded from the commit. Production is not modified.
+
+## Deployed staging verification
+
+Render deployment dep-dcddpiutlv9c73bhe310 is live for commit 45bc268c1701dc6c328e9b3dc4b8fd485a090242. The actual served bundle is index-BiV9KzB2.js. Deployed desktop and mobile browser checks confirm conversation #f8faff, sidebar #e9edf5, composer white, user bubble #e4ebf7, selected navigation #dce6fa, loaded Inter, retained black dark mode and contained mobile input controls. Captures in deployed/ use actual staging assets with isolated account/API fixtures. No runtime errors recorded. Health responds 200 and private workspace API rejects unsigned requests with 401. No production change or deployment blocker.

@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "target": "production",
+      "state": "live sign-in",
+      "title": "Render - Application loading",
+      "assets": []
+    },
+    {
+      "target": "production",
+      "state": "remote assets with isolated API/auth fixtures",
+      "questionVisible": 0,
+      "font": "Arial, sans-serif"
+    },
+    {
+      "target": "staging",
+      "state": "live sign-in",
+      "title": "IPShakti · Ayurveda innovation guidance",
+      "assets": [
+        "https://ipshakti-staging.onrender.com/assets/index-CUEk0Ys5.js"
+      ]
+    },
+    {
+      "target": "staging",
+      "state": "remote assets with isolated API/auth fixtures",
+      "questionVisible": 1,
+      "font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", sans-serif"
+    }
+  ],
+  "errors": [],
+  "scope": "Actual remote assets; UI fixture interception for authenticated app; no OAuth sign-in, actual user session or provider call."
+}

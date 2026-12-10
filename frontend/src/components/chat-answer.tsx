@@ -40,7 +40,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   }
 
   return <motion.section className="turn answer-clean" initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .2 }}>
-    <div className="user-message" aria-label="Your message"><h2 className="native-user-question">{turn.question}</h2></div>
+    <UserMessage question={turn.question}/>
     {turn.label && <details className="confirmed-label"><summary>Confirmed label details{turn.label.product_name ? ` · ${turn.label.product_name}` : ''}</summary><p>{turn.label.label_text}</p><small>Photos were not retained. These are user-confirmed observations, not official legal sources.</small></details>}
     <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
       <div className="assistant-body">
@@ -86,4 +86,13 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
       </div>
     </article>
   </motion.section>;
+}
+
+/** Presentation only: retain the literal saved question and every supplied answer. */
+export function UserMessage({question}:{question:string}) {
+  const prefix='Product details supplied:\n';
+  const body=question.startsWith(prefix)?question.slice(prefix.length).trim():'';
+  const pairs=[...body.matchAll(/^\d+\. ([\s\S]*?)\nAnswer: ([\s\S]*?)(?=\n\d+\. |(?![\s\S]))/gm)];
+  const structured=pairs.length>0&&pairs.map(pair=>pair[0]).join('\n')===body;
+  return <div className="user-message" aria-label="Your message"><div className="user-bubble">{structured?<><p className="user-context-title">Product details supplied</p><dl className="user-context-summary">{pairs.map((pair,index)=><div key={index}><dt>{index+1}. {pair[1]}</dt><dd>{pair[2]}</dd></div>)}</dl></>:<p className="native-user-question">{question}</p>}</div></div>;
 }

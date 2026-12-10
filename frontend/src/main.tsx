@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AuthGate } from './auth';
 import App from './App';
+import '@fontsource-variable/inter';
 import './styles.css';
 import './native-workspace.css';
 

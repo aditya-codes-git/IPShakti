@@ -30,7 +30,7 @@ Task completion and saved findings must never be presented as legal clearance.
 ## Brand Commitments
 
 Keep the primary IPShakti logo. The user explicitly requested an original
-intelligence symbol, system typography inspired by SF Pro, a native-feeling browser
+intelligence symbol, self-hosted Inter typography, a cohesive native-feeling browser
 application, and intentional light/dark themes. Apple Notes, Finder and Preview set
 the interaction craft bar; do not copy their branding or screens.
 
@@ -54,3 +54,7 @@ this release and must not be represented as complete.
 - Inspectable evidence and explicit uncertainty outrank impressive-looking claims.
 - Reuse the working research engine and authenticated ownership boundary.
 - Preserve keyboard navigation, reduced motion and small-screen access.
+
+## Confirmed refinement constraints (2026-12-10)
+
+Use a connected application shell without outer viewport padding or pane gaps. Keep the light reading surface white and the sidebar a distinct neutral. Dark surfaces use black and neutral greys, retaining blue only as an interactive accent. User messages are right-aligned, contained and normally sized; assistant answers remain document-like. All workspace functionality and the animated intelligence symbol remain intact.

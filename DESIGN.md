@@ -6,36 +6,36 @@ colors:
   foreground: "#20212a"
   primary: "#1268e8"
   primary-foreground: "#ffffff"
-  sidebar: "#f7f8fccc"
-  muted: "#f3f4f8"
+  sidebar: "#f2f2f2"
+  muted: "#f5f5f5"
   muted-foreground: "#626674"
   subtle: "#6d7180"
   hover: "#e9edf6"
-  border: "#e4e6ed"
+  border: "#e5e5e5"
   ring: "#5479c0"
-  native-canvas: "#eef0f6"
+  native-canvas: "#ffffff"
   native-reading: "#ffffff"
-  native-selected: "#e2ecff"
+  native-selected: "#e6ebf3"
   native-blue: "#1262cf"
   native-purple: "#7556cb"
   native-orange: "#a65d17"
   task-blue: "#387fe8"
   task-red: "#da5261"
   task-orange: "#ce7928"
-  dark-background: "#1c1d23"
-  dark-foreground: "#edf0f7"
+  dark-background: "#000000"
+  dark-foreground: "#f5f5f5"
   dark-primary: "#84afff"
-  dark-primary-foreground: "#11213d"
-  dark-sidebar: "#242630dc"
-  dark-muted: "#292b34"
-  dark-muted-foreground: "#acb0be"
-  dark-subtle: "#a6acbd"
-  dark-hover: "#343847"
-  dark-border: "#3b3e4b"
+  dark-primary-foreground: "#101010"
+  dark-sidebar: "#0d0d0d"
+  dark-muted: "#171717"
+  dark-muted-foreground: "#a1a1a1"
+  dark-subtle: "#a1a1a1"
+  dark-hover: "#202020"
+  dark-border: "#262626"
   dark-ring: "#94b8ff"
-  dark-native-canvas: "#14151b"
-  dark-native-reading: "#1c1d23"
-  dark-native-selected: "#283e64"
+  dark-native-canvas: "#000000"
+  dark-native-reading: "#000000"
+  dark-native-selected: "#202020"
   dark-native-blue: "#a0c2ff"
   dark-native-purple: "#bba7f5"
   dark-native-orange: "#efbf86"
@@ -44,56 +44,54 @@ colors:
   dark-task-orange: "#eab371"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "clamp(32px,3.1vw,46px)"
     fontWeight: 650
     lineHeight: 1.13
     letterSpacing: "-.035em"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "30px"
     fontWeight: 650
     lineHeight: 1.2
     letterSpacing: "-.8px"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "18px"
     fontWeight: 620
     letterSpacing: "-.3px"
   question:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
-    fontSize: "22px"
-    fontWeight: 550
-    lineHeight: 1.5
-    letterSpacing: "-.025em"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "0"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.85
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "14px"
     fontWeight: 400
   metadata:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.7
-  devanagari-fallback:
-    fontFamily: "'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif"
 rounded:
   control: "10px"
-  navigation: "11px"
-  action: "13px"
+  navigation: "9px"
+  action: "10px"
   row: "16px"
-  composer: "22px"
-  sheet: "24px"
+  composer: "16px"
+  sheet: "0px"
   citation: "6px"
 spacing:
   compact: "8px"
   control-gap: "12px"
-  frame: "14px"
+  frame: "0px"
   field: "20px"
   section: "24px"
   reading-inset: "36px"
@@ -136,18 +134,18 @@ components:
 
 **Creative North Star: "The Native Research Desk"**
 
-A quiet native research desk: floating navigation gives way to a broad reading sheet, with blue action ink and an original blue/lavender intelligence aperture. The pinned reference is Apple Notes, Finder, Preview and Intelligence as an interaction craft bar; the IPShakti logo and custom aperture retain their own identity.
+A quiet native research desk: compact connected navigation sits beside a broad reading surface, with blue action ink and an original blue/lavender intelligence aperture. The pinned reference is Apple Notes, Finder, Preview and Intelligence as an interaction craft bar; the IPShakti logo and custom aperture retain their own identity.
 
-Operate mode uses compact controls and real workspace rows. Read mode removes message bubbles, gives the question a document heading, and keeps citations beside the relevant passage. Workspaces are privately owned by the signed-in user; this system does not imply shared editing or invitations.
+Operate mode uses compact controls and real workspace rows. Read mode keeps user messages in restrained right-aligned containers and assistant answers in left-aligned document prose, with citations beside the relevant passage. Workspaces are privately owned by the signed-in user; this system does not imply shared editing or invitations.
 
 **Key Characteristics:**
 - Soft neutral canvas and an opaque reading sheet.
-- System typography, compact navigation and generous answer leading.
+- Self-hosted Inter, compact navigation and generous answer leading.
 - Progressive disclosure for workspace tools, source inspection and service telemetry.
 
 ## Colors
 
-Cool neutral surfaces keep research legible; action blue carries interaction, lavender identifies intelligence, and orange marks caution or ordinary non-research work. Frontmatter values are extracted from the native stylesheet; `dark-` entries map the same roles in dark mode.
+Neutral white or true-black surfaces keep research legible; action blue carries interaction, lavender identifies intelligence, and orange marks caution or ordinary non-research work. Frontmatter values are extracted from the native stylesheet; `dark-` entries map the same roles in dark mode.
 
 ### Primary
 
@@ -162,7 +160,7 @@ Cool neutral surfaces keep research legible; action blue carries interaction, la
 
 ### Neutral
 
-- **Canvas / Reading Sheet:** native canvas surrounds the opaque native reading surface.
+- **Canvas / Reading Sheet:** the reading surface is white in light mode and black in dark mode; the sidebar uses a distinct neutral surface without a floating frame.
 - **Muted / Hover / Selected:** small surface changes disclose interactivity without adding nested card chrome.
 - **Foreground / Muted Foreground / Subtle:** primary text, supporting copy and compact metadata respectively; borders separate documents and rows.
 
@@ -170,56 +168,58 @@ Cool neutral surfaces keep research legible; action blue carries interaction, la
 
 ## Typography
 
-**Display and Body Font:** the system stack in frontmatter, explicitly chosen by the user. SF Pro is a platform fallback, not a bundled font. This choice is a confirmed world constraint.
+**Display and Body Font:** self-hosted Inter Variable, loaded through the existing fontsource package. Every UI component inherits this stack, including portaled dialogs and settings. Browser checks require an Inter font face to reach loaded status.
 
 **Character:** familiar native controls and a clear document hierarchy. The display role is used for the home heading; reading prose remains plain and spacious.
 
-Hindi and Marathi retain Devanagari-capable operating-system fallbacks; no additional font downloads are introduced.
+Inter remains the declared family for Hindi and Marathi text, including mixed Latin runs. Inter lacks Devanagari glyphs, so the browser supplies missing glyphs through its operating-system fallback. No separate script font is downloaded.
 
 ### Hierarchy
 
 - **Display:** responsive home heading; compact-height desktop uses 37px and mobile uses 32px.
 - **Headline:** destination heading, reduced to 27px on mobile.
-- **Question:** document-like conversation question; mobile uses 19px.
+- **Question:** ordinary 16px user-message prose at every viewport; supplied product Q&A uses a compact 14px definition list, never an oversized heading.
 - **Title:** section headings; answer issue headings use 19px and 1.4 leading, reduced to 18px on mobile.
 - **Body:** answer prose uses the user's text-size setting with a 16px fallback and 1.85 leading. Supporting destination prose uses 14px with 1.7–1.8 leading.
 - **Label / Metadata:** compact navigation and form labels, source metadata and workspace descriptions. Keep sentence case.
 
-**The Reading Hierarchy Rule.** Questions lead as headings; answers use document prose, with citation markers attached to the relevant claim.
+**The Reading Hierarchy Rule.** User messages remain right-aligned and contained; assistant answers use document prose, with citation markers attached to the relevant claim.
 
 ## Layout
 
-The desktop frame has 14px outer padding and gap, a 248px floating sidebar, and a flexible reading pane. Sidebar collapse leaves a 64px rail. Home is capped at 960px; conversations and the composer are capped at 840px. Destination pages cap at 1120px. The answer column uses 36px horizontal insets; source inspection can narrow it while retaining reading position.
+The desktop application has no outer viewport padding or inter-panel gap. A 240px sidebar joins a flexible reading pane through subtle surface contrast and a light-mode divider. Sidebar collapse leaves a 64px rail. Home is capped at 960px; conversations and the composer are capped at 840px. Destination pages cap at 1120px. The answer column uses 36px horizontal insets; source inspection can narrow it while retaining reading position.
 
 Subject entry points use four equal columns. Recent workspaces use two columns; ordinary workspace lists use rows divided by thin rules. Workspace tabs scroll horizontally when required. Source Library uses a 0.8fr / 1.2fr list-and-preview arrangement until the 1100px breakpoint.
 
-At 1100px and below the sidebar becomes 220px, the document preview stacks, inspector resizing stops and the main pane no longer reserves inspector space. At 880px and below navigation moves into a drawer, frame padding becomes 9px and the inspector becomes an overlaid side sheet. At 600px and below the frame disappears, the header uses two rows (103px), subjects use two columns and workspace cards stack. The inspector becomes a full-width bottom sheet from 9dvh to the bottom, with its own scrolling content. Mobile fields use 16px text and composer action targets grow to 40px. Desktop heights at or below 780px receive tighter home spacing.
+At 1100px and below the sidebar becomes 220px, the document preview stacks, inspector resizing stops and the main pane no longer reserves inspector space. At 880px and below navigation moves into a drawer, the frame stays flush and the inspector becomes an overlaid side sheet. At 600px and below the frame disappears, the header uses two rows (103px), subjects use two columns and workspace cards stack. The inspector becomes a full-width bottom sheet from 9dvh to the bottom, with its own scrolling content. Mobile fields use 16px text and composer action targets grow to 40px. Desktop heights at or below 780px receive tighter home spacing.
 
 The wide inspector starts at 420px and supports 320–620px via pointer or arrow keys, changing by 20px per keypress. Closing restores focus without scrolling the original citation.
 
+Navigation and pinned research share one vertical scroll region; pinned research never creates a nested scrollbar. The account control stays outside that region.
+
 ## Elevation & Depth
 
-Depth is a restrained hybrid of tonal layering, subtle borders and diffuse shadows. Translucency belongs to sidebar navigation; the reading sheet stays opaque. Dialog overlays use a dark veil and small backdrop blur. Focus is explicit: a 2px ring with 3px offset, with search-field focus applied to its container.
+Depth is a restrained hybrid of tonal layering, subtle borders and diffuse shadows. Navigation and reading surfaces are opaque and cohesive. The sidebar has no outer rounding, outline or shadow. Dialog overlays use a dark veil and small backdrop blur. Focus is explicit: a 2px ring with 3px offset, with search-field focus applied to its container.
 
 ### Shadow Vocabulary
 
-- **Sheet:** `var(--native-shadow)` on navigation, reading pane and inspector; the dark theme supplies its own value.
+- **Application shell:** no pane shadows; surface contrast defines structure.
 - **Composer:** `0 6px 22px #25344d08` distinguishes the input from the reading surface.
 - **New research:** `0 4px 12px #1268e817` gives the main navigation action restrained emphasis.
 - **Selected segment:** `0 1px 4px #00000012` lifts the active segment.
 - **Dialog / Spotlight:** `0 20px 70px #0003` / `0 18px 75px #0003` separates temporary work from the underlying context.
 
-**The Opaque Reading Rule.** Reserve blur for navigation and modal backdrops; document text sits on an opaque reading surface.
+**The Opaque Reading Rule.** Reserve blur for modal backdrops; navigation and document text sit on opaque neutral surfaces.
 
 ## Shapes
 
-Large sheets use soft continuous-looking corners; controls use tighter corners and thin borders. Main panes use the sheet radius, the inspector and composer use the composer radius, and rows use the row radius. Mobile removes outer reading corners and gives the inspector rounded top corners (23px). Circular send buttons and the circular aperture remain distinct from rectangular controls. Do not replace line SVG icons with text glyphs.
+The shell and desktop inspector have square outer edges. Controls and message containers retain restrained rounded corners. The composer uses a 16px desktop radius and 18px mobile radius; workspace rows retain their existing radius. The mobile inspector uses rounded top corners (16px). Circular send buttons and the circular aperture remain distinct from rectangular controls. Do not replace line SVG icons with text glyphs.
 
 ## Components
 
 ### Buttons
 
-New research is a full-width saturated action with a 44px minimum height, action radius and darker hover. Icon controls use a 34px square with hover wash. Shared Radix/shadcn buttons remain in dialogs and destination tools; preserve their primary, outline and ghost variants and disabled states rather than assuming every button has the navigation action's dimensions.
+New research is a full-width saturated action with a 40px minimum height, action radius and darker hover. Icon controls use a 34px square with hover wash. Shared Radix/shadcn buttons remain in dialogs and destination tools; preserve their primary, outline and ghost variants and disabled states rather than assuming every button has the navigation action's dimensions.
 
 ### Inputs / Fields
 
@@ -231,7 +231,7 @@ The navigation sheet presents Home, My Research, Source Library, Saved Findings,
 
 ### Chips / Citations
 
-Citation numbers use compact blue wash and a tight radius. Saved-finding source buttons repeat this treatment; source metadata uses small secondary/outline badges. Segmented controls use a muted track with an opaque selected segment and subtle shadow.
+Citation numbers use a selected wash and a tight radius, with blue interactive ink. Dark-mode selection surfaces remain neutral. Saved-finding source buttons repeat this treatment; source metadata uses small secondary/outline badges. Segmented controls use a muted track with an opaque selected segment and subtle shadow.
 
 ### Cards / Containers
 

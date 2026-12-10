@@ -1,59 +1,60 @@
 /* IPShakti native research surfaces. The research engine and legacy dialog
    components keep their behavior; these tokens compose their new visual system. */
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', sans-serif;
   font-family: var(--font-sans);
   --background: #ffffff; --foreground: #20212a; --primary: #1268e8;
-  --primary-foreground: #ffffff; --sidebar: #f7f8fccc; --muted: #f3f4f8;
+  --primary-foreground: #ffffff; --sidebar: #f2f2f2; --muted: #f5f5f5;
   --muted-foreground: #626674; --subtle: #6d7180; --hover: #e9edf6;
-  --border: #e4e6ed; --ring: #5479c0; --bubble: transparent;
-  --native-canvas: #eef0f6; --native-reading: #ffffff; --native-selected: #e2ecff;
+  --border: #e5e5e5; --ring: #5479c0; --bubble: #f2f2f2;
+  --native-canvas: #ffffff; --native-reading: #ffffff; --native-selected: #e6ebf3;
   --native-blue: #1262cf; --native-purple: #7556cb; --native-orange: #a65d17;
   --task-blue: #387fe8; --task-red: #da5261; --task-orange: #ce7928;
   --native-shadow: 0 12px 34px #2334530a;
 }
 .dark {
-  --background: #1c1d23; --foreground: #edf0f7; --primary: #84afff;
-  --primary-foreground: #11213d; --sidebar: #242630dc; --muted: #292b34;
-  --muted-foreground: #acb0be; --subtle: #a6acbd; --hover: #343847;
-  --border: #3b3e4b; --ring: #94b8ff; --bubble: transparent;
-  --native-canvas: #14151b; --native-reading: #1c1d23; --native-selected: #283e64;
+  --background: #000000; --foreground: #f5f5f5; --primary: #84afff;
+  --primary-foreground: #101010; --sidebar: #0d0d0d; --muted: #171717;
+  --muted-foreground: #a1a1a1; --subtle: #a1a1a1; --hover: #202020;
+  --border: #262626; --ring: #94b8ff; --bubble: #171717;
+  --native-canvas: #000000; --native-reading: #000000; --native-selected: #202020;
   --native-blue: #a0c2ff; --native-purple: #bba7f5; --native-orange: #efbf86;
   --task-blue: #91b8ff; --task-red: #f38794; --task-orange: #eab371;
   --native-shadow: 0 14px 40px #0002;
 }
 button,input,textarea,select { font-family: var(--font-sans); }
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.native-app { padding: 14px; gap: 14px; background: var(--native-canvas); font-family: var(--font-sans); }
-.native-app .sidebar { --sidebar-width: 248px; flex: 0 0 auto; border: 1px solid #ffffff50; border-radius: 24px; background: var(--sidebar); backdrop-filter: blur(12px); box-shadow: var(--native-shadow); }
-.native-app .sidebar-inner { position: absolute; inset: 0; width: var(--sidebar-width); padding: 20px 14px 12px; }
-.native-brand { display: flex; align-items: center; justify-content: space-between; padding: 4px 3px 27px; gap: 8px; }
+.native-app { padding: 0; gap: 0; background: var(--native-canvas); font-family: var(--font-sans); }
+.native-app .sidebar { --sidebar-width: 240px; flex: 0 0 auto; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: var(--sidebar); box-shadow: none; }
+.native-app .sidebar-inner { position: absolute; inset: 0; width: var(--sidebar-width); padding: 18px 12px 12px; }
+.native-brand { display: flex; align-items: center; justify-content: space-between; padding: 2px 5px 20px; gap: 8px; }
 .native-brand .brand { font-family: var(--font-sans); font-size: 24px; letter-spacing: -.7px; }
 .native-brand .brand-symbol { width: 30px; height: 30px; }
 .native-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; color: var(--muted-foreground); }
 .native-icon:hover { background: var(--hover); color: var(--foreground); }
-.native-new-research { background: #1268e8; color: #fff; min-height: 44px; width: 100%; border-radius: 13px; font-size: 14px; box-shadow: 0 4px 12px #1268e817; }
+.native-new-research { background: #1268e8; color: #fff; min-height: 40px; width: 100%; border-radius: 10px; font-size: 14px; box-shadow: 0 4px 12px #1268e817; }
 .native-new-research:hover { background: #075bce; }
-.native-search-trigger { display: flex; align-items: center; gap: 9px; color: var(--muted-foreground); width: 100%; padding: 10px 12px; border-radius: 10px; margin: 14px 0 12px; font-size: 13px; }
+.native-search-trigger { display: flex; align-items: center; gap: 9px; color: var(--muted-foreground); width: 100%; padding: 10px 12px; border-radius: 10px; margin: 10px 0 8px; font-size: 13px; }
 .native-search-trigger span { flex: 1; text-align: left; }
 kbd { font-family: var(--font-sans); font-size: 11px; color: var(--subtle); }
 .native-search-trigger:hover { background: var(--hover); }
-.native-navigation { display: grid; gap: 4px; }
-.native-navigation>button { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; font-size: 14px; border-radius: 11px; color: var(--muted-foreground); }
+.native-navigation-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+.native-navigation { display: grid; gap: 1px; }
+.native-navigation>button { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; min-height: 40px; padding: 8px 12px; font-size: 14px; border-radius: 9px; color: var(--muted-foreground); }
 .native-navigation>button[aria-current=page] { background: var(--native-selected); color: var(--native-blue); font-weight: 600; }
 .native-navigation>button:hover { background: var(--hover); }
-.native-pinned { flex: 1; min-height: 0; overflow: auto; margin: 24px 0 12px; padding: 0 5px; scrollbar-width: thin; }
+.native-pinned { margin: 22px 0 12px; padding: 0 5px; overflow: visible; }
 .native-pinned h2 { font-size: 11px; font-weight: 600; color: var(--subtle); margin: 0 7px 10px; }
 .native-pinned>button { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 36px; padding: 7px; text-align: left; border-radius: 8px; font-size: 12px; }
 .native-pinned>button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .native-pinned>button[aria-current] { background: var(--native-selected); font-weight: 600; }
 .native-pinned p { font-size: 12px; line-height: 1.6; color: var(--subtle); padding: 7px; }
 .native-account { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
-.native-app .sidebar-rail { inset: 0; padding: 20px 8px 12px; }
-.native-app .main-panel { border-radius: 24px; background: var(--native-reading); box-shadow: var(--native-shadow); transition: margin-right .24s ease; }
-.native-app .chat-header { --native-header-height: 76px; flex: 0 0 auto; background: transparent; z-index: 20; }
+.native-app .sidebar-rail { inset: 0; padding: 18px 8px 12px; }
+.native-app .main-panel { border-radius: 0; background: var(--native-reading); box-shadow: none; transition: margin-right .24s ease; }
+.native-app .chat-header { --native-header-height: 64px; flex: 0 0 auto; background: transparent; z-index: 20; }
 .native-app .chat-header::after { display: none; }
-.native-app .topbar,.native-app.chat-started .topbar { height: 76px; min-height: 76px; padding: 18px 30px; border: 0; gap: 12px; }
+.native-app .topbar,.native-app.chat-started .topbar { height: 64px; min-height: 64px; padding: 12px 26px; border: 0; gap: 12px; }
 .native-app .topbar-title { min-width: 0; flex: 1; max-width: none; }
 .native-app .topbar-title h1 { font-size: 14px; color: var(--muted-foreground); font-weight: 500; letter-spacing: 0; }
 .native-app .topbar-title>div { min-width: 0; }
@@ -77,8 +78,8 @@ kbd { font-family: var(--font-sans); font-size: 11px; color: var(--subtle); }
 .native-mobile-break { display: none; }
 .native-app .composer-area { width: min(100%,840px); padding: 12px 30px 16px; margin: 0 auto; background: transparent; position: relative; flex-shrink: 0; }
 .native-home-composer .composer-area { width: 100%; padding: 0; }
-.native-app .composer { border: 1px solid #cdd1df; background: var(--native-reading); box-shadow: 0 6px 22px #25344d08; border-radius: 22px; padding-inline: 20px; }
-.dark .native-app .composer { border-color: #4b5164; }
+.native-app .composer { border: 1px solid var(--border); background: var(--native-reading); box-shadow: 0 6px 22px #25344d08; border-radius: 16px; padding-inline: 18px; }
+.dark .native-app .composer { border-color: var(--border); box-shadow: none; background: var(--muted); }
 .native-app .composer:focus-within { border-color: var(--ring); }
 .native-app .composer [data-slot=textarea] { font: 16px/1.65 var(--font-sans); }
 .native-app .composer-bottom { margin-top: 8px; }
@@ -113,8 +114,8 @@ kbd { font-family: var(--font-sans); font-size: 11px; color: var(--subtle); }
 .native-app .turn-list { width: min(100%,840px); max-width: 840px; padding: 18px 36px 34px; }
 .native-app .turn { margin-bottom: 46px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
 .native-app .turn:last-child { border: 0; margin-bottom: 0; }
-.native-app .user-message { display: block; justify-content: flex-start; margin: 4px 0 24px; }
-.native-app .user-bubble { max-width: none; padding: 0; border-radius: 0; background: transparent; font-size: 22px; line-height: 1.45; font-weight: 550; letter-spacing: -.35px; }
+.native-app .user-message { display: flex; justify-content: flex-end; margin: 4px 0 24px; padding-left: 0; }
+.native-app .user-bubble { max-width: 86%; min-width: 0; padding: 12px 16px; border-radius: 16px; background: var(--bubble); font-size: 16px; line-height: 1.65; font-weight: 400; letter-spacing: 0; }
 .native-question-label { margin: 0 0 9px; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--subtle); }
 .native-app .answer-clean .assistant-body { padding: 0; }
 .native-app .answer-clean .claim>p,.native-app .answer-message { font-size: var(--chat-text-size,16px); line-height: 1.85; }
@@ -130,7 +131,7 @@ kbd { font-family: var(--font-sans); font-size: 11px; color: var(--subtle); }
 .research-context summary>svg { margin-left: auto; }.context-preview { font-weight: 550; }
 .research-context>div { display: flex; flex-wrap: wrap; gap: 8px; }.research-context>div>span { background: var(--muted); border-radius: 6px; padding: 4px 7px; }.research-context p { flex-basis: 100%; line-height: 1.6; }
 .native-app .mobile-source-bar { display: none; }
-.native-inspector[data-slot=sheet-content] { top: 14px; right: 14px; bottom: 14px; height: calc(100dvh - 28px); max-width: none; border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--native-shadow); background: var(--native-reading); }
+.native-inspector[data-slot=sheet-content] { top: 0; right: 0; bottom: 0; height: 100dvh; max-width: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; background: var(--native-reading); }
 .native-inspector [data-slot=sheet-header] { padding: 25px 26px 18px; padding-right: 50px; }
 .native-inspector [data-slot=sheet-title] { font-size: 18px; line-height: 1.45; }
 .native-inspector .sheet-body { padding: 22px 26px; overflow: auto; scrollbar-width: thin; }
@@ -199,7 +200,7 @@ textarea.native-field { min-height: 90px; resize: vertical; }
 @keyframes native-thought-breath { 0%,100%{opacity:.7}50%{opacity:1} }
 .native-app .mobile-sidebar { background: var(--sidebar); }.mobile-sidebar .native-brand { padding: 20px 50px 25px 8px; }.mobile-sidebar .native-search-trigger { margin-top: 10px; }
 @media (max-width:1100px) { .native-app .sidebar { --sidebar-width: 220px; }.native-home { padding-inline: 28px; }.native-entry-points { gap: 9px; }.native-entry-points>button { padding: 14px; }.native-inspector-resize { display: none; }.native-app .main-panel { margin-right: 0!important; }.native-library-layout { grid-template-columns: 1fr; gap: 22px; }.native-document-preview { border-top: 1px solid var(--border); padding-top: 24px; } }
-@media (max-width:880px) { .native-app { padding: 9px; gap: 0; }.native-app .sidebar { display: none; }.native-app .mobile-menu-button { display: inline-flex; }.native-app .main-panel { border-radius: 21px; }.native-app .topbar,.native-app.chat-started .topbar { padding-inline: 20px; }.native-app .mobile-sidebar { display: flex; flex-direction: column; }.native-app .native-home { max-width: 800px; }.native-inspector[data-slot=sheet-content] { top: 9px; bottom: 9px; right: 9px; height: calc(100dvh - 18px); width: min(540px,calc(100vw - 18px)); } }
+@media (max-width:880px) { .native-app { padding: 0; gap: 0; }.native-app .sidebar { display: none; }.native-app .mobile-menu-button { display: inline-flex; }.native-app .main-panel { border-radius: 0; }.native-app .topbar,.native-app.chat-started .topbar { padding-inline: 20px; }.native-app .mobile-sidebar { display: flex; flex-direction: column; }.native-app .native-home { max-width: 800px; }.native-inspector[data-slot=sheet-content] { top: 0; bottom: 0; right: 0; height: 100dvh; width: min(540px,100vw); } }
 @media (max-width:600px) {
   .native-app { padding: 0; background: var(--native-reading); }.native-app .main-panel { border-radius: 0; box-shadow: none; }
   .native-app .chat-header { --native-header-height: 103px; }.native-app .topbar,.native-app.chat-started .topbar { height: 103px; min-height: 103px; display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 40px 34px; gap: 8px; padding: 9px 16px 12px; }
@@ -207,8 +208,8 @@ textarea.native-field { min-height: 90px; resize: vertical; }
   .native-home { padding: 13px 20px 30px; }.native-hero { padding-bottom: 22px; }.intelligence-symbol { width: 58px; height: 58px; margin-bottom: 14px; }.native-hero h1 { font-size: 32px; letter-spacing: -.035em; line-height: 1.15; margin-bottom: 12px; }.native-hero p { font-size: 14px; line-height: 1.7; }.native-mobile-break { display: block; }
   .native-app .composer-area { padding: 8px 12px max(12px,env(safe-area-inset-bottom)); }.native-home-composer .composer-area { padding: 0; }.native-app .composer { padding-inline: 14px; border-radius: 18px; }.native-app .composer-actions>button,.native-app .composer-actions .send-button { min-width: 40px; height: 40px; }.native-app .privacy-hint { display: none; }.native-app .composer-bottom { justify-content: flex-end; }.native-app .disclaimer { font-size: 9px; padding-top: 8px; }.native-app.chat-started .composer { display: flex; flex-direction: column; align-items: stretch; height: auto!important; min-height: 100px; }.native-app.chat-started .composer-bottom { display: flex; }.native-app.chat-started .composer-actions { width: 100%; }.native-app .composer-actions .send-button { margin-left: auto; }
   .native-entry-points { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 21px; }.native-entry-points>button { min-height: 91px; padding: 15px; gap: 5px; }.native-entry-points strong { font-size: 12px; }.native-entry-points small { font-size: 10px; }.native-continue { margin-top: 25px; }.native-section-heading h2 { font-size: 17px; }.native-workspace-grid { grid-template-columns: 1fr; gap: 9px; }.native-workspace-row { padding: 14px; border-radius: 13px; }.native-empty-inline { flex-wrap: wrap; padding: 15px; }.native-empty-inline span { min-width: 180px; }.native-empty-inline button { margin-left: 35px; }
-  .native-app .turn-list { padding: 15px 22px 24px; }.native-app .user-bubble { font-size: 20px; line-height: 1.5; }.native-app .claim-issue-heading { font-size: 18px; }.native-app .answer-clean .claim>p { font-size: var(--chat-text-size,16px); line-height: 1.85; }.native-app .inline-citations { white-space: normal; }
-  .native-inspector[data-slot=sheet-content] { top: 9dvh; bottom: 0; right: 0; height: 91dvh; width: 100vw; border-radius: 23px 23px 0 0; }.native-inspector .sheet-body { padding: 20px; }.native-inspector [data-slot=sheet-header] { padding: 24px 20px 16px; padding-right: 48px; }
+  .native-app .turn-list { padding: 15px 22px 24px; }.native-app .user-bubble { font-size: 16px; line-height: 1.65; }.native-app .claim-issue-heading { font-size: 18px; }.native-app .answer-clean .claim>p { font-size: var(--chat-text-size,16px); line-height: 1.85; }.native-app .inline-citations { white-space: normal; }
+  .native-inspector[data-slot=sheet-content] { top: 9dvh; bottom: 0; right: 0; height: 91dvh; width: 100vw; border-radius: 16px 16px 0 0; }.native-inspector .sheet-body { padding: 20px; }.native-inspector [data-slot=sheet-header] { padding: 24px 20px 16px; padding-right: 48px; }
   .native-page { padding: 20px 20px 32px; }.native-page-heading { flex-wrap: wrap; gap: 14px; margin-bottom: 23px; }.native-page-heading h1 { font-size: 27px; }.native-page-heading p { font-size: 13px; }.native-page-heading>button { min-height: 40px; }.native-list-toolbar { align-items: stretch; }.native-search-field { width: 100%; min-height: 42px; }.native-search-field input { font-size: 16px; }.native-library-toolbar select { max-width: 100%; flex: 1; min-width: 130px; }.native-source-list>button { padding-block: 17px; }.native-workspace-tabs { gap: 18px; margin-bottom: 23px; }.native-workspace-tabs>button { min-height: 35px; }.native-heading-actions { flex-wrap: wrap; }.native-profile-form .native-field { font-size: 16px; }.native-report-row { flex-wrap: wrap; }.native-report-row>div { min-width: 200px; }.native-dialog { padding: 26px 22px; border-radius: 20px; }.native-dialog .native-field { font-size: 16px; }.native-spotlight { top: 8dvh; }.native-spotlight-input input { font-size: 16px; }.native-spotlight-results { max-height: 58dvh; }.native-composer-context { font-size: 11px; }.native-composer-context>button { min-height: 27px; }
 }
 @media (min-width:881px) and (max-height:780px) { .native-home { padding-top: 4px; padding-bottom: 22px; }.native-hero { padding-bottom: 20px; }.native-hero .intelligence-symbol { width: 54px; height: 54px; margin-bottom: 12px; }.native-hero h1 { font-size: 37px; }.native-entry-points { margin-top: 18px; }.native-entry-points>button { min-height: 91px; }.native-continue { margin-top: 23px; } }
@@ -216,7 +217,7 @@ textarea.native-field { min-height: 90px; resize: vertical; }
 
 /* Document hierarchy and compact intelligence identity stay consistent in every viewport. */
 .native-app .user-message { padding-left: 0; }
-.native-user-question { font-size: 22px; line-height: 1.5; font-weight: 550; letter-spacing: -.025em; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.native-user-question { font-size: 16px; line-height: 1.65; font-weight: 400; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .native-workspace-grid { padding: 0; border: 0; background: transparent; box-shadow: none; }
 .native-inspector blockquote { border: 0; padding: 0; }
 .native-inspector mark { background: var(--native-selected); color: var(--foreground); border-radius: 3px; }
@@ -224,7 +225,32 @@ textarea.native-field { min-height: 90px; resize: vertical; }
 .native-trace-metadata div { display: grid; grid-template-columns: 135px minmax(0,1fr); gap: 10px; overflow-wrap: anywhere; }
 .native-trace-metadata dt { color: var(--subtle); }
 .native-app .topbar .intelligence-small { width: 26px; height: 26px; margin: 0; flex-shrink: 0; }
-@media(max-width:600px) { .native-user-question { font-size: 19px; } }
+@media(max-width:600px) { .native-app .user-bubble { max-width: 94%; padding: 11px 14px; } .native-navigation>button { min-height: 44px; } }
 
 .native-app .disclaimer,.native-app .privacy-hint,.native-entry-points small { font-size: 11px; }
 .native-app .topbar .intelligence-small { display: inline-block; }
+
+/* User-provided context is a compact message, never a document heading. */
+.user-context-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.user-context-summary { display: grid; gap: 12px; margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.user-context-summary dt { color: var(--muted-foreground); margin-bottom: 3px; }
+.user-context-summary dd { margin: 0; white-space: pre-wrap; color: var(--foreground); }
+.mobile-sidebar { background: var(--sidebar); }
+.mobile-sidebar .native-navigation-scroll { margin-top: 0; }
+.dark .native-app .sidebar { border-right-color: transparent; }
+
+.native-app .native-save-finding,.native-app .paragraph-speech { width: 32px; height: 32px; }
+.native-app .citation-number { min-width: 28px; height: 28px; }
+.native-app .question-panel { border-radius: 12px; box-shadow: none; }
+.native-app .question-panel-heading { padding: 10px 14px; gap: 8px; }
+.native-app .question-panel-heading h2 { font-size: 14px; margin-bottom: 2px; }
+.native-app .question-panel-heading p { font-size: 12px; }
+.native-app .question-panel-body { padding: 12px 14px; }
+@media(max-width:600px) {
+ .native-app .composer { height: auto!important; }
+ .native-app .privacy-hint { display: flex; flex-basis: 100%; font-size: 11px; }
+ .native-app .composer-bottom { flex-wrap: wrap; gap: 8px; }
+ .native-app .composer-actions { margin-left: auto; }
+ .native-app .native-save-finding,.native-app .paragraph-speech { width: 36px; height: 36px; }
+ .native-app .citation-number { min-width: 32px; height: 32px; }
+}

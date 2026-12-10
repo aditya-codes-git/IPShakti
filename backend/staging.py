@@ -33,11 +33,12 @@ async def staging_gate(request, secret, *, local_http=False):
     # HTTP cookies. Deployed staging retains Secure cookies regardless of Host.
     local = (local_http and request.url.hostname in ('localhost', '127.0.0.1', '::1')
              and request.client is not None and request.client.host in ('127.0.0.1', '::1'))
-    if request.url.path == '/healthz' and request.method in ('GET', 'HEAD'):
+    path = request.scope.get('path', '/')
+    if path == '/healthz' and request.method in ('GET', 'HEAD'):
         return PlainTextResponse('ok')
-    if request.url.path == '/robots.txt':
+    if path == '/robots.txt':
         return PlainTextResponse('User-agent: *\nDisallow: /\n')
-    if request.url.path == '/staging/access' and request.method == 'POST':
+    if path == '/staging/access' and request.method == 'POST':
         body = bytearray()
         async for chunk in request.stream():
             if len(body)+len(chunk) > 2048:

@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from psycopg import OperationalError
 from psycopg_pool import PoolTimeout, TooManyRequests
 from fastapi.staticfiles import StaticFiles
+from .request_safety import RequestSafetyMiddleware
 
 from .config import ROOT, get_settings
 from .embeddings import create_embedder
@@ -68,7 +69,7 @@ def create_app(service=None):
                 response.headers['X-Content-Type-Options'] = 'nosniff'
                 response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
                 response.headers['X-Frame-Options'] = 'DENY'
-                if request.url.path.startswith('/api/'):
+                if request.scope.get('path','').startswith('/api/'):
                     response.headers.setdefault('Cache-Control', 'private, no-store')
                 if settings.app_env == 'staging':
                     response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
@@ -161,6 +162,8 @@ def create_app(service=None):
     frontend = ROOT / 'frontend' / 'dist'
     if frontend.exists():
         app.mount('/', StaticFiles(directory=frontend, html=True), name='frontend')
+    # Added last so input guards run before URL-based middleware and body parsing.
+    app.add_middleware(RequestSafetyMiddleware)
     return app
 
 

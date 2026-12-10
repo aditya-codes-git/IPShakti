@@ -361,6 +361,10 @@ def conversation_router(store, service, settings):
             return await run_in_threadpool(answer_turn,conversation_id,request,user)
         # Establish the owner boundary before starting an HTTP 200 stream.
         await run_in_threadpool(store.assert_owned,user.id,conversation_id)
+        # A disconnected stream may keep its answer task alive to save the result.
+        # Count those tasks too, rather than only counting connected HTTP readers.
+        if len(_answer_tasks) >= 8:
+            raise HTTPException(503,'Answer processing is busy. Retry shortly.',headers={'Retry-After':'2'})
         from .progress import progress_updates
         from .telemetry import current_trace,log_trace
         loop=asyncio.get_running_loop();queue=asyncio.Queue(maxsize=32)

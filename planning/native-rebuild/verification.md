@@ -34,3 +34,9 @@ Only codex/stage1-foundation is pushed and only existing Render ipshakti-staging
 - Saved old responses lack historical stage telemetry; the trace says so and shows only available returned metadata.
 - Physical microphones, actual OAuth sign-in on each device and new live-model answers were not exercised by fixture browser checks. Existing integration tests and endpoint checks do not substitute for those tests.
 - Pre-existing home-fit CSS remains intact in research-workspace.css and its original patch is archived here. The replacement stylesheet provides its own short-desktop-height treatment. Unrelated installed skills, hooks and ignore configuration remain untouched.
+
+## Deployed result
+
+Render deployment dep-dcdakhpksfps739un920 is live for application commit 5ecf4f19287f387836aabd419b79a6e2fb1259a2. Deployed health and new bundle markers passed. Source inventory is available; all tested private research routes reject requests without a signed-in user. The deployed sign-in page rendered at desktop and mobile widths with no runtime errors or horizontal overflow. Full authenticated research interactions were verified in isolated built-app fixtures and rollback-only staging database tests, not through a live user's session.
+
+The Render plugin was used to confirm the existing staging service, then became unavailable in the tool inventory. The existing guarded Render API script completed deployment using the privately saved key. No production changes were made.

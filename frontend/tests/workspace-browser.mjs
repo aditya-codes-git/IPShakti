@@ -94,8 +94,12 @@ try {
   assert.ok(await page.locator('.composer').evaluate(el => el.getBoundingClientRect().top < 500));
   checks.push('Home: composer in hero; source metrics deduplicate snapshots and use API data');
   await fits(page, 'Desktop home'); await screenshot(page, 'desktop-home.png');
+  await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).hover(); await page.waitForTimeout(400);
+  assert.equal(await page.getByRole('tooltip').count(), 0, 'Collapse sidebar must not show a tooltip bubble');
   await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).click(); await page.waitForTimeout(400);
   assert.ok(await page.locator('.sidebar').evaluate(el => Math.abs(el.getBoundingClientRect().width - 64) < 2));
+  await page.getByRole('button', { name: 'Expand sidebar', exact: true }).hover(); await page.waitForTimeout(400);
+  assert.equal(await page.getByRole('tooltip').count(), 0, 'Expand sidebar must not show a tooltip bubble');
   await page.getByRole('button', { name: 'Expand sidebar', exact: true }).click();
   await page.locator('.research-recent').getByRole('button', { name: /Gulkand/ }).click();
   await page.getByRole('heading', { name: 'Start with the recipe match' }).waitFor(); await page.locator('.evidence-passages').waitFor();

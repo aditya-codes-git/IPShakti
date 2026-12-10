@@ -27,10 +27,11 @@ import { useChatHistory, type SavedChat, type SavedChatDetail } from '@/lib/chat
 
 
 
-function IconButton({ label, onClick, children, className = '', disabled = false, buttonRef }: {
-  label: string; onClick: React.MouseEventHandler<HTMLButtonElement>; children: React.ReactNode; className?: string; disabled?: boolean; buttonRef?: React.Ref<HTMLButtonElement>;
+function IconButton({ label, onClick, children, className = '', disabled = false, buttonRef, tooltip = true }: {
+  label: string; onClick: React.MouseEventHandler<HTMLButtonElement>; children: React.ReactNode; className?: string; disabled?: boolean; buttonRef?: React.Ref<HTMLButtonElement>; tooltip?: boolean;
 }) {
-  return <Tooltip><TooltipTrigger asChild><Button ref={buttonRef} variant="ghost" size="icon" aria-label={label} onClick={onClick} className={className} disabled={disabled}>{children}</Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>;
+  const button = <Button ref={buttonRef} variant="ghost" size="icon" aria-label={label} onClick={onClick} className={className} disabled={disabled}>{children}</Button>;
+  return tooltip ? <Tooltip><TooltipTrigger asChild>{button}</TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip> : button;
 }
 
 const authorityDemos: Record<string, { scope: string; question: string; jurisdiction: Jurisdiction }> = {
@@ -418,7 +419,7 @@ export default function App() {
   const showEvidenceRail = compact && evidenceOpen && (!pendingTurn?.answer || pendingTurn.answer.evidence.length > 0);
   const activeTitle = history.chats.find(chat => chat.id === activeChat)?.title || turns[0]?.question || 'Research workspace';
   const navigation = <>
-    <div className="sidebar-brand"><Brand/><div className="sidebar-brand-actions"><IconButton label="Search conversations" buttonRef={chatSearchButton} onClick={openChatSearch}><Search size={18}/></IconButton><IconButton className="desktop-sidebar-toggle" label="Collapse sidebar" onClick={collapseSidebar}><PanelLeftClose size={18}/></IconButton></div></div>
+    <div className="sidebar-brand"><Brand/><div className="sidebar-brand-actions"><IconButton label="Search conversations" buttonRef={chatSearchButton} onClick={openChatSearch}><Search size={18}/></IconButton><IconButton className="desktop-sidebar-toggle" tooltip={false} label="Collapse sidebar" onClick={collapseSidebar}><PanelLeftClose size={18}/></IconButton></div></div>
     <nav className="sidebar-actions" aria-label="Chat tools">
       <Button variant="ghost" className="nav-item new-chat" disabled={busy} onClick={() => reset()}><SquarePen size={19}/>New research</Button>
       <Button variant="ghost" className="nav-item" onClick={openChatSearch}><MessageSquare size={18}/>Conversations</Button>
@@ -456,7 +457,7 @@ export default function App() {
     <motion.aside className="sidebar" aria-label="Workspace navigation" initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : "64px" }} transition={chromeTransition}>
       <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={chromeTransition}>{navigation}</motion.div>
       <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={chromeTransition}>
-        <IconButton className="rail-brand" label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
+        <IconButton className="rail-brand" tooltip={false} label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
         <IconButton label="New chat" disabled={busy} onClick={() => reset()}><SquarePen size={20}/></IconButton>
         <IconButton label="Search conversations" onClick={openChatSearch}><Search size={20}/></IconButton>
         <IconButton label="Sources & coverage" onClick={() => setCoverageOpen(true)}><BookOpen size={20}/></IconButton>

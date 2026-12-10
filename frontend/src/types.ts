@@ -36,6 +36,6 @@ export type Answer = {
   corpus_release: string;
   retrieval?: { mode: string; policy?: string; embedding_model?: string; dimensions?: number; passages?: number; fallback_reason?: string; latency_ms?: number };
 };
-export type Turn = InputContext & { progress?: string; context_notice?: string; id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction; language?: AnswerLanguage };
+export type Turn = InputContext & { trace?: string[]; progress?: string; context_notice?: string; id: string; question: string; answer?: Answer; error?: string; seconds?: number; restored?: boolean; facts?: Facts; jurisdiction?: Jurisdiction; language?: AnswerLanguage };
 export type Health = { features?:Partial<Record<'voice_input'|'tts'|'label_review'|'fact_suggestions',boolean>>; database_configured: boolean; generation_configured: boolean; embedding_pinned: boolean; corpus_release: string; knowledge_enabled?: boolean };
 export const emptyFacts: Facts = { intended_use: 'unknown', formulation_basis: 'unknown', therapeutic_claims: 'unknown' };

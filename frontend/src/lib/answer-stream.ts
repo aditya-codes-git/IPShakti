@@ -1,4 +1,5 @@
 export const progressMessages:Record<string,string>={
+  complex:'Researching a multi-part question…',
   understanding:'Understanding your question…',retrieving:'Searching official sources…',
   drafting:'Preparing an explanation…',verifying:'Checking claims and citations…',
   translating:'Checking the translated answer…',saving:'Saving your conversation…',

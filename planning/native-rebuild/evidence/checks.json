@@ -1,0 +1,13 @@
+{
+  "mode": "Isolated built-app browser fixtures; no live model or user data",
+  "checks": [
+    "Desktop home: no horizontal overflow; send/voice/upload visible",
+    "Desktop conversation: no horizontal overflow; send/voice/upload visible",
+    "Desktop: Spotlight, useful source library, resizable citation inspector, persistent profile, tasks, findings and report download",
+    "New workspace creation and direct-link reload preserve private research",
+    "Tablet home: no horizontal overflow; send/voice/upload visible",
+    "Mobile home: no horizontal overflow; send/voice/upload visible",
+    "Mobile conversation: no horizontal overflow; send/voice/upload visible"
+  ],
+  "errors": []
+}

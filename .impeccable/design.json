@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T13:10:12.380816+00:00",
+  "title": "Design System: IPShakti Native Research Workspace",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Primary Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "Ring",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "native-canvas": {
+        "role": "neutral",
+        "displayName": "Native Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "native-reading": {
+        "role": "neutral",
+        "displayName": "Native Reading",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "native-selected": {
+        "role": "neutral",
+        "displayName": "Native Selected",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "native-blue": {
+        "role": "primary",
+        "displayName": "Native Blue",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "native-purple": {
+        "role": "secondary",
+        "displayName": "Native Purple",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "native-orange": {
+        "role": "secondary",
+        "displayName": "Native Orange",
+        "tonalRamp": [
+          "oklch(15% 0.033 65)",
+          "oklch(27% 0.072 65)",
+          "oklch(39% 0.104 65)",
+          "oklch(51% 0.130 65)",
+          "oklch(63% 0.130 65)",
+          "oklch(75% 0.104 65)",
+          "oklch(87% 0.052 65)",
+          "oklch(95% 0.019 65)"
+        ]
+      },
+      "task-blue": {
+        "role": "primary",
+        "displayName": "Task Blue",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "task-red": {
+        "role": "secondary",
+        "displayName": "Task Red",
+        "tonalRamp": [
+          "oklch(15% 0.033 20)",
+          "oklch(27% 0.072 20)",
+          "oklch(39% 0.104 20)",
+          "oklch(51% 0.130 20)",
+          "oklch(63% 0.130 20)",
+          "oklch(75% 0.104 20)",
+          "oklch(87% 0.052 20)",
+          "oklch(95% 0.019 20)"
+        ]
+      },
+      "task-orange": {
+        "role": "secondary",
+        "displayName": "Task Orange",
+        "tonalRamp": [
+          "oklch(15% 0.033 65)",
+          "oklch(27% 0.072 65)",
+          "oklch(39% 0.104 65)",
+          "oklch(51% 0.130 65)",
+          "oklch(63% 0.130 65)",
+          "oklch(75% 0.104 65)",
+          "oklch(87% 0.052 65)",
+          "oklch(95% 0.019 65)"
+        ]
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "Dark Background",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-foreground": {
+        "role": "neutral",
+        "displayName": "Dark Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Dark Primary",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "dark-primary-foreground": {
+        "role": "neutral",
+        "displayName": "Dark Primary Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-sidebar": {
+        "role": "neutral",
+        "displayName": "Dark Sidebar",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-muted-foreground": {
+        "role": "neutral",
+        "displayName": "Dark Muted Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-subtle": {
+        "role": "neutral",
+        "displayName": "Dark Subtle",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-hover": {
+        "role": "neutral",
+        "displayName": "Dark Hover",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Dark Border",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-ring": {
+        "role": "neutral",
+        "displayName": "Dark Ring",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-native-canvas": {
+        "role": "neutral",
+        "displayName": "Dark Native Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-native-reading": {
+        "role": "neutral",
+        "displayName": "Dark Native Reading",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-native-selected": {
+        "role": "neutral",
+        "displayName": "Dark Native Selected",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.007 255)",
+          "oklch(39% 0.010 255)",
+          "oklch(51% 0.012 255)",
+          "oklch(63% 0.012 255)",
+          "oklch(75% 0.010 255)",
+          "oklch(87% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "dark-native-blue": {
+        "role": "primary",
+        "displayName": "Dark Native Blue",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "dark-native-purple": {
+        "role": "secondary",
+        "displayName": "Dark Native Purple",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "dark-native-orange": {
+        "role": "secondary",
+        "displayName": "Dark Native Orange",
+        "tonalRamp": [
+          "oklch(15% 0.033 65)",
+          "oklch(27% 0.072 65)",
+          "oklch(39% 0.104 65)",
+          "oklch(51% 0.130 65)",
+          "oklch(63% 0.130 65)",
+          "oklch(75% 0.104 65)",
+          "oklch(87% 0.052 65)",
+          "oklch(95% 0.019 65)"
+        ]
+      },
+      "dark-task-blue": {
+        "role": "primary",
+        "displayName": "Dark Task Blue",
+        "tonalRamp": [
+          "oklch(15% 0.033 255)",
+          "oklch(27% 0.072 255)",
+          "oklch(39% 0.104 255)",
+          "oklch(51% 0.130 255)",
+          "oklch(63% 0.130 255)",
+          "oklch(75% 0.104 255)",
+          "oklch(87% 0.052 255)",
+          "oklch(95% 0.019 255)"
+        ]
+      },
+      "dark-task-red": {
+        "role": "secondary",
+        "displayName": "Dark Task Red",
+        "tonalRamp": [
+          "oklch(15% 0.033 20)",
+          "oklch(27% 0.072 20)",
+          "oklch(39% 0.104 20)",
+          "oklch(51% 0.130 20)",
+          "oklch(63% 0.130 20)",
+          "oklch(75% 0.104 20)",
+          "oklch(87% 0.052 20)",
+          "oklch(95% 0.019 20)"
+        ]
+      },
+      "dark-task-orange": {
+        "role": "secondary",
+        "displayName": "Dark Task Orange",
+        "tonalRamp": [
+          "oklch(15% 0.033 65)",
+          "oklch(27% 0.072 65)",
+          "oklch(39% 0.104 65)",
+          "oklch(51% 0.130 65)",
+          "oklch(63% 0.130 65)",
+          "oklch(75% 0.104 65)",
+          "oklch(87% 0.052 65)",
+          "oklch(95% 0.019 65)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Destination heading."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "Conversation question."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Readable answer prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and controls."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Supporting source and workspace metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "var(--native-shadow)",
+        "purpose": "Theme-aware reading, sidebar and inspector depth."
+      },
+      {
+        "name": "composer",
+        "value": "0 6px 22px #25344d08",
+        "purpose": "Question surface."
+      },
+      {
+        "name": "new-research",
+        "value": "0 4px 12px #1268e817",
+        "purpose": "Primary navigation action."
+      },
+      {
+        "name": "segment",
+        "value": "0 1px 4px #00000012",
+        "purpose": "Selected segment."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 70px #0003",
+        "purpose": "Modal work."
+      },
+      {
+        "name": "spotlight",
+        "value": "0 18px 75px #0003",
+        "purpose": "Command search."
+      }
+    ],
+    "motion": [
+      {
+        "name": "chrome",
+        "value": "0.32s cubic-bezier(.22,1,.36,1)",
+        "purpose": "Sidebar and composer; duration is zero with reduced motion."
+      },
+      {
+        "name": "inspector-margin",
+        "value": ".24s ease",
+        "purpose": "Reading-pane accommodation; disabled with reduced motion."
+      },
+      {
+        "name": "aperture-state",
+        "value": "spring stiffness 180 damping 22",
+        "purpose": "Focus/completion; outer spring currently not explicitly reduced-motion gated."
+      },
+      {
+        "name": "aperture-idle",
+        "value": "9s easeInOut infinite",
+        "purpose": "Core oscillation; omitted with reduced motion."
+      },
+      {
+        "name": "aperture-research",
+        "value": "8s linear infinite",
+        "purpose": "Core rotation while researching; omitted with reduced motion."
+      },
+      {
+        "name": "trace-breath",
+        "value": "2.2s ease-in-out infinite",
+        "purpose": "Working label opacity; removed with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "drawer-navigation",
+        "value": "880px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "compact-desktop-height",
+        "value": "780px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "New research",
+      "kind": "button",
+      "refersTo": "button-new-research",
+      "description": "Primary navigation action.",
+      "html": "<button class=\"ds-new\">New research</button>",
+      "css": ".ds-new{font:500 14px var(--font-sans,system-ui);min-height:44px;width:100%;border:0;border-radius:13px;background:#1268e8;color:#fff;box-shadow:0 4px 12px #1268e817;cursor:pointer}.ds-new:hover{background:#075bce}.ds-new:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}.ds-new:disabled{opacity:.5}"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Quiet contextual action.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg></button>",
+      "css": ".ds-icon{display:inline-grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--muted-foreground,#626674);cursor:pointer}.ds-icon:hover{background:var(--hover,#e9edf6);color:var(--foreground,#20212a)}.ds-icon:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    },
+    {
+      "name": "Profile field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labeled workspace data entry.",
+      "html": "<label class=\"ds-label\">Research name<input class=\"ds-field\" placeholder=\"Research objective\"/></label>",
+      "css": ".ds-label{display:grid;gap:8px;font:13px var(--font-sans,system-ui);color:var(--foreground,#20212a)}.ds-field{min-height:39px;padding:9px 12px;border:1px solid var(--border,#e4e6ed);border-radius:10px;background:var(--background,#fff);color:var(--foreground,#20212a);font:14px/1.6 var(--font-sans,system-ui)}.ds-field:hover{border-color:var(--ring,#5479c0)}.ds-field:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    },
+    {
+      "name": "Selected destination",
+      "kind": "nav",
+      "refersTo": "navigation-selected",
+      "description": "Current navigation destination.",
+      "html": "<nav><button class=\"ds-nav\" aria-current=\"page\">My Research</button></nav>",
+      "css": ".ds-nav{width:100%;min-height:44px;padding:10px 12px;text-align:left;font:600 14px var(--font-sans,system-ui);border:0;border-radius:11px;background:var(--native-selected,#e2ecff);color:var(--native-blue,#1262cf);cursor:pointer}.ds-nav:hover{background:var(--hover,#e9edf6)}.ds-nav:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    },
+    {
+      "name": "Workspace row",
+      "kind": "card",
+      "refersTo": "workspace-row",
+      "description": "Owned workspace title and objective.",
+      "html": "<button class=\"ds-row\"><strong>Research workspace</strong><small>Review sources and unresolved questions.</small></button>",
+      "css": ".ds-row{display:block;width:100%;padding:17px;text-align:left;border:1px solid var(--border,#e4e6ed);border-radius:16px;background:transparent;color:var(--foreground,#20212a);font:14px/1.5 var(--font-sans,system-ui);cursor:pointer}.ds-row strong{font-weight:550}.ds-row small{display:block;margin-top:4px;font-size:12px;color:var(--subtle,#6d7180)}.ds-row:hover{background:var(--muted,#f3f4f8)}.ds-row:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    },
+    {
+      "name": "Citation",
+      "kind": "chip",
+      "refersTo": "citation",
+      "description": "Source disclosure beside a claim.",
+      "html": "<button class=\"ds-cite\" aria-label=\"Open source 1\">1</button>",
+      "css": ".ds-cite{border:0;border-radius:6px;padding:4px 7px;font:11px var(--font-sans,system-ui);color:var(--native-blue,#1262cf);background:var(--native-selected,#e2ecff);cursor:pointer}.ds-cite:hover{filter:brightness(.97)}.ds-cite:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "Question entry on an opaque reading surface.",
+      "html": "<div class=\"ds-composer\"><textarea aria-label=\"Research question\" placeholder=\"Describe your product or ask a question\u2026\"></textarea></div>",
+      "css": ".ds-composer{padding:17px 20px 12px;border:1px solid #cdd1df;border-radius:22px;background:var(--native-reading,#fff);box-shadow:0 6px 22px #25344d08}.ds-composer:focus-within{border-color:var(--ring,#5479c0)}.ds-composer textarea{width:100%;min-height:70px;resize:vertical;border:0;background:transparent;color:var(--foreground,#20212a);font:16px/1.65 var(--font-sans,system-ui)}.ds-composer textarea:focus-visible{outline:2px solid var(--ring,#5479c0);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Native Research Desk",
+    "overview": "A quiet native research desk: floating navigation gives way to a broad reading sheet, with blue action ink and an original blue/lavender intelligence aperture. The pinned reference is Apple Notes, Finder, Preview and Intelligence as an interaction craft bar; the IPShakti logo and custom aperture retain their own identity.\n\nOperate mode uses compact controls and real workspace rows. Read mode removes message bubbles, gives the question a document heading, and keeps citations beside the relevant passage. Workspaces are privately owned by the signed-in user; this system does not imply shared editing or invitations.",
+    "keyCharacteristics": [
+      "Soft neutral canvas and an opaque reading sheet.",
+      "System typography, compact navigation and generous answer leading.",
+      "Progressive disclosure for workspace tools, source inspection and service telemetry."
+    ],
+    "rules": [
+      {
+        "name": "The Evidence Color Rule",
+        "body": "A colored research state must correspond to actual application state or service telemetry.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Hierarchy Rule",
+        "body": "Questions lead as headings; answers use document prose, with citation markers attached to the relevant claim.",
+        "section": "typography"
+      },
+      {
+        "name": "The Opaque Reading Rule",
+        "body": "Reserve blur for navigation and modal backdrops; document text sits on an opaque reading surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep citations, source dates and uncertainty adjacent to the research they qualify.",
+      "Do reuse the selected blue wash for navigation, citations and passage highlights.",
+      "Do preserve keyboard focus and the mobile inspector close action.",
+      "Do use actual saved material for Markdown and print-ready HTML reports."
+    ],
+    "donts": [
+      "Don't present saved findings, completed tasks or citations as legal clearance.",
+      "Don't fabricate progress stages, confidence percentages or complex-routing states.",
+      "Don't place private reasoning or chain of thought in the research trace.",
+      "Don't imply collaborative workspaces or automatic PDF generation."
+    ]
+  }
+}

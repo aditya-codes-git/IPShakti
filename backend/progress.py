@@ -7,7 +7,7 @@ STAGES={
     'dialogue_interpretation':'understanding','normalization':'understanding',
     'embedding':'retrieving','retrieval':'retrieving','lexical_retrieval':'retrieving','generation':'drafting',
     'support_verification':'verifying','citation_verification':'verifying','translation':'translating',
-    'turn_save':'saving',
+    'turn_save':'saving','complex_research':'complex',
 }
 
 

@@ -1,16 +1,18 @@
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, ChevronDown, Copy, ExternalLink, FileText, RotateCcw, Volume2, Square } from 'lucide-react';
+import { ArrowRight, BookOpen, Bookmark, Check, ChevronDown, Copy, ExternalLink, FileText, RotateCcw, Volume2, Square } from 'lucide-react';
+import { ThoughtLine } from './thought-line';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAnswerReveal } from '@/lib/use-answer-reveal';
 import type { Evidence, Turn } from '@/types';
 
-export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak, onRevealComplete }: {
+export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak, onRevealComplete, onSaveFinding, savedIndices=[] }: {
   turn: Turn; onQuestions: () => void;
   onSource: (source: Evidence, notes?: string[]) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
   speaking?: boolean; onSpeak?: (claimIndex?:number) => void;
   onRevealComplete?: (turnId: string) => void;
+  onSaveFinding?: (index:number)=>void; savedIndices?:number[];
 }) {
   const reducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
@@ -38,10 +40,11 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   }
 
   return <motion.section className="turn answer-clean" initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .2 }}>
-    <div className="user-message" aria-label="Your message"><div className="user-bubble"><p>{turn.question}</p></div></div>
+    <div className="user-message" aria-label="Your message"><h2 className="native-user-question">{turn.question}</h2></div>
     {turn.label && <details className="confirmed-label"><summary>Confirmed label details{turn.label.product_name ? ` · ${turn.label.product_name}` : ''}</summary><p>{turn.label.label_text}</p><small>Photos were not retained. These are user-confirmed observations, not official legal sources.</small></details>}
     <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
       <div className="assistant-body">
+        {!turn.error && <ThoughtLine working={!answer} label={turn.progress||'Preparing your research…'} steps={turn.trace??[]} elapsed={turn.seconds} answer={answer} heavy={turn.trace?.includes('Researching a multi-part question…')||answer?.routing?.difficulty==='complex'}/>}
         {turn.context_notice && <p className="notice" role="status">{turn.context_notice}</p>}
         {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
           {intro && <p className={`answer-message ${count < intro.length ? 'is-writing' : ''}`}>{intro.slice(0, count)}</p>}
@@ -56,7 +59,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
                 const sourceIndex = answer.evidence.findIndex(item => item.id === id);
                 const source = answer.evidence[sourceIndex];
                 return source && <button key={id} type="button" className="citation-number" title={`${source.locator} · ${source.title}`} aria-label={`View source ${sourceIndex + 1}: ${source.locator}`} onClick={() => onSource(source, answer.limitations)}>{sourceIndex + 1}</button>;
-              })}{onSpeak&&(answer.language??'en')==='en'&&<button type="button" className="paragraph-speech" aria-label={`Read paragraph ${index+1} aloud`} onClick={()=>onSpeak(index)}><Volume2 size={14}/></button>}</motion.span>}</p>
+              })}{onSpeak&&(answer.language??'en')==='en'&&<button type="button" className="paragraph-speech" aria-label={`Read paragraph ${index+1} aloud`} onClick={()=>onSpeak(index)}><Volume2 size={14}/></button>}{onSaveFinding&&<button type="button" className="native-save-finding" aria-label={savedIndices.includes(index)?`Finding ${index+1} saved`:`Save finding ${index+1}`} disabled={busy||savedIndices.includes(index)} onClick={()=>onSaveFinding(index)}>{savedIndices.includes(index)?<Check size={14}/>:<Bookmark size={14}/>}</button>}</motion.span>}</p>
             </div>;
           })}
           {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : .08 } } }}>
@@ -78,7 +81,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
             </div></div></motion.div>
           </motion.div>}
           {copyError && <p className="copy-error" role="status">Clipboard unavailable. Select the answer text to copy it.</p>}
-        </> : <div className="thinking" role="status"><span className="thinking-dots"><i/><i/><i/></span>{turn.progress || 'Preparing your response…'}</div>}
+        </> : <span className="sr-only" role="status">{turn.progress || 'Preparing your response…'}</span>}
         {turn.error && <Button variant="outline" size="sm" disabled={busy} className="retry-button" onClick={onRetry}><RotateCcw size={14}/>Try again</Button>}
       </div>
     </article>

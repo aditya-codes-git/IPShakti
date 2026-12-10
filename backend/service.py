@@ -191,6 +191,9 @@ class ChatService:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
         base['routing'] = {**question_difficulty(intent_question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
+        if base['routing']['difficulty'] == 'complex':
+            from .progress import publish
+            publish('complex_research')
         # Patent-rule explanations do not require a marketed-product classification.
         # Only explicit route/classification requests need the corresponding form.
         from re import search, I

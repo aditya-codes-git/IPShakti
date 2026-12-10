@@ -4,9 +4,8 @@ import { MotionConfig } from 'framer-motion';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AuthGate } from './auth';
 import App from './App';
-import '@fontsource-variable/inter';
 import './styles.css';
-import './research-workspace.css';
+import './native-workspace.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

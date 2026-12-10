@@ -2,13 +2,12 @@
   "url": "https://ipshakti-staging.onrender.com",
   "health": "ok",
   "native_frontend_assets": [
-    "/assets/index-DqqD4xWa.js"
+    "/assets/index-CUEk0Ys5.js"
   ],
   "private_routes": "401 without a user session",
   "source_inventory": "available",
   "scope": "Health, deployed assets, staging project and unauthenticated boundaries. No signed-in live browser or provider request.",
-  "commit": "5ecf4f19287f387836aabd419b79a6e2fb1259a2",
-  "deploy_id": "dep-dcdakhpksfps739un920",
-  "status": "live",
-  "live_browser": "Desktop 1440x1000 and mobile 390x844 sign-in rendered without runtime errors or horizontal overflow"
+  "commit": "03643a567fe2944ec6a032fa017e145ca4b7a8aa",
+  "deploy_id": "dep-dcdao1mq1p3s73e77lkg",
+  "status": "live"
 }

@@ -14,14 +14,14 @@ from backend.knowledge import KnowledgeStore,role_ids
 from backend.knowledge_models import identity,digest
 
 
-def publish(store,settings,release,version_ids,actor,embedder,tokenizer):
+def publish(store,settings,release,version_ids,actor,embedder,tokenizer,cache=None):
     from backend.embeddings import CF_MODEL,CF_REVISION
     if (settings.embedding_backend,settings.embedding_model,settings.embedding_revision)!=('cloudflare',CF_MODEL,CF_REVISION):
         raise ValueError('The normalized Cloudflare BGE-M3 profile is required for publication.')
     if settings.app_env!='staging' or actor not in role_ids(settings.knowledge_legal_reviewer_user_ids):
         raise ValueError('A separately authorized staging legal reviewer is required.')
-    if not re.fullmatch(r'knowledge-[a-z0-9-]{5,100}',release) or not 1<=len(set(version_ids))<=20:
-        raise ValueError('Use an explicit knowledge release and 1–20 reviewed version IDs.')
+    if not re.fullmatch(r'knowledge-[a-z0-9-]{5,100}',release) or not 1<=len(set(version_ids))<=150:
+        raise ValueError('Use an explicit knowledge release and 1–150 reviewed version IDs.')
     version_ids=sorted(set(version_ids))
     repository=store.repository
     with repository.pool.connection() as conn:
@@ -44,7 +44,7 @@ def publish(store,settings,release,version_ids,actor,embedder,tokenizer):
             raise ValueError('Only active/historical reviewed, unindexed, fully supported versions can be published.')
         if len(tokenizer.encode(row['title']+'\n'+row['original_text']).ids)>950:
             raise ValueError('Provision exceeds the pinned embedding budget. Extract a complete smaller subsection, never truncate.')
-    vectors=embedder.encode([r['title']+'\n'+r['original_text'] for r in rows])
+    vectors=embed_reviewed(rows,embedder,cache)
     from scripts.index_phase1 import valid_vector
     if len(vectors)!=len(rows) or not all(valid_vector(v) for v in vectors):raise ValueError('Invalid Cloudflare vector profile.')
     with repository.pool.connection() as conn:
@@ -77,11 +77,47 @@ def publish(store,settings,release,version_ids,actor,embedder,tokenizer):
         'activation':'After review, set KNOWLEDGE_EXTRA_RELEASE to this exact release on staging. Blank rolls back the added index.'}
 
 
+def embed_reviewed(rows,embedder,cache=None):
+    """Bound provider batches and resume public reviewed text without reusing profiles."""
+    from backend.embeddings import CF_MODEL,CF_REVISION
+    from scripts.index_phase1 import valid_vector
+    vectors={};missing=[]
+    if cache is not None:cache.mkdir(parents=True,exist_ok=True)
+    for i,row in enumerate(rows):
+        text=row['title']+'\n'+row['original_text']
+        key=identity(CF_MODEL,CF_REVISION,text)
+        path=cache/(key+'.json') if cache is not None else None
+        if path is not None and path.exists():
+            vector=json.loads(path.read_text(encoding='utf-8'))
+            if not valid_vector(vector):raise ValueError('Invalid cached embedding; inspect the cache before retrying.')
+            vectors[i]=vector
+        else:missing.append((i,text,path))
+    for start in range(0,len(missing),4):
+        batch=missing[start:start+4]
+        result=embedder.encode([item[1] for item in batch])
+        if len(result)!=len(batch) or not all(valid_vector(v) for v in result):
+            raise ValueError('Invalid Cloudflare vector profile; publication stopped.')
+        for (i,_,path),vector in zip(batch,result,strict=True):
+            if path is not None:path.write_text(json.dumps(vector),encoding='utf-8')
+            vectors[i]=vector
+    return [vectors[i] for i in range(len(rows))]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--release',required=True);parser.add_argument('--version',action='append',required=True)
+    parser.add_argument('--release',required=True)
+    selection=parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--version',action='append')
+    selection.add_argument('--manifest',type=Path,help='Prepared aahara-candidates-v1 manifest; every version still needs review.')
     parser.add_argument('--reviewer-id',type=UUID,required=True)
     args=parser.parse_args()
+    versions=args.version
+    if args.manifest:
+        from scripts.prepare_aahara import PDF_SHA
+        manifest=json.loads(args.manifest.read_text(encoding='utf-8'))
+        if manifest.get('format')!='aahara-candidates-v1' or manifest.get('sha256')!=PDF_SHA:
+            raise ValueError('Use the verified prepared Aahara manifest.')
+        versions=[record['id'] for record in manifest['records']]
     from backend.config import Settings
     from backend.repository import Repository
     from backend.embeddings import CloudflareEmbedder,CF_MODEL,CF_REVISION
@@ -90,7 +126,8 @@ def main():
     if (settings.embedding_model,settings.embedding_revision)!=(CF_MODEL,CF_REVISION):raise ValueError('Cloudflare BGE-M3 profile required.')
     tokenizer=Tokenizer.from_file(str(ROOT/'data/models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json'))
     repo=Repository(settings)
-    try:print(json.dumps(publish(KnowledgeStore(repo),settings,args.release,args.version,args.reviewer_id,CloudflareEmbedder(settings),tokenizer)))
+    try:print(json.dumps(publish(KnowledgeStore(repo),settings,args.release,versions,args.reviewer_id,CloudflareEmbedder(settings),tokenizer,
+        cache=ROOT/'data/processed/knowledge-embedding-cache')))
     finally:repo.close()
 
 

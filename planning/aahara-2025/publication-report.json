@@ -1,0 +1,8 @@
+{
+  "status": "published_not_selected",
+  "versions": 94,
+  "professional_qualification_verified": false,
+  "release": "knowledge-aahara-2025-v1",
+  "passages": 94,
+  "activation": "After review, set KNOWLEDGE_EXTRA_RELEASE to this exact release on staging. Blank rolls back the added index."
+}

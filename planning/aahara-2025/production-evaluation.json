@@ -1,0 +1,101 @@
+{
+  "environment": "production",
+  "release": "knowledge-aahara-2025-v1",
+  "retrieval_checks": [
+    {
+      "question": "Is Gulkand rose petal jam listed as Category A Ayurveda Aahara?",
+      "expected": "Recipe 05.1",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 05.1 · Gulkand (Rose petal Jam)",
+        "Order paragraph 2",
+        "Order paragraph 1",
+        "Order paragraph 3",
+        "Order paragraph (b) · PDF page 1",
+        "Regulation 3 · PDF pages 15–16"
+      ],
+      "keyword_top6": [
+        "Recipe 05.1 · Gulkand (Rose petal Jam)",
+        "Order paragraph 2",
+        "Order paragraph 1",
+        "Regulation 12 · PDF pages 16–16",
+        "Order paragraph 3",
+        "Regulation 10 · PDF pages 16–16"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "Is Lajadi Kashaya parched rice tea in the Ayurveda Aahara list?",
+      "expected": "Recipe 12.1",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 12.1 · Lajadi Kashaya (Parched Rice Tea)",
+        "Recipe 17.4 · Laja Manda (Cooked Parched Rice Water)",
+        "Recipe 17.5 · Mudgayavadi Manda (Cooked Multigrain Rice Water)",
+        "Recipe 08.1 · Indarika (Steamed Rice Cake)",
+        "Recipe 17.2 · Mudgadi Manda (Cooked Green Gram Rice Water)",
+        "Recipe 20.12 · Dadhi Laddu (Curd based Rice Balls)"
+      ],
+      "keyword_top6": [
+        "Recipe 12.1 · Lajadi Kashaya (Parched Rice Tea)",
+        "Recipe 17.4 · Laja Manda (Cooked Parched Rice Water)",
+        "Recipe 17.5 · Mudgayavadi Manda (Cooked Multigrain Rice Water)",
+        "Recipe 08.1 · Indarika (Steamed Rice Cake)",
+        "Recipe 17.1 · Manda (Cooked Rice Water)",
+        "Recipe 20.12 · Dadhi Laddu (Curd based Rice Balls)"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "What does the order say about Category A products not mentioned in the list?",
+      "expected": "Order paragraph 3",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Order paragraph 3",
+        "Order paragraph (b) · PDF page 1",
+        "Order paragraph 1",
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 4 · PDF pages 16–16",
+        "Regulation 13 · PDF pages 16–17"
+      ],
+      "keyword_top6": [
+        "Order paragraph 3",
+        "Order paragraph 1",
+        "Order paragraph (b) · PDF page 1",
+        "Regulation 4 · PDF pages 16–16",
+        "Regulation 5 · PDF pages 16–16",
+        "Regulation 13 · PDF pages 16–17"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "What is Nimbukaphala Panaka lemonade in the Ayurveda Aahara recipe list?",
+      "expected": "Recipe 22.3",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 22.3 · Nimbukaphala Panaka (Lemonade)",
+        "Recipe 22.14 · Kshudramalakadi Panaka (Amarus Date Drink)",
+        "Recipe 22.8 · Chandana Panaka (Sandalwood Drink)",
+        "Recipe 22.10 · Ushiradi Panaka (Vetiver Sweet Drink)",
+        "Recipe 22.1 · Amlikaphala Panaka (Spicy Tamarind Drink)",
+        "Recipe 22.9 · Dadimadi Panaka (Pomegranate Date Drink)"
+      ],
+      "keyword_top6": [
+        "Recipe 22.3 · Nimbukaphala Panaka (Lemonade)",
+        "Recipe 22.13 · Mridvika Panaka (Raisin Drink)",
+        "Recipe 22.4 · Dhanyaka Panaka (Coriander Drink)",
+        "Recipe 22.8 · Chandana Panaka (Sandalwood Drink)",
+        "Recipe 22.12 · Parus-haka Kola Panaka (Phalsa Melon Drink)",
+        "Recipe 22.5 · Drakshadi Panaka (Tangy Trio Refresher)"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    }
+  ],
+  "supplemental_passages": 94,
+  "eligible_passages": 436,
+  "passed": true
+}

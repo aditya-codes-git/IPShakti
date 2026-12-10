@@ -180,7 +180,8 @@ class ChatService:
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
         topics = route_topics(request.question, request.jurisdiction, expanded, context_topics=context_topics)
-        issues, deferred = plan_issues(request.question, topics) if planned else ([], [])
+        recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
+        issues, deferred = plan_issues(request.question, topics, recipe_catalog=recipe_catalog) if planned else ([], [])
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'

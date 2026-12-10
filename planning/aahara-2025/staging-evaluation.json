@@ -1,0 +1,254 @@
+{
+  "environment": "staging",
+  "release": "knowledge-aahara-2025-v1",
+  "retrieval_checks": [
+    {
+      "question": "Is Gulkand rose petal jam listed as Category A Ayurveda Aahara?",
+      "expected": "Recipe 05.1",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 05.1 · Gulkand (Rose petal Jam)",
+        "Order paragraph 2",
+        "Order paragraph 1",
+        "Order paragraph 3",
+        "Order paragraph (b) · PDF page 1",
+        "Regulation 3 · PDF pages 15–16"
+      ],
+      "keyword_top6": [
+        "Recipe 05.1 · Gulkand (Rose petal Jam)",
+        "Order paragraph 2",
+        "Order paragraph 1",
+        "Regulation 12 · PDF pages 16–16",
+        "Order paragraph 3",
+        "Regulation 10 · PDF pages 16–16"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "Is Lajadi Kashaya parched rice tea in the Ayurveda Aahara list?",
+      "expected": "Recipe 12.1",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 12.1 · Lajadi Kashaya (Parched Rice Tea)",
+        "Recipe 17.4 · Laja Manda (Cooked Parched Rice Water)",
+        "Recipe 17.5 · Mudgayavadi Manda (Cooked Multigrain Rice Water)",
+        "Recipe 08.1 · Indarika (Steamed Rice Cake)",
+        "Recipe 17.2 · Mudgadi Manda (Cooked Green Gram Rice Water)",
+        "Recipe 20.12 · Dadhi Laddu (Curd based Rice Balls)"
+      ],
+      "keyword_top6": [
+        "Recipe 12.1 · Lajadi Kashaya (Parched Rice Tea)",
+        "Recipe 17.4 · Laja Manda (Cooked Parched Rice Water)",
+        "Recipe 17.5 · Mudgayavadi Manda (Cooked Multigrain Rice Water)",
+        "Recipe 08.1 · Indarika (Steamed Rice Cake)",
+        "Recipe 17.1 · Manda (Cooked Rice Water)",
+        "Recipe 20.12 · Dadhi Laddu (Curd based Rice Balls)"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "What does the order say about Category A products not mentioned in the list?",
+      "expected": "Order paragraph 3",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Order paragraph 3",
+        "Order paragraph (b) · PDF page 1",
+        "Order paragraph 1",
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 4 · PDF pages 16–16",
+        "Regulation 13 · PDF pages 16–17"
+      ],
+      "keyword_top6": [
+        "Order paragraph 3",
+        "Order paragraph 1",
+        "Order paragraph (b) · PDF page 1",
+        "Regulation 4 · PDF pages 16–16",
+        "Regulation 5 · PDF pages 16–16",
+        "Regulation 13 · PDF pages 16–17"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    },
+    {
+      "question": "What is Nimbukaphala Panaka lemonade in the Ayurveda Aahara recipe list?",
+      "expected": "Recipe 22.3",
+      "dimensions": 1024,
+      "hybrid_top6": [
+        "Recipe 22.3 · Nimbukaphala Panaka (Lemonade)",
+        "Recipe 22.14 · Kshudramalakadi Panaka (Amarus Date Drink)",
+        "Recipe 22.8 · Chandana Panaka (Sandalwood Drink)",
+        "Recipe 22.10 · Ushiradi Panaka (Vetiver Sweet Drink)",
+        "Recipe 22.1 · Amlikaphala Panaka (Spicy Tamarind Drink)",
+        "Recipe 22.9 · Dadimadi Panaka (Pomegranate Date Drink)"
+      ],
+      "keyword_top6": [
+        "Recipe 22.3 · Nimbukaphala Panaka (Lemonade)",
+        "Recipe 22.13 · Mridvika Panaka (Raisin Drink)",
+        "Recipe 22.4 · Dhanyaka Panaka (Coriander Drink)",
+        "Recipe 22.8 · Chandana Panaka (Sandalwood Drink)",
+        "Recipe 22.12 · Parus-haka Kola Panaka (Phalsa Melon Drink)",
+        "Recipe 22.5 · Drakshadi Panaka (Tangy Trio Refresher)"
+      ],
+      "hybrid_passed": true,
+      "keyword_passed": true
+    }
+  ],
+  "supplemental_passages": 94,
+  "eligible_passages": 436,
+  "passed": true,
+  "answers": [
+    {
+      "question": "Is Gulkand listed in FSSAI's 25 July 2025 Category A Ayurveda Aahara recipe list? What precaution does that entry record about diabetes?",
+      "status": "answered",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 8,
+        "fallback_reason": null,
+        "latency_ms": 1594,
+        "topics": [
+          "food"
+        ],
+        "keyword_language": "en",
+        "cross_language_query": false,
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null,
+        "policy": "issues_v1",
+        "issues": [
+          {
+            "id": "food_category",
+            "title": "Product category and recipe requirements",
+            "topic": "food",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "missing_anchors": []
+          },
+          {
+            "id": "food_claims",
+            "title": "Proposed wording and disease-related claims",
+            "topic": "food",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+            ],
+            "missing_anchors": []
+          },
+          {
+            "id": "food_recipe",
+            "title": "Official recipe listing and formulation comparison",
+            "topic": "food",
+            "evidence_ids": [
+              "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef",
+              "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510",
+              "knowledge-da4723cdb6bb0e8239224c143d67b80cac81a68baf26df4c51ac5ece18c37d2b",
+              "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+            ],
+            "missing_anchors": []
+          }
+        ],
+        "context_characters": 6164,
+        "context_limit": 18000,
+        "passage_limit": 8,
+        "deferred_issues": 0
+      },
+      "claims": [
+        {
+          "text": "Gulkand (Rose petal Jam) is included in the Category A Ayurveda Aahara recipe list issued on 25 July 2025 (Recipe 05.1).",
+          "evidence_ids": [
+            "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+          ],
+          "supporting_quote": "PDF page 54\nName of the Recipe | 05.1 Gulkand (Rose petal Jam)\nReference | Siddha Bheshaja Manimala, 2/148\nCategory | Ashita (Eatables)\nIngredients | Sl.No Name of the Common | Part Used | Ratio\nIngredients | name/Botanical\nName\n1."
+        },
+        {
+          "text": "The entry records a precaution that Gulkand is not recommended for persons with diabetes.",
+          "evidence_ids": [
+            "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+          ],
+          "supporting_quote": "Benefits (Pathya) | It could be beneficial in Pitta (vitiation of pitta), Daha (burning\nsensation) conditions\nPrecautions | It is not recommended in the condition such as diabetes.\nSpecial precautions\nOthers\n34"
+        }
+      ],
+      "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+      "source_locators": [
+        "Recipe 05.1 · Gulkand (Rose petal Jam)"
+      ],
+      "expected_source_used": true
+    },
+    {
+      "question": "For an Ayurveda Aahara product falling under Category A but not mentioned in the July 2025 list, what does the FSSAI order say the business must do?",
+      "status": "answered",
+      "retrieval": {
+        "mode": "cloudflare_hybrid",
+        "embedding_model": "@cf/baai/bge-m3",
+        "dimensions": 1024,
+        "passages": 7,
+        "fallback_reason": null,
+        "latency_ms": 1454,
+        "topics": [
+          "food"
+        ],
+        "keyword_language": "en",
+        "cross_language_query": false,
+        "knowledge_scope": "dated_snapshot",
+        "legal_as_of": null,
+        "policy": "issues_v1",
+        "issues": [
+          {
+            "id": "food_category",
+            "title": "Product category and recipe requirements",
+            "topic": "food",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "missing_anchors": []
+          },
+          {
+            "id": "food_recipe",
+            "title": "Official recipe listing and formulation comparison",
+            "topic": "food",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510",
+              "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef",
+              "knowledge-da4723cdb6bb0e8239224c143d67b80cac81a68baf26df4c51ac5ece18c37d2b",
+              "fssai-aahara-b-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1"
+            ],
+            "missing_anchors": []
+          }
+        ],
+        "context_characters": 5293,
+        "context_limit": 18000,
+        "passage_limit": 8,
+        "deferred_issues": 0
+      },
+      "claims": [
+        {
+          "text": "For an Ayurveda Aahara product falling under Category A but not mentioned in the July 2025 list, the Food Business Operator must request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time, as specified in Note (1) under Schedule B of the 2022 Regulations.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        }
+      ],
+      "message": "Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.",
+      "source_locators": [
+        "Order paragraph 3",
+        "Order paragraph 1"
+      ],
+      "expected_source_used": true
+    }
+  ]
+}

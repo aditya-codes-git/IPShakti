@@ -33,6 +33,8 @@ def issue_coverage(issues, metadata, claims, assignments, deferred=(), evidence=
             ) if re.search(pattern, source_text, re.I) and not re.search(pattern, explanation, re.I)]
             if missing:
                 note += ' Topics present in the selected provision but not discussed in these paragraphs: ' + ', '.join(missing) + '. Check the linked original provision.'
+        elif issue.id == 'food_recipe':
+            status, note = 'partial', 'A listed recipe is not approval of your formulation. Ingredients, preparation, precautions and applicable requirements still need comparison. Search results are not an exhaustive list check.'
         elif issue.id == 'food_claims':
             status, note = 'partial', 'Selected claim rules were explained. The exact proposed wording and any required evidence or claim approval have not been cleared.'
             if issue.proposed_wording:

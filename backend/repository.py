@@ -41,6 +41,25 @@ def query_terms_sql(expanded):
         replace(plainto_tsquery('english', %(q)s)::text, ' & ', ' | ')::tsquery) as query'''
 
 
+def recipe_terms_sql(base):
+    """Names get a separate lexical score; generic regulatory words do not pin recipes."""
+    return '''select original.query, (select string_agg(quote_literal(term),' | ' order by term)::tsquery
+      from unnest(tsvector_to_array(to_tsvector('english',%(q)s))) term
+      where term !~ '^[0-9.]' and term not in
+      ('recip','list','aahara','ayurveda','ayurved','categori','order','paragraph','regul','pdf','page','juli',
+       'food','product','name','refer','authorit','book','prepar','ingredi','inclus','unlist','fssai',
+       'what','say','must','explain','mean','state','give','permit','approv','claim','list','compar')) as recipe_query
+      from ('''+base+''') original'''
+
+
+def recipe_name_order(alias):
+    # Only a selected reviewed recipe supplement receives this title-name score.
+    # RRF still fuses keyword/semantic ranks with the same 1/(60+rank) formula.
+    return f'''case when {alias}release=%(recipe_release)s and {alias}locator like 'Recipe %%'
+      then coalesce(ts_rank_cd(to_tsvector('english',{alias}locator),query_terms.recipe_query),0)
+      else 0 end desc,'''
+
+
 class Repository:
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -129,7 +148,7 @@ class Repository:
             and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
             and s.review_status = 'technical_checked' and s.active
         ), query_terms as (QUERY_TERMS), keywords as (
-          select id, row_number() over(order by ts_rank_cd(fts, query_terms.query, 2) desc, id) as rank
+          select id, row_number() over(order by RECIPE_NAME_ORDERts_rank_cd(fts, query_terms.query, 2) desc, id) as rank
           from eligible cross join query_terms where fts @@ query_terms.query order by rank, id limit 30
         ), semantic as (
           select id, row_number() over(order by embedding OPERATOR(extensions.<=>) %(v)s::extensions.vector, id) as rank
@@ -146,13 +165,16 @@ class Repository:
         where f.id is not null or e.locator ~* %(pinpoints)s
         order by (e.locator ~* %(pinpoints)s) desc, f.score desc nulls last, e.id limit 6
         '''
-        sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
+        recipe_catalog=self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
+        terms=query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE)
+        sql = sql.replace('QUERY_TERMS', recipe_terms_sql(terms) if recipe_catalog else terms)
+        sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('') if recipe_catalog else '')
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
                                      'topic': topic, 'release': self.settings.corpus_release,
                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
-                                     'pinpoints':requested_locator_pattern(question)}).fetchall()
+                                     'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
         return [Evidence(**r) for r in rows]
 
     @observed('lexical_retrieval')
@@ -168,13 +190,16 @@ class Repository:
         select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
           e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
         from eligible e cross join query_terms where e.fts @@ query_terms.query or e.locator ~* %(pinpoints)s
-        order by (e.locator ~* %(pinpoints)s) desc,score desc,e.id limit 6
+        order by (e.locator ~* %(pinpoints)s) desc,RECIPE_NAME_ORDERscore desc,e.id limit 6
         '''
-        sql = sql.replace('QUERY_TERMS', query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE))
+        recipe_catalog=self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
+        terms=query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE)
+        sql = sql.replace('QUERY_TERMS',recipe_terms_sql(terms) if recipe_catalog else terms)
+        sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('e.') if recipe_catalog else '')
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
                                       'release': self.settings.corpus_release,
                                       'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
-                                      'pinpoints':requested_locator_pattern(question)}).fetchall()
+                                      'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
         return [Evidence(**r) for r in rows]

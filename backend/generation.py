@@ -100,6 +100,12 @@ Respect each source's version date and explicit scope. The AYUSH compilation thr
 A definition or objectives passage cannot establish an approval procedure or a product's eligibility.
 Explain a procedural or labelling rule only when that rule is explicitly included in the supplied evidence.
 Never infer current validity from a historical snapshot, or treat a reference to an unprovided schedule as proof of eligibility.
+The FSSAI order dated 25 July 2025 lists Category A Ayurveda Aahara recipes, not unrestricted botanical ingredients.
+Distinguish an entry being listed from the user's actual formulation matching its ingredients and preparation.
+A similar name, shared ingredient or semantic-search match does not establish a recipe match or product approval.
+An absent search result is not proof a recipe is absent from the complete list. Explain an unlisted-product inclusion route only when its order paragraph is supplied.
+Traditional properties or benefits in a recipe entry are not permission for disease claims and are not clinical evidence or medical advice.
+Preserve recipe precautions, exclusions, quantities and preparation conditions. Never guess OCR-corrupted units, ratios or botanical names.
 Respond in English. Do not produce promotional or medical advice. Return JSON matching the schema.'''
 
 

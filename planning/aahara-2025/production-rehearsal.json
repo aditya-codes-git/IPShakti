@@ -1,0 +1,11 @@
+{
+  "release": "knowledge-aahara-2025-v1",
+  "status": "rehearsal_rolled_back",
+  "passages": 94,
+  "recipes": 91,
+  "existing_corpus_preserved": true,
+  "vectors_identical_to_staging": true,
+  "eligible_passages": 94,
+  "registry_private": true,
+  "old_passages": 393
+}

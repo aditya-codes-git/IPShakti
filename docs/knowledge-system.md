@@ -24,6 +24,10 @@
 - The full metadata/dependency audit flagged **165 passages** for dependency review. This is a triage count, not an error or accuracy rate.
 - Default questions still use the bounded dated-snapshot corpus. Selecting a legal date may correctly return no reviewed evidence. Missing evidence does not establish that no legal rule exists.
 
+## July 2025 recipe supplement
+
+[Recipe integration](aahara-recipes.md) adds 91 recipe entries and three order passages. The owner explicitly attested review and authorized publication. That attestation is recorded without claiming verified independent professional qualification. The original 342 technically screened passages remain unchanged. Supplement selection is explicit and reversible.
+
 ## Roles
 
 `KNOWLEDGE_ADMIN_USER_IDS` grants source management. `KNOWLEDGE_LEGAL_REVIEWER_USER_IDS` is a separate server-side UUID allowlist; it starts empty. Browser-editable user metadata never grants either role.

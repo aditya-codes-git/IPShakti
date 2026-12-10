@@ -21,7 +21,7 @@ def quoted_wording(question):
     return sorted((next(part for part in quote if part) for quote in quotes), key=len)
 
 
-def plan_issues(question, topics):
+def plan_issues(question, topics, *, recipe_catalog=False):
     q = question.lower()
     issues = []
     explicit = {int(value) for value in re.findall(r'\bregulations?\s+(\d+)\b', q)}
@@ -38,6 +38,9 @@ def plan_issues(question, topics):
             issues.append(Issue('food_labels', 'Checks before printing the label', 'food',
                 'Ayurveda Aahara labelling display product name logo dietary warning declaration Regulation 12 Regulation 13',
                 ('Regulation 12', 'Regulation 13')))
+        if recipe_catalog and re.search(r'\b(?:recipe|recipes|listed|listing|category\s+a)\b|\blist\b.*aahara', q):
+            issues.append(Issue('food_recipe', 'Official recipe listing and formulation comparison', 'food',
+                'FSSAI order 25 July 2025 Category A Ayurveda Aahara recipe name ingredients preparation authoritative reference listing inclusion unlisted products'))
     for topic in topics:
         if topic == 'food' and any(i.topic == topic for i in issues):
             continue

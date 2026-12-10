@@ -18,14 +18,14 @@ Ayurveda IP and regulatory guidance assistant developed for the **Srujana AI com
 
 **Stage 7 hardening:** [operator status, security evidence and quality gates](planning/stage7/README.md). Adds private operational summaries, eligibility-aware source readiness and reproducible synthetic acceptance cases. Known quality failures remain explicit; this is not production-release approval.
 
-> **Release scope: 5 authorities · 12 distinct source documents · 342 indexed passages.**
+> **Release scope: 5 authorities · 13 distinct source documents · 436 eligible passages (342 base + 94 recipe/order passages).**
 > Answers explain selected official excerpts. Full documents are linked, but not fully indexed.
 
-**Phase 1 data expansion:** [collection inventory](planning/phase1-summary.md) · [collection commands and release gates](docs/phase1-data.md). The bulk collection contains 6,453 candidate passages. Only the screened 342-passage subset is selected by the current release.
+**Phase 1 data expansion:** [collection inventory](planning/phase1-summary.md) · [collection commands and release gates](docs/phase1-data.md). The bulk collection contains 6,453 candidate passages. The screened 342-passage base is retained; the separately reviewed July 2025 recipe supplement adds 94 passages.
 
 **Phase 1 release:** [setup, checks and rollback](docs/phase1-release.md). Selected locally and as the Docker deployment default. It covers 12 distinct source URLs in 13 scoped records. Restart an already-running local backend to load the new settings.
 
-**Live verification:** [production report](planning/phase1-production-report.json). Render serves the 342-passage release; three live answer checks used Cloudflare hybrid retrieval and readiness passed.
+**Ayurveda Aahara recipes:** [integration, review scope and rollback](docs/aahara-recipes.md). The official 172-page list adds 91 recipes and three order passages, with PDF-page citations. Hybrid retrieval and keyword fallback are checked separately. The owner confirmed review; independent professional qualification was not verified.
 
 ## What works
 

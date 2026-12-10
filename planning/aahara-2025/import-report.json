@@ -1,0 +1,13 @@
+{
+  "recipes": 91,
+  "versions": 94,
+  "table_candidates": 96,
+  "snapshot_id": "59b9f1414a73bc58029e708bdf011182189b1035d61ffa25dcff728cdb07bef7",
+  "official_sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+  "manifest_sha256": "94844be7457f75b49073a4237977194a7dd42e95b4574c8b553b4184e897a5cf",
+  "status": "staging_candidates_only",
+  "serving_eligible": false,
+  "oversized_table_versions": [],
+  "indexed_versions": 0,
+  "serving_corpus_preserved": true
+}

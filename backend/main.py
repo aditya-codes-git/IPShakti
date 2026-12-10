@@ -93,6 +93,7 @@ def create_app(service=None):
     def health():
         from .conversation_context import CONTEXT_VERSION, ANSWER_VERSION
         return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
+                'knowledge_extra_release':settings.knowledge_extra_release or None,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
                 'dialogue_routing':'semantic_v1','clarification':'adaptive_v1','clarification_gate':'product_context_v1',
                 'operations':'bounded_v1','source_readiness':'eligible_v1',
@@ -153,6 +154,16 @@ def create_app(service=None):
         corpus = json.loads(corpus_path.read_text(encoding='utf-8'))
         if corpus['release'] != settings.corpus_release:
             return {'release': settings.corpus_release, 'sources': [], 'error': 'Source manifest does not match selected release.'}
+        if settings.knowledge_enabled and settings.knowledge_extra_release:
+            inventory=repository.source_inventory()
+            authorities={source['id']:source['authority'] for source in corpus['sources']}
+            eligible=[source for source in inventory if source['eligible_passages']]
+            return {'release':corpus['release'],'supplementary_release':settings.knowledge_extra_release,
+                    'indexed_passages':sum(source['eligible_passages'] for source in eligible),
+                    'coverage':corpus.get('scope'),'sources':[
+                        {**{key:source[key] for key in ('id','title','url','version','topic')},
+                         'authority':authorities.get(source['id'],source['title'].split(' · ')[0])}
+                        for source in eligible]}
         # Publish provenance, never embeddings or connection configuration.
         return {'release': corpus['release'], 'indexed_passages': len(corpus['chunks']),
                 'coverage': corpus.get('scope') if settings.corpus_release == PHASE1_RELEASE else None, 'sources': [

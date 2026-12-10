@@ -80,6 +80,8 @@ typography:
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.7
+  devanagari-fallback:
+    fontFamily: "'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif"
 rounded:
   control: "10px"
   navigation: "11px"
@@ -171,6 +173,8 @@ Cool neutral surfaces keep research legible; action blue carries interaction, la
 **Display and Body Font:** the system stack in frontmatter, explicitly chosen by the user. SF Pro is a platform fallback, not a bundled font. This choice is a confirmed world constraint.
 
 **Character:** familiar native controls and a clear document hierarchy. The display role is used for the home heading; reading prose remains plain and spacious.
+
+Hindi and Marathi retain Devanagari-capable operating-system fallbacks; no additional font downloads are introduced.
 
 ### Hierarchy
 

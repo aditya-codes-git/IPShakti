@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T13:10:12.380816+00:00",
+  "generatedAt": "2026-12-10T13:38:44.203584+00:00",
   "title": "Design System: IPShakti Native Research Workspace",
   "extensions": {
     "colorMeta": {
@@ -593,6 +593,10 @@
       "metadata": {
         "displayName": "Metadata",
         "purpose": "Supporting source and workspace metadata."
+      },
+      "devanagari-fallback": {
+        "displayName": "Devanagari fallback",
+        "purpose": "Hindi and Marathi script coverage using available system fonts; inherits the documented type size."
       }
     },
     "shadows": [
@@ -641,7 +645,7 @@
       {
         "name": "aperture-state",
         "value": "spring stiffness 180 damping 22",
-        "purpose": "Focus/completion; outer spring currently not explicitly reduced-motion gated."
+        "purpose": "Focus/completion; immediate state transition when reduced motion is requested."
       },
       {
         "name": "aperture-idle",

@@ -11,6 +11,19 @@ from backend.service import ChatService
 from backend.verification import verify
 
 
+@pytest.mark.parametrize('quote,text',[
+    ('Food Business Operator may adopt the purity criteria for the ingredients.',
+     'The Food Business Operator must adopt the purity criteria for the ingredients.'),
+    ('The Food Business Operator shall request the Food Authority for inclusion.',
+     'Requesting inclusion in the list is optional for the Food Business Operator.')])
+def test_quote_cannot_reverse_may_must_or_required_inclusion_request(quote,text):
+    source=Evidence(id='modal',title='Synthetic modal fixture',locator='Requirement',text=quote,
+        url='https://example.org',jurisdiction='India',version='test',checked_on='2026-12-10')
+    generated=GeneratedAnswer(claims=[GeneratedClaim(text=text,evidence_ids=['modal'],supporting_quote=quote)])
+    claims,errors=verify(generated,[source])
+    assert not claims and errors
+
+
 @pytest.fixture
 def passage():
     return Evidence(id='s3p', title='Patents Act', locator='Section 3(p)',

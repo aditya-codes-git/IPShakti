@@ -38,7 +38,8 @@ def plan_issues(question, topics, *, recipe_catalog=False):
             issues.append(Issue('food_labels', 'Checks before printing the label', 'food',
                 'Ayurveda Aahara labelling display product name logo dietary warning declaration Regulation 12 Regulation 13',
                 ('Regulation 12', 'Regulation 13')))
-        if recipe_catalog and re.search(r'\b(?:recipe|recipes|listed|listing|category\s+a)\b|\blist\b.*aahara', q):
+        if recipe_catalog and (re.search(r'\b(?:recipe|recipes|listed|listing|category\s+a)\b|\blist\b.*aahara', q)
+                or any(issue.id=='food_category' and issue.individual_decision for issue in issues)):
             issues.append(Issue('food_recipe', 'Official recipe listing and formulation comparison', 'food',
                 'FSSAI order 25 July 2025 Category A Ayurveda Aahara recipe name ingredients preparation authoritative reference listing inclusion unlisted products'))
     for topic in topics:

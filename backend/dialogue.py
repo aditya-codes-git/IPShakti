@@ -209,15 +209,18 @@ class DialogueInterpreter:
 def respond(service, request, rows):
     """Shared by saved-chat and standalone HTTP routes; only legal mode enters RAG."""
     from uuid import uuid4
-    from .conversation_context import resolve_context, finalize_snapshot, CONTEXT_VERSION, ANSWER_VERSION
+    from .conversation_context import resolve_context, finalize_snapshot, CONTEXT_VERSION, ANSWER_VERSION, contextual_turn
     from .classification import classify, route_topics
     from .models import ChatRequest, ChatResponse, ProductFacts, Evidence
     from .corpus_profiles import PHASE1_RELEASE
-    from .clarifications import resolve_reply, product_questions
+    from .clarifications import resolve_reply, product_questions, reply_subject
     request,clarification_parent=resolve_reply(request,rows)
     def result(answer,payload,snapshot):
         if answer.facts_used:
             snapshot['facts']=answer.facts_used.model_dump()
+        if answer.status=='clarification' and 'subject_question' not in snapshot:
+            root=next((row for row in rows if str(row['id'])==snapshot.get('root_turn_id')),None)
+            snapshot['subject_question']=(root['question']+'\nUser follow-up: ' if root and contextual_turn(request.question) else '')+request.question
         finalize_snapshot(snapshot,answer,payload.question)
         answer.context=snapshot
         answer.routing.update(context_policy=CONTEXT_VERSION,answer_version=ANSWER_VERSION)
@@ -227,11 +230,14 @@ def respond(service, request, rows):
         return result(service.chat(request),request,snapshot)
     interpreter=getattr(service,'dialogue_interpreter',None) or DialogueInterpreter(service.settings)
     try:
-        decision,reference,diagnostic=(interpreter.decide(request,rows,clarification_parent=clarification_parent)
-            if clarification_parent is not None else interpreter.decide(request,rows))
         if clarification_parent is not None:
+            # The owned question and validated replies already identify the task.
+            # A second model rewrite must never substitute a different legal subject.
+            decision=DialogueDecision(kind='legal',related_turn=None,standalone_question='',response='',language=request.language)
             reference=clarification_parent
-            decision=decision.model_copy(update={'kind':'legal','questions':[],'response':''})
+            diagnostic={'provider':'server','policy':'owned_clarification_v2'}
+        else:
+            decision,reference,diagnostic=interpreter.decide(request,rows)
     except GenerationBudgetExceeded:
         payload,snapshot,_=resolve_context(request,[],service.settings.corpus_release)
         return result(ChatResponse(status='unavailable',message='Conversation processing reached this request’s recovery deadline. Please retry.',
@@ -276,7 +282,20 @@ def respond(service, request, rows):
     payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,reference)
     diagnostic['kind']=decision.kind
     if clarification_parent is not None:
+        subject=reply_subject(clarification_parent)
+        question=subject+'\n\nLatest product details supplied by the user (not source evidence). These answers supersede conflicting earlier product details; continue the original question:\n'+request.question
+        if len(question)>2800:
+            return result(ChatResponse(status='abstained',message='The original question and product details are too long to combine safely. Please shorten the original question and try again.',
+                jurisdiction=request.jurisdiction,classification=classify(payload.facts),corpus_release=service.settings.corpus_release,
+                request_id=str(uuid4()),routing={'failure_stage':'clarification_context_length'}),payload,snapshot)
+        payload=payload.model_copy(update={'question':question,'facts':request.facts})
+        snapshot['subject_question']=subject
+        snapshot['facts']=request.facts.model_dump()
+        for field,value in snapshot['facts'].items():
+            snapshot['fact_provenance'][field]={'turn_id':str(getattr(request,'id','') or clarification_parent['id']),
+                'source':'validated_clarification_reply','uncertainty':'user_supplied'}
         snapshot['clarification']={'turn_id':str(clarification_parent['id']),
+            'original_question':subject,
             'answers':[item.model_dump() for item in request.clarification_reply.answers],
             'uncertainty':'user_supplied_not_independently_verified'}
     if unresolved:
@@ -284,6 +303,8 @@ def respond(service, request, rows):
     if decision.kind=='legal':
         payload=payload.model_copy(update={'language':decision.language})
         options={'resolved':True,'skip_fact_form':True}
+        if clarification_parent is not None:
+            options['subject_question']=subject
         if reference:
             # Resolve only the search subject from the owned, compatible history.
             # Do not reuse old generated claims as evidence or bypass retrieval.

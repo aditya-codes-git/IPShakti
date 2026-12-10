@@ -8,6 +8,50 @@ from .models import ClarificationQuestion
 from .languages import match_hindi_script
 
 
+def reply_facts(request,parent,questions,supplied):
+    """Map explicit answers conservatively; a book reference never proves eligibility."""
+    from .models import ProductFacts
+    from .question_planning import stated_facts
+    previous=(parent.get('answer') or {}).get('facts_used') or parent.get('facts') or {}
+    facts=ProductFacts.model_validate(previous).model_dump()
+    facts.update({key:value for key,value in request.facts.model_dump().items() if value!='unknown'})
+    inferred,_=stated_facts(parent['question'],ProductFacts(**facts))
+    facts=inferred.model_dump()
+    uncertainty={'not sure','unknown','unsure',"don't know",'do not know'}
+    for question in questions:
+        label=question.question.casefold();key=question.id.casefold()
+        answer=' '.join(supplied[question.id].casefold().split())
+        field=None
+        if key in ('basis','formulation_basis') or re.search(r'recipe|formulation|authoritative.*(?:book|text)',label):
+            field='formulation_basis'
+        elif key in ('claims','therapeutic_claims') or re.search(r'claims?|prevent|treat',label):
+            field='therapeutic_claims'
+        elif key in ('purpose','use','intended_use') or re.search(r'intended use|purpose|mainly use|what.*(?:use|type.*product)',label):
+            field='intended_use'
+        if field is None:continue
+        if answer in uncertainty:
+            facts[field]='unknown';continue
+        if field=='intended_use':
+            values={'food':'food','everyday food or nutrition':'food','daily food or drink':'food',
+                'medicine':'medicine','a health condition':'medicine','treatment of a health condition':'medicine',
+                'cosmetic':'cosmetic','skin or hair care':'cosmetic','research':'research'}
+            if answer in values:facts[field]=values[answer]
+        elif field=='therapeutic_claims':
+            if answer in ('no','no health claims','no disease claims','no therapeutic claims'):facts[field]='no'
+            elif answer in ('yes','preventing or treating a health condition'):facts[field]='yes'
+        else:
+            values={'unchanged book recipe':'authoritative_unchanged','changed book recipe':'authoritative_modified',
+                'new recipe':'new','new formulation':'new','purified fraction':'purified_fraction'}
+            if answer in values:facts[field]=values[answer]
+    return ProductFacts(**facts)
+
+
+def reply_subject(parent):
+    context=(parent.get('answer') or {}).get('context') or {}
+    subject=context.get('subject_question')
+    return subject if isinstance(subject,str) and subject.strip() else parent['question']
+
+
 def product_questions(request, reference=None):
     """A workflow gate independent of the planner's proposed response kind.
 
@@ -84,4 +128,5 @@ def resolve_reply(request, rows):
     language = request.language
     if language == 'auto':
         language = match_hindi_script(text, answer.get('language', 'en'), 'auto')
-    return request.model_copy(update={'question': text, 'language': language}), parent
+    return request.model_copy(update={'question': text, 'language': language,
+        'facts':reply_facts(request,parent,questions,supplied)}), parent

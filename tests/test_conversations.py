@@ -69,6 +69,31 @@ def test_adaptive_reply_is_saved_reopened_and_owner_isolated(db_store):
     assert error.value.status_code==404
 
 
+def test_gulkand_details_resume_the_owned_original_after_database_roundtrip(db_store):
+    from backend.dialogue import respond
+    from backend.models import ProductFacts
+    from tests.test_product_clarification_context import products,pending_product,product_reply
+    from tests.test_dialogue import service,decision
+    store,_,users=db_store;owner,stranger=users
+    pending=pending_product(products()[0]);conversation_id=uuid4()
+    first=CreateConversation(conversation_id=conversation_id,id=pending['id'],question=pending['question'])
+    store.create(owner,first);attempt,_=store.start(owner,conversation_id,first)
+    store.finish(owner,conversation_id,first.id,attempt,pending['answer'],.1)
+    request=SavedTurnRequest(id=uuid4(),**product_reply(pending).model_dump(mode='python'))
+    attempt,_=store.start(owner,conversation_id,request)
+    rows=store.context_rows(owner,conversation_id,request)
+    pipeline=service(decision('legal','h0','Define patent or proprietary medicine.',''),rows[0])
+    answer,payload,_=respond(pipeline,request,rows)
+    assert pending['question'] in payload.question
+    assert payload.facts==ProductFacts(intended_use='food',therapeutic_claims='no')
+    store.finish(owner,conversation_id,request.id,attempt,answer.model_dump(mode='json'),.1)
+    reopened=store.get(owner,conversation_id)['turns'][-1]
+    assert reopened['answer']['context']['clarification']['original_question']==pending['question']
+    assert reopened['clarification_reply']['turn_id']==str(first.id)
+    with pytest.raises(HTTPException) as error:store.get(stranger,conversation_id)
+    assert error.value.status_code==404
+
+
 def request():
     return CreateConversation(conversation_id=uuid4(), id=uuid4(), question='What does Section 3(p) say about traditional knowledge?')
 

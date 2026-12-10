@@ -148,7 +148,7 @@ def test_standalone_http_route_uses_the_same_semantic_dispatcher(monkeypatch):
         assert response.status_code==200
         assert response.json()['message']=='102'
         assert response.json()['routing']['dialogue']['kind']=='general'
-        assert response.json()['context']['version']=='conversation_v3'
+        assert response.json()['context']['version']=='conversation_v4'
         pipeline.embedder.encode.assert_not_called()
 
 

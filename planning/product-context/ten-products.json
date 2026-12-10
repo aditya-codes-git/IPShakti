@@ -1,0 +1,1493 @@
+{
+  "seed": 20261210,
+  "environment": "staging",
+  "real_retrieval_and_generation": true,
+  "saved_turns": "simulated owned rows; no user data written",
+  "results": [
+    {
+      "recipe_id": "05.1",
+      "product": "Gulkand (Rose petal Jam)",
+      "original_question": "I make Gulkand from rose petals and sugar and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q3",
+          "answer": "Not sure"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Gulkand from rose petals and sugar and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What type of product is your Gulkand?\nAnswer: Food\n2. What is the intended use of the Gulkand?\nAnswer: Food\n3. Is the formulation based on a recognized Ayurvedic text or recipe?\nAnswer: Not sure",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as per the authoritative books of Ayurveda listed under Schedule A of the FSSAI Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Category A list, last updated by the FSSAI order dated 25 July 2025, includes Recipe 05.1 Gulkand (Rose petal Jam) sourced from Siddha Bheshaja Manimala, 2/148, classified under Ashita (Eatables).",
+          "evidence_ids": [
+            "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+          ],
+          "supporting_quote": "PDF page 54\nName of the Recipe | 05.1 Gulkand (Rose petal Jam)\nReference | Siddha Bheshaja Manimala, 2/148\nCategory | Ashita (Eatables)\nIngredients | Sl.No Name of the Common | Part Used | Ratio\nIngredients | name/Botanical\nName\n1."
+        },
+        {
+          "text": "A Food Business Operator seeking to manufacture a Gulkand formulation not listed in the Category A list must request the Food Authority for inclusion by submitting relevant literature from Authoritative texts listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Gulkand prepared as per the Category A recipe involves crushing rose petals, layering with sugar, and exposing the mixture to sunlight for one year, with mixing every other day.",
+          "evidence_ids": [
+            "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+          ],
+          "supporting_quote": "Repeat till all the petals are\nover. Close the jar with a lid and keep it in the sunlight for I year."
+        },
+        {
+          "text": "The Category A Gulkand recipe lists precautions: it is not recommended in conditions such as diabetes, and special precautions apply.",
+          "evidence_ids": [
+            "knowledge-16178e120d5dc0a92a1e7dd5dec80c3675055423f026cf0de05eab1350a2bfdc"
+          ],
+          "supporting_quote": "Properties | Sheeta (cold in potency), snigdha (unctuous), madhura (sweet), balya\n(strength promotor), pittashamaka (pacifies pitta dosha), dahashamaka\n(relieves burning sensation)."
+        },
+        {
+          "text": "Ayurveda Aahara products may not be manufactured or sold for administration to infants up to 24 months of age.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "No person shall add vitamins, minerals and amino acids to Ayurveda Aahara, provided that natural vitamins and minerals present may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "Ayurveda Aahara must be manufactured in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 05.1 · Gulkand (Rose petal Jam) · PDF page 54",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": false,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "provider_error",
+            "http_status": 400
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 16.4
+    },
+    {
+      "recipe_id": "20.11",
+      "product": "Chitta Modaka (Camphor Sweet Vermicelli Balls)",
+      "original_question": "I make Chitta Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q3",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q4",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Chitta Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What form will the Chitta Modaka be sold in? (e.g., powder, tablet, liquid, solid food item)\nAnswer: Food\n2. What is the primary intended use of the product? (e.g., general nourishment, specific health benefit, therapeutic use)\nAnswer: Food\n3. Is the formulation based on a traditional Ayurvedic recipe or has it been modified?\nAnswer: Not sure\n4. Does the product make any therapeutic or health claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as per the authoritative books of Ayurveda listed under Schedule A of the FSSAI Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time, as specified in the Note under Schedule B of the 2022 Regulations.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "Category A Ayurveda Aahara products not mentioned in the list may be included only after the Food Business Operator submits relevant literature from Authoritative texts listed under Schedule A books, and the Food Authority approves the inclusion.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Chitta Modaka (Camphor Sweet Vermicelli Balls) is listed as Recipe 20.11 in the Category A Ayurveda Aahara order dated 25 July 2025, with reference to Kshema Kutuhala, 10/21-23, and its category is Ashita (Eatables).",
+          "evidence_ids": [
+            "knowledge-fe9f52eb834f233583c5126b01ee567946efd15f99d8daa6b8ff8f82a5a32067"
+          ],
+          "supporting_quote": "PDF page 145\nName of the Recipe | 20.11 Chitta Modaka (Camphor Sweet Vermicelli Balls)\nReference | Kshema Kutuhala, 10/21-23\nCategory | Ashita (Eatables)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The recipe Chitta Modaka includes ingredients Godhuma (Wheat), Sharkara (Sugar), Ghrita (Clarified butter), and Karpura (Camphor), prepared by mixing Ghrita with Godhuma Churna to form a dough, shaping into threads, frying in Ghrita, immersing in sugar syrup, and adding Karpura to form small balls.",
+          "evidence_ids": [
+            "knowledge-fe9f52eb834f233583c5126b01ee567946efd15f99d8daa6b8ff8f82a5a32067"
+          ],
+          "supporting_quote": "camphora (L.) J.Presl | extract\nMethod | of Add Ghrita to Godhuma Churna and mix well to prepare a dough."
+        },
+        {
+          "text": "The Chitta Modaka recipe carries the precaution: \"It is not recommended in diabetes\".",
+          "evidence_ids": [
+            "knowledge-fe9f52eb834f233583c5126b01ee567946efd15f99d8daa6b8ff8f82a5a32067"
+          ],
+          "supporting_quote": "Properties | Madhura (sweet), snigdha (unctuous), sheeta (cold in potency), guru\n(heavy to digest), balavardhaka (strength promoter), vatapittahara\n(alleviates vata and pitta dosha), shukravardhaka ( increases semen)."
+        },
+        {
+          "text": "No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "Ayurveda Aahara must be manufactured in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 20.11 · Chitta Modaka (Camphor Sweet Vermicelli Balls) · PDF page 145",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "verification_failed"
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 2,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 23.22
+    },
+    {
+      "recipe_id": "20.2",
+      "product": "Mudga Modaka (Sweet Green Gram Balls)",
+      "original_question": "I make Mudga Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Mudga Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of Mudga Modaka?\nAnswer: Food",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "claims": [
+        {
+          "text": "Mudga Modaka is listed as Recipe 20.2 in the Category A Ayurveda Aahara order dated 25 July 2025, with reference to Bhavaprakash Nighantu 12/128 and category Ashita (Eatables).",
+          "evidence_ids": [
+            "knowledge-72b902b6f9a5d70764493df32edd82904b4844acaa6e86a9298c7d8d4616062c"
+          ],
+          "supporting_quote": "PDF page 135\nName of the Recipe | 20.2 Mudga Modaka (Sweet Green Gram Balls)\nReference | Bhavaprakash Nighantu, 12/128\nCategory | Ashita (Eatables)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The Category A list is provided for facilitating FBOs; any Ayurveda Aahara not mentioned in the list requires the FBO to request inclusion from the Food Authority with relevant literature from Schedule A authoritative books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Ayurveda Aahara must be formulated in accordance with categories and requirements in Schedule B of the 2022 Regulations, and no person shall add vitamins, minerals, or amino acids except natural ones naturally present which may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+        },
+        {
+          "text": "Food Business Operators must manufacture Ayurveda Aahara in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        },
+        {
+          "text": "Mudga Modaka ingredients per the Category A recipe include Mudga (green gram seed), Ghrita (clarified butter), Sharkara (normal sugar), and Jala (water); the method involves preparing a batter, frying droplets in ghrita, and soaking in sugar syrup.",
+          "evidence_ids": [
+            "knowledge-72b902b6f9a5d70764493df32edd82904b4844acaa6e86a9298c7d8d4616062c"
+          ],
+          "supporting_quote": "2. | Ghrita | Clarified butter\n3. | Sharkara | Normal Sugar | Q.S."
+        },
+        {
+          "text": "Precautions for Mudga Modaka state it is not recommended in diabetes.",
+          "evidence_ids": [
+            "knowledge-72b902b6f9a5d70764493df32edd82904b4844acaa6e86a9298c7d8d4616062c"
+          ],
+          "supporting_quote": "Once soaked, take them out and r are small balls Modaka\nProperties | Laghu (light for digestion), grahi (absorbtive action), tridoshanashaka\n(alleviates all three doshas), madhura (sweet), sheetala (cold in\npotency), ruchi karaka (impart taste), chakshushya (enhances vision),\nbalya (strength promotor), tarpana (saturating)\nBenefits (Pathya) | It could be beneficial in Jwara (fever), Aruchi (tastelessness), Daurbalya\n(weakness), Netra roga (eye diseases)\nPrecautions | It is not recommended in diabetes\nSpecial precautions\nOthers\n87"
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time, as specified in Note (1) under Schedule B of the 2022 Regulations.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "Any Ayurveda Aahara falling under category A but not mentioned in the Category A list must request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Thus, any changes happening from time to time will be notified separately."
+        }
+      ],
+      "source_locators": [
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 20.2 · Mudga Modaka (Sweet Green Gram Balls) · PDF page 135",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 13.59
+    },
+    {
+      "recipe_id": "14.3",
+      "product": "Narikela Ksheerika (Milky Coconut Delight)",
+      "original_question": "I make Narikela Ksheerika and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Narikela Ksheerika and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of your Narikela Ksheerika?\nAnswer: Food",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as per the authoritative books of Ayurveda listed under Schedule A of the regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Category A list dated 25 July 2025 includes Narikela Ksheerika (Milky Coconut Delight) as recipe 14.3, referenced from Kshema Kutuhala 12/7-8, classified under the Ashita (Eatable) category.",
+          "evidence_ids": [
+            "knowledge-435e9628955af1e2d71917de1a855f2284aea740cfa673a7688dcb0fc89f0a91"
+          ],
+          "supporting_quote": "PDF page 93\nName of the Recipe | 14.3 Narikela Ksheerika (Milky Coconut Delight)\nReference | Kshema Kutuhala, 12/7-8\nCategory | Ashita (Eatable)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time, as specified in Note (1) under Schedule B of the Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "If an Ayurveda Aahara product falls under category A but is not mentioned in the list, the Food Business Operator must request the Food Authority for inclusion by submitting relevant literature from Authoritative texts listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Ayurveda Aahara must be manufactured in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        },
+        {
+          "text": "No person shall add vitamins, minerals and amino acids to Ayurveda Aahara; natural vitamins and minerals present may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "Ayurveda Aahara must not be intended for administration to infants up to the age of twenty-four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "The product must not include metals based Ayurvedic drugs, bhasma or pishti, herbs listed under Schedule E-1 of the Drug and Cosmetics Act, 1940, narcotic or psychotropic substances, or any other ingredients notified by the Authority from time to time.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 14.3 · Narikela Ksheerika (Milky Coconut Delight) · PDF page 93",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "verification_failed"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "verification_failed"
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 2,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 22.17
+    },
+    {
+      "recipe_id": "20.1",
+      "product": "Sevika Modaka (Sweet Vermicelli Balls)",
+      "original_question": "I make Sevika Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q3",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Sevika Modaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of Sevika Modaka?\nAnswer: Food\n2. What is the formulation basis of Sevika Modaka?\nAnswer: Not sure\n3. Does Sevika Modaka carry any therapeutic claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of the regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+        },
+        {
+          "text": "No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty‑four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "Ayurveda Aahara may not have vitamins, minerals or amino acids added, except that natural vitamins and minerals naturally present may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "The Food Business Operator may adopt purity criteria for ingredients as per the Food Safety and Standards Regulations or recognized pharmacopoeias.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(5) Food Business Operator may adopt the purity criteria for the ingredients as per the Food Safety and Standards Regulations or generally accepted by pharmacopoeias (namely, Indian Pharmacopoeia, Ayurvedic Pharmacopoeia of India, British Pharmacopoeia, United States Pharmacopoeia), or relevant BIS Specifications, or Quality Standards of Indian Medicinal Plants as published by Indian Council of Medical Research."
+        },
+        {
+          "text": "Ayurveda Aahara may require prior approval in accordance with Schedule B and the Food Safety and Standards (Approval for Non‑Specific Food and Food Ingredients) Regulation, 2017.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1"
+          ],
+          "supporting_quote": "10. Prior approval for Ayurveda Aahara ."
+        },
+        {
+          "text": "Sevika Modaka (Sweet Vermicelli Balls) is listed as a Category A Ayurveda Aahara recipe (Category “Ashita – Eatables”) in the FSSAI order dated 25 July 2025.",
+          "evidence_ids": [
+            "knowledge-c3f87290c11d9ce9a4051c82b1e8aee3bbcd4e4a955332cd635f79ff45e747f7"
+          ],
+          "supporting_quote": "PDF page 134\nName of the Recipe | 20.1 Sevika Modaka (Sweet Vermicelli Balls)\nReference | Bhavaprakash Nighantu, 12/126\nCategory | Ashita (Eatables)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under Category A from time to time.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "If an Ayurveda Aahara product is not mentioned in the Category A list, the Food Business Operator must request inclusion by submitting relevant literature from authoritative texts listed under Schedule A.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        }
+      ],
+      "source_locators": [
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 20.1 · Sevika Modaka (Sweet Vermicelli Balls) · PDF page 134",
+        "Order paragraph 1 · PDF page 1",
+        "Regulation 10 · PDF pages 16–16",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "groq",
+        "capacity_fallback": false,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "openai/gpt-oss-120b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 10.13
+    },
+    {
+      "recipe_id": "10.1",
+      "product": "Kwathika/ Kwathita (Spicy Buttermilk Curry -I)",
+      "original_question": "I make Kwathika/ Kwathita and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q3",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Kwathika/ Kwathita and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of your Kwathika/Kwathita product?\nAnswer: Food\n2. What is the formulation basis of your Kwathika/Kwathita?\nAnswer: Not sure\n3. Does your product make any therapeutic claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as described in authoritative Ayurveda books listed under Schedule A of the FSSAI Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Food Authority may from time to time provide a list of Ayurveda Aahara covered under Category A; the July 2025 order lists specific Category A recipes including Kwathika/Kwathita.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "Kwathika/Kwathita (Spicy Buttermilk Curry-I) is listed as Recipe 10.1 in the Category A order dated 25 July 2025, with reference to Bhojana Kutuhala and Bhavaprakash Nighantu.",
+          "evidence_ids": [
+            "knowledge-ed33dc3cec4eb4f8c354cf8135be848ddcd330bc73b7250ff5c15c75d39654b4"
+          ],
+          "supporting_quote": "PDF page 73\nName of the Recipe | 10.1 Kwathika/ Kwathita (Spicy Buttermilk Curry -I)\nReference | Bhojana Kutuhala, Siddhannaprakarana (Bhakshyavishesha), | p.72;"
+        },
+        {
+          "text": "A Food Business Operator seeking to manufacture an Ayurveda Aahara not listed in the Category A order must request the Food Authority for inclusion by submitting relevant literature from Authoritative texts listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Ayurveda Aahara must be manufactured in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        },
+        {
+          "text": "No person shall add vitamins, minerals and amino acids to Ayurveda Aahara; natural vitamins and minerals present may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing, adopting criteria as per Food Safety and Standards Regulations or generally accepted pharmacopoeias.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes."
+        },
+        {
+          "text": "Ayurveda Aahara must not include ingredients prohibited by the definition, such as Ayurvedic drugs, proprietary Ayurvedic medicines, cosmetics, narcotic or psychotropic substances, herbs under Schedule E-1 of the Drug and Cosmetics Act, metals-based bhasma or pishti, or any other ingredients notified by the Authority.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 10.1 · Kwathika/ Kwathita (Spicy Buttermilk Curry -I) · PDF pages 73–74",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 15.41
+    },
+    {
+      "recipe_id": "22.12",
+      "product": "Parus-haka Kola Panaka (Phalsa Melon Drink)",
+      "original_question": "I make Parus-haka Kola Panaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Parus-haka Kola Panaka and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of Parus-haka Kola Panaka?\nAnswer: Food",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as described in authoritative Ayurveda books listed under Schedule A of the 2022 Regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The FSSAI order dated 25 July 2025 provides a Category A list of Ayurveda Aahara recipes; Parus-haka Kola Panaka appears as Recipe 22.12 in that list.",
+          "evidence_ids": [
+            "knowledge-a8c920e727e63305ede83493173372c9348c7a3a0312613f4a09e57658976e6a"
+          ],
+          "supporting_quote": "PDF page 168\nName of the Recipe | 22.12 Parus-haka Kola Panaka (Phalsa Melon Drink)\nReference | Sushruta Sutrasthana 46 /395\nCategory | Pana (Drinkable)\nIngredients | Sl."
+        },
+        {
+          "text": "A Food Business Operator seeking to include a recipe not in the Category A list must submit relevant literature from the Schedule A authoritative texts to request inclusion from the Food Authority.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Ayurveda Aahara must be manufactured in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        },
+        {
+          "text": "No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of the 2022 Regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+        },
+        {
+          "text": "The Food Authority may provide a list of Ayurveda Aahara covered under Category A from time to time, as specified in Note (1) under Schedule B of the 2022 Regulations.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "Natural vitamins and minerals present in Ayurveda Aahara may be declared on the label; addition of vitamins, minerals and amino acids is otherwise prohibited.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 22.12 · Parus-haka Kola Panaka (Phalsa Melon Drink) · PDF page 168",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 12.76
+    },
+    {
+      "recipe_id": "03.17",
+      "product": "Madvadi Takra (Seasoned Buttermilk)",
+      "original_question": "I make Madvadi Takra and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q3",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Madvadi Takra and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of your Madvadi Takra?\nAnswer: Food\n2. What is the formulation basis of the product?\nAnswer: Not sure\n3. Does the product make any therapeutic claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Ayurveda Aahara must be prepared in accordance with recipes or ingredients or processes as per the authoritative books of Ayurveda listed under Schedule A of the regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Food Business Operator shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+        },
+        {
+          "text": "The Category A list of Ayurveda Aahara is issued by the Food Authority from time to time; the July 2025 order provides a specific list of recipes including Madvadi Takra.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "Madvadi Takra is listed as Recipe 03.17 in the Category A order dated 25 July 2025, with reference Charaka Chikitsasthana 13/105, category Pana (Drinkable), and ingredients including Takra, honey, sesamum oil, Vacha, Shunthi, Satavha, Kustha, and Saindhava.",
+          "evidence_ids": [
+            "knowledge-d4b0f1270bf402da36203301e9c0c629458936fb4e2d87dfbba4d6e49074bfe3"
+          ],
+          "supporting_quote": "PDF page 39\nName of the Recipe | 03.17 Madvadi Takra (Seasoned Buttermilk)\nReference | Charaka Chikitsasthana, 13/ 105\nCategory | Pana (Drinkable)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The Category A recipe Madvadi Takra includes the ingredients Takra, Madhu, Tila taila, Vacha, Shunthi, Satavha, Kustha, and Saindhava, with the method of grinding all ingredients into fine powder and mixing thoroughly with Takra.",
+          "evidence_ids": [
+            "knowledge-d4b0f1270bf402da36203301e9c0c629458936fb4e2d87dfbba4d6e49074bfe3"
+          ],
+          "supporting_quote": "Name of | Common | Part Used | Ratio\nthe | name/Botanical\nIngredients | Name\n1."
+        },
+        {
+          "text": "The product must not be intended for administration to infants up to the age of twenty-four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "No vitamins, minerals, or amino acids may be added to Ayurveda Aahara except natural vitamins and minerals present in the product may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 03.17 · Madvadi Takra (Seasoned Buttermilk) · PDF page 39",
+        "Order paragraph 1 · PDF page 1"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "verification_failed"
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 2,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 19.24
+    },
+    {
+      "recipe_id": "18.2",
+      "product": "Kharjuradi Mantha (Energy Drink)",
+      "original_question": "I make Kharjuradi Mantha and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q3",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Kharjuradi Mantha and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of your Kharjuradi Mantha?\nAnswer: Food\n2. What is the formulation basis of your Kharjuradi Mantha?\nAnswer: Not sure\n3. Does your product make any therapeutic claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Kharjuradi Mantha is listed as Category A Ayurveda Aahara in the FSSAI order dated 25 July 2025, but inclusion in that list does not automatically approve the user's specific formulation.",
+          "evidence_ids": [
+            "knowledge-f5c45f4a2e56f9f5dfae504d2fa08199a88d519da67f51b58ca0d3809d804909"
+          ],
+          "supporting_quote": "PDF page 121\nName of the Recipe | 18.2 Kharjuradi Mantha (Energy Drink)\nReference | Sharngadhara Samhita (Madhyam Khand), 3/10;"
+        },
+        {
+          "text": "The user must prepare Kharjuradi Mantha in accordance with the recipes, ingredients, and processes described in the authoritative books listed under Schedule A of the Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations."
+        },
+        {
+          "text": "The Food Business Operator shall manufacture Ayurveda Aahara in accordance with Schedule 4 of the Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011."
+        },
+        {
+          "text": "No person shall add vitamins, minerals, or amino acids to Ayurveda Aahara except natural vitamins and minerals present in the product, which may be declared on the label.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+        },
+        {
+          "text": "The recipe Kharjuradi Mantha (Energy Drink) references Sharngadhara Samhita (Madhyam Khand), 3/10 and Yoga Ratnakara, Panatyaya Chikitsa, Shloka-47; its ingredients include Jala, Kharjura, Dadima, Draksha, Amlika, Amalaki, and Parushaka in specified ratios, prepared by grinding, soaking, churning, and filtering.",
+          "evidence_ids": [
+            "knowledge-f5c45f4a2e56f9f5dfae504d2fa08199a88d519da67f51b58ca0d3809d804909"
+          ],
+          "supporting_quote": "Gada Nigraha, Part-2, Kayachikitsa Khanda 17/27\nCategory | Pana (Drinkable)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The user must request Food Authority inclusion if their formulation is not mentioned in the Category A list, submitting relevant literature from Authoritative texts listed under Schedule A books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "The product label must declare the food designation as Ayurveda Aahara, include the Food Authority logo, and carry the dietary warning statement as mandatory requirements.",
+          "evidence_ids": [
+            "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef"
+          ],
+          "supporting_quote": "This is in reference to the Note (1) under Schedule B of the Food Safety and Standards ( Ayurveda Aahara ) Regulations, 2022 which specifies that the Food Authority may provide a list of Ayurveda Aahara covered under category A from time to time."
+        },
+        {
+          "text": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 18.2 · Kharjuradi Mantha (Energy Drink) · PDF page 121",
+        "Order paragraph 1 · PDF page 1",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 16.11
+    },
+    {
+      "recipe_id": "14.4",
+      "product": "Yava Ksheera (Barley Milk)",
+      "original_question": "I make Yava Ksheera and want to sell it as food. What should I check before calling it Ayurveda Aahara?",
+      "first_status": "clarification",
+      "simulated_regression_form": false,
+      "answers": [
+        {
+          "question_id": "q1",
+          "answer": "Food"
+        },
+        {
+          "question_id": "q2",
+          "answer": "Not sure"
+        },
+        {
+          "question_id": "q3",
+          "answer": "No"
+        }
+      ],
+      "status": "answered",
+      "checks": {
+        "original_question_retained": true,
+        "owned_parent_retained": true,
+        "food_intent_retained": true,
+        "no_unrelated_medicine_definition": true,
+        "named_recipe_cited": true,
+        "answer_generated": true,
+        "no_question_loop": true
+      },
+      "passed": true,
+      "resolved_question": "I make Yava Ksheera and want to sell it as food. What should I check before calling it Ayurveda Aahara?\n\nAdditional product details supplied by the user (not source evidence):\nProduct details supplied:\n1. What is the intended use of Yava Ksheera?\nAnswer: Food\n2. What is the formulation basis of Yava Ksheera?\nAnswer: Not sure\n3. Does Yava Ksheera contain any ingredients that are regulated as medicines or have therapeutic claims?\nAnswer: No",
+      "resolved_facts": {
+        "intended_use": "food",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "no"
+      },
+      "claims": [
+        {
+          "text": "Yava Ksheera is listed as Category A Ayurveda Aahara recipe 14.4 in the FSSAI order dated 25 July 2025, with reference Charaka Chikitsasthana 11/19, category Pana (Drinkable), ingredients Godugdha (cow milk), Yava (barley seed Hordeum vulgare), and Goghrita (clarified butter), prepared by boiling Yava flour in Godugdha and adding Ghrita.",
+          "evidence_ids": [
+            "knowledge-67a3343f4b54eb6f08435958a165c5a2a09152a9f3c326f6f42ee226bc45a133"
+          ],
+          "supporting_quote": "PDF page 94\nName of the Recipe | 14.4 Yava Ksheera (Barley Milk)\nReference | Charaka Chikitsasthana,11/19\nCategory | Pana (Drinkable)\nIngredients | Sl.No."
+        },
+        {
+          "text": "The FSSAI order dated 25 July 2025 provides Category A listings only; a product not mentioned in the list may be included by requesting the Food Authority with relevant literature from Schedule A authoritative books.",
+          "evidence_ids": [
+            "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510"
+          ],
+          "supporting_quote": "Further, in case of Ayurveda Aahara products falling under category A, but not mentioned in the list, Food Business Operator shall request the Food Authority for inclusion by submitting relevant literature from Authoritative text listed under Schedule A books."
+        },
+        {
+          "text": "Ayurveda Aahara must be formulated in accordance with the categories and requirements specified in Schedule B of the FSSAI Ayurveda Aahara Regulations, 2022.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+        },
+        {
+          "text": "No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+        },
+        {
+          "text": "Ayurveda Aahara shall not include Ayurvedic drugs, proprietary Ayurvedic medicines, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of the Drug and Cosmetics Act, 1940, metals based Ayurvedic drugs or bhasma or pishti, or any other ingredients notified by the Authority from time to time.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+        },
+        {
+          "text": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing, adopting criteria as per Food Safety and Standards Regulations or generally accepted pharmacopoeias.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+          ],
+          "supporting_quote": "The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes."
+        },
+        {
+          "text": "Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless they meet the provisions of these regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations."
+        },
+        {
+          "text": "Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations.",
+          "evidence_ids": [
+            "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+          ],
+          "supporting_quote": "Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations."
+        }
+      ],
+      "source_locators": [
+        "Regulation 2 · PDF pages 15–15",
+        "Regulation 3 · PDF pages 15–16",
+        "Recipe 14.4 · Yava Ksheera (Barley Milk) · PDF page 94",
+        "Order paragraph 3 · PDF page 2"
+      ],
+      "routing": {
+        "difficulty": "complex",
+        "preferred_provider": "groq",
+        "reasons": [
+          "product_specific_application"
+        ],
+        "policy": "difficulty_rules_v1",
+        "used_provider": "nvidia",
+        "capacity_fallback": true,
+        "question_intent": "legal_explanation",
+        "attempts": [
+          {
+            "provider": "groq",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "capacity",
+            "http_status": 429
+          },
+          {
+            "provider": "nvidia",
+            "attempt": 1,
+            "stage": "generation",
+            "outcome": "accepted"
+          },
+          {
+            "provider": "nvidia",
+            "stage": "support_check",
+            "attempt": 1,
+            "outcome": "accepted"
+          }
+        ],
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "quality_escalation": false,
+        "verification_provider": "nvidia",
+        "answer_completeness": "partial_verified",
+        "input_language": "en",
+        "requested_language": "en",
+        "dialogue": {
+          "provider": "server",
+          "policy": "owned_clarification_v2",
+          "kind": "legal"
+        },
+        "context_policy": "conversation_v4",
+        "answer_version": "checked_issues_v6"
+      },
+      "seconds": 14.11
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

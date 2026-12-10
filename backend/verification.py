@@ -39,10 +39,15 @@ def source_quote(quote: str, text: str) -> str | None:
 
 
 def pinpoint_supported(locator: str, source: Evidence) -> bool:
-    parent = re.match(r'(section|article|rule|regulation|guideline)\s+(\d+[a-z]*(?:\.\d+)?)', locator, re.I)
-    source_parent = re.match(r'(section|article|rule|regulation|guideline)\s+(\d+[a-z]*(?:\.\d+)?)', source.locator, re.I)
+    parent = re.match(r'(section|article|rule|regulation|guideline|recipe)\s+(\d+[a-z]*(?:\.\d+)?)', locator, re.I)
+    source_parent = re.match(r'(section|article|rule|regulation|guideline|recipe)\s+(\d+[a-z]*(?:\.\d+)?)', source.locator, re.I)
     if not parent or not source_parent:
         return False
+    if parent[1].lower()=='recipe':
+        return (source_parent[1].lower()=='recipe'
+                and bool(re.fullmatch(r'\d+(?:\.\d+)?',parent[2]))
+                and bool(re.fullmatch(r'\d+(?:\.\d+)?',source_parent[2]))
+                and tuple(map(int,parent[2].split('.')))==tuple(map(int,source_parent[2].split('.'))))
     same_parent = tuple(x.lower() for x in parent.groups()) == tuple(x.lower() for x in source_parent.groups())
     # Allow a cited article's actual numbered paragraphs without inventing a new
     # pinpoint. Structural existence still does not establish claim entailment.
@@ -80,9 +85,19 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             errors.append('A supporting quote could not be matched to its cited passage.'); continue
         if re.search(r'https?://', claim.text):
             errors.append('Unverified links were removed from the answer.'); continue
+        # A real quote must not be used to strengthen a discretionary action into
+        # a mandatory one, or call an expressly required inclusion request optional.
+        quote_normalized=normalize(matched_quote)
+        claim_normalized=normalize(claim.text)
+        discretionary=[verb for verb in re.findall(r'\bmay\s+([a-z]+)\b',quote_normalized)
+                       if verb not in ('not','be','have','need')]
+        if (any(re.search(r'\b(?:must|shall|is required to)\s+'+re.escape(verb)+r'\b',claim_normalized) for verb in discretionary)
+                or ('optional' in claim_normalized and 'optional' not in quote_normalized
+                    and re.search(r'\bshall\s+(?:request|apply|submit)\b',quote_normalized))):
+            errors.append('The explanation changed permission into an obligation, or a required request into an option. Preserve the source modal and conditions.'); continue
         # Prevent a model from attaching a real quote to an invented statutory locator.
         references = reference_text(claim.text)
-        locators = re.findall(r'\b(?:section|article|rule|regulation|guideline)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', references, re.I)
+        locators = re.findall(r'\b(?:section|article|rule|regulation|guideline|recipe)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', references, re.I)
         if any(not any(pinpoint_supported(loc, packet[i]) for i in ids) for loc in locators):
             errors.append('A legal pinpoint did not match the cited passage.'); continue
         children = re.findall(r'\bsub(section|rule|regulation)\s*\(?\s*(\d+[a-z]*)\s*\)?', references)

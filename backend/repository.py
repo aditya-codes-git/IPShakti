@@ -60,6 +60,21 @@ def recipe_name_order(alias):
       else 0 end desc,'''
 
 
+def recipe_exact_order(alias):
+    """Pin an explicitly named recipe, like an explicitly requested statutory section.
+
+    Match complete catalogue names/aliases, not shared ingredients or one generic
+    word such as milk. This is document identification, never product eligibility.
+    """
+    return f'''case when {alias}release=%(recipe_release)s and {alias}locator like 'Recipe %%'
+      then exists (select 1 from regexp_split_to_table(
+        regexp_replace(split_part({alias}locator,' · ',2),'[([].*$',''),'[[:space:]]*/[[:space:]]*') as names(name)
+        where length(trim(name))>=4 and position(
+          ' '||lower(trim(regexp_replace(name,'[^[:alnum:]]+',' ','g')))||' ' in
+          ' '||lower(trim(regexp_replace(%(q)s,'[^[:alnum:]]+',' ','g')))||' ')>0)
+      else false end desc,'''
+
+
 def evidence_from_row(row):
     """Expose archived PDF coordinates without changing immutable index locators."""
     provenance=row.get('provenance') or {}
@@ -174,12 +189,13 @@ class Repository:
           e.version, e.checked_on::text, e.review_status, coalesce(f.score,0) as score
         from eligible e left join fused f on e.id=f.id
         where f.id is not null or e.locator ~* %(pinpoints)s
-        order by (e.locator ~* %(pinpoints)s) desc, f.score desc nulls last, e.id limit 6
+        order by (e.locator ~* %(pinpoints)s) desc, RECIPE_EXACT_ORDERf.score desc nulls last, e.id limit 6
         '''
         recipe_catalog=self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
         terms=query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE)
         sql = sql.replace('QUERY_TERMS', recipe_terms_sql(terms) if recipe_catalog else terms)
         sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('') if recipe_catalog else '')
+        sql = sql.replace('RECIPE_EXACT_ORDER',recipe_exact_order('e.') if recipe_catalog else '')
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
@@ -201,12 +217,13 @@ class Repository:
         select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
           e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
         from eligible e cross join query_terms where e.fts @@ query_terms.query or e.locator ~* %(pinpoints)s
-        order by (e.locator ~* %(pinpoints)s) desc,RECIPE_NAME_ORDERscore desc,e.id limit 6
+        order by (e.locator ~* %(pinpoints)s) desc,RECIPE_EXACT_ORDERRECIPE_NAME_ORDERscore desc,e.id limit 6
         '''
         recipe_catalog=self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
         terms=query_terms_sql(self.settings.corpus_release == PHASE1_RELEASE)
         sql = sql.replace('QUERY_TERMS',recipe_terms_sql(terms) if recipe_catalog else terms)
         sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('e.') if recipe_catalog else '')
+        sql = sql.replace('RECIPE_EXACT_ORDER',recipe_exact_order('e.') if recipe_catalog else '')
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,

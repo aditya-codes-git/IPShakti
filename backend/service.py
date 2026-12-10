@@ -117,7 +117,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -148,6 +148,7 @@ class ChatService:
             return review_label(self, request)
         try:
             question, input_language, output_language = self.languages.normalize(request.question, request.language)
+            normalized_subject=self.languages.normalize(subject_question,request.language)[0] if subject_question is not None else None
         except Exception as exc:
             target = request.language if request.language != 'auto' else 'en'
             logger.warning('question_normalization_failed exception_type=%s', type(exc).__name__)
@@ -156,7 +157,8 @@ class ChatService:
                 classification=classify(ProductFacts()), corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         normalized = request.model_copy(update={'question': question})
         answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None,
-                            context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False)
+                            context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False,
+                            subject_question=normalized_subject if resolved else None)
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         result = self.languages.localize(answer, output_language)
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
@@ -165,13 +167,16 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return result
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
-        personal = needs_product_facts(request.question) and not (expanded and asks_legal_relationship(request.question))
+        intent_question=subject_question if subject_question is not None else request.question
+        if subject_question is not None:
+            semantic_question=subject_question
+        personal = needs_product_facts(intent_question) and not (expanded and asks_legal_relationship(intent_question))
         facts = request.facts if personal or not expanded else ProductFacts()
         fact_notes = []
-        if planned and personal:
+        if planned and personal and subject_question is None:
             facts, fact_notes = stated_facts(request.question, facts)
             if fact_notes and semantic_question:
                 fact_notes.append('These details were interpreted from the translated question; correct them if the translation changed your intent.')
@@ -179,17 +184,17 @@ class ChatService:
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
-        topics = route_topics(request.question, request.jurisdiction, expanded, context_topics=context_topics)
+        topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics)
         recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
-        issues, deferred = plan_issues(request.question, topics, recipe_catalog=recipe_catalog) if planned else ([], [])
+        issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog) if planned else ([], [])
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
-        base['routing'] = {**question_difficulty(request.question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
+        base['routing'] = {**question_difficulty(intent_question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
         # Patent-rule explanations do not require a marketed-product classification.
         # Only explicit route/classification requests need the corresponding form.
         from re import search, I
-        classification_requested = bool(search(r'\b(?:classify|classification|which category|what category|which regulatory route|what regulatory route)\b', request.question, I))
+        classification_requested = bool(search(r'\b(?:classify|classification|which category|what category|which regulatory route|what regulatory route)\b', intent_question, I))
         base['routing']['question_intent'] = 'product_classification' if classification_requested else 'legal_explanation'
         if not topics:
             return ChatResponse(**base, status='abstained', message='I couldn’t establish a verified answer for that specific point from the available sources. Please narrow the question or identify the rule or decision you want to check.',
@@ -203,10 +208,10 @@ class ChatService:
                                 limitations=['The database, pinned embedding model and an answer provider must be connected before source-backed answers are available.'])
         evidence = []
         try:
-            query = request.question + ' ' + classification.category if personal else request.question
+            query = intent_question + ' ' + classification.category if personal else intent_question
             started = time.monotonic()
             fallback_reason = None
-            queries = [request.question + '\nFocus: ' + issue.focus for issue in issues] if planned else [query]
+            queries = [intent_question + '\nFocus: ' + issue.focus for issue in issues] if planned else [query]
             semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:

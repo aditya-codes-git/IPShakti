@@ -138,7 +138,8 @@ def test_unknown_reply_proceeds_to_checked_pipeline_without_repeating_question_r
     result,_,snapshot=respond(pipeline,reply(row),[row])
     assert result.status=='answered' and snapshot['clarification']['answers'][0]['answer']=='Not sure'
     assert pipeline.chat.call_args.kwargs['skip_fact_form'] is True
-    assert pipeline.dialogue_interpreter.decide.call_args.kwargs['clarification_parent'] is row
+    pipeline.dialogue_interpreter.decide.assert_not_called()
+    assert row['question'] in pipeline.chat.call_args.args[0].question
 
 
 def test_reply_survives_private_storage_without_becoming_a_label():

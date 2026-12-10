@@ -60,6 +60,16 @@ def recipe_name_order(alias):
       else 0 end desc,'''
 
 
+def evidence_from_row(row):
+    """Expose archived PDF coordinates without changing immutable index locators."""
+    provenance=row.get('provenance') or {}
+    start,end=provenance.get('page_start'),provenance.get('page_end')
+    if start and end and 'PDF page' not in row['locator']:
+        suffix=f'PDF page {start}' if start==end else f'PDF pages {start}–{end}'
+        row={**row,'locator':row['locator']+' · '+suffix}
+    return Evidence(**row)
+
+
 class Repository:
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -127,6 +137,7 @@ class Repository:
             marker='from eligible e left join fused f' if 'from eligible e left join fused f' in sql else 'from eligible e cross join query_terms'
             metadata=''' ,(select jsonb_build_object('snapshot_id',kv.snapshot_id,'version_id',kv.id,
               'effective_from',kv.effective_from,'effective_until',kv.effective_until,'dates_verified',kv.dates_verified,
+              'page_start',kv.page_start,'page_end',kv.page_end,
               'tables',coalesce((select jsonb_agg(jsonb_build_object('artifact_id',kt.id,'review_state',kt.state,'reviewed_at',kt.reviewed_at,'artifact',kt.payload)) from ipshakti.knowledge_tables kt
                 where kt.version_id=kv.id and kt.state='legal_reviewed'),'[]'::jsonb))
               from ipshakti.knowledge_versions kv where kv.chunk_id=e.id) as provenance '''
@@ -175,7 +186,7 @@ class Repository:
                                      'topic': topic, 'release': self.settings.corpus_release,
                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
                                      'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
-        return [Evidence(**r) for r in rows]
+        return [evidence_from_row(r) for r in rows]
 
     @observed('lexical_retrieval')
     def search_lexical(self, question: str, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
@@ -202,4 +213,4 @@ class Repository:
                                       'release': self.settings.corpus_release,
                                       'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
                                       'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
-        return [Evidence(**r) for r in rows]
+        return [evidence_from_row(r) for r in rows]

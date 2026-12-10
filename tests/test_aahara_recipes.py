@@ -163,3 +163,14 @@ def test_recipe_name_ranking_is_scoped_parameterized_and_keeps_rrf_formula():
     repository.search('Gulkand',[1.0]+[0.0]*1023,'India','food')
     query,_=connection.execute.call_args.args
     assert '1.0/(60+k.rank)' in query and '1.0/(60+d.rank)' in query
+
+
+def test_pdf_page_citations_come_from_archived_version_not_printed_page_guesses():
+    from backend.repository import evidence_from_row
+    row={'id':'recipe','title':'FSSAI','locator':'Recipe 05.1 · Gulkand','text':'Source text',
+        'url':'https://www.fssai.gov.in/example.pdf','jurisdiction':'India','version':'snapshot',
+        'checked_on':'2026-12-10','provenance':{'page_start':54,'page_end':54}}
+    result=evidence_from_row(row)
+    assert result.locator.endswith('PDF page 54')
+    assert result.url==row['url'] and row['locator']=='Recipe 05.1 · Gulkand'
+    assert evidence_from_row(result.model_dump()).locator==result.locator

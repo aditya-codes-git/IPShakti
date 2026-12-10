@@ -1,0 +1,113 @@
+{
+  "mode": "Isolated built-app browser fixtures; no live model or user data",
+  "checks": [
+    "Desktop home: no horizontal overflow; send/voice/upload visible",
+    "light: loaded Inter across visible components; exact neutral shell colors",
+    "Cohesive shell: no outer padding, no inter-panel gap, no outer rounding",
+    "dark: loaded Inter across visible components; exact neutral shell colors",
+    "dark: loaded Inter across visible components; exact neutral shell colors",
+    "Collapsed rail mirrors expanded labels/order/selection and opens all destinations, New research, Search and Settings",
+    "Desktop conversation: no horizontal overflow; send/voice/upload visible",
+    "User messages stay right-aligned, wrap within the reading column, and use ordinary body type",
+    "dark: loaded Inter across visible components; exact neutral shell colors",
+    "dark: loaded Inter across visible components; exact neutral shell colors",
+    "Desktop: Spotlight, useful source library, resizable citation inspector, persistent profile, tasks, findings and report download",
+    "light: loaded Inter across visible components; exact neutral shell colors",
+    "New workspace creation and direct-link reload preserve private research",
+    "Tablet home: no horizontal overflow; send/voice/upload visible",
+    "Mobile home: no horizontal overflow; send/voice/upload visible",
+    "Mobile grown composer: no horizontal overflow; send/voice/upload visible",
+    "Mobile conversation: no horizontal overflow; send/voice/upload visible",
+    "User messages stay right-aligned, wrap within the reading column, and use ordinary body type",
+    "dark: loaded Inter across visible components; exact neutral shell colors",
+    "User messages stay right-aligned, wrap within the reading column, and use ordinary body type",
+    "One sidebar scroll region with 35 pins; account remains accessible; structured context preserves all questions and answers"
+  ],
+  "themeMetrics": [
+    {
+      "theme": "light",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(255, 255, 255)",
+      "sidebar": "rgb(242, 242, 242)",
+      "rootClass": "",
+      "bodyClass": "",
+      "sidebarToken": "#f2f2f2",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    },
+    {
+      "theme": "dark",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(0, 0, 0)",
+      "sidebar": "rgb(13, 13, 13)",
+      "rootClass": "dark",
+      "bodyClass": "",
+      "sidebarToken": "#0d0d0d",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    },
+    {
+      "theme": "dark",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(0, 0, 0)",
+      "sidebar": "rgb(13, 13, 13)",
+      "rootClass": "dark",
+      "bodyClass": "",
+      "sidebarToken": "#0d0d0d",
+      "sidebarStyle": "width: 64px;",
+      "fonts": true
+    },
+    {
+      "theme": "dark",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(0, 0, 0)",
+      "sidebar": "rgb(13, 13, 13)",
+      "rootClass": "dark",
+      "bodyClass": "",
+      "sidebarToken": "#0d0d0d",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    },
+    {
+      "theme": "dark",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(0, 0, 0)",
+      "sidebar": "rgb(13, 13, 13)",
+      "rootClass": "dark",
+      "bodyClass": "",
+      "sidebarToken": "#0d0d0d",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    },
+    {
+      "theme": "light",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(255, 255, 255)",
+      "sidebar": "rgb(242, 242, 242)",
+      "rootClass": "",
+      "bodyClass": "",
+      "sidebarToken": "#f2f2f2",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    },
+    {
+      "theme": "dark",
+      "font": "\"Inter Variable\", Inter, sans-serif",
+      "loaded": true,
+      "background": "rgb(0, 0, 0)",
+      "sidebar": "rgb(13, 13, 13)",
+      "rootClass": "dark",
+      "bodyClass": "",
+      "sidebarToken": "#0d0d0d",
+      "sidebarStyle": "width: var(--sidebar-width);",
+      "fonts": true
+    }
+  ],
+  "errors": []
+}

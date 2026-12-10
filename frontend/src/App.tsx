@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUp, BookOpen, CircleHelp, FileText, Globe2, SquarePen, PanelLeftOpen, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2, Pin, Search, Pause, Play, Mic, Square, ImagePlus, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Plus, BookOpen, CircleHelp, FileText, Globe2, SquarePen, PanelLeftOpen, LoaderCircle, LockKeyhole, Menu, MessageSquare, MessageSquarePlus, Moon, PanelLeftClose, ShieldCheck, Sparkles, Sun, X, ExternalLink, Trash2, Pin, Search, Pause, Play, Mic, Square, ImagePlus, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetCl
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResearchContext } from '@/components/research-workspace';
 import { useResearchPlatform, type Destination } from '@/lib/research-platform';
-import { NativeHome, PlatformNavigation, WorkspaceCreate, WorkspaceView, MyResearch, FindingsList, ReportsView, SourceLibrary, Spotlight, PageHeading, destinations } from '@/components/research-platform';
+import { NativeHome, PlatformNavigation, WorkspaceCreate, WorkspaceView, MyResearch, FindingsList, ReportsView, SourceLibrary, Spotlight, PageHeading, NavigationLinks, destinations } from '@/components/research-platform';
 import { ChatTools } from '@/components/chat-tools';
 import { IntelligenceSymbol } from '@/components/intelligence-symbol';
 import { ChatAnswer } from '@/components/chat-answer';
@@ -479,10 +479,9 @@ export default function App() {
       <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={chromeTransition}>{navigation}</motion.div>
       <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={chromeTransition}>
         <IconButton className="rail-brand" tooltip={false} label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
-        <IconButton label="New chat" disabled={busy} onClick={() => reset()}><SquarePen size={20}/></IconButton>
-        <IconButton label="Search conversations" onClick={openChatSearch}><Search size={20}/></IconButton>
-        <IconButton label="Sources & coverage" onClick={() => setCoverageOpen(true)}><BookOpen size={20}/></IconButton>
-        {(knowledgeAccess.admin || knowledgeAccess.legal_reviewer) && <IconButton label="Source review" onClick={() => setKnowledgeOpen(true)}><ShieldCheck size={20}/></IconButton>}
+        <IconButton label="New research" onClick={() => platform.setCreateOpen(true)}><Plus size={20}/></IconButton>
+        <IconButton label="Search" onClick={() => setSpotlightOpen(true)}><Search size={20}/></IconButton>
+        <NavigationLinks compact current={platform.destination} onNavigate={navigate} onSettings={()=>setSettingsOpen(true)} admin={(knowledgeAccess.admin||knowledgeAccess.legal_reviewer)?<IconButton label="Source review" onClick={()=>setKnowledgeOpen(true)}><ShieldCheck size={19}/></IconButton>:undefined}/>
         <div className="rail-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
       </motion.div>
     </motion.aside>

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
+import {NavigationLinks} from '../src/components/research-platform';
 import {UserMessage} from '../src/components/chat-answer';
 
 test('user prompts remain paragraphs, preserve newlines and escape markup',()=>{
@@ -17,4 +18,11 @@ test('unrecognized or incomplete summaries preserve the whole literal user messa
  const question='Product details supplied:\n1. What product?\nAnswer: Gulkand\nUnstructured extra text\n2. Incomplete';
  const html=renderToStaticMarkup(<UserMessage question={question}/>);
  assert.ok(!html.includes('<dl'));assert.ok(html.includes('2. Incomplete'));assert.ok(html.includes('Unstructured extra text'));
+});
+
+test('collapsed and expanded navigation share labels, icon order, active state and admin visibility',()=>{
+ const render=(compact:boolean,current:'home'|'workspace'='workspace',admin=true)=>renderToStaticMarkup(<NavigationLinks compact={compact} current={current} onNavigate={()=>{}} onSettings={()=>{}} admin={admin?<button aria-label="Source review">Source review</button>:undefined}/>);
+ const labels=(html:string)=>[...html.matchAll(/<button[^>]*aria-label="([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(labels(render(true)),labels(render(false)));assert.deepEqual(labels(render(true)),['Home','My Research','Source Library','Saved Findings','Reports','Settings','Source review']);
+ for(const compact of [true,false]){assert.match(render(compact),/aria-label="My Research" aria-current="page"/);assert.match(render(compact,'home'),/aria-label="Home" aria-current="page"/);assert.ok(!render(compact,'home',false).includes('Source review'));}
 });

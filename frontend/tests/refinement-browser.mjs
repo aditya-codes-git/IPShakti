@@ -125,7 +125,17 @@ try {
   await page.getByRole('button',{name:/Gulkand commercialisation/}).last().waitFor();
   await fits(page,'Desktop home');await inspectTheme(page,'light');await inspectShell(page);await screenshot(page,'desktop-home.png');await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await inspectTheme(page,'dark');await screenshot(page,'desktop-home-dark.png');await page.getByRole('button',{name:'Switch to light theme',exact:true}).click();
   const frozen=(await page.content()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace('<head>','<head><base href="file:///D:/Projects/IPShakti/frontend/dist/">').replaceAll('href="/assets/','href="./assets/').replaceAll('src="/','src="./');await writeFile(new URL('../../tmp/native-home.html',import.meta.url),frozen);
-  await page.getByRole('button',{name:'Collapse sidebar',exact:true}).click();await page.getByRole('button',{name:'Expand sidebar',exact:true}).waitFor();await page.getByRole('button',{name:'Expand sidebar',exact:true}).click();
+  const expandedLabels=await page.locator('.native-navigation>button').evaluateAll(buttons=>buttons.map(button=>button.getAttribute('aria-label')||button.textContent.trim()));
+  await page.getByRole('button',{name:'Collapse sidebar',exact:true}).click();await page.getByRole('button',{name:'Expand sidebar',exact:true}).waitFor();
+  const rail=page.locator('.sidebar-rail');assert.deepEqual(await rail.locator('.native-rail-navigation>button').evaluateAll(buttons=>buttons.map(button=>button.getAttribute('aria-label'))),expandedLabels);
+  assert.equal(await rail.getByRole('button',{name:'Source review',exact:true}).count(),0);
+  await rail.getByRole('button',{name:'New research',exact:true}).click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');
+  await rail.getByRole('button',{name:'Search',exact:true}).click();await page.getByRole('textbox',{name:'Search IPShakti'}).waitFor();await page.keyboard.press('Escape');
+  for(const label of ['My Research','Source Library','Saved Findings','Reports','Home']) {await rail.getByRole('button',{name:label,exact:true}).click();assert.equal(await rail.locator('[aria-current=page]').getAttribute('aria-label'),label);}
+  await rail.getByRole('button',{name:'Settings',exact:true}).click();await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');
+  await rail.getByRole('button',{name:'My Research',exact:true}).click();await screenshot(page,'collapsed-navigation-light.png');await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await inspectTheme(page,'dark');await screenshot(page,'collapsed-navigation-dark.png');await page.getByRole('button',{name:'Switch to light theme',exact:true}).click();
+  await rail.getByRole('button',{name:'Home',exact:true}).click();await page.getByRole('button',{name:'Expand sidebar',exact:true}).click();checks.push('Collapsed rail mirrors expanded labels/order/selection and opens all destinations, New research, Search and Settings');
+
   await page.keyboard.press('Control+k');await page.getByRole('dialog').waitFor();
   await page.getByRole('textbox',{name:'Search IPShakti'}).fill('Source Library');await page.keyboard.press('Enter');
   await page.getByRole('heading',{name:'Source Library',exact:true}).last().waitFor();

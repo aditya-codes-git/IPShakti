@@ -15,11 +15,15 @@ export const destinations: {id:Destination;label:string;Icon:typeof Home}[] = [
   {id:'home',label:'Home',Icon:Home},{id:'research',label:'My Research',Icon:Folder},
   {id:'library',label:'Source Library',Icon:Library},{id:'findings',label:'Saved Findings',Icon:Bookmark},{id:'reports',label:'Reports',Icon:FileText},
 ];
+/** Both sidebar sizes use the same destinations, order, icons and selection rule. */
+export function NavigationLinks({current,onNavigate,onSettings,compact=false,admin}:{current:Destination;onNavigate:(destination:Destination)=>void;onSettings:()=>void;compact?:boolean;admin?:React.ReactNode}) {
+  return <nav className={compact?'native-rail-navigation':'native-navigation'} aria-label={compact?'Application shortcuts':'Application'}>{destinations.map(({id,label,Icon})=><button key={id} aria-label={label} aria-current={(current===id||(id==='research'&&(current==='workspace'||current==='conversation')))?'page':undefined} onClick={()=>onNavigate(id)}><Icon size={19}/><span className={compact?'sr-only':undefined}>{label}</span></button>)}<button aria-label="Settings" onClick={onSettings}><Settings size={19}/><span className={compact?'sr-only':undefined}>Settings</span></button>{admin}</nav>;
+}
 export function PlatformNavigation({platform,onNavigate,onSettings,onSearch,onCollapse,account,admin}: {platform:ResearchPlatform;onNavigate:(destination:Destination)=>void;onSettings:()=>void;onSearch:()=>void;onCollapse:()=>void;account:React.ReactNode;admin?:React.ReactNode}) {
   return <><div className="native-brand"><Brand/><button className="native-icon desktop-sidebar-toggle" aria-label="Collapse sidebar" onClick={onCollapse}><PanelLeftClose size={17}/></button></div>
     <Button className="native-new-research" onClick={()=>platform.setCreateOpen(true)}><Plus size={17}/>New research</Button>
     <button className="native-search-trigger" onClick={onSearch}><Search size={16}/><span>Search</span><kbd>⌘ K</kbd></button>
-    <div className="native-navigation-scroll"><nav className="native-navigation" aria-label="Application">{destinations.map(({id,label,Icon})=><button key={id} aria-current={(platform.destination===id||(id==='research'&&(platform.destination==='workspace'||platform.destination==='conversation')))?'page':undefined} onClick={()=>onNavigate(id)}><Icon size={19}/>{label}</button>)}<button onClick={onSettings}><Settings size={19}/>Settings</button>{admin}</nav>
+    <div className="native-navigation-scroll"><NavigationLinks current={platform.destination} onNavigate={onNavigate} onSettings={onSettings} admin={admin}/>
     <div className="native-pinned"><h2>Pinned research</h2>{platform.workspaces.filter(workspace=>workspace.pinned_at).map(workspace=><button key={workspace.id} aria-current={platform.detail?.id===workspace.id&&platform.destination==='workspace'?'page':undefined} onClick={()=>void platform.openWorkspace(workspace.id)}><Folder size={15}/><span>{workspace.title}</span></button>)}{!platform.workspaces.some(workspace=>workspace.pinned_at)&&<p>Pin a workspace to keep it here.</p>}</div>
     </div><div className="native-account">{account}</div></>;
 }

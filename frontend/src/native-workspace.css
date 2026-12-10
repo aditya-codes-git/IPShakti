@@ -254,3 +254,9 @@ textarea.native-field { min-height: 90px; resize: vertical; }
  .native-app .native-save-finding,.native-app .paragraph-speech { width: 36px; height: 36px; }
  .native-app .citation-number { min-width: 32px; height: 32px; }
 }
+
+/* Collapsed navigation mirrors the expanded destinations without a second menu model. */
+.native-rail-navigation { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.native-rail-navigation>button { display: inline-flex; align-items: center; justify-content: center; width: 42px; min-height: 40px; flex-shrink: 0; border-radius: 9px; color: var(--muted-foreground); }
+.native-rail-navigation>button:hover { background: var(--hover); }
+.native-rail-navigation>button[aria-current=page] { background: var(--native-selected); color: var(--native-blue); }

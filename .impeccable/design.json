@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T15:33:28.361419+00:00",
+  "generatedAt": "2026-12-10T16:46:35.756662+00:00",
   "title": "Design System: IPShakti Native Research Workspace",
   "extensions": {
     "colorMeta": {
@@ -563,6 +563,16 @@
           "oklch(87% 0.052 65)",
           "oklch(95% 0.019 65)"
         ]
+      },
+      "native-conversation": {
+        "role": "neutral",
+        "displayName": "Faint Blue Conversation",
+        "canonical": "#f8faff"
+      },
+      "dark-native-conversation": {
+        "role": "neutral",
+        "displayName": "Black Conversation",
+        "canonical": "#000000"
       }
     },
     "typographyMeta": {

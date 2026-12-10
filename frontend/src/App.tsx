@@ -485,7 +485,7 @@ export default function App() {
         <div className="rail-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
       </motion.div>
     </motion.aside>
-    <main className="main-panel" style={{marginRight:sourceOpen&&wide?inspectorWidth:0}}>
+    <main className={`main-panel ${platform.destination==='conversation'?'conversation-view':''}`} style={{marginRight:sourceOpen&&wide?inspectorWidth:0}}>
       <motion.header className="chat-header" initial={false} animate={{ height: 'var(--native-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
       <div className="topbar">
         <div className="topbar-title">{platform.destination==='conversation'&&<IntelligenceSymbol small state={busy?'researching':researchComplete?'complete':'idle'}/>}<IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton><div><h1 title={compact ? activeTitle : undefined}><span className="workspace-mobile-brand"><BrandMark/></span><span className="workspace-title-text">{platform.destination==='conversation'?activeTitle:platform.destination==='workspace'?platform.detail?.title:destinations.find(item=>item.id===platform.destination)?.label||'IPShakti'}</span></h1></div></div><div className="workspace-mobile-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>

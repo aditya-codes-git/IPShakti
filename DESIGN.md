@@ -15,6 +15,7 @@ colors:
   ring: "#5479c0"
   native-canvas: "#ffffff"
   native-reading: "#ffffff"
+  native-conversation: "#f8faff"
   native-selected: "#e6ebf3"
   native-blue: "#1262cf"
   native-purple: "#7556cb"
@@ -35,6 +36,7 @@ colors:
   dark-ring: "#94b8ff"
   dark-native-canvas: "#000000"
   dark-native-reading: "#000000"
+  dark-native-conversation: "#000000"
   dark-native-selected: "#202020"
   dark-native-blue: "#a0c2ff"
   dark-native-purple: "#bba7f5"
@@ -144,6 +146,8 @@ Operate mode uses compact controls and real workspace rows. Read mode keeps user
 - Progressive disclosure for workspace tools, source inspection and service telemetry.
 
 ## Colors
+
+The conversation pane alone uses a barely blue-tinted light surface (#f8faff), requested by the user. Home, other destinations, composer and evidence keep their existing surfaces. Dark conversation remains neutral black.
 
 Neutral white or true-black surfaces keep research legible; action blue carries interaction, lavender identifies intelligence, and orange marks caution or ordinary non-research work. Frontmatter values are extracted from the native stylesheet; `dark-` entries map the same roles in dark mode.
 

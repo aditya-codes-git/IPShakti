@@ -1,0 +1,12 @@
+{
+  "application_commit": "1ad5f7c2d929cbd7e7d861b81aa6d14f808250bd",
+  "deploy_id": "dep-dcdcii68bjmc73a4nu30",
+  "status": "live",
+  "health": "ok",
+  "private_routes_without_sign_in": {
+    "/api/research/workspaces": 401,
+    "/api/research/findings": 401
+  },
+  "scope": "Actual deployed assets and fixture-authenticated UI, no live user or provider calls.",
+  "initial_deploy_note": "Initial live deployment still served the previous files. A clean rebuild of the same commit was followed by public asset and browser verification."
+}

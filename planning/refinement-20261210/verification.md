@@ -28,3 +28,9 @@ Two independent reviewers were explicitly authorized. See assessment-a.md and as
 Browser API/auth fixtures test interaction and rendering, not new live-provider answers, actual OAuth completion or physical microphones. Existing integration boundaries remain unchanged. Adaptive questions retain their existing semantic heading hierarchy and icon actions retain accessible names rather than adding persistent touch labels; both were reviewed as nonblocking refinements outside the requested layout corrections.
 
 No new dependencies or global detector suppressions were added. The existing user-directed Inter choice remains intentional.
+
+## Staging result
+
+Application commit 1ad5f7c2d929cbd7e7d861b81aa6d14f808250bd is live on https://ipshakti-staging.onrender.com/ through deployment dep-dcdcii68bjmc73a4nu30. The first deployment reported live but still exposed prior assets; a clean rebuild of the same commit resolved the stale serving state. Public HTML now points to index-BgCxNiWj.js and index-V0OPMCwC.css. Actual deployed browser checks prove Inter loaded, right-aligned ordinary user messages, neutral black reading surface and mobile composer containment. Light/dark desktop and mobile captures are under deployed/.
+
+Read-only health and private-API rejection checks passed. The deployed app was exercised using isolated account/API fixtures to avoid accessing actual user content or consuming provider quotas. No deployment blocker remains. Production was only read as a design reference.

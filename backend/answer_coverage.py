@@ -4,7 +4,15 @@ from .models import IssueCoverage
 
 
 def claim_key(claim):
-    return (claim.text, tuple(claim.evidence_ids), claim.supporting_quote)
+    typography = str.maketrans({'‘':"'",'’':"'",'“':'"','”':'"'})
+    quote = ' '.join(claim.supporting_quote.translate(typography).casefold().split())
+    return (claim.text, tuple(dict.fromkeys(claim.evidence_ids)), quote)
+
+
+def ordered_claims(issues, claims, assignments):
+    """Group new verified output by issue; saved claim indices use this final order."""
+    order={issue.id:index for index,issue in enumerate(issues)}
+    return sorted(claims,key=lambda claim:min((order[i] for i in assignments.get(claim_key(claim),[]) if i in order),default=len(order)))
 
 
 def issue_coverage(issues, metadata, claims, assignments, deferred=(), evidence=()):

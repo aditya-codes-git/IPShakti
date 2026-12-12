@@ -15,10 +15,10 @@ from .models import ChatRequest, ChatResponse, NextStep, ProductFacts
 from .verification import verify
 from .languages import LanguageSupport, static_message
 from .model_routing import question_difficulty, select_providers
-from .generation_recovery import bounded_answer, ProviderRefusal, GenerationBudgetExceeded, AuditUnavailable, pause_for_retry, failure_kind, retry_delay
+from .generation_recovery import bounded_answer, ProviderRefusal, PresentationError, GenerationBudgetExceeded, AuditUnavailable, pause_for_retry, failure_kind, retry_delay
 from .generation import Generator
 from .question_planning import plan_issues, stated_facts, select_issue_evidence
-from .answer_coverage import claim_key, issue_coverage
+from .answer_coverage import claim_key, issue_coverage, ordered_claims
 
 logger = logging.getLogger(__name__)
 retrieval_logger = logging.getLogger('uvicorn.error')
@@ -52,7 +52,7 @@ class ChatService:
         self.last_successful_answer_at = None
         self.languages = LanguageSupport(settings)
 
-    def _audit(self, generator, providers, claims, evidence, routing, *, feedback=None, report=None, stage='support_check'):
+    def _audit(self, generator, providers, claims, evidence, routing, *, feedback=None, report=None, stage='support_check', question=None):
         """Recover an unavailable audit without throwing away its verified draft.
 
         A valid rejection is final for that draft. Only transport/schema failures
@@ -71,7 +71,7 @@ class ChatService:
             routing['attempts'].append(diagnostic)
             try:
                 local_feedback, local_report = [], {}
-                supported = provider.check_support(claims, evidence, feedback=local_feedback, report=local_report)
+                supported = provider.check_support(claims, evidence, feedback=local_feedback, report=local_report, question=question)
                 # A malformed partition is an invalid audit, not a semantic veto.
                 if not local_report:
                     raise ValueError('Support audit did not partition the claims.')
@@ -173,7 +173,9 @@ class ChatService:
         intent_question=subject_question if subject_question is not None else request.question
         if subject_question is not None:
             semantic_question=subject_question
-        personal = needs_product_facts(intent_question) and not (expanded and asks_legal_relationship(intent_question))
+        from .assessment import category_request, assessment_brief
+        personal = (needs_product_facts(intent_question) or category_request(intent_question)
+                    and any(value != 'unknown' for value in request.facts.model_dump().values())) and not (expanded and asks_legal_relationship(intent_question))
         facts = request.facts if personal or not expanded else ProductFacts()
         fact_notes = []
         if planned and personal and subject_question is None:
@@ -184,13 +186,16 @@ class ChatService:
         base = dict(jurisdiction=request.jurisdiction, classification=classification,
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
-        topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics)
+        topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics, facts=facts)
         recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
-        issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog) if planned else ([], [])
+        issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog, facts=facts) if planned else ([], [])
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
         base['routing'] = {**question_difficulty(intent_question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
+        brief = assessment_brief(intent_question, facts)
+        if brief is not None:
+            base['routing']['assessment'] = brief
         if base['routing']['difficulty'] == 'complex':
             from .progress import publish
             publish('complex_research')
@@ -271,8 +276,11 @@ class ChatService:
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
             if not evidence:
+                missing_titles=[issue.title for issue in issues if issue.source_terms or issue.definition_term]
+                gap_message=('The active search did not supply eligible source criteria for: '+', '.join(missing_titles)+'. This is an evidence-coverage gap; more product intake alone will not resolve it.'
+                    if missing_titles else 'No suitable evidence was retrieved for this question.')
                 return ChatResponse(**base, status='abstained',
-                                    message=('No independently reviewed evidence is available for the requested legal date.' if request.legal_as_of else 'No suitable evidence was retrieved for this question.'),
+                                    message=('No independently reviewed evidence is available for the requested legal date.' if request.legal_as_of else gap_message),
                                     limitations=['The limited corpus cannot support an answer. A missing reviewed version does not mean no legal rule exists.'])
             providers = select_providers(self.generator, self.fallback_generator, base['routing'], self.settings)
             if not providers:
@@ -314,10 +322,11 @@ class ChatService:
                             if recovery and not has_fallback and attempt == 0 and pause_for_retry(error):
                                 continue
                             raise
-                        except ValueError:
-                            diagnostic['outcome'] = 'invalid_output'
+                        except ValueError as error:
+                            diagnostic['outcome'] = 'presentation_failed' if isinstance(error,PresentationError) else 'invalid_output'
                             if expanded and attempt == 0:
-                                feedback = ['The response did not match the required schema or source-span IDs. Return the required structure and only supplied IDs.']
+                                feedback = (error.feedback if isinstance(error,PresentationError) else
+                                    ['The response did not match the required schema or source-span IDs. Return the required structure and only supplied IDs.'])
                                 continue
                             raise
                         diagnostic['outcome'] = 'generated'
@@ -329,7 +338,7 @@ class ChatService:
                         support_feedback = []
                         support_report = {}
                         if claims:
-                            supported = (self._audit(generator, providers, claims, evidence, base['routing'], feedback=support_feedback, report=support_report)
+                            supported = (self._audit(generator, providers, claims, evidence, base['routing'], feedback=support_feedback, report=support_report, question=intent_question)
                                          if isinstance(generator, Generator) else generator.check_support(claims, evidence))
                             if not supported:
                                 subset = [claims[i] for i in support_report.get('supported', [])]
@@ -349,7 +358,7 @@ class ChatService:
                     if not claims and not has_fallback and partial_candidate:
                         diagnostic = {'provider': base['routing']['used_provider'], 'stage': 'partial_support_check', 'attempt': 1}
                         base['routing']['attempts'].append(diagnostic)
-                        if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check'):
+                        if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check', question=intent_question):
                             claims = partial_candidate
                             partial = True
                             # Do not re-display rejected legal assertions through
@@ -381,7 +390,7 @@ class ChatService:
                     diagnostic['outcome'] = 'draft_not_verified'
                     raise
                 except Exception as exc:
-                    diagnostic['outcome'] = ('capacity' if is_capacity_error(exc) else 'invalid_output' if isinstance(exc, ValueError) else 'provider_error')
+                    diagnostic['outcome'] = ('presentation_failed' if isinstance(exc,PresentationError) else 'capacity' if is_capacity_error(exc) else 'invalid_output' if isinstance(exc, ValueError) else 'provider_error')
                     if isinstance(exc, httpx.HTTPStatusError):
                         diagnostic['http_status'] = exc.response.status_code
                     quality_error = quality_escalation and isinstance(exc, ValueError)
@@ -394,6 +403,8 @@ class ChatService:
             if not claims:
                 return ChatResponse(**base, status='abstained', message='An adequately supported answer could not be produced.',
                                     evidence=evidence, limitations=errors + generated.limitations)
+            if planned:
+                claims=ordered_claims(issues,claims,claim_assignments)
             used = {i for c in claims for i in c.evidence_ids}
             # Reviews may change while the model is generating. Never show a
             # successful explanation backed by evidence that was just revoked.
@@ -431,6 +442,8 @@ class ChatService:
                 if isinstance(exc, AuditUnavailable):
                     base['routing']['failure_stage'] = 'support_check'
                     exc = exc.error
+                if isinstance(exc,PresentationError):
+                    base['routing']['failure_stage']='presentation'
                 if isinstance(exc, httpx.HTTPStatusError):
                     base['routing']['retry_after_seconds'] = retry_delay(exc) if exc.response.headers.get('retry-after') else None
                 messages = {
@@ -440,6 +453,7 @@ class ChatService:
                     'provider_configuration': 'An answer provider rejected its configuration. Please report this request ID.',
                     'invalid_output': 'The models could not produce a valid, verified answer after recovery. Please retry or narrow the question.',
                     'request_deadline': 'The request reached its recovery deadline. Please retry.',
+                    'presentation_unavailable': 'I could not produce a simpler source-checked explanation within this request. The earlier answer remains available; please retry. This is not a finding that evidence is missing.',
                 }
                 message = messages.get(reason, 'The answer pipeline could not complete this request. Please retry.')
                 if reason in ('rate_limited', 'provider_unavailable') and {'rate_limited', 'provider_unavailable'} <= reasons:

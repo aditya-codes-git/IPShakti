@@ -3,12 +3,39 @@ import re
 import unicodedata
 
 
+def semantic_text(question):
+    """Ignore pasted presentation wrappers, never change the stored user message.
+
+    Only leading list markers and balanced outer quotation/Markdown wrappers
+    are removed. Numbers, quotations and negations inside the question remain.
+    """
+    text = unicodedata.normalize('NFKC', question).strip()
+    pairs = [('“', '”'), ('‘', '’'), ('"', '"'), ("'", "'"), ('**', '**'), ('`', '`')]
+    for _ in range(5):
+        before = text
+        text = re.sub(r'^\s*(?:\d{1,3}[.)]\s+|[-*•]\s+|>\s*)', '', text, count=1).strip()
+        for opening, closing in pairs:
+            if len(text) > len(opening) + len(closing) and text.startswith(opening) and text.endswith(closing):
+                text = text[len(opening):-len(closing)].strip()
+                break
+        if text == before:
+            break
+    return text
+
+
 def normalized_text(question):
-    return ' '.join(unicodedata.normalize('NFKC', question).casefold().split()).rstrip('?!., ')
+    return ' '.join(semantic_text(question).casefold().split()).rstrip('?!., ')
 
 
 def is_followup(question):
     text = normalized_text(question)
+    # Resolve pronouns after intervening noun phrases ("the significance of it")
+    # and Romanized follow-ups without treating every short question as dependent.
+    if len(text) <= 240 and not new_product(question) and (
+            re.search(r'\b(?:significance|importance|purpose|meaning)\s+of\s+(?:it|this|that|these|those)\b', text)
+            or re.search(r'\b(?:iska|iski|iske|uska|uski|uske)\b', text)
+            or re.search(r'\b(?:packet|label|packaging)\b.*\b(?:check|print)\b.*\b(?:karu|karen|chahiye)\b', text)):
+        return True
     # Resolve conversational references even when an auxiliary precedes the
     # demonstrative ("how does that ...", "can you explain this ...").
     reference_question = len(text) <= 240 and bool(re.match(
@@ -29,7 +56,7 @@ def is_correction(question):
 
 
 def new_product(question):
-    return bool(re.search(r'\b(?:another|different|new)\s+(?:product|formulation|tea|tonic|cream)\b', question, re.I))
+    return bool(re.search(r'\b(?:another|different|new|naya|nayi|doosra|dusra|alag)\s+(?:product|formulation|tea|tonic|cream)\b', question, re.I))
 
 
 def acknowledgement(question):

@@ -1,6 +1,7 @@
 """Bounded retrieval intents, not legal conclusions or a model-powered router."""
 from dataclasses import dataclass
 import re
+import unicodedata
 
 from .models import ProductFacts
 
@@ -14,6 +15,48 @@ class Issue:
     anchors: tuple[str, ...] = ()
     individual_decision: bool = False
     proposed_wording: str = ''
+    source_terms: tuple[str, ...] = ()
+    definition_term: str = ''
+    source_kinds: tuple[str, ...] = ()
+    source_query: str = ''
+
+
+def active_request(question):
+    """Separate the current task from internally attached subject/history text."""
+    parts = re.split(r'\n(?:Current request|Current user follow-up|Current user message \(verbatim\)):\s*',question)
+    current = parts[-1].strip()
+    from .conversation_memory import simplification_request
+    if simplification_request(current) and len(parts)>1:
+        # Simplification preserves the most recent substantive request.
+        current=parts[-2].strip()
+    return current
+
+
+def definition_evidence(source, term):
+    pattern=re.escape(term).replace(r'\ ',r'\s+')
+    return bool(re.search(pattern+r'''[\s"“”‘’'\[\]()0-9-]{0,30}(?:means|includes|is defined)\b''',source.text,re.I))
+
+
+def recipe_requested(source, question):
+    """A shared ingredient or vector neighbour is not a named recipe match."""
+    if not re.match(r'Recipe\s+\d',source.locator,re.I):
+        return True
+    current=active_request(question)
+    if re.search(r'\b(?:examples? of|show (?:some )?recipes|list (?:some )?recipes|which recipes|what recipes)\b',current,re.I):
+        return True
+    number=re.match(r'Recipe\s+(\d+(?:\.\d+)?)',source.locator,re.I)[1]
+    if re.search(r'\brecipe\s+'+re.escape(number)+r'\b',question,re.I):
+        return True
+    parts=re.split(r'\s*·\s*',source.locator)
+    if len(parts)<2:
+        return False
+    name=parts[1]
+    names=[re.sub(r'\([^)]*\)','',name).strip(), *re.findall(r'\(([^)]+)\)',name)]
+    def folded(text):
+        return ' '.join(''.join(c for c in unicodedata.normalize('NFKD',text) if not unicodedata.combining(c)).casefold().split())
+    question=folded(question)
+    return any(len(term)>=4 and re.search(r'(?<!\w)'+re.escape(term)+r'(?!\w)',question)
+               for term in map(folded,names))
 
 
 def quoted_wording(question):
@@ -21,16 +64,37 @@ def quoted_wording(question):
     return sorted((next(part for part in quote if part) for quote in quotes), key=len)
 
 
-def plan_issues(question, topics, *, recipe_catalog=False):
-    q = question.lower()
+def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
+    focus_question=active_request(question)
+    q = focus_question.lower()
     issues = []
     explicit = {int(value) for value in re.findall(r'\bregulations?\s+(\d+)\b', q)}
-    if 'food' in topics:
-        if re.search(r'category|qualif|classif|ingredient|recipe|formulat|sell|what is|defin', q) or explicit.intersection({2,3}):
+    from .assessment import category_path
+    nutraceutical = 'food' in topics and category_path(question, facts or ProductFacts()) == 'nutraceutical'
+    if nutraceutical:
+        issues.append(Issue('food_nutraceutical', 'Nutraceutical category requirements', 'food',
+            'nutraceutical definition category composition exclusions requirements food supplement',
+            individual_decision=True, source_terms=('nutraceutical',)))
+    if 'food' in topics and (not nutraceutical or re.search(r'ayurveda\s+aahara', q)):
+        from .classification import needs_product_facts
+        definition = bool(re.search(r'^(?:what\s+(?:is|are)\s+(?:the\s+)?ayurveda\s+aahara\b|define\s+(?:the\s+term\s+)?ayurveda\s+aahara\b|what\s+does\s+ayurveda\s+aahara\s+mean\b)',q)) and not needs_product_facts(focus_question)
+        purpose = bool(re.search(r'\b(?:significance|importance|purpose|why.*matter|simpler|simple (?:everyday )?(?:terms|words)|plain language)\b', q))
+        if definition and 'ayurveda aahara' in question.casefold():
+            issues.append(Issue('food_category', 'Meaning of Ayurveda Aahara', 'food',
+                'Ayurveda Aahara definition food authoritative books Schedule A exclusions',definition_term='Ayurveda Aahara'))
+        elif purpose:
+            issues.append(Issue('food_scope', 'Purpose and scope of Ayurveda Aahara', 'food',
+                'Ayurveda Aahara Regulation 2 purpose scope food category authoritative recipes ingredients exclusions intended purpose dietary use',
+                ('Regulation 2',)))
+        elif re.search(r'category|qualif|classif|ingredient|recipe|formulat|sell|what is|defin', q) or explicit.intersection({2,3}):
             issues.append(Issue('food_category', 'Product category and recipe requirements', 'food',
                 'Ayurveda Aahara definition authoritative books recipes ingredients categories Schedule A Schedule B Regulation 2 Regulation 3',
                 ('Regulation 2', 'Regulation 3'), bool(re.search(r'\b(my|i|we|our)\b', q))))
-        if re.search(r'claim|diabet|disease|treat|cure|prevent|manage|risk reduction', q) or explicit.intersection({8,9}):
+        elif 'ayush' in topics and re.search(r'\b(?:different|difference|compare|distinguish)\b',q):
+            issues.append(Issue('food_category','Food category distinction','food',
+                'Ayurveda Aahara definition food exclusions Ayurvedic drugs',definition_term='Ayurveda Aahara'))
+        claims_focus=re.sub(r'\b(?:no|without|not making)\s+(?:any\s+)?(?:health|disease|therapeutic)\s+claims?\b','',q)
+        if re.search(r'claim|diabet|disease|treat|cure|prevent|manage|risk reduction', claims_focus) or explicit.intersection({8,9}):
             issues.append(Issue('food_claims', 'Proposed wording and disease-related claims', 'food',
                 'Ayurveda Aahara disease treatment prevention cure health claims disease risk reduction approval Regulation 8 Regulation 9',
                 ('Regulation 8', 'Regulation 9'), proposed_wording=next(iter(quoted_wording(question)), '')))
@@ -41,10 +105,35 @@ def plan_issues(question, topics, *, recipe_catalog=False):
         if recipe_catalog and (re.search(r'\b(?:recipe|recipes|listed|listing|category\s+a)\b|\blist\b.*aahara', q)
                 or any(issue.id=='food_category' and issue.individual_decision for issue in issues)):
             issues.append(Issue('food_recipe', 'Official recipe listing and formulation comparison', 'food',
-                'FSSAI order 25 July 2025 Category A Ayurveda Aahara recipe name ingredients preparation authoritative reference listing inclusion unlisted products'))
+                'FSSAI order 25 July 2025 Category A Ayurveda Aahara recipe name ingredients preparation authoritative reference listing inclusion unlisted products',
+                source_kinds=(r'Recipe\s+\d',r'Order paragraph\s+\d'),source_query=question))
     for topic in topics:
         if topic == 'food' and any(i.topic == topic for i in issues):
             continue
+        if topic == 'ayush':
+            if re.search(r'\b(?:label\w*|packag\w*|packet)\b', q):
+                issues.append(Issue('ayush_labels', 'Medicine or cosmetic labelling requirements', topic,
+                    'labelling packing label declarations warnings product requirements',
+                    source_terms=('label', 'labelling', 'labeling')))
+                from .assessment import category_request
+                if not category_request(question):
+                    continue
+            path = category_path(question, facts or ProductFacts())
+            if path is not None:
+                if path in ('classical', 'proprietary', 'unresolved', 'new_drug', 'phytopharmaceutical'):
+                    issues.append(Issue('ayush_category', 'Medicine category criteria and exclusions', topic,
+                        'Section 3(a) Section 3(h)(i) intended use manufactured exclusively formulae authoritative books First Schedule proprietary exclusions parenteral',
+                        ('Section 3(a)', 'Section 3(h)(i)'), True))
+                requirements = {
+                    'cosmetic':('Cosmetic category criteria', 'cosmetic definition intended use cleansing beautifying appearance medicinal claims', ('cosmetic',)),
+                    'new_drug':('New or non-classical drug requirements', 'new drug non-classical formulation safety effectiveness regulatory requirements', ('new drug', 'non-classical')),
+                    'phytopharmaceutical':('Phytopharmaceutical category requirements', 'phytopharmaceutical definition purified fraction composition standardisation requirements', ('phytopharmaceutical',)),
+                }
+                if path in requirements:
+                    title, focus, terms = requirements[path]
+                    issues.append(Issue('ayush_'+path, title, topic, focus, individual_decision=True, source_terms=terms))
+                if any(i.topic == topic for i in issues):
+                    continue
         focused = []
         if topic == 'biodiversity':
             for ident, title, trigger, focus in (
@@ -79,10 +168,39 @@ def stated_facts(question, confirmed):
     """Reuse only explicit current-question intent/claims; never infer recipe eligibility."""
     values = confirmed.model_dump()
     notes = []
+    if values['therapeutic_claims'] == 'unknown' and re.search(
+            r'\b(?:no|without|not making)\s+(?:any\s+)?(?:disease|therapeutic|health)\s+claims?\b', question, re.I):
+        values['therapeutic_claims'] = 'no'
+        notes.append('Absence of health or disease claims was read from the user statement; it does not establish product eligibility.')
+    if values['intended_use'] == 'unknown':
+        for use, pattern in (
+            ('cosmetic', r'\b(?:as\s+(?:a\s+)?cosmetic|for\s+(?:skin\s+or\s+hair\s+care|cosmetic\s+use))\b'),
+            ('medicine', r'\b(?:as\s+(?:a\s+)?medicine|for\s+medicinal\s+use)\b'),
+            ('research', r'\b(?:for\s+research\s+only|as\s+(?:a\s+)?research\s+product)\b'),
+        ):
+            match = re.search(pattern, question, re.I)
+            prefix = question[max(0,match.start()-90):match.start()] if match else ''
+            if match and not re.search(r'\b(?:not|never|can|could|may|should|whether|if)\b[^.!?\n]{0,80}$',prefix,re.I):
+                values['intended_use'] = use
+                notes.append('The stated intended use is a user statement, not proof of regulatory classification.')
+                break
     match = re.search(r'\b(?:as\s+)(?:an?\s+)?(?:Ayurveda\s+Aahara|food|dietary\s+(?:food|product))\b', question, re.I)
     if match and values['intended_use'] == 'unknown':
         values['intended_use'] = 'food'
         notes.append('Food marketing intent was read from this question; this does not establish food-category eligibility.')
+    if values['formulation_basis'] == 'unknown':
+        for basis, pattern in (
+            ('authoritative_unchanged', r'\b(?:unchanged|unmodified)\s+(?:(?:authoritative|book|textual)\s+)+(?:recipe|formulation)\b'),
+            ('authoritative_modified', r'\b(?:changed|modified)\s+(?:(?:authoritative|book|textual)\s+)+(?:recipe|formulation)\b'),
+            ('new', r'\bnew\s+(?:recipe|formulation)\b'),
+            ('purified_fraction', r'\bpurified\s+(?:botanical\s+|plant\s+)?fraction\b'),
+        ):
+            match = re.search(pattern, question, re.I)
+            prefix = question[max(0,match.start()-90):match.start()] if match else ''
+            if match and not re.search(r'\b(?:not|never|if|whether|suppose|sure|know|is this|is it)\b[^.!?\n]{0,80}$',prefix,re.I):
+                values['formulation_basis'] = basis
+                notes.append('The described formulation basis is user-reported; the authoritative reference, composition and method have not been verified.')
+                break
     for wording in quoted_wording(question):
         if re.search(r'\b(?:not|never|no)\b', wording, re.I):
             continue
@@ -100,6 +218,19 @@ def anchor_matches(source, anchor):
 
 
 def select_issue_evidence(issues, groups, max_passages=8, max_characters=18000):
+    # Do not substitute a neighbouring drug definition for absent category law.
+    # Concept presence is a retrieval requirement, never a claim-support verdict.
+    groups = [[source for source in group if (not issue.source_terms or any(
+        term.casefold() in source.text.casefold() for term in issue.source_terms))
+        and (not issue.definition_term or definition_evidence(source,issue.definition_term))
+        and (not issue.source_kinds or any(re.match(kind,source.locator,re.I) for kind in issue.source_kinds))
+        and (issue.id!='food_recipe' or recipe_requested(source,issue.source_query))]
+        for issue, group in zip(issues, groups)]
+    # A purpose follow-up needs the category's scope, not every nearby labelling
+    # or manufacturing provision returned by lexical/semantic similarity.
+    groups = [(matches if matches else group) if issue.id == 'food_scope' else group
+              for issue, group in zip(issues, groups)
+              for matches in [[source for source in group if any(anchor_matches(source, anchor) for anchor in issue.anchors)]]]
     selected, seen, characters = [], set(), 0
     def add(source):
         nonlocal characters
@@ -120,8 +251,11 @@ def select_issue_evidence(issues, groups, max_passages=8, max_characters=18000):
     for issue, group in zip(issues, groups):
         candidates = {source.id for source in group}
         relevant = [source for source in selected if source.id in candidates and
-                    (not issue.anchors or any(anchor_matches(source, anchor) for anchor in issue.anchors))]
+                    (not issue.anchors or issue.id == 'food_scope' or any(anchor_matches(source, anchor) for anchor in issue.anchors))]
         metadata.append({'id':issue.id, 'title':issue.title, 'topic':issue.topic,
             'evidence_ids':[source.id for source in relevant],
+            'required_concepts':list(issue.source_terms),
             'missing_anchors':[anchor for anchor in issue.anchors if not any(anchor_matches(source, anchor) for source in relevant)]})
-    return selected, metadata, characters
+    relevant_ids={eid for item in metadata for eid in item['evidence_ids']}
+    selected=[source for source in selected if source.id in relevant_ids]
+    return selected, metadata, sum(len(source.text) for source in selected)

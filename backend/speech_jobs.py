@@ -22,7 +22,7 @@ def spoken_text(answer,claim_index=None):
         if claim_index<0 or claim_index>=len(claims):raise HTTPException(404,'Answer paragraph not found.')
         claims=[claims[claim_index]]
     text=' '.join(claim['text'] for claim in claims)
-    if not text and answer.get('routing',{}).get('dialogue',{}).get('kind') in ('general','verification'):
+    if not text and answer.get('routing',{}).get('dialogue',{}).get('kind') in ('general','verification','research_status'):
         text=answer.get('message','')
     text=re.sub(r'https?://\S+','',text)
     text=' '.join(text.split())

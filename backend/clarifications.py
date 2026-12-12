@@ -12,23 +12,25 @@ def reply_facts(request,parent,questions,supplied):
     """Map explicit answers conservatively; a book reference never proves eligibility."""
     from .models import ProductFacts
     from .question_planning import stated_facts
-    previous=(parent.get('answer') or {}).get('facts_used') or parent.get('facts') or {}
+    answer = parent.get('answer') or {}
+    previous=(answer.get('context') or {}).get('facts') or answer.get('facts_used') or parent.get('facts') or {}
     facts=ProductFacts.model_validate(previous).model_dump()
     facts.update({key:value for key,value in request.facts.model_dump().items() if value!='unknown'})
     inferred,_=stated_facts(parent['question'],ProductFacts(**facts))
     facts=inferred.model_dump()
-    uncertainty={'not sure','unknown','unsure',"don't know",'do not know'}
+    from .conversation_memory import question_field
+    uncertainty={'not sure','unknown','unsure',"don't know",'do not know','pata nahi','malum nahi','पता नहीं','मालूम नहीं','माहित नाही'}
     for question in questions:
         label=question.question.casefold();key=question.id.casefold()
         answer=' '.join(supplied[question.id].casefold().split())
-        field=None
+        field=question_field(question)
         if key in ('basis','formulation_basis') or re.search(r'recipe|formulation|authoritative.*(?:book|text)',label):
             field='formulation_basis'
         elif key in ('claims','therapeutic_claims') or re.search(r'claims?|prevent|treat',label):
             field='therapeutic_claims'
         elif key in ('purpose','use','intended_use') or re.search(r'intended use|purpose|mainly use|what.*(?:use|type.*product)',label):
             field='intended_use'
-        if field is None:continue
+        if field not in ProductFacts.model_fields:continue
         if answer in uncertainty:
             facts[field]='unknown';continue
         if field=='intended_use':
@@ -73,7 +75,7 @@ def product_questions(request, reference=None):
     described = bool(re.search(r'\b(?:tea|juice|syrup|tablet|capsule|powder|cream|oil|tonic|drink|ointment|gumm(?:y|ies)|soap)\b', text, re.I))
     use_known = facts.intended_use != 'unknown' or bool(re.search(r'\b(?:food use|daily food|daily consumption|therapeutic use|cosmetic use|used for|intended for|designed for)\b', text, re.I))
     claims_known = facts.therapeutic_claims != 'unknown' or bool(re.search(r'\b(?:no|without|not making)\s+(?:any\s+)?(?:disease|therapeutic|health)\s+claims?\b|\b(?:label|packaging|advertising)\s+(?:says|claims|will say|will claim)\b', text, re.I))
-    basis_known = facts.formulation_basis != 'unknown' or bool(re.search(r'\b(?:recipe|formul\w*)\b.{0,90}\b(?:unknown|not know|don.t know|unsure|unchanged|modified|changed|new|book|text)\b|\b(?:unchanged|modified|new|unknown)\s+(?:recipe|formulation)\b', text, re.I))
+    basis_known = (facts.intended_use == 'cosmetic' and facts.therapeutic_claims == 'no') or facts.formulation_basis != 'unknown' or bool(re.search(r'\b(?:recipe|formul\w*)\b.{0,90}\b(?:unknown|not know|don.t know|unsure|unchanged|modified|changed|new|book|text)\b|\b(?:unchanged|modified|new|unknown)\s+(?:recipe|formulation)\b', text, re.I))
     language = match_hindi_script(q, 'en', request.language)
     copy = {
         'en': [
@@ -103,7 +105,9 @@ def product_questions(request, reference=None):
     }.get(language)
     if copy is None:
         return []
-    fields = [('description', described), ('purpose', use_known), ('claims', claims_known), ('basis', basis_known)]
+    # Form helps resolve an unspecified product, but is not an extra intake
+    # requirement once the user has explicitly supplied its intended use.
+    fields = [('description', described or facts.intended_use != 'unknown'), ('purpose', use_known), ('claims', claims_known), ('basis', basis_known)]
     return [ClarificationQuestion(id=field, question=prompt, options=options)
             for (field, known), (prompt, options) in zip(fields, copy) if not known]
 
@@ -111,13 +115,25 @@ def product_questions(request, reference=None):
 def resolve_reply(request, rows):
     if request.clarification_reply is None:
         return request, None
-    from .dialogue import compatible_history
+    from .conversation_memory import compatible_rows
     reply = request.clarification_reply
-    parent = next((row for row in compatible_history(request, rows)
+    compatible = compatible_rows(request, rows)
+    parent = next((row for row in compatible
                    if str(row['id']) == str(reply.turn_id)), None)
     answer = (parent or {}).get('answer') or {}
     if not parent or answer.get('status') != 'clarification':
         raise HTTPException(409, 'These questions are no longer available in this conversation. Ask your question again.')
+    for row in compatible:
+        if str(row['id']) == str(parent['id']):
+            break
+        later = row.get('answer') or {}
+        consumed = (later.get('context') or {}).get('clarification') or {}
+        if str(consumed.get('turn_id')) == str(parent['id']) and later.get('status') in ('answered', 'abstained'):
+            same_turn = str(row['id']) == str(getattr(request, 'id', None))
+            same_answers = ({item.get('question_id'):item.get('answer') for item in consumed.get('answers', [])}
+                            == {item.question_id:item.answer for item in reply.answers})
+            if not (same_turn and same_answers):
+                raise HTTPException(409, 'These questions have already been answered. Send a new message to correct your product details.')
     questions = [ClarificationQuestion.model_validate(item) for item in answer.get('clarification_questions', [])]
     supplied = {item.question_id: item.answer for item in reply.answers}
     if not questions or set(supplied) != {item.id for item in questions}:

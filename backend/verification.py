@@ -76,7 +76,7 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         return [], ['The model reported insufficient evidence.']
     packet = {e.id: e for e in evidence}
     verified, errors = [], []
-    for claim in answer.claims:
+    for claim_index,claim in enumerate(answer.claims,1):
         ids = list(dict.fromkeys(claim.evidence_ids))
         if not ids or any(i not in packet for i in ids):
             errors.append('An answer referenced a source outside the retrieved evidence.'); continue
@@ -89,6 +89,36 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         # a mandatory one, or call an expressly required inclusion request optional.
         quote_normalized=normalize(matched_quote)
         claim_normalized=normalize(claim.text)
+        cited_text = normalize(' '.join(packet[i].text for i in ids))
+        # An approval pathway for health claims is not a blanket prohibition.
+        blanket_health_ban = bool(re.search(r'\bhealth claims?\b[^.;]{0,100}\b(?:prohibited|banned|forbidden|not allowed)\b',claim_normalized))
+        if (blanket_health_ban and not re.search(r'\b(?:unless|except|unapproved|certain|specific|not prohibited|not banned|not forbidden)\b',claim_normalized)
+                and not re.search(r'\bhealth claims?\b[^.;]{0,100}\b(?:prohibited|banned|forbidden|not allowed)\b',quote_normalized)):
+            errors.append('The explanation broadened a disease-claim restriction into a blanket health-claim prohibition. Preserve the source distinction and conditions.'); continue
+        # Category A listing material cannot make Category A the only route for
+        # all Ayurveda Aahara, nor stand in for missing Schedule B criteria.
+        all_category_a = bool(re.search(r'\b(?:product|ayurveda aahara)\b.{0,50}\b(?:must|shall|has to)\b.{0,100}\bcategory a\b',claim_normalized))
+        first_clause=re.split(r'[.;]',claim_normalized,maxsplit=1)[0]
+        if all_category_a and not (re.search(r'^(?:for|if|when|under)\b',claim_normalized) or re.search(r'\b(?:if|when)\b',first_clause)):
+            errors.append('The explanation treated a Category A listing as a mandatory route for all products. Keep the category scope and any inclusion procedure separate.'); continue
+        if re.search(r'\bschedule\s+b\b',claim_normalized) and not re.search(r'\bschedule\s+b\b',re.sub(r'''["“”‘’'-]''','',cited_text)):
+            errors.append('The cited passage does not establish the asserted Schedule B requirement. Do not conflate category criteria and a recipe-list inclusion procedure.'); continue
+        # A drug definition cannot establish a different product category whose
+        # governing criteria are absent. This catches a live cosmetic inference;
+        # category-word presence is only a necessary check, never entailment.
+        # A statute title names its jurisdiction, not a cosmetic product claim.
+        # Strip only the exact title; separate cosmetic assertions still count.
+        category_claim = re.sub(r'\bdrugs? and cosmetics act\b', '', claim_normalized)
+        missing_categories = [name for name,pattern in (
+            ('cosmetic',r'\bcosmetics?\b'),('phytopharmaceutical',r'\bphytopharmaceuticals?\b'),('nutraceutical',r'\bnutraceuticals?\b'))
+            if re.search(pattern,category_claim) and not re.search(pattern,cited_text)]
+        ignores_use = ('regardless of intended use' in claim_normalized or
+                       'regardless of intended use for' in claim_normalized or
+                       'regardless of intended use' in claim_normalized.replace('its ', ''))
+        if missing_categories:
+            errors.append(f'Claim {claim_index} mentions '+', '.join(missing_categories)+' but its cited passages do not discuss that category. Use the appropriate source, split the comparison into separately cited rules, or omit the unsupported assertion.'); continue
+        if ignores_use and 'regardless of intended use' not in cited_text:
+            errors.append(f'Claim {claim_index} removed the intended-use condition without cited support. Preserve that condition.'); continue
         discretionary=[verb for verb in re.findall(r'\bmay\s+([a-z]+)\b',quote_normalized)
                        if verb not in ('not','be','have','need')]
         if (any(re.search(r'\b(?:must|shall|is required to)\s+'+re.escape(verb)+r'\b',claim_normalized) for verb in discretionary)

@@ -17,6 +17,8 @@ from .legal_glossary import glossary_instruction
 
 logger = logging.getLogger(__name__)
 NAMES = {'en': 'English', 'hi': 'Hindi', 'hi-Latn': 'conversational Hinglish written in Latin script', 'mr': 'Marathi'}
+ROMAN_HINDI = r'kya|kaise|mera|meri|mere|mujhe|hai|hain|nahi|nhi|batao|bataiye|samjhao|chahiye|karna|karne|karun|karein|pehle|kaunsi|kyun'
+ROMAN_MARATHI = r'mala|majhya|ahe|aahe|sanga|sangte|mhanje|shakto|shakte|kay|kasa|kaay'
 
 
 class NormalizedQuestion(BaseModel):
@@ -37,7 +39,7 @@ def needs_normalization(question, include_language_request=True):
     if re.search(r'[^\x00-\x7f]', question):
         if any(char.isalpha() and not ('LATIN' in unicodedata.name(char, '') or char.isascii()) for char in question):
             return True
-    romanized = re.findall(r'\b(kya|kaise|mera|meri|mere|mujhe|hai|hain|nahi|batao|bataiye|samjhao|chahiye|mala|majhya|ahe|aahe|sanga|sangte|mhanje|shakto|shakte|kay|kasa|kaay)\b', question.casefold())
+    romanized = re.findall(r'\b('+ROMAN_HINDI+'|'+ROMAN_MARATHI+r')\b', question.casefold())
     return len(romanized) >= 2 or any(word in {'batao','bataiye','samjhao','sanga','sangte','mhanje','shakto','shakte','kaay'} for word in romanized)
 
 
@@ -63,8 +65,8 @@ def match_hindi_script(question, language, requested_language):
         return 'mr'
     if len(hindi_markers)>=2 and len(marathi_markers)<2:
         return 'hi'
-    roman_hindi=set(re.findall(r'\b(?:kya|kaise|mera|meri|mere|mujhe|hai|hain|nahi|batao|bataiye|samjhao|chahiye)\b',question,re.I))
-    roman_marathi=re.search(r'\b(?:mala|majhya|ahe|aahe|sanga|sangte|mhanje|shakto|shakte|kaay)\b',question,re.I)
+    roman_hindi=set(re.findall(r'\b(?:'+ROMAN_HINDI+r')\b',question,re.I))
+    roman_marathi=re.search(r'\b(?:'+ROMAN_MARATHI+r')\b',question,re.I)
     if len(roman_hindi)>=2 and not roman_marathi and not re.search(r'[\u0900-\u097f]',question):
         return 'hi-Latn'
     if language not in ('hi','hi-Latn'):

@@ -14,7 +14,7 @@ def classify(facts: ProductFacts) -> Classification:
     if facts.intended_use in ('food', 'cosmetic') and facts.therapeutic_claims == 'yes':
         return Classification(category='Ambiguous product route', rationale='The intended category and therapeutic claims need expert reconciliation; the available facts do not resolve that conflict.')
     if facts.intended_use == 'cosmetic':
-        return Classification(category='Cosmetic candidate', rationale='Based on your stated cosmetic use and absence of therapeutic claims; ingredients and presentation still require review.')
+        return Classification(category='Cosmetic candidate', rationale='Based on your stated cosmetic use and absence of therapeutic claims. This is an intake hint, not a verified legal classification; ingredients and presentation still require review.')
     if facts.formulation_basis == 'unknown':
         return Classification(category='Classification needs clarification', rationale='The relationship to an authoritative formulation is unknown.', missing_fields=['formulation_basis'])
     if facts.intended_use == 'food':
@@ -66,7 +66,7 @@ def route(question: str, jurisdiction: str) -> str:
     return 'unsupported'
 
 
-def route_topics(question: str, jurisdiction: str, expanded: bool = False, context_topics=()) -> list[str]:
+def route_topics(question: str, jurisdiction: str, expanded: bool = False, context_topics=(), facts=None) -> list[str]:
     """Enable only the topics backed by the selected release, including mixed questions."""
     if not expanded:
         topic = route(question, jurisdiction)
@@ -84,10 +84,11 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False, conte
         return topics or [t for t in dict.fromkeys(context_topics) if t == 'pct']
     if re.search(r'\b(abs|benefit.sharing|biodiversity|biological (?:diversity|resources?)|nba|cultivated medicinal plants|certificate of origin)\b', q):
         topics.append('biodiversity')
-    if re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|herbal tea|labell?ing|dietary)\b', q):
+    explicit_food = bool(re.search(r'\b(fssai|ayurveda aahara|ayurvedic food|food|juice|herbal tea|dietary|nutraceuticals?)\b', q))
+    if explicit_food or (re.search(r'\blabell?ing\b', q) and (facts is None or facts.intended_use not in ('medicine','cosmetic'))):
         topics.append('food')
     proprietary_term = bool(re.search(r'\bpatent\s*(?:or|/)\s*proprietary\s+(?:(?:ayurvedic|siddha|unani)\s+)?(?:medicine|drug)s?\b', q))
-    if proprietary_term or re.search(r'\b(ayush|ayurvedic drug|ayurvedic medicine|ayurvedic product|classical medicine|classical ayurvedic|section 3\(h\))\b', q):
+    if proprietary_term or re.search(r'\b(ayush|ayurvedic\s+(?:drugs?|medicines?|products?)|classical medicines?|classical ayurvedic|cosmetics?|phytopharmaceuticals?|non.classical drugs?|section 3\(h\))\b', q):
         topics.append('ayush')
     if re.search(r'\b(patent|patentable|patentability|traditional knowledge|prior.art|tkdl|section (?:2|3|6|10|39|48)|inventive step|novelty|protect\w*)\b', q):
         # "patent or proprietary medicine" is a drug-law term, not patent ownership.
@@ -98,5 +99,8 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False, conte
     # conversation subject is a search hint, never legal evidence or permission
     # to bypass the safety/date/jurisdiction exclusions above. Explicit new
     # subjects take precedence over inherited hints.
+    if facts is not None:
+        from .assessment import fact_topics
+        topics.extend(fact_topics(question, facts))
     return list(dict.fromkeys(topics or [t for t in context_topics
         if t in ('patent','ayush','food','biodiversity')]))

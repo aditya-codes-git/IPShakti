@@ -14,7 +14,7 @@ export function voicePreferences(value: unknown): VoicePreferences {
 export function spokenAnswer(answer: Answer) {
   if (answer.status !== 'answered') return '';
   const kind=answer.routing?.dialogue?.kind;
-  const text=answer.claims.length?answer.claims.map(claim => claim.text).join(' '):kind==='general'||kind==='verification'?answer.message:'';
+  const text=answer.claims.length?answer.claims.map(claim => claim.text).join(' '):['general','verification','research_status'].includes(kind??'')?answer.message:'';
   return text.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
 }
 

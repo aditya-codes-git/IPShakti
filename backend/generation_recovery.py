@@ -17,6 +17,13 @@ class ProviderRefusal(ValueError):
     """Explicit provider safety refusal: do not route around it."""
 
 
+class PresentationError(ValueError):
+    """Draft failed the requested reading style, not a source-coverage finding."""
+    def __init__(self, feedback):
+        super().__init__('The draft did not meet the requested plain-language format.')
+        self.feedback=feedback
+
+
 class AuditUnavailable(Exception):
     """All available verifiers failed; redrafting cannot repair their outage."""
     def __init__(self, error):
@@ -106,6 +113,8 @@ def request_timeout(provider=None):
 
 
 def failure_kind(error):
+    if isinstance(error,PresentationError):
+        return 'presentation_unavailable'
     if isinstance(error, AuditUnavailable):
         return failure_kind(error.error)
     if isinstance(error, GenerationBudgetExceeded):

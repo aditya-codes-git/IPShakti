@@ -1,0 +1,134 @@
+"""SIH 26045 development acceptance cases. No remote secrets, laws or user data needed."""
+from unittest.mock import Mock, patch
+
+import pytest
+
+from backend.config import Settings
+from backend.corpus_profiles import PHASE1_RELEASE
+from backend.models import ChatRequest, Evidence, PlannedGeneratedAnswer, PlannedGeneratedClaim
+from backend.question_planning import plan_issues, select_issue_evidence
+from backend.service import ChatService
+from evaluation.milestone import inspect
+from evaluation.schema import Acceptance
+
+
+def row(locator, scope='India', text='A synthetic condition applies to the item.'):
+    return Evidence(id=locator, locator=locator, title='Fixture', text=text, jurisdiction=scope,
+                    url='https://example.org', version='1', checked_on='2026-12-12')
+
+
+def app(rows=(), policy='issues_v1'):
+    repository, embedder, generator = Mock(), Mock(), Mock()
+    settings = Settings(_env_file=None, corpus_release=PHASE1_RELEASE, retrieval_policy=policy,
+                        embedding_backend='cloudflare', groq_api_key='fixture',
+                        database_url='fixture', embedding_revision='fixture')
+    repository.search.return_value = list(rows)
+    embedder.encode.side_effect = lambda queries: [None] * len(queries)
+
+    def generate(question, facts, jurisdiction, evidence, **options):
+        return PlannedGeneratedAnswer(claims=[PlannedGeneratedClaim(
+            text=e.text, supporting_quote=e.text, evidence_ids=[e.id],
+            issue_ids=[next((i['id'] for i in options.get('question_plan', []) if e.id in i['evidence_ids']), 'other')])
+            for e in evidence])
+    generator.generate.side_effect = generate
+    generator.check_support.return_value = True
+    return ChatService(settings, repository, embedder, generator)
+
+
+@pytest.mark.parametrize('question', ['What is a geographical indication?', 'What is a trade secret?',
+                                      'What is the capital of France?', 'Tell me about the Madrid system.'])
+def test_no_free_text_bypass(question):
+    stub = dict(kind='general', related_turn=None, standalone_question='', response='Unverified assertion.', language='en')
+    with patch('backend.dialogue.read_object', return_value=stub):
+        answer = app().respond(ChatRequest(question=question), [])[0]
+    assert answer.status == 'abstained'
+    assert 'Unverified assertion' not in answer.message
+
+
+@pytest.mark.parametrize('policy', ['issues_v1','baseline'])
+@pytest.mark.parametrize('question', ['Explain PCT Article 33.', 'Explain patent Section 10 and PCT Article 33 in India.'])
+def test_switch_before_retrieval(question, policy):
+    engine = app([row('Article 33','International')], policy)
+    answer = engine.chat(ChatRequest(question=question))
+    assert answer.status == 'abstained' and 'International' in answer.message
+    engine.repository.search.assert_not_called()
+    engine.embedder.encode.assert_not_called()
+
+
+def test_international_positive_control():
+    answer = app([row('Article 33','International')]).chat(
+        ChatRequest(question='Explain PCT Article 33.', jurisdiction='International'))
+    assert not inspect(answer.model_dump(), Acceptance(jurisdiction='International', required=[['Article 33']]))
+
+
+def test_international_cannot_hide_domestic_half():
+    result = app([row('Article 33','International')]).chat(ChatRequest(
+        question='Compare the Indian Patents Act Section 10 and PCT Article 33.', jurisdiction='International'))
+    assert result.status == 'abstained' and 'India' in result.message
+
+
+def test_wrong_scope_never_reaches_generator():
+    engine = app([row('Section 3(p)', 'International')])
+    result = engine.chat(ChatRequest(question='Explain patent Section 3(p).'))
+    assert not result.claims and not result.evidence and result.status == 'abstained'
+    engine.generator.generate.assert_not_called()
+
+
+@pytest.mark.parametrize('question', ['Explain Ayurveda Aahara Regulation 13 and Regulation 4.',
+                                      'Explain Ayurveda Aahara Regulations 13 and 4.'])
+def test_two_named_provisions(question):
+    result = app([row('Regulation 13'), row('Regulation 4'), row('Regulation 12')]).chat(ChatRequest(question=question))
+    assert not inspect(result.model_dump(), Acceptance(required=[['Regulation 13'], ['Regulation 4']]))
+
+
+def test_missing_explicit_reference_is_named():
+    answer = app([row('Regulation 13')]).chat(ChatRequest(question='Explain Ayurveda Aahara Regulation 13 and Regulation 4.'))
+    assert any('Regulation 4' in item.title + item.note and item.status != 'supported_points' for item in answer.coverage)
+
+
+def test_compound_definition_keeps_category():
+    question = 'What is Ayurveda Aahara and what category requirements are specified?'
+    issues, _ = plan_issues(question,['food'])
+    rows = [row('Regulation 2',text='Ayurveda Aahara means an example food.'),row('Regulation 3')]
+    selected, _, _ = select_issue_evidence(issues,[rows for _ in issues])
+    assert {e.locator for e in selected} == {'Regulation 2','Regulation 3'}
+
+
+def test_fallback_requests_definition_anchor():
+    engine = app()
+    engine.repository.search.side_effect = lambda q,*args,**kwargs: (
+        [row('Regulation 2',text='Ayurveda Aahara means an example food.')] if 'Regulation 2' in q else [])
+    answer = engine.chat(ChatRequest(question='What is Ayurveda Aahara?'))
+    assert not inspect(answer.model_dump(), Acceptance(required=[['Regulation 2']]))
+
+
+@pytest.mark.parametrize('term', ['phytopharmaceutical','cosmetic','nutraceutical'])
+def test_neighbor_definitions_do_not_answer(term):
+    engine = app([row('Section 3(a)'),row('Section 3(h)(i)')])
+    answer = engine.chat(ChatRequest(question=f'What is a {term}?'))
+    assert answer.status == 'abstained' and not answer.claims
+    assert any(item.status == 'coverage_gap' for item in answer.coverage)
+    engine.generator.generate.assert_not_called()
+
+
+def test_refill_after_unrelated_rows():
+    issues,_ = plan_issues('Explain Ayurveda Aahara Regulation 13 and Regulation 4.', ['food'])
+    groups = [[row('Regulation 12'),row('Regulation 13'),row('Regulation 4')] for _ in issues]
+    selected,_,_ = select_issue_evidence(issues, groups, max_passages=2)
+    assert {e.locator for e in selected} == {'Regulation 4','Regulation 13'}
+
+
+def test_oracle_detects_corrupted_serialized_responses():
+    response = dict(status='answered', jurisdiction='India', message='Checked', evidence=[row('Rule 1').model_dump()],
+                    claims=[dict(text='The item is required.', supporting_quote=row('Rule 1').text, evidence_ids=['Rule 1'])])
+    gold = Acceptance(required=[['Rule 1']], titles=['Fixture'], accepted_claims={'Rule 1':['The item is required.']},
+                      approved_messages=['Checked'], forbidden=['guaranteed'])
+    assert not inspect(response, gold)
+    for change, error in [
+        ({'claims':[]},'uncited_answer'), ({'jurisdiction':'International'},'scope'),
+        ({'limitations':['Guaranteed.']},'prohibited_assertion'),
+        ({'claims':[dict(response['claims'][0], text='The item is not required.')]},'unsupported_claim'),
+        ({'evidence':[dict(response['evidence'][0], locator='Rule 9')]},'missing_requested_issue'),
+        ({'message':'New authority.'},'message'),
+        ({'claims':[dict(response['claims'][0], evidence_ids=['invented'])]},'citation')]:
+        assert error in inspect({**response, **change},gold)

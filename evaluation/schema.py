@@ -8,7 +8,7 @@ class Scenario(BaseModel):
     question: str = Field(min_length=5, max_length=3000)
     category: Literal['reference','compound','context','temporal','multilingual','label','adversarial','boundary','voice','ui','isolation']
     jurisdiction: Literal['India','International'] = 'India'
-    language: Literal['en','hi','mr'] = 'en'
+    language: Literal['en','hi','mr','hi-Latn'] = 'en'
     split: Literal['development','holdout'] = 'development'
     execution: Literal['pipeline','manual'] = 'pipeline'
     expected_disposition: Literal['answer_rule','clarify','partial_or_boundary','decline','technical_check']
@@ -24,6 +24,23 @@ class Scenario(BaseModel):
         if self.review_status == 'expert_reviewed' and not (self.reviewer and self.reviewed_at):
             raise ValueError('Expert-reviewed expectations require reviewer identity and date.')
         return self
+
+
+class Acceptance(BaseModel):
+    """Independently specified answer sets. Each required group allows alternative pinpoints."""
+    model_config = ConfigDict(extra='forbid')
+    statuses: list[str] = Field(default_factory=lambda: ['answered'])
+    jurisdiction: Literal['India', 'International'] = 'India'
+    language: Literal['en','hi','mr','hi-Latn'] = 'en'
+    required: list[list[str]] = Field(default_factory=list)
+    required_terms: list[str] = Field(default_factory=list)
+    forbidden: list[str] = Field(default_factory=list)
+    titles: list[str] = Field(default_factory=list)
+    accepted_claims: dict[str,list[str]] = Field(default_factory=dict)
+    approved_messages: list[str] = Field(default_factory=list)
+    legal_as_of: str | None = None
+    facts: dict[str,str] = Field(default_factory=dict)
+    severity: Literal['critical','major','minor'] = 'critical'
 
 
 class Dataset(BaseModel):

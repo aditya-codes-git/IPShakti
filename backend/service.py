@@ -164,6 +164,18 @@ class ChatService:
         if answer.routing.get('question_intent') == 'scope_switch':
             return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
         result = self.languages.localize(answer, output_language)
+        if self.settings.knowledge_channel and result.evidence:
+            manifest = result.retrieval.get('manifest')
+            try:
+                eligible = manifest and self.repository.evidence_still_eligible(
+                    {e.id for e in result.evidence},request.legal_as_of,manifest=manifest)
+            except Exception:
+                retrieval_logger.warning('reviewed_package_recheck_failed request_id=%s',result.request_id)
+                eligible = False
+            if not eligible:
+                return ChatResponse(status='abstained', jurisdiction=request.jurisdiction,
+                    classification=classify(ProductFacts()), request_id=result.request_id,
+                    corpus_release=self.settings.corpus_release, message='The reviewed package changed. Please retry.')
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
             result.request_id, result.status, json.dumps(result.routing.get('attempts', []), separators=(',', ':')))
         retrieval_logger.info('answer_routing_complete request_id=%s difficulty=%s preferred=%s used=%s language=%s language_status=%s',
@@ -291,6 +303,11 @@ class ChatService:
                                          exact_lookups=sum(issue.requested for issue in issues),
                                          issues=issue_metadata, context_characters=context_characters,
                                          context_limit=18000, passage_limit=8, deferred_issues=len(deferred))
+            if self.settings.knowledge_channel and evidence:
+                manifests = {e.provenance.get('manifest') for e in evidence}
+                if len(manifests) != 1 or None in manifests:
+                    return ChatResponse(**base,status='abstained',message='The reviewed package changed during retrieval.')
+                base['retrieval'].update(manifest=manifests.pop(),knowledge_scope='reviewed_package')
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
                                   base['retrieval']['dimensions'], len(evidence), base['retrieval']['latency_ms'])
@@ -441,7 +458,8 @@ class ChatService:
             used = {i for c in claims for i in c.evidence_ids}
             # Reviews may change while the model is generating. Never show a
             # successful explanation backed by evidence that was just revoked.
-            if self.settings.knowledge_enabled and not self.repository.evidence_still_eligible(used,request.legal_as_of):
+            pin = {'manifest':base['retrieval']['manifest']} if self.settings.knowledge_channel else {}
+            if self.settings.knowledge_enabled and not self.repository.evidence_still_eligible(used,request.legal_as_of,**pin):
                 return ChatResponse(**base,status='abstained',message='Source review status changed while this answer was being prepared. Please retry.',
                     limitations=['No generated explanation is shown because its evidence is no longer eligible.'])
             support_partial = partial

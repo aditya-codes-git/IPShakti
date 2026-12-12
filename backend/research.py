@@ -207,14 +207,13 @@ class ResearchStore:
     def source(self, source_id):
         # Reuse the current release/eligibility policy; never expose unapproved
         # chunks, embeddings, raw document storage or arbitrary fetched URLs.
-        from .knowledge import eligibility_sql
-        policy = eligibility_sql(None) if self.repository.settings.knowledge_enabled else ''
+        from .repository import evidence_scope
+        policy, params = evidence_scope(self.repository)
         with self.repository.pool.connection() as conn:
             return conn.execute('''select c.id,c.locator,c.content as text,s.title,s.url,s.version,s.checked_on,s.jurisdiction
                 from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
-                where s.id=%(source)s and c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
-                and s.review_status='technical_checked' and s.active '''+policy+''' order by c.locator limit 200''',
-                {'source':source_id,'releases':self.repository.releases(),'revision':self.repository.settings.embedding_revision}).fetchall()
+                where s.id=%(source)s and '''+policy+''' order by c.locator limit 200''',
+                dict(params,source=source_id)).fetchall()
 
 
 def report_markdown(data):

@@ -4,7 +4,7 @@ from typing import Literal
 import os
 from urllib.parse import urlparse
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     feature_label_review: bool = True
     feature_fact_suggestions: bool = True
     knowledge_enabled: bool = False
+    knowledge_channel: str = Field(default='',pattern=r'^(?:[a-z][a-z0-9_-]{0,47})?$')
     retrieval_policy: Literal['baseline', 'issues_v1'] = 'baseline'
     knowledge_extra_release: str = ''
     knowledge_admin_user_ids: str = ''
@@ -53,6 +54,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode='after')
     def isolated_staging(self):
+        if self.knowledge_channel and not self.knowledge_enabled:
+            raise ValueError('A reviewed channel requires knowledge eligibility checks.')
         if self.app_env != 'staging':
             return self
         ref = self.staging_project_ref

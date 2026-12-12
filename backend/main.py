@@ -158,13 +158,14 @@ def create_app(service=None):
         corpus = json.loads(corpus_path.read_text(encoding='utf-8'))
         if corpus['release'] != settings.corpus_release:
             return {'release': settings.corpus_release, 'sources': [], 'error': 'Source manifest does not match selected release.'}
-        if settings.knowledge_enabled and settings.knowledge_extra_release:
+        if settings.knowledge_enabled and (settings.knowledge_extra_release or settings.knowledge_channel):
             inventory=repository.source_inventory()
             authorities={source['id']:source['authority'] for source in corpus['sources']}
             eligible=[source for source in inventory if source['eligible_passages']]
-            return {'release':corpus['release'],'supplementary_release':settings.knowledge_extra_release,
+            return {'release':settings.knowledge_channel or corpus['release'],
+                    'supplementary_release':None if settings.knowledge_channel else settings.knowledge_extra_release,
                     'indexed_passages':sum(source['eligible_passages'] for source in eligible),
-                    'coverage':corpus.get('scope'),'sources':[
+                    'coverage':'Reviewed package only' if settings.knowledge_channel else corpus.get('scope'),'sources':[
                         {**{key:source[key] for key in ('id','title','url','version','topic')},
                          'authority':authorities.get(source['id'],source['title'].split(' · ')[0])}
                         for source in eligible]}

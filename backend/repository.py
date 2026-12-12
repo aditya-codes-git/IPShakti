@@ -86,6 +86,28 @@ def evidence_from_row(row):
     return Evidence(**row)
 
 
+def evidence_scope(repository, as_of=None, manifest=None):
+    """Construct a common predicate over chunks c and sources s. Bind all runtime values."""
+    settings = repository.settings
+    predicate = "s.review_status='technical_checked' and s.active and c.embedding_revision=%(revision)s"
+    params = dict(revision=settings.embedding_revision, legal_as_of=as_of)
+    channel = getattr(settings, 'knowledge_channel', '')
+    if channel:
+        params.update(channel=channel, manifest=manifest, model=settings.embedding_model)
+        return predicate + ''' and c.id in (
+            select chunk_id from ipshakti.reviewed_ids(%(channel)s,%(revision)s,%(legal_as_of)s::date)
+            join ipshakti.review_manifests m on m.digest=manifest
+            where m.payload->>'model'=%(model)s and (%(manifest)s::text is null or manifest=%(manifest)s))''', params
+    params['releases'] = repository.releases()
+    predicate += ' and c.release=any(%(releases)s)'
+    if settings.knowledge_enabled:
+        from .knowledge import eligibility_sql
+        predicate += eligibility_sql(as_of)
+    elif as_of is not None:
+        raise ValueError('Date-reviewed retrieval is not enabled.')
+    return predicate, params
+
+
 class Repository:
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -108,73 +130,56 @@ class Repository:
             self._pool.close()
 
     def count(self) -> int:
-        with self.pool.connection() as conn:
-            from .knowledge import eligibility_sql
-            policy = eligibility_sql(None) if self.settings.knowledge_enabled else ''
-            return conn.execute('''select count(*) as n from ipshakti.chunks c
-                join ipshakti.sources s on s.id=c.source_id
-                where c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
-                and s.active and s.review_status='technical_checked' ''' + policy,
-                {'releases':self.releases(),'revision':self.settings.embedding_revision}).fetchone()['n']
+        return sum(row['eligible_passages'] for row in self.source_inventory())
 
     def source_inventory(self):
-        from .knowledge import eligibility_sql
-        policy = eligibility_sql(None) if self.settings.knowledge_enabled else ''
+        predicate, params = evidence_scope(self)
+        # Snapshot mode retains indexed counts for disabled rows. Reviewed mode only reports its own selection.
+        inventory = predicate if self.settings.knowledge_channel else 'c.release=any(%(releases)s) and c.embedding_revision=%(revision)s'
         with self.pool.connection() as conn:
-            return conn.execute('''select s.id,s.title,s.url,s.topic,s.version,s.checked_on::text as source_checked_on,
-                count(*) as indexed_passages,
-                count(*) filter (where s.active and s.review_status='technical_checked' '''+policy+''') as eligible_passages,
+            return conn.execute(f'''select s.id,s.title,s.url,s.topic,s.version,s.checked_on::text as source_checked_on,
+                count(*) as indexed_passages, count(*) filter (where {predicate}) as eligible_passages,
                 count(distinct s.id) as source_records
                 from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
-                where c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
-                group by s.id order by s.topic,s.id''',
-                {'releases':self.releases(),'revision':self.settings.embedding_revision}).fetchall()
+                where {inventory} group by s.id order by s.topic,s.id''', params).fetchall()
 
     def releases(self):
         return [self.settings.corpus_release]+([self.settings.knowledge_extra_release]
             if self.settings.knowledge_enabled and self.settings.knowledge_extra_release else [])
 
-    def evidence_still_eligible(self,ids,legal_as_of=None,*,connection=None):
-        if not self.settings.knowledge_enabled:return True
-        from .knowledge import eligibility_sql
-        sql='''select c.id from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
-          where c.id=any(%(ids)s) and c.release=any(%(releases)s) and c.embedding_revision=%(revision)s
-            and s.review_status='technical_checked' and s.active'''+eligibility_sql(legal_as_of)
+    def evidence_still_eligible(self,ids,legal_as_of=None,*,connection=None,manifest=None):
+        if not self.settings.knowledge_enabled:
+            return True
+        predicate, params = evidence_scope(self,legal_as_of,manifest)
         with (nullcontext(connection) if connection is not None else self.pool.connection()) as conn:
-            rows=conn.execute(sql,{'ids':list(ids),'releases':self.releases(),
-                'revision':self.settings.embedding_revision,'legal_as_of':legal_as_of}).fetchall()
-        return {r['id'] for r in rows}==set(ids)
+            rows = conn.execute(f'''select c.id from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
+                where c.id=any(%(ids)s) and {predicate}''',dict(params,ids=list(ids))).fetchall()
+        return bool(ids) and {r['id'] for r in rows}==set(ids)
 
-    def knowledge_query(self,sql,as_of):
-        sql=sql.replace('c.release = %(release)s','c.release = any(%(releases)s)')
-        if self.settings.knowledge_enabled:
-            from .knowledge import eligibility_sql
-            sql=sql.replace("and s.review_status = 'technical_checked' and s.active", "and s.review_status = 'technical_checked' and s.active"+eligibility_sql(as_of))
-            marker='from eligible e left join fused f' if 'from eligible e left join fused f' in sql else 'from eligible e cross join query_terms'
-            metadata=''' ,(select jsonb_build_object('snapshot_id',kv.snapshot_id,'version_id',kv.id,
+    def search_parts(self, as_of):
+        predicate, params = evidence_scope(self, as_of)
+        manifest = ('(select digest from ipshakti.review_channels where name=%(channel)s)'
+                    if self.settings.knowledge_channel else 'null::text')
+        provenance = f''' ,(select jsonb_build_object('manifest',{manifest},'snapshot_id',kv.snapshot_id,'version_id',kv.id,
               'effective_from',kv.effective_from,'effective_until',kv.effective_until,'dates_verified',kv.dates_verified,
               'page_start',kv.page_start,'page_end',kv.page_end,
               'tables',coalesce((select jsonb_agg(jsonb_build_object('artifact_id',kt.id,'review_state',kt.state,'reviewed_at',kt.reviewed_at,'artifact',kt.payload)) from ipshakti.knowledge_tables kt
                 where kt.version_id=kv.id and kt.state='legal_reviewed'),'[]'::jsonb))
-              from ipshakti.knowledge_versions kv where kv.chunk_id=e.id) as provenance '''
-            sql=sql.replace(marker,metadata+marker)
-        elif as_of is not None:
-            raise ValueError('Date-reviewed retrieval is not enabled.')
-        return sql
+              from ipshakti.knowledge_versions kv where kv.chunk_id=e.id) as provenance ''' if self.settings.knowledge_enabled else ''
+        eligible = f'''with eligible as materialized (
+          select c.*, s.title, s.url, s.version, s.checked_on, s.jurisdiction, s.review_status
+          from ipshakti.chunks c join ipshakti.sources s on s.id = c.source_id
+          where {predicate} and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
+        )'''
+        return eligible, provenance, params
 
     @observed('retrieval')
     def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
         if vector is None or REFERENCE.fullmatch(question):
             return self.search_lexical(question, jurisdiction, topic, legal_as_of)
         # Both candidate searches share the same permission/version/jurisdiction boundary.
-        sql = '''
-        with eligible as materialized (
-          select c.*, s.title, s.url, s.version, s.checked_on, s.jurisdiction, s.review_status
-          from ipshakti.chunks c join ipshakti.sources s on s.id = c.source_id
-          where c.release = %(release)s and c.embedding_revision = %(revision)s
-            and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
-            and s.review_status = 'technical_checked' and s.active
-        ), query_terms as (QUERY_TERMS), keywords as (
+        eligible, provenance, params = self.search_parts(legal_as_of)
+        sql = f'''{eligible}, query_terms as (QUERY_TERMS), keywords as (
           select id, row_number() over(order by RECIPE_NAME_ORDERts_rank_cd(fts, query_terms.query, 2) desc, id) as rank
           from eligible cross join query_terms where fts @@ query_terms.query order by rank, id limit 30
         ), semantic as (
@@ -187,7 +192,7 @@ class Repository:
           from keywords k full outer join semantic d on k.id=d.id
         )
         select e.id, e.title, e.locator, e.content as text, e.url, e.jurisdiction,
-          e.version, e.checked_on::text, e.review_status, coalesce(f.score,0) as score
+          e.version, e.checked_on::text, e.review_status, coalesce(f.score,0) as score {provenance}
         from eligible e left join fused f on e.id=f.id
         where f.id is not null or e.locator ~* %(pinpoints)s
         order by (e.locator ~* %(pinpoints)s) desc, RECIPE_EXACT_ORDERf.score desc nulls last, e.id limit 6
@@ -197,26 +202,18 @@ class Repository:
         sql = sql.replace('QUERY_TERMS', recipe_terms_sql(terms) if recipe_catalog else terms)
         sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('') if recipe_catalog else '')
         sql = sql.replace('RECIPE_EXACT_ORDER',recipe_exact_order('e.') if recipe_catalog else '')
-        sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
-            rows = conn.execute(sql, {'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
-                                     'topic': topic, 'release': self.settings.corpus_release,
-                                     'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
+            rows = conn.execute(sql, {**params, 'q': question, 'v': json.dumps(vector), 'jurisdiction': jurisdiction,
+                                     'topic': topic,
                                      'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
         return [evidence_from_row(r) for r in rows]
 
     @observed('lexical_retrieval')
     def search_lexical(self, question: str, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
-        sql = '''
-        with eligible as materialized (
-          select c.*,s.title,s.url,s.jurisdiction,s.version,s.checked_on,s.review_status
-          from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
-          where c.release = %(release)s and c.embedding_revision = %(revision)s
-            and s.jurisdiction = %(jurisdiction)s and s.topic = %(topic)s
-            and s.review_status = 'technical_checked' and s.active
-        ), query_terms as (QUERY_TERMS)
+        eligible, provenance, params = self.search_parts(legal_as_of)
+        sql = f'''{eligible}, query_terms as (QUERY_TERMS)
         select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
-          e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
+          e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score {provenance}
         from eligible e cross join query_terms where (not %(exact)s and e.fts @@ query_terms.query) or e.locator ~* %(pinpoints)s
         order by (e.locator ~* %(pinpoints)s) desc,RECIPE_EXACT_ORDERRECIPE_NAME_ORDERscore desc,e.id limit 6
         '''
@@ -225,11 +222,8 @@ class Repository:
         sql = sql.replace('QUERY_TERMS',recipe_terms_sql(terms) if recipe_catalog else terms)
         sql = sql.replace('RECIPE_NAME_ORDER',recipe_name_order('e.') if recipe_catalog else '')
         sql = sql.replace('RECIPE_EXACT_ORDER',recipe_exact_order('e.') if recipe_catalog else '')
-        sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
-            rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
+            rows = conn.execute(sql, {**params, 'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
                                       'exact':bool(REFERENCE.fullmatch(question)),
-                                      'release': self.settings.corpus_release,
-                                      'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
                                       'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()
         return [evidence_from_row(r) for r in rows]

@@ -70,6 +70,13 @@ class ChatStore:
     def cache_sources_current(self,answer,legal_as_of,connection):
         if not getattr(getattr(self.repository,'settings',None),'knowledge_enabled',False):return True
         ids={eid for claim in answer.get('claims',[]) for eid in claim.get('evidence_ids',[])}
+        manifest = answer.get('retrieval',{}).get('manifest')
+        if getattr(self.repository.settings,'knowledge_channel',''):
+            # A negative entry cannot establish that a newly selected package also lacks evidence.
+            return bool(ids and manifest and self.repository.evidence_still_eligible(
+                ids,legal_as_of,connection=connection,manifest=manifest))
+        if manifest:
+            return False
         return not ids or self.repository.evidence_still_eligible(ids,legal_as_of,connection=connection)
 
     def list(self, user_id, offset=0, query=''):

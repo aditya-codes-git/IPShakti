@@ -8,9 +8,9 @@ from .knowledge_models import official_url,digest,identity
 MAX_BYTES=20*1024*1024
 
 
-def fetch_official(url,expected_pdf=False):
+def fetch_official(url,expected_pdf=False,*,timeout=15):
     current=official_url(url)
-    with httpx.Client(timeout=httpx.Timeout(15,connect=5),follow_redirects=False) as client:
+    with httpx.Client(timeout=httpx.Timeout(timeout,connect=min(timeout,20)),follow_redirects=False) as client:
         for _ in range(4):
             with client.stream('GET',current,headers={'User-Agent':'IPShakti-source-review/1.0'}) as response:
                 if response.status_code in (301,302,303,307,308):

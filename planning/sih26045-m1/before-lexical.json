@@ -1,0 +1,256 @@
+{
+  "utc": "2026-12-12T16:02:10.979766+00:00",
+  "mode": "lexical",
+  "runs": [
+    {
+      "case": "tea_category_claims_labels",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 1.844,
+      "selected": [
+        "Regulation 2",
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13",
+        "Order paragraph 2",
+        "Order paragraph 3"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "juice_claims_labels",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 1.047,
+      "selected": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "direct_label_provision",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.453,
+      "selected": [
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "food_definition",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.265,
+      "selected": [
+        "Regulation 2"
+      ],
+      "missing": [
+        "Regulation 3"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "patent_provisions",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 1.204,
+      "selected": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10",
+        "Section 10"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "pct_provisions",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.734,
+      "selected": [
+        "Article 27",
+        "Article 33"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "paired",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.406,
+      "selected": [
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [
+        "Regulation 4"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "single",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.375,
+      "selected": [
+        "Regulation 4"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "definition",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.344,
+      "selected": [],
+      "missing": [
+        "Regulation 2"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "exclusion",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.359,
+      "selected": [
+        "Section 3(p)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "switch",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.36,
+      "selected": [
+        "Article 33"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "mixed",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.718,
+      "selected": [
+        "Article 33",
+        "Section 10",
+        "FAQ 1",
+        "Section 10",
+        "Article 45",
+        "Section 120",
+        "Article 10",
+        "Section 82"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "six",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 1.625,
+      "selected": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10",
+        "Section 39",
+        "Section 48"
+      ],
+      "missing": [
+        "Section 6"
+      ],
+      "deferred": [
+        "Section 6"
+      ],
+      "passed": true
+    },
+    {
+      "case": "paraphrase",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.25,
+      "selected": [
+        "Section 3(p)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "phyto",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.5,
+      "selected": [
+        "Section 3(a)",
+        "Section 3(h)(i)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "cosmetic",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.422,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "nutraceutical",
+      "requested": "lexical",
+      "actual": "text_only",
+      "seconds": 0.282,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    }
+  ],
+  "revision": "84f9030c62ae375d47b7f1cbe29b6f6706278c08",
+  "fixture": "fe7f9385da857e868d279be5f08c8a6fa0c43fa6af31312e160c13c847dc5ec1",
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "settings": {
+    "retrieval_policy": "issues_v1",
+    "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+    "groq_model": "openai/gpt-oss-120b",
+    "groq_language_model": "openai/gpt-oss-20b",
+    "nvidia_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "eligible": 436
+}

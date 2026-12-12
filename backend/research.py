@@ -10,6 +10,24 @@ from psycopg.types.json import Jsonb
 
 from .auth import AuthUser, require_user
 from .models import ProductFacts
+from .answer_policy import reusable
+
+
+def scoped_findings(conn, user, workspace=None):
+    """Also check legacy snapshots against their original turn on display and export."""
+    query = '''select f.*, t.jurisdiction as turn_scope from ipshakti.research_findings f
+        join ipshakti.chat_turns t on t.id=f.turn_id where f.user_id=%s'''
+    params = (user,)
+    if workspace:
+        query += ' and f.workspace_id=%s'
+        params += (workspace,)
+    findings = conn.execute(query+' order by f.created_at desc limit 200', params).fetchall()
+    return [item for item in findings if snapshot_matches(item['snapshot'],item['turn_scope'])]
+
+
+def snapshot_matches(snapshot, scope):
+    return snapshot.get('jurisdiction',scope) == scope and all(
+        row.get('jurisdiction',scope) == scope for row in snapshot.get('evidence',[]))
 
 
 class Profile(BaseModel):
@@ -95,14 +113,16 @@ class ResearchStore:
             chats = conn.execute('''select c.id,c.title,c.title_status,c.updated_at,c.pinned_at from ipshakti.conversations c
                 join ipshakti.workspace_conversations m on m.conversation_id=c.id where m.workspace_id=%s and c.user_id=%s
                 order by c.updated_at desc limit 200''', (workspace,user)).fetchall()
-            turns = conn.execute('''select t.id,t.question,t.answer,t.sequence from ipshakti.chat_turns t
+            turns = conn.execute('''select t.id,t.question,t.answer,t.sequence,t.jurisdiction from ipshakti.chat_turns t
                 join ipshakti.conversations c on c.id=t.conversation_id join ipshakti.workspace_conversations m on m.conversation_id=c.id
                 where m.workspace_id=%s and c.user_id=%s and t.answer is not null order by t.sequence desc limit 100''', (workspace,user)).fetchall()
-            findings = conn.execute('select * from ipshakti.research_findings where user_id=%s and workspace_id=%s order by created_at desc limit 200', (user,workspace)).fetchall()
+            findings = scoped_findings(conn,user,workspace)
             tasks = conn.execute('select * from ipshakti.research_tasks where workspace_id=%s order by created_at', (workspace,)).fetchall()
             unresolved, sources, seen = [], {}, set()
             for turn in turns:
                 answer = turn['answer'] or {}
+                if not reusable(answer, turn['jurisdiction']):
+                    continue
                 for issue in answer.get('coverage') or []:
                     key = (turn['id'],issue.get('id'),issue.get('title'))
                     if key in seen:
@@ -123,30 +143,39 @@ class ResearchStore:
         with self.repository.pool.connection() as conn:
             if data.workspace_id:
                 self.owned(conn,user,data.workspace_id)
-            row = conn.execute('''select t.answer from ipshakti.chat_turns t join ipshakti.conversations c on c.id=t.conversation_id
+            row = conn.execute('''select t.answer,t.jurisdiction from ipshakti.chat_turns t join ipshakti.conversations c on c.id=t.conversation_id
                 where t.id=%s and c.user_id=%s''', (data.turn_id,user)).fetchone()
             if not row or not row['answer']:
                 raise HTTPException(404, 'Saved response not found.')
             answer = row['answer']
+            if not snapshot_matches(answer,row['jurisdiction']):
+                raise HTTPException(422, 'Source jurisdiction mismatch. Repeat the question before saving.')
             claims = answer.get('claims') or []
             if data.claim_index >= len(claims):
                 raise HTTPException(422, 'This response has no matching finding.')
             claim = claims[data.claim_index]
-            snapshot = {'claim':claim,'evidence':[s for s in answer.get('evidence',[]) if s['id'] in claim.get('evidence_ids',[])],
+            snapshot = {'jurisdiction':row['jurisdiction'],'claim':claim,'evidence':[s for s in answer.get('evidence',[]) if s['id'] in claim.get('evidence_ids',[])],
                         'limitations':answer.get('limitations',[]),'status':answer.get('status'),'request_id':answer.get('request_id'),
                         'language':answer.get('language','en'),'message':answer.get('message',''),'coverage':answer.get('coverage',[]),'evidence_status':answer.get('evidence_status',''),'disclaimer':answer.get('disclaimer',''),'label':'Saved response excerpt; not independent product approval.'}
-            return conn.execute('''insert into ipshakti.research_findings(id,user_id,workspace_id,turn_id,claim_index,snapshot)
+            saved = conn.execute('''insert into ipshakti.research_findings(id,user_id,workspace_id,turn_id,claim_index,snapshot)
                 values(%s,%s,%s,%s,%s,%s) on conflict(user_id,turn_id,claim_index) do update
                 set workspace_id=coalesce(excluded.workspace_id,ipshakti.research_findings.workspace_id) returning *''',
                 (uuid4(),user,data.workspace_id,data.turn_id,data.claim_index,Jsonb(snapshot))).fetchone()
+            if not snapshot_matches(saved['snapshot'],row['jurisdiction']):
+                raise HTTPException(422, 'This saved excerpt has inconsistent source jurisdictions.')
+            return saved
 
     def findings(self, user):
         with self.repository.pool.connection() as conn:
-            return conn.execute('select * from ipshakti.research_findings where user_id=%s order by created_at desc limit 200', (user,)).fetchall()
+            return scoped_findings(conn,user)
 
     def note(self, user, finding, data):
         with self.repository.pool.connection() as conn:
-            row = conn.execute('update ipshakti.research_findings set note=%s where id=%s and user_id=%s returning *', (data.note,finding,user)).fetchone()
+            row = conn.execute('''update ipshakti.research_findings f set note=%s from ipshakti.chat_turns t
+                where f.id=%s and f.user_id=%s and f.turn_id=t.id returning f.*,t.jurisdiction as turn_scope''',
+                (data.note,finding,user)).fetchone()
+            if row and not snapshot_matches(row['snapshot'],row['turn_scope']):
+                raise HTTPException(422, 'This saved excerpt has inconsistent source jurisdictions.')
             if not row:
                 raise HTTPException(404, 'Finding not found.')
             return row

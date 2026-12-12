@@ -1,0 +1,96 @@
+"""One scope per request. A model can propose topics but cannot grant access to another layer."""
+from dataclasses import dataclass
+import re
+from uuid import uuid4
+
+from .classification import classify
+from .models import ChatResponse, Jurisdiction, ProductFacts
+from .verification import source_quote
+
+
+@dataclass(frozen=True)
+class Scope:
+    jurisdiction: Jurisdiction
+
+    def permits(self, topic):
+        return (topic == 'pct') == (self.jurisdiction == 'International')
+
+    def conflict(self, text):
+        international = re.search(
+            r'\b(?:pct|patent cooperation|(?:international|worldwide|global) patent|trips|nagoya protocol|'
+            r'budapest treaty|(?:madrid|hague) (?:system|agreement|protocol)|gratk|'
+            r'convention on biological diversity)\b', text, re.I)
+        domestic = re.search(
+            r'\b(?:indian patents?|patents? act|section\s+\d|fssai|ayurveda aaha?ra?|'
+            r'biological diversity act|ip india|nba|ayush rules?)\b', text, re.I)
+        return bool(international if self.jurisdiction == 'India' else domestic)
+
+    def switch(self, release):
+        other = 'International' if self.jurisdiction == 'India' else 'India'
+        return ChatResponse(status='abstained', jurisdiction=self.jurisdiction,
+            message=f'Choose {other} for that part of the question. Ask about each jurisdiction separately to keep the sources distinct.',
+            classification=classify(ProductFacts()), request_id=str(uuid4()), corpus_release=release,
+            retrieval={'mode':'not_run'}, routing={'question_intent':'scope_switch'})
+
+
+def conversational_reply(question, language):
+    """Never publish the interpreter's free-form response."""
+    if re.fullmatch(r'\s*(?:hello|hi|hey|namaste|नमस्ते|नमस्कार|thanks?|thank you)[.!?\s]*',question,re.I):
+        return {'hi':'नमस्ते! आप क्या जानना चाहते हैं?', 'mr':'नमस्कार! तुम्हाला काय जाणून घ्यायचे आहे?',
+                'hi-Latn':'Namaste! Aap kya jaanna chahte hain?'}.get(language, 'Hello! What would you like to discuss?')
+    if re.fullmatch(r'\s*(?:help|what can you do|how (?:do i|can i) use (?:this|ipshakti))[?.!\s]*',question,re.I):
+        return {'hi':'क्षेत्र चुनें और आयुर्वेद से संबंधित प्रश्न पूछें।',
+                'mr':'क्षेत्र निवडा आणि आयुर्वेदाशी संबंधित प्रश्न विचारा.',
+                'hi-Latn':'Kshetra chunein aur Ayurveda se juda sawaal poochhein.'}.get(
+                    language, 'Choose a jurisdiction and ask about Ayurveda, intellectual property or product rules.')
+    # Preserve the existing harmless arithmetic shortcut without accepting model prose.
+    product = re.fullmatch(r'\s*(?:what is )?(\d{1,9})\s*(?:multiplied by|times|[x*×])\s*(\d{1,9})[? .]*',question,re.I)
+    if product:
+        return str(int(product[1]) * int(product[2]))
+    return None
+
+
+def valid_packet(data, jurisdiction):
+    """Validate a serialized packet on reuse, including each source attached to each claim."""
+    if data.get('jurisdiction', jurisdiction) != jurisdiction:
+        return False
+    rows = data.get('evidence', [])
+    sources = {e['id']:e for e in rows}
+    if len(rows) != len(sources) or any(e.get('jurisdiction') != jurisdiction for e in rows):
+        return False
+    if data.get('status') != 'answered' and data.get('claims'):
+        return False
+    for claim in data.get('claims', []):
+        if not claim.get('evidence_ids') or not claim.get('supporting_quote'):
+            return False
+        for key in claim['evidence_ids']:
+            if key not in sources or not source_quote(claim['supporting_quote'], sources[key].get('text','')):
+                return False
+    return True
+
+
+def reusable(data, jurisdiction):
+    if not data or not valid_packet(data, jurisdiction):
+        return False
+    routing = data.get('routing') or {}
+    if (routing.get('dialogue') or {}).get('kind') == 'general' and not routing.get('fixed_reply'):
+        return False
+    return True
+
+
+def screen_history(row):
+    """Keep the user's turn. Withhold an unsafe legacy answer without modifying the database."""
+    if row.get('answer') and not reusable(row['answer'], row['jurisdiction']):
+        row['answer'] = None
+        row['status'] = 'failed'
+        row['error'] = 'This earlier response failed the current source or jurisdiction checks. Please retry.'
+    return row
+
+
+def enforce_packet(answer, jurisdiction):
+    if valid_packet(answer.model_dump(), jurisdiction):
+        return answer
+    return ChatResponse(status='abstained', jurisdiction=jurisdiction,
+        classification=classify(ProductFacts()), request_id=answer.request_id, corpus_release=answer.corpus_release,
+        message='The sources could not be verified for this jurisdiction. Please retry.',
+        routing={'failure_stage':'evidence_boundary'})

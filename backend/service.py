@@ -19,6 +19,7 @@ from .generation_recovery import bounded_answer, ProviderRefusal, PresentationEr
 from .generation import Generator
 from .question_planning import plan_issues, stated_facts, select_issue_evidence
 from .answer_coverage import claim_key, issue_coverage, ordered_claims
+from .answer_policy import Scope, enforce_packet
 
 logger = logging.getLogger(__name__)
 retrieval_logger = logging.getLogger('uvicorn.error')
@@ -145,7 +146,7 @@ class ChatService:
                 corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         if request.label is not None:
             from .label_review import review_label
-            return review_label(self, request)
+            return enforce_packet(review_label(self, request), request.jurisdiction)
         try:
             question, input_language, output_language = self.languages.normalize(request.question, request.language)
             normalized_subject=self.languages.normalize(subject_question,request.language)[0] if subject_question is not None else None
@@ -165,12 +166,15 @@ class ChatService:
             result.request_id, result.status, json.dumps(result.routing.get('attempts', []), separators=(',', ':')))
         retrieval_logger.info('answer_routing_complete request_id=%s difficulty=%s preferred=%s used=%s language=%s language_status=%s',
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
-        return result
+        return enforce_packet(result, request.jurisdiction)
 
     def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         intent_question=subject_question if subject_question is not None else request.question
+        scope = Scope(request.jurisdiction)
+        if scope.conflict(intent_question):
+            return scope.switch(self.settings.corpus_release)
         if subject_question is not None:
             semantic_question=subject_question
         from .assessment import category_request, assessment_brief
@@ -187,6 +191,8 @@ class ChatService:
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
         topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics, facts=facts)
+        if any(not scope.permits(topic) for topic in topics):
+            return scope.switch(self.settings.corpus_release)
         recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
         issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog, facts=facts) if planned else ([], [])
         if planned:
@@ -239,11 +245,12 @@ class ChatService:
                 retrieval_logger.warning('retrieval_fallback request_id=%s provider=cloudflare model=%s reason=%s http_status=%s',
                                          base['request_id'], self.settings.embedding_model, fallback_reason, status)
             date_options={'legal_as_of':request.legal_as_of} if request.legal_as_of else {}
-            groups = [self.repository.search(text, embedding,
-                      'International' if issue.topic == 'pct' else request.jurisdiction, issue.topic, **date_options)
+            groups = [self.repository.search(text, embedding, scope.jurisdiction, issue.topic, **date_options)
                       for issue, text, embedding in zip(issues, queries, vectors)] if planned else [self.repository.search(query, vector,
-                      'International' if expanded and topic == 'pct' else request.jurisdiction, topic,**date_options)
+                      scope.jurisdiction, topic,**date_options)
                       for topic in topics]
+            if any(source.jurisdiction != scope.jurisdiction for group in groups for source in group):
+                return ChatResponse(**base, status='abstained', message='The returned sources did not match the selected jurisdiction.')
             # Reserve evidence space for each requested topic. SQL RRF ranks within each topic.
             evidence = []
             seen = set()

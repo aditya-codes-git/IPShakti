@@ -80,9 +80,10 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         ids = list(dict.fromkeys(claim.evidence_ids))
         if not ids or any(i not in packet for i in ids):
             errors.append('An answer referenced a source outside the retrieved evidence.'); continue
-        matched_quote = next((span for i in ids if (span := source_quote(claim.supporting_quote, packet[i].text)) is not None), None)
-        if matched_quote is None:
+        spans = [source_quote(claim.supporting_quote, packet[i].text) for i in ids]
+        if not all(spans):
             errors.append('A supporting quote could not be matched to its cited passage.'); continue
+        matched_quote = spans[0]
         if re.search(r'https?://', claim.text):
             errors.append('Unverified links were removed from the answer.'); continue
         # A real quote must not be used to strengthen a discretionary action into

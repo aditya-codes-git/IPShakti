@@ -132,3 +132,30 @@ def test_oracle_detects_corrupted_serialized_responses():
         ({'message':'New authority.'},'message'),
         ({'claims':[dict(response['claims'][0], evidence_ids=['invented'])]},'citation')]:
         assert error in inspect({**response, **change},gold)
+
+
+def test_history_and_research_reject_mixed_legacy_sources():
+    from backend.answer_policy import screen_history, reusable
+    from backend.research import snapshot_matches
+    packet = {'jurisdiction':'India','status':'answered','evidence':[row('Article 33','International').model_dump()]}
+    assert not reusable(packet, 'India')
+    assert not snapshot_matches(packet,'India')
+    assert screen_history({'answer':packet,'jurisdiction':'India'})['answer'] is None
+    assert not reusable({'status':'answered','routing':{'dialogue':{'kind':'general'}}}, 'India')
+
+
+def test_no_unrelated_second_citation():
+    from backend.verification import verify
+    rows = [row('Rule 1'),row('Rule 2',text='Completely unrelated passage.')]
+    answer = PlannedGeneratedAnswer(claims=[PlannedGeneratedClaim(
+        text=rows[0].text,supporting_quote=rows[0].text,evidence_ids=['Rule 1','Rule 2'],issue_ids=['rule'])])
+    claims, errors = verify(answer, rows)
+    assert errors and not claims
+
+
+def test_followup_cannot_override_selected_layer():
+    engine = app()
+    result = engine.chat(ChatRequest(question='Explain this again.'), resolved=True,
+                         subject_question='Explain PCT Article 33.', context_topics=['pct'])
+    assert result.status == 'abstained' and 'International' in result.message
+    engine.repository.search.assert_not_called()

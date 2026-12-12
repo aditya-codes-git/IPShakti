@@ -137,6 +137,9 @@ def compatible_history(request, rows):
 
 
 def legal_signal(text):
+    if re.search(r'\b(?:geographical indications?|gi registration|trade secrets?|trade marks?|plant variety|'
+                 r'design registration|biological diversity|tkdl|phytopharmaceuticals?|cosmetics?|nutraceuticals?)\b', text, re.I):
+        return True
     return bool(re.search(r'\b(?:intellectual.property|ipr|pct|patent\w*|ayurved\w*|aahara|fssai|ayush|biodiversity|legal|law|regulat\w*|licen[cs]\w*|dosage|dose|diabetes|medical|trademark|copyright|compliance)\b', text, re.I))
 
 
@@ -261,6 +264,7 @@ class DialogueInterpreter:
 def respond(service, request, rows):
     """Shared by saved-chat and standalone HTTP routes; only legal mode enters RAG."""
     from uuid import uuid4
+    from .answer_policy import Scope, conversational_reply, enforce_packet
     from .conversation_context import resolve_context as resolve_user_context, finalize_snapshot, CONTEXT_VERSION, ANSWER_VERSION, contextual_turn
     from .classification import classify, route_topics
     from .models import ChatRequest, ChatResponse, ProductFacts, Evidence
@@ -273,6 +277,7 @@ def respond(service, request, rows):
     def resolve_context(*args, **kwargs):
         return resolve_user_context(*args, normalized_user_text=normalized_user_text, **kwargs)
     def result(answer,payload,snapshot):
+        answer = enforce_packet(answer, request.jurisdiction)
         if answer.facts_used:
             # General explanations often return an empty provisional category.
             # That must not erase previously supplied product facts.
@@ -299,6 +304,10 @@ def respond(service, request, rows):
             # Normalize before intake: otherwise non-English facts can reach the
             # planner but remain invisible to the deterministic question gate.
             normalized_user_text,_,normalized_language=service.languages.normalize(request.question,request.language)
+        scope = Scope(request.jurisdiction)
+        if scope.conflict(normalized_user_text or request.question):
+            _,snapshot,_ = resolve_context(request, [], service.settings.corpus_release)
+            return result(scope.switch(service.settings.corpus_release), request, snapshot)
         if clarification_parent is None:
             from .research_status import status_reference, status_message
             status = status_reference(request,rows,normalized_user_text)
@@ -548,7 +557,13 @@ def respond(service, request, rows):
             corpus_release=service.settings.corpus_release,request_id=str(uuid4()),
             evidence_status='Not applicable — awaiting user details')
     else:
-        message=decision.response
+        message=conversational_reply(request.question, decision.language)
+        allowed = message is not None or decision.kind == 'verification'
+        if not allowed:
+            message = {'hi':'मैं इस प्रश्न के लिए सत्यापित स्रोत नहीं दे सकता।',
+                       'mr':'या प्रश्नासाठी मी पडताळलेले स्रोत देऊ शकत नाही.',
+                       'hi-Latn':'Is sawaal ke liye mere paas satyapit srot nahin hain.'}.get(
+                           decision.language, 'I can only explain Ayurveda IP and regulatory questions supported by verified sources.')
         evidence=[]
         if decision.kind=='verification':
             texts={
@@ -566,10 +581,12 @@ def respond(service, request, rows):
                         evidence=candidates
                 except Exception:
                     diagnostic['source_links']='recheck_unavailable'
-        answer=ChatResponse(status='abstained' if decision.kind=='clarify' else 'answered',message=message,
+        answer=ChatResponse(status='answered' if allowed else 'abstained',message=message,
             language=decision.language,jurisdiction=request.jurisdiction,classification=classify(ProductFacts()),
             evidence=evidence,evidence_status='Reference links only' if evidence else 'Not applicable — conversational reply',
             corpus_release=service.settings.corpus_release,request_id=str(uuid4()))
+        if decision.kind == 'general':
+            answer.routing['fixed_reply'] = True
     answer.routing['dialogue']=diagnostic
     snapshot['dialogue_kind']=decision.kind
     return result(answer,payload,snapshot)

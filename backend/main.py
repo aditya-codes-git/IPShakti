@@ -133,6 +133,8 @@ def create_app(service=None):
         response.headers['Cache-Control'] = 'private, no-store'
         pipeline = app.state.chat_service
         result = pipeline.respond(request, [])[0] if callable(getattr(type(pipeline), 'respond', None)) else pipeline.chat(request)
+        from .answer_policy import enforce_packet
+        result = enforce_packet(result, request.jurisdiction)
         from .telemetry import current_trace
         trace = current_trace.get()
         if trace is not None:

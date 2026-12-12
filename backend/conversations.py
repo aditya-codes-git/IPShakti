@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .auth import AuthUser, require_user
 from .generation import Generator
 from .models import ChatRequest, ChatResponse
+from .answer_policy import enforce_packet, reusable, screen_history
 from .classification import classify
 from .followups import reference_message, dialogue_language
 from .conversation_context import (CONTEXT_VERSION, ANSWER_VERSION, MAX_HISTORY,
@@ -94,9 +95,9 @@ class ChatStore:
 
     def speech_answer(self, user_id, turn_id):
         with self.repository.pool.connection() as conn:
-            row=conn.execute('''select t.answer,t.legal_as_of from ipshakti.chat_turns t join ipshakti.conversations c on c.id=t.conversation_id
+            row=conn.execute('''select t.answer,t.legal_as_of,t.jurisdiction from ipshakti.chat_turns t join ipshakti.conversations c on c.id=t.conversation_id
               where t.id=%s and c.user_id=%s and t.status='complete' ''',(turn_id,user_id)).fetchone()
-            if not row or not row['answer']:
+            if not row or not reusable(row['answer'],row['jurisdiction']):
                 raise HTTPException(404,'Completed answer not found.')
             return {**row['answer'],'_speech_legal_as_of':row['legal_as_of']}
 
@@ -138,6 +139,8 @@ class ChatStore:
             row['turns'] = conn.execute('''select id,question,jurisdiction,facts,language,input_type,input_context as label,legal_as_of,answer,error,seconds,status,
               updated_at > now()-interval '3 minutes' as recent
               from ipshakti.chat_turns where conversation_id=%s order by sequence''', (conversation_id,)).fetchall()
+            for turn in row['turns']:
+                screen_history(turn)
             history_notices(row['turns'], getattr(getattr(self.repository, 'settings', None), 'corpus_release', None))
             for turn in row['turns']:
                 if turn['input_type'] != 'label' and isinstance(turn.get('label'), dict) and 'clarification_reply' in turn['label']:
@@ -148,12 +151,13 @@ class ChatStore:
     def context_rows(self, user_id, conversation_id, turn):
         with self.repository.pool.connection() as conn:
             self._owned(conn, user_id, conversation_id)
-            return conn.execute('''select p.id,p.question,p.jurisdiction,p.legal_as_of,p.input_type,p.facts,p.answer
+            rows = conn.execute('''select p.id,p.question,p.jurisdiction,p.legal_as_of,p.input_type,p.facts,p.answer
               from ipshakti.chat_turns p join ipshakti.chat_turns current_turn
                 on current_turn.conversation_id=p.conversation_id
               where current_turn.id=%s and p.conversation_id=%s
                 and p.sequence<current_turn.sequence and p.status<>'generating'
               order by p.sequence desc limit %s''', (turn.id,conversation_id,MAX_HISTORY)).fetchall()
+            return [screen_history(row) for row in rows]
 
     def followup_context(self, user_id, conversation_id, turn):
         for row in self.context_rows(user_id, conversation_id, turn):
@@ -188,6 +192,7 @@ class ChatStore:
                 previous = None
                 has_turn = False
                 for row in cursor:
+                    screen_history(row)
                     if row['id'] != previous:
                         if previous is not None:
                             yield ']},'
@@ -218,6 +223,7 @@ class ChatStore:
                 current_policy = getattr(getattr(self.repository, 'settings', None), 'retrieval_policy', 'baseline')
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
+                        and reusable(previous['answer'], request.jurisdiction)
                         and not contextual_turn(request.question)
                         and previous['answer'].get('context', {}).get('intent') != 'followup'
                         and (not hasattr(self.repository, 'settings') or (previous['answer'].get('context', {}).get('version') == CONTEXT_VERSION
@@ -351,6 +357,7 @@ def conversation_router(store, service, settings):
             store.finish(user.id, conversation_id, request.id, attempt, None, perf_counter()-started,
                          'This response was interrupted. Please retry.')
             raise HTTPException(503, 'This response was interrupted. Please retry.') from None
+        answer = enforce_packet(answer, request.jurisdiction)
         store.finish(user.id, conversation_id, request.id, attempt, answer.model_dump(mode='json'), perf_counter()-started)
         return answer
 

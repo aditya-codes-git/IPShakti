@@ -10,6 +10,7 @@ from psycopg_pool import ConnectionPool
 from .config import Settings
 from .models import Evidence
 from .corpus_profiles import PHASE1_RELEASE
+from .question_planning import REFERENCE
 
 
 def requested_locator_pattern(question):
@@ -163,7 +164,7 @@ class Repository:
 
     @observed('retrieval')
     def search(self, question: str, vector: list[float] | None, jurisdiction: str, topic: str, legal_as_of=None) -> list[Evidence]:
-        if vector is None:
+        if vector is None or REFERENCE.fullmatch(question):
             return self.search_lexical(question, jurisdiction, topic, legal_as_of)
         # Both candidate searches share the same permission/version/jurisdiction boundary.
         sql = '''
@@ -216,7 +217,7 @@ class Repository:
         ), query_terms as (QUERY_TERMS)
         select e.id,e.title,e.locator,e.content as text,e.url,e.jurisdiction,
           e.version,e.checked_on::text,e.review_status,ts_rank_cd(e.fts,query_terms.query,2) as score
-        from eligible e cross join query_terms where e.fts @@ query_terms.query or e.locator ~* %(pinpoints)s
+        from eligible e cross join query_terms where (not %(exact)s and e.fts @@ query_terms.query) or e.locator ~* %(pinpoints)s
         order by (e.locator ~* %(pinpoints)s) desc,RECIPE_EXACT_ORDERRECIPE_NAME_ORDERscore desc,e.id limit 6
         '''
         recipe_catalog=self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
@@ -227,6 +228,7 @@ class Repository:
         sql=self.knowledge_query(sql,legal_as_of)
         with self.pool.connection() as conn:
             rows = conn.execute(sql, {'q': question, 'jurisdiction': jurisdiction, 'topic': topic,
+                                      'exact':bool(REFERENCE.fullmatch(question)),
                                       'release': self.settings.corpus_release,
                                       'revision': self.settings.embedding_revision,'legal_as_of':legal_as_of,'releases':self.releases(),
                                       'pinpoints':requested_locator_pattern(question),'recipe_release':self.settings.knowledge_extra_release}).fetchall()

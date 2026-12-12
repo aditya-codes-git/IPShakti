@@ -1,5 +1,5 @@
 """Bounded retrieval intents, not legal conclusions or a model-powered router."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 import unicodedata
 
@@ -19,6 +19,32 @@ class Issue:
     definition_term: str = ''
     source_kinds: tuple[str, ...] = ()
     source_query: str = ''
+    requested: bool = False
+    primary: bool = True
+
+
+NUMBER = r'\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*'
+REFERENCE = re.compile(r'\b(section|article|rule|regulation|guideline)s?\s+(' + NUMBER + ')', re.I)
+CONTINUATION = re.compile(r'\s*(?:,\s*(?:and\s+|or\s+)?|(?:and|or|&)\s+)(' + NUMBER + r')', re.I)
+
+
+def requested_references(question):
+    """Capture named provisions before topic templates can replace the user's request."""
+    references = []
+    for match in REFERENCE.finditer(question):
+        kind = match[1].capitalize()
+        number, end = match[2], match.end()
+        while True:
+            references.append(kind + ' ' + re.sub(r'\s+', '', number).lower())
+            following = CONTINUATION.match(question,end)
+            if not following:
+                break
+            number, end = following[1], following.end()
+    return list(dict.fromkeys(references))
+
+
+def issue_query(issue, question):
+    return issue.anchors[0] if issue.requested else question + '\nFocus: ' + issue.focus
 
 
 def active_request(question):
@@ -68,6 +94,7 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
     focus_question=active_request(question)
     q = focus_question.lower()
     issues = []
+    refs = requested_references(focus_question)
     explicit = {int(value) for value in re.findall(r'\bregulations?\s+(\d+)\b', q)}
     from .assessment import category_path
     nutraceutical = 'food' in topics and category_path(question, facts or ProductFacts()) == 'nutraceutical'
@@ -81,7 +108,10 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
         purpose = bool(re.search(r'\b(?:significance|importance|purpose|why.*matter|simpler|simple (?:everyday )?(?:terms|words)|plain language)\b', q))
         if definition and 'ayurveda aahara' in question.casefold():
             issues.append(Issue('food_category', 'Meaning of Ayurveda Aahara', 'food',
-                'Ayurveda Aahara definition food authoritative books Schedule A exclusions',definition_term='Ayurveda Aahara'))
+                'Ayurveda Aahara Regulation 2 definition food authoritative books Schedule A exclusions',definition_term='Ayurveda Aahara'))
+            if re.search(r'\bcategor(?:y|ies)\b|\bclassification requirements\b',q):
+                issues.append(Issue('food_categories', 'Category requirements under Regulation 3', 'food',
+                    'Ayurveda Aahara Regulation 3 categories and requirements', ('Regulation 3',)))
         elif purpose:
             issues.append(Issue('food_scope', 'Purpose and scope of Ayurveda Aahara', 'food',
                 'Ayurveda Aahara Regulation 2 purpose scope food category authoritative recipes ingredients exclusions intended purpose dietary use',
@@ -123,7 +153,8 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
                 if path in ('classical', 'proprietary', 'unresolved', 'new_drug', 'phytopharmaceutical'):
                     issues.append(Issue('ayush_category', 'Medicine category criteria and exclusions', topic,
                         'Section 3(a) Section 3(h)(i) intended use manufactured exclusively formulae authoritative books First Schedule proprietary exclusions parenteral',
-                        ('Section 3(a)', 'Section 3(h)(i)'), True))
+                        ('Section 3(a)', 'Section 3(h)(i)'), True,
+                        primary=path not in ('new_drug','phytopharmaceutical')))
                 requirements = {
                     'cosmetic':('Cosmetic category criteria', 'cosmetic definition intended use cleansing beautifying appearance medicinal claims', ('cosmetic',)),
                     'new_drug':('New or non-classical drug requirements', 'new drug non-classical formulation safety effectiveness regulatory requirements', ('new drug', 'non-classical')),
@@ -154,14 +185,31 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
         if focused:
             issues.extend(focused)
             continue
-        refs = list(dict.fromkeys(re.findall(r'\b(?:section|article|rule|regulation|guideline)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', question, re.I)))
-        if len(topics) == 1 and refs:
-            for number, ref in enumerate(refs):
-                issues.append(Issue(f'{topic}_{number + 1}', f'Explain {ref}', topic, ref + ' requirements conditions exceptions', (ref,)))
-        else:
+        if not refs or len(topics) > 1:
             issues.append(Issue(topic, {'patent':'Patent rules', 'pct':'International filing rules', 'ayush':'Medicine definitions',
                 'biodiversity':'Biodiversity requirements', 'food':'Food requirements'}[topic], topic, question))
-    return issues[:5], [i.title for i in issues[5:]]
+    requested, deferred = [], []
+    for number, ref in enumerate(refs,1):
+        candidates = [t for t in topics if ref.split()[0] in {
+            'food':('Regulation',), 'biodiversity':('Rule','Regulation','Section'),
+            'patent':('Section','Rule','Guideline'), 'ayush':('Section','Rule'), 'pct':('Article',)
+        }.get(t,())]
+        if ref == 'Section 3(a)' and not re.search(r'\b(?:patents?|ayush|drugs?|medicines?)\b',q):
+            candidates = []
+        if len(candidates) != 1:
+            deferred.append(f'{ref} (identify the instrument)')
+            continue
+        topic = candidates[0]
+        template = next((i for i in issues if i.topic == topic and ref in i.anchors),None)
+        if template:
+            issues.remove(template)
+            requested.append(replace(template, title='Explain '+ref, anchors=(ref,), requested=True, primary=True))
+        else:
+            requested.append(Issue(f'{topic}_{number}', 'Explain '+ref, topic, ref, (ref,), requested=True))
+    planned = requested + issues
+    if deferred:
+        return [], deferred + [i.title for i in planned]
+    return planned[:5], [i.title for i in planned[5:]]
 
 
 def stated_facts(question, confirmed):
@@ -231,6 +279,9 @@ def select_issue_evidence(issues, groups, max_passages=8, max_characters=18000):
     groups = [(matches if matches else group) if issue.id == 'food_scope' else group
               for issue, group in zip(issues, groups)
               for matches in [[source for source in group if any(anchor_matches(source, anchor) for anchor in issue.anchors)]]]
+    # Prune before reserving space. Otherwise discarded neighbours can crowd out a later valid match.
+    groups = [[s for s in group if not issue.anchors or issue.id == 'food_scope'
+               or any(anchor_matches(s, a) for a in issue.anchors)] for issue,group in zip(issues,groups)]
     selected, seen, characters = [], set(), 0
     def add(source):
         nonlocal characters
@@ -243,19 +294,16 @@ def select_issue_evidence(issues, groups, max_passages=8, max_characters=18000):
             match = next((source for source in group if anchor_matches(source, anchor)), None)
             if match:
                 add(match)
-    for rank in range(6):
+    for rank in range(max(map(len,groups),default=0)):
         for group in groups:
             if rank < len(group):
                 add(group[rank])
     metadata = []
     for issue, group in zip(issues, groups):
         candidates = {source.id for source in group}
-        relevant = [source for source in selected if source.id in candidates and
-                    (not issue.anchors or issue.id == 'food_scope' or any(anchor_matches(source, anchor) for anchor in issue.anchors))]
+        relevant = [source for source in selected if source.id in candidates]
         metadata.append({'id':issue.id, 'title':issue.title, 'topic':issue.topic,
             'evidence_ids':[source.id for source in relevant],
             'required_concepts':list(issue.source_terms),
             'missing_anchors':[anchor for anchor in issue.anchors if not any(anchor_matches(source, anchor) for source in relevant)]})
-    relevant_ids={eid for item in metadata for eid in item['evidence_ids']}
-    selected=[source for source in selected if source.id in relevant_ids]
-    return selected, metadata, sum(len(source.text) for source in selected)
+    return selected, metadata, characters

@@ -548,6 +548,12 @@ def respond(service, request, rows):
                     for topic in route_topics(item.get('title',''),request.jurisdiction,service.settings.corpus_release==PHASE1_RELEASE)))
             if subjects:
                 options['context_topics']=subjects
+        if clarification_parent is None:
+            from .question_planning import requested_references
+            original = normalized_user_text or request.question
+            # A rewrite may resolve the subject but must not replace named provisions.
+            if requested_references(original):
+                options['subject_question'] = original
         answer=service.chat(ChatRequest(**payload.model_dump(exclude={'id'})), **options)
     elif decision.kind=='clarify':
         questions=decision.questions or [ClarificationQuestion(id='context',question=decision.response[:160],options=[])]

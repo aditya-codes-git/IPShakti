@@ -159,3 +159,25 @@ def test_followup_cannot_override_selected_layer():
                          subject_question='Explain PCT Article 33.', context_topics=['pct'])
     assert result.status == 'abstained' and 'International' in result.message
     engine.repository.search.assert_not_called()
+
+
+def test_ambiguous_instrument_never_guesses():
+    engine = app([row('Section 3(a)')])
+    result = engine.chat(ChatRequest(question='Explain Section 3(a).'))
+    assert result.status == 'abstained' and 'instrument' in result.message
+    engine.repository.search.assert_not_called()
+
+
+def test_requested_reference_survives_followup_rewrite():
+    from backend.dialogue import DialogueDecision
+    from uuid import uuid4
+    from backend.models import ProductFacts
+    engine = app([row('Regulation 13'), row('Regulation 4')])
+    root = dict(id=uuid4(),question='What is Ayurveda Aahara?',jurisdiction='India',legal_as_of=None,
+                input_type='text',facts=ProductFacts().model_dump(),answer={})
+    engine.dialogue_interpreter = Mock()
+    engine.dialogue_interpreter.decide.return_value = (DialogueDecision(
+        kind='legal',related_turn='h0',standalone_question='Explain Ayurveda Aahara Regulation 13.',
+        response='',language='en'),root,{'kind':'legal'})
+    result = engine.respond(ChatRequest(question='And Regulation 13 and Regulation 4?'),[root])[0]
+    assert not inspect(result.model_dump(), Acceptance(required=[['Regulation 13'], ['Regulation 4']]))

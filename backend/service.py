@@ -17,7 +17,7 @@ from .languages import LanguageSupport, static_message
 from .model_routing import question_difficulty, select_providers
 from .generation_recovery import bounded_answer, ProviderRefusal, PresentationError, GenerationBudgetExceeded, AuditUnavailable, pause_for_retry, failure_kind, retry_delay
 from .generation import Generator
-from .question_planning import plan_issues, stated_facts, select_issue_evidence
+from .question_planning import plan_issues, stated_facts, select_issue_evidence, issue_query
 from .answer_coverage import claim_key, issue_coverage, ordered_claims
 from .answer_policy import Scope, enforce_packet
 
@@ -198,6 +198,10 @@ class ChatService:
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
+            if deferred and not issues:
+                return ChatResponse(**base, status='abstained',
+                    message='Please name the instrument for the requested provision so I can check the correct source.',
+                    coverage=issue_coverage([], [], [], {}, deferred))
         base['routing'] = {**question_difficulty(intent_question, topics, personal), 'used_provider': None, 'capacity_fallback': False}
         brief = assessment_brief(intent_question, facts)
         if brief is not None:
@@ -225,7 +229,7 @@ class ChatService:
             query = intent_question + ' ' + classification.category if personal else intent_question
             started = time.monotonic()
             fallback_reason = None
-            queries = [intent_question + '\nFocus: ' + issue.focus for issue in issues] if planned else [query]
+            queries = [issue_query(issue, intent_question) for issue in issues] if planned else [query]
             semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:
@@ -267,6 +271,10 @@ class ChatService:
             if planned:
                 evidence, issue_metadata, context_characters = select_issue_evidence(issues, groups)
                 base['coverage'] = issue_coverage(issues, issue_metadata, [], {}, deferred)
+                primary = [i for i, issue in enumerate(issues) if issue.primary]
+                if not any(issue_metadata[i]['evidence_ids'] for i in primary):
+                    evidence = []
+                    context_characters = 0
             mode = ('text_only' if vector is None else
                     'cloudflare_hybrid' if self.settings.embedding_backend == 'cloudflare' else 'local_hybrid')
             base['retrieval'] = {'mode': mode, 'embedding_model': self.settings.embedding_model if vector is not None else None,
@@ -277,7 +285,9 @@ class ChatService:
                                  'knowledge_scope':'date_reviewed' if request.legal_as_of else 'dated_snapshot',
                                  'legal_as_of':request.legal_as_of.isoformat() if request.legal_as_of else None}
             if planned:
-                base['retrieval'].update(policy='issues_v1', issues=issue_metadata, context_characters=context_characters,
+                base['retrieval'].update(policy='issues_v1', scope_policy='single_layer_v1',
+                                         exact_lookups=sum(issue.requested for issue in issues),
+                                         issues=issue_metadata, context_characters=context_characters,
                                          context_limit=18000, passage_limit=8, deferred_issues=len(deferred))
             retrieval_logger.info('retrieval_complete request_id=%s mode=%s model=%s dimensions=%s passages=%s latency_ms=%s',
                                   base['request_id'], mode, base['retrieval']['embedding_model'],
@@ -418,11 +428,14 @@ class ChatService:
             if self.settings.knowledge_enabled and not self.repository.evidence_still_eligible(used,request.legal_as_of):
                 return ChatResponse(**base,status='abstained',message='Source review status changed while this answer was being prepared. Please retry.',
                     limitations=['No generated explanation is shown because its evidence is no longer eligible.'])
-            self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
             support_partial = partial
             if planned:
                 base['coverage'] = issue_coverage(issues, issue_metadata, claims, claim_assignments, deferred, evidence=evidence)
+                if not any(base['coverage'][i].claim_indices for i in primary):
+                    return ChatResponse(**base, status='abstained',
+                        message='No verified explanation addressed the main question.', evidence=evidence)
                 partial = partial or any(issue.status != 'supported_points' for issue in base['coverage'])
+            self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
             base['routing']['answer_completeness'] = 'partial_verified' if partial else 'not_independently_assessed'
             return ChatResponse(**base, status='answered', message=('Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.' if partial else 'Source-backed orientation for your selected jurisdiction.'),
                                 claims=claims, evidence=[e for e in evidence if e.id in used],

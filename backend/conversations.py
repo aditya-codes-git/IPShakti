@@ -223,7 +223,6 @@ class ChatStore:
                 current_policy = getattr(getattr(self.repository, 'settings', None), 'retrieval_policy', 'baseline')
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
-                        and reusable(previous['answer'], request.jurisdiction)
                         and not contextual_turn(request.question)
                         and previous['answer'].get('context', {}).get('intent') != 'followup'
                         and (not hasattr(self.repository, 'settings') or (previous['answer'].get('context', {}).get('version') == CONTEXT_VERSION
@@ -235,7 +234,9 @@ class ChatStore:
                         and previous['language'] == request.language
                         and previous['legal_as_of'] == request.legal_as_of
                         and previous['input_context'] == input_context(request)
-                        and self.cache_sources_current(previous['answer'],request.legal_as_of,conn)):
+                        and self.cache_sources_current(previous['answer'],request.legal_as_of,conn)
+                        and reusable(previous['answer'], request.jurisdiction)
+                        and (previous_policy != 'issues_v1' or previous['answer']['retrieval'].get('scope_policy') == 'single_layer_v1')):
                     return None, previous['answer']
             if conn.execute('''select 1 from ipshakti.chat_turns where conversation_id=%s and id<>%s
               and status='generating' and updated_at > now()-interval '3 minutes' limit 1''', (conversation_id, request.id)).fetchone():

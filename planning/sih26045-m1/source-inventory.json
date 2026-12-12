@@ -1,0 +1,318 @@
+{
+  "as_of": "2026-12-12",
+  "scope": "Review preparation only. No legal approval, recruitment or activation.",
+  "staging": [
+    {
+      "id": "ayush-drug-definitions",
+      "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+      "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "topic": "ayush",
+      "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 2,
+      "eligible_passages": 2,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "independent_review": "pending"
+    },
+    {
+      "id": "nba-biodiversity-faq",
+      "title": "NBA · Biodiversity FAQ · core objectives",
+      "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+      "topic": "biodiversity",
+      "version": "Official FAQ snapshot 3 December 2026; FAQ 2 only, not approval or exemption advice",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "5a7997d863f78704b3e9bd4b89a22b1512505ce9a6941219cf0d06f3908ba2b2",
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-nba-abs-regulations-2025-screened-v1",
+      "title": "Biological Diversity ABS Regulations, 2025 · selected text provisions",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+      "topic": "biodiversity",
+      "version": "Notification 29 April 2025. Regulations 3–6 contain tables or fee context and are excluded pending structured review. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 10,
+      "eligible_passages": 10,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-nba-amendment-rules-2025-screened-v1",
+      "title": "Biological Diversity (Amendment) Rules, 2025 · substituted Rule 19",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+      "topic": "biodiversity",
+      "version": "G.S.R. 295(E), 6 May 2025; effective 1 November 2025. Substituted Rule 19 only. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-nba-rules-2024-screened-v1",
+      "title": "Biological Diversity Rules, 2024 · rule text excluding superseded Rule 19",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+      "topic": "biodiversity",
+      "version": "G.S.R. 665(E), 22 October 2024. Rule 19 excluded because replaced effective 1 November 2025. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 31,
+      "eligible_passages": 31,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "independent_review": "pending"
+    },
+    {
+      "id": "fssai-aahara-definition",
+      "title": "FSSAI · Ayurveda Aahara order · selected definition",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "topic": "food",
+      "version": "Order dated 1 September 2025; paragraph (b) only; scanned page visually checked",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "independent_review": "pending"
+    },
+    {
+      "id": "knowledge-59b9f1414a73bc58029e708bdf011182189b1035d61ffa25dcff728cdb07bef7",
+      "title": "FSSAI · Category A Ayurveda Aahara recipes · order dated 25 July 2025",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+      "topic": "food",
+      "version": "Reviewed immutable snapshot 498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "source_checked_on": "2026-12-10",
+      "indexed_passages": 94,
+      "eligible_passages": 94,
+      "source_records": 1,
+      "watched": false,
+      "watch_sha256": null,
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-5f5de99bea8321a5f45a-screened-v1",
+      "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "topic": "food",
+      "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 14,
+      "eligible_passages": 14,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ipindia-patents-section-3",
+      "title": "Patents Act, 1970 · What are not inventions",
+      "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "topic": "patent",
+      "version": "Official web snapshot 2026-12-03",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 6,
+      "eligible_passages": 6,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": null,
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1",
+      "title": "IP India · Guidelines for Examination of Ayush Related Inventions, 2025",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+      "topic": "patent",
+      "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 14,
+      "eligible_passages": 14,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-dccb9293854ca3107c1b-screened-v1",
+      "title": "Patents Act, 1970 · consolidation through 1 August 2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+      "topic": "patent",
+      "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 187,
+      "eligible_passages": 187,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "independent_review": "pending"
+    },
+    {
+      "id": "phase1-pct-treaty-screened-v1",
+      "title": "Patent Cooperation Treaty · complete article text",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "topic": "pct",
+      "version": "Treaty modified 3 October 2001. PCT treaty modified October 2001 and official FAQ snapshot December 2026. National phase requirements, current fees and country-specific deadlines need separate verification.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 68,
+      "eligible_passages": 68,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "independent_review": "pending"
+    },
+    {
+      "id": "wipo-pct-faq",
+      "title": "WIPO PCT FAQs · official explanatory guidance",
+      "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "topic": "pct",
+      "version": "FAQ updated August 2026; checked 3 December 2026",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "9ed4d4ef9ee1110c31380e970cf4f1b1643f1cd3932eb45b3725dfdea194f367",
+      "independent_review": "pending"
+    },
+    {
+      "id": "wipo-pct-treaty",
+      "title": "Patent Cooperation Treaty",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "topic": "pct",
+      "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 6,
+      "eligible_passages": 6,
+      "source_records": 1,
+      "watched": true,
+      "watch_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "independent_review": "pending"
+    }
+  ],
+  "unapproved_candidates": [
+    {
+      "authority": "CDSCO",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/acts_and_rules/Drugs%20and%20Cosmetics%20Act%2C%201940.pdf",
+      "sha256": "56fdd3838e9f39da3593ad488d3db537f05139a4e112bdba693f8874139aa9cc",
+      "matching_pages": [
+        {
+          "page": 2,
+          "concepts": [
+            "cosmetic_definition",
+            "drug_definition"
+          ]
+        },
+        {
+          "page": 3,
+          "concepts": [
+            "proprietary_definition"
+          ]
+        }
+      ],
+      "review_state": "unreviewed",
+      "legal_currency": "amendments_and_effective_dates_unverified",
+      "required_checks": [
+        "Exact provision boundaries, amendments, commencement and cross-references",
+        "Independent category interpretation and preservation of exceptions"
+      ]
+    },
+    {
+      "authority": "Ministry of Ayush",
+      "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "matching_pages": [
+        {
+          "page": 182,
+          "concepts": [
+            "licensing_safety_effectiveness"
+          ]
+        },
+        {
+          "page": 183,
+          "concepts": [
+            "licensing_safety_effectiveness"
+          ]
+        }
+      ],
+      "review_state": "unreviewed",
+      "legal_currency": "historical_compilation_not_current_alone",
+      "required_checks": [
+        "Exact provision boundaries, amendments, commencement and cross-references",
+        "Independent category interpretation and preservation of exceptions",
+        "Compare every table cell, continuation and footnote against the original PDF"
+      ]
+    },
+    {
+      "authority": "CDSCO",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/new_DC_rules/NEW%20DRUGS%20ANDctrS%20RULE%2C%202019.pdf",
+      "sha256": "e9c8a461a137d0c2f278f974bad5f45b59b2627ebb47c9e82bce9cb0b380f892",
+      "matching_pages": [
+        {
+          "page": 5,
+          "concepts": [
+            "phytopharmaceutical",
+            "new_drug_definition"
+          ]
+        },
+        {
+          "page": 6,
+          "concepts": [
+            "phytopharmaceutical"
+          ]
+        }
+      ],
+      "review_state": "unreviewed",
+      "legal_currency": "amendments_and_effective_dates_unverified",
+      "required_checks": [
+        "Exact provision boundaries, amendments, commencement and cross-references",
+        "Independent category interpretation and preservation of exceptions"
+      ]
+    },
+    {
+      "id": "phase1-dd8b84f02e5d41c4a662",
+      "authority": "IP India",
+      "title": "Patent 2nd Amendment Rules, 2024 - Published on 16.03.2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/33524c6c-73dd-4fe0-bbd7-43c8f187413e.pdf",
+      "sha256": "51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7",
+      "chunk_count": 13,
+      "currency_status": "amendment_and_commencement_check_required"
+    },
+    {
+      "id": "phase1-d78ee66f735a533b4fa6",
+      "authority": "IP India",
+      "title": "Patent 2nd Amendment Rules, 2024 - Published on 16.03.2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/abe2c205-8792-4743-be37-716b51eb9a0e.pdf",
+      "sha256": "f5b4f8806714c8820838eb00cc06290d51e5e7696d0a8b8d08c02bb731b8a760",
+      "chunk_count": 19,
+      "currency_status": "amendment_and_commencement_check_required"
+    },
+    {
+      "id": "phase1-7973900eaa1e12024ec2",
+      "authority": "IP India",
+      "title": "Patent Amendments Rules 2024 - Published on 15.03.2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/17e7b633-4b6f-4737-9408-8c8fe72c9cfc.pdf",
+      "sha256": "2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2",
+      "chunk_count": 54,
+      "currency_status": "amendment_and_commencement_check_required"
+    },
+    {
+      "id": "phase1-40b774fe02185c1d6747",
+      "authority": "IP India",
+      "title": "Patent Amendments Rules 2024 - Published on 15.03.2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/530b41ba-96f5-4e6a-abf0-8761b4d0f684.pdf",
+      "sha256": "9713a2aff6dc0befe74371ea5d5619800d3811accac33115a1224216f5ea7dde",
+      "chunk_count": 25,
+      "currency_status": "amendment_and_commencement_check_required"
+    }
+  ]
+}

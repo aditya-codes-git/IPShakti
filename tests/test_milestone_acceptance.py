@@ -234,3 +234,11 @@ def test_localized_scope_switch_preserves_international_target():
     answer = engine.chat(ChatRequest(question='पीसीटी अनुच्छेद 33 क्या है?',language='hi'))
     assert answer.status == 'abstained' and answer.language == 'hi' and 'International' in answer.message
     engine.repository.search.assert_not_called()
+
+
+def test_stage7_independent_gate_rejects_real_quote_wrong_provision():
+    from evaluation.stage7 import inspect_answer
+    answer = app([row('Regulation 13')]).chat(ChatRequest(question='Explain Ayurveda Aahara Regulation 13.'))
+    checks = inspect_answer(answer, {'statuses':['answered'], 'acceptance':{'required':[['Regulation 4']]}})
+    assert checks['quotes_match_cited_passages']
+    assert not checks['acceptance'] and not checks['acceptance_missing_requested_issue']

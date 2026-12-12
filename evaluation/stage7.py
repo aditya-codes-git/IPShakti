@@ -24,4 +24,11 @@ def inspect_answer(answer, expectation):
         checks['official_source_links'] = bool(answer.evidence) and all(e.url.startswith('https://') for e in answer.evidence)
     if answer.language=='hi-Latn':
         checks['roman_script_claims'] = not any(re.search(r'[\u0900-\u097f]', c.text) for c in answer.claims)
+    # Keep legacy scores comparable. Opt in to independent, case-specific expectations.
+    if 'acceptance' in expectation:
+        from evaluation.milestone import inspect
+        from evaluation.schema import Acceptance
+        failures = inspect(answer.model_dump(), Acceptance.model_validate(expectation['acceptance']))
+        checks['acceptance'] = not failures
+        checks.update({'acceptance_' + failure: False for failure in failures})
     return checks

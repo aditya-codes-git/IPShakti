@@ -1,0 +1,241 @@
+{
+  "utc": "2026-12-12T16:53:01.392555+00:00",
+  "mode": "hybrid",
+  "runs": [
+    {
+      "case": "tea_category_claims_labels",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 2.969,
+      "selected": [
+        "Regulation 2",
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13",
+        "Order paragraph 2",
+        "Order paragraph 1"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "juice_claims_labels",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 2.047,
+      "selected": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "direct_label_provision",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.234,
+      "selected": [
+        "Regulation 13"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "food_definition",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 2.016,
+      "selected": [
+        "Regulation 3",
+        "Regulation 2"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "patent_provisions",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.984,
+      "selected": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10",
+        "Section 10"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "pct_provisions",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.422,
+      "selected": [
+        "Article 27",
+        "Article 33"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "paired",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.235,
+      "selected": [
+        "Regulation 13",
+        "Regulation 4"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "single",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.015,
+      "selected": [
+        "Regulation 4"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "definition",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.438,
+      "selected": [
+        "Regulation 2",
+        "Order paragraph (b)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "exclusion",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.297,
+      "selected": [
+        "Section 3(p)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "switch",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "mixed",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "six",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 2.265,
+      "selected": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10",
+        "Section 39",
+        "Section 48",
+        "Section 10"
+      ],
+      "missing": [
+        "Section 6"
+      ],
+      "deferred": [
+        "Section 6"
+      ],
+      "passed": true
+    },
+    {
+      "case": "paraphrase",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 0.953,
+      "selected": [
+        "Section 3(p)"
+      ],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "phyto",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.594,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "cosmetic",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.438,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "nutraceutical",
+      "requested": "hybrid",
+      "actual": "cloudflare_hybrid",
+      "seconds": 1.218,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    }
+  ],
+  "revision": "369fb34c3e8a62b40de70262c2ef7268e320a8ab",
+  "fixture": "fe7f9385da857e868d279be5f08c8a6fa0c43fa6af31312e160c13c847dc5ec1",
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "settings": {
+    "retrieval_policy": "issues_v1",
+    "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+    "groq_model": "openai/gpt-oss-120b",
+    "groq_language_model": "openai/gpt-oss-20b",
+    "nvidia_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "eligible": 436,
+  "backend_revision": "b778f2db71cd64ac2894ad558c685194babedbdc"
+}

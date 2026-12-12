@@ -1,0 +1,10 @@
+# Milestone 2 acceptance contract
+
+Frozen before implementation against b778f2d. The approved roadmap names work packages. After A, B and C preparation, this milestone covers C only. C1, C2 and C3 are evidence packages. Classification logic, connectors and product workflows remain out of scope.
+
+1. Preserve all 32 Milestone 1 tests and existing tests unchanged. Compare 761 offline passes, 34 database opt-ins, known conversation_v5 versus v3 failure, 23 frontend checks, both 17-case staging runs and six live cases. Retain failures and distinguish retrieval, generation and provider outages.
+2. Inventory all 14 staging source records and seven unapproved leads. Reconcile all 13 distinct URLs with the watch list. Obtain at least one hash-verified official artifact for each of C1, C2 and C3. Track every named regime, missing authority and document failure. No automatic approval, candidate indexing or promotion.
+3. Reviewed channel must fail closed with missing selection, missing rights or independent review, unverifiable original, invalid dates, overlapping legal intervals, unreviewed table, unresolved mandatory edge, stale monitoring or quarantine. Existing technical snapshot mode remains available separately.
+4. Demonstrate a synthetic amendment in rollback-only staging PostgreSQL. Exercise lexical and hybrid search, pinned membership, immutable release, exact effective boundary, replacement, correction, withdrawal, cache invalidation and rollback. Revoked evidence cannot reappear on rollback. No persistent staging change.
+5. Monitor critical sources daily, others weekly. Detect missing hash, fetch failure, content changes and new links. Alert on missed checks. Verify change suspension, triage ownership and timed expiry without depending on hosted scheduling for tests.
+6. Real package acceptance requires independent review of all serving units, rights, dates, cross-references, tables, authority status and legal completeness. Report zero if none qualifies. No production deployment or package activation. Technical tests cannot satisfy the human gate.

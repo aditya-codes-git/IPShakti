@@ -70,3 +70,25 @@ def test_only_staging_reviewer_can_select():
         assert client.post('/api/knowledge/packages/select',
                            json={'digest':'a'*64,'expected':None}).status_code==403
     store.repository.pool.connection.assert_not_called()
+
+
+def test_page_diff_preserves_positions_and_flags_scans():
+    from scripts.diff_review_sources import compare
+    result=compare(['Preamble','Rule 1','','Schedule'],['Preamble','Rule 2','','Schedule','Form'])
+    assert result['inspect_sparse_pages']
+    assert result['changes']==[
+        dict(change='replace',previous_pages=[2],next_pages=[2]),
+        dict(change='insert',previous_pages=[],next_pages=[5])]
+
+
+def test_mislabelled_notices_remain_on_hold(tmp_path,monkeypatch):
+    from scripts import collect_review_sources as intake
+    from backend.knowledge_models import digest
+    monkeypatch.setattr(intake,'ARCHIVE',tmp_path)
+    body=b'%PDF-synthetic draft'
+    (tmp_path/digest(body)).write_bytes(body)
+    monkeypatch.setattr(intake,'extract',lambda *args: dict(page_leads={'patent':[1]}))
+    for ident in ('patents-rules-b','patents-rules-d'):
+        row=intake.collect(dict(id=ident,url='https://ipindia.gov.in/test',format='pdf',
+                                expected_sha256=digest(body),terms=['patent']))
+        assert row['status']=='archived' and row['review']=='hold' and not row['serving']

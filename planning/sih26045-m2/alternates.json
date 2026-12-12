@@ -1,0 +1,270 @@
+{
+  "checked_at": "2026-12-12T16:34:34.847418+00:00",
+  "sources": [
+    {
+      "id": "abs-act-wipo",
+      "package": "C1",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/23111",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "document_path": "/edocs/lexdocs/laws/en/in/in196en_1.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in196en_1.pdf",
+      "sha256": "341646b54ec22f0ff04878abc00d8e0fcd9209e4236618ab6a3a16356e88dc9b",
+      "bytes": 420482,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 25,
+      "page_text_digest": "6f32d01391c7e461bc12ab18574f28ffed6058b002b40d97591af347089a14d7",
+      "sparse_pages": [],
+      "page_leads": {
+        "biological diversity": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          10,
+          13,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "id": "abs-amendment-wipo",
+      "package": "C1",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/23716",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "document_path": "/edocs/lexdocs/laws/en/in/in221en_0.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in221en_0.pdf",
+      "sha256": "a7c5b4f786a61db96ca1423a8a53bce6fd61aa0a092d24a82e0d5cf65931aabf",
+      "bytes": 156725,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 15,
+      "page_text_digest": "22c065163e638866167dfa16c3bbf47f1d5c43a2f48d8e802aa4d3cd48ec18b9",
+      "sparse_pages": [],
+      "page_leads": {
+        "biological diversity": [
+          1,
+          2,
+          5,
+          8,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "gi-wipo",
+      "package": "C2",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/22959",
+      "terms": [
+        "geographical indications"
+      ],
+      "format": "pdf",
+      "document_path": "/edocs/lexdocs/laws/en/in/in155en_1.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in155en_1.pdf",
+      "sha256": "1d28f42e033d485f0cc52f064b003b8f933c25080adb9c6254de0425968de33e",
+      "bytes": 316689,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 28,
+      "page_text_digest": "bf6c6e026faac702a751a4c28bbc0ae75aedead2fd587c43efe568a9a88c26bc",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical indications": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "plant-variety-wipo",
+      "package": "C2",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/21199",
+      "terms": [
+        "plant varieties"
+      ],
+      "format": "pdf",
+      "document_path": "/edocs/lexdocs/laws/en/in/in146en_1.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in146en_1.pdf",
+      "sha256": "50ceaac03457397e295aee8c7c96b0c6c985a204dd20bb6f9e6b044aa3145036",
+      "bytes": 446236,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 34,
+      "page_text_digest": "8e37acfc8323874c6ab1f149902df0c2075e7bbf39f701eba69b2cf919a688da",
+      "sparse_pages": [],
+      "page_leads": {
+        "plant varieties": [
+          1,
+          5,
+          6,
+          7,
+          9,
+          10,
+          24,
+          25,
+          32
+        ]
+      }
+    },
+    {
+      "id": "copyright-wipo",
+      "package": "C2",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/22949",
+      "terms": [
+        "copyright"
+      ],
+      "format": "pdf",
+      "document_path": "/edocs/lexdocs/laws/en/in/in153en_1.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in153en_1.pdf",
+      "sha256": "05f47cc9ca63dfee32153beb07b12241298c92f6cadf3caed805887a3f843c4a",
+      "bytes": 534087,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 45,
+      "page_text_digest": "33e99575991b5ac0f1533668907aa0e05e797981f838d2da6ad4e27d66be0812",
+      "sparse_pages": [],
+      "page_leads": {
+        "copyright": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "magic-remedies-py",
+      "package": "C2",
+      "url": "https://drugscontrol.py.gov.in/sites/default/files/Drugs-and-Magic-Remedies-Act%2C-1954.pdf",
+      "terms": [
+        "magic remedies"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectError"
+    },
+    {
+      "id": "gi-registry-index",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/geographical-indications-track-application-list-of-registered-geographical-indications-and-authorised-users-part-a-register-list-of-registered-gi-of-india",
+      "terms": [
+        "geographical"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/geographical-indications-track-application-list-of-registered-geographical-indications-and-authorised-users-part-a-register-list-of-registered-gi-of-india",
+      "sha256": "53a962c3871c8499f1646caf84c9b3a280b94fe42746558ef62c8ae75744313c",
+      "bytes": 200405,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "75e27f26e6fb3c6355e8af68fdb9368f0059a191d1466a27ba32cce17501589c",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "judgment-wipo",
+      "package": "C2",
+      "url": "https://www.wipo.int/wipolex/en/text/590006",
+      "terms": [
+        "novartis"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/text/590006",
+      "sha256": "be6113ca0d3f204ab592fbd58720d0240b1aa8234f43ce06a34b794f2e51c265",
+      "bytes": 28631,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "d621a594aa6d05380dcc703ca4825bb74b879c78f7d181aa22b3e92e51565653",
+      "sparse_pages": [],
+      "page_leads": {
+        "novartis": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gratk-text",
+      "package": "C3",
+      "url": "https://www.wipo.int/wipolex/en/text/593055",
+      "terms": [
+        "genetic resources"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/text/593055",
+      "sha256": "c8393d26c41c0089ace03cdade43f99248acf4aae6dd6316af2dc64c6aca1599",
+      "bytes": 56430,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "8d3a0a2145c807821c8bf10dca01466f0aaa61ced595e801ccff82788b8c5db1",
+      "sparse_pages": [],
+      "page_leads": {
+        "genetic resources": [
+          1
+        ]
+      }
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

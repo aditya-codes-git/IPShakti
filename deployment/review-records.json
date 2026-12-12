@@ -1,0 +1,48 @@
+[
+  {
+    "id": "gi-register",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/acd84122-0241-40e2-ac65-131946fb7bb4.pdf",
+    "terms": [
+      "india"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "novartis-judgment",
+    "package": "C2",
+    "url": "https://www.wipo.int/wipolex/en/text/590006",
+    "terms": [
+      "novartis"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/judgments/en/in/in002-jen.pdf"
+  },
+  {
+    "id": "advertising-hp",
+    "package": "C2",
+    "url": "https://dhsr.hp.gov.in/Files/DMROA.pdf",
+    "terms": [
+      "magic remedies"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "advertising-cari",
+    "package": "C2",
+    "url": "https://cari.gov.in/PDF/Drug%20and%20magic%20remedies%20act%201954%20rules%201955.pdf",
+    "terms": [
+      "magic remedies"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "pcimh-index",
+    "package": "C2",
+    "url": "https://www.pcimh.gov.in/WriteReadData/RTF1984/APIpart1.pdf",
+    "terms": [
+      "pharmacopoeia"
+    ],
+    "format": "pdf"
+  }
+]

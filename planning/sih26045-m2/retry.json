@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-12T16:32:32.683913+00:00",
+  "sources": [
+    {
+      "id": "abs-act",
+      "package": "C1",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=a2003-18.pdf&type=actfile",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "abs-notice",
+      "package": "C1",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=notification_bd_act%2C_2023.pdf&type=notification",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "abs-amendment",
+      "package": "C1",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2023-16.pdf",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "gi",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1981/1/a199948.pdf",
+      "terms": [
+        "geographical indications"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "plant-variety",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1909/1/A2001-53.pdf",
+      "terms": [
+        "plant varieties"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "copyright",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1367/5/a1957-14.pdf",
+      "terms": [
+        "copyright"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "magic-remedies",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1412/1/A1954-21.pdf",
+      "terms": [
+        "magic remedies"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

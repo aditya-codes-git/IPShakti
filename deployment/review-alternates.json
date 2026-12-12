@@ -1,0 +1,88 @@
+[
+  {
+    "id": "abs-act-wipo",
+    "package": "C1",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/23111",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/laws/en/in/in196en_1.pdf"
+  },
+  {
+    "id": "abs-amendment-wipo",
+    "package": "C1",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/23716",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/laws/en/in/in221en_0.pdf"
+  },
+  {
+    "id": "gi-wipo",
+    "package": "C2",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/22959",
+    "terms": [
+      "geographical indications"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/laws/en/in/in155en_1.pdf"
+  },
+  {
+    "id": "plant-variety-wipo",
+    "package": "C2",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/21199",
+    "terms": [
+      "plant varieties"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/laws/en/in/in146en_1.pdf"
+  },
+  {
+    "id": "copyright-wipo",
+    "package": "C2",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/22949",
+    "terms": [
+      "copyright"
+    ],
+    "format": "pdf",
+    "document_path": "/edocs/lexdocs/laws/en/in/in153en_1.pdf"
+  },
+  {
+    "id": "magic-remedies-py",
+    "package": "C2",
+    "url": "https://drugscontrol.py.gov.in/sites/default/files/Drugs-and-Magic-Remedies-Act%2C-1954.pdf",
+    "terms": [
+      "magic remedies"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "gi-registry-index",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/geographical-indications-track-application-list-of-registered-geographical-indications-and-authorised-users-part-a-register-list-of-registered-gi-of-india",
+    "terms": [
+      "geographical"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "judgment-wipo",
+    "package": "C2",
+    "url": "https://www.wipo.int/wipolex/en/text/590006",
+    "terms": [
+      "novartis"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "gratk-text",
+    "package": "C3",
+    "url": "https://www.wipo.int/wipolex/en/text/593055",
+    "terms": [
+      "genetic resources"
+    ],
+    "format": "html"
+  }
+]

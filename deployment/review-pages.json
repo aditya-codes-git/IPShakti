@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ipindia-patents-section-3",
+    "package": "C1",
+    "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+    "terms": [
+      "traditional knowledge"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "nba-biodiversity-faq",
+    "package": "C1",
+    "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+    "terms": [
+      "biodiversity"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "wipo-pct-faq",
+    "package": "C3",
+    "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+    "terms": [
+      "patent"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "tkdl-pointer",
+    "package": "C1",
+    "url": "https://www.csir.res.in/en/documents/tkdl",
+    "terms": [
+      "traditional knowledge"
+    ],
+    "format": "html"
+  }
+]

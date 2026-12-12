@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-12-12T16:50:45.276913+00:00",
+  "sources": [
+    {
+      "id": "ipindia-patents-section-3",
+      "package": "C1",
+      "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "terms": [
+        "traditional knowledge"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "sha256": "1854b8189e1c9533ebaef64d525e1435f578da94cb4d5f672a1219d261f37154",
+      "bytes": 261223,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "5294866833ceaeb2d6516fea6858279d7743b975938491eff749c5dbe97758a2",
+      "sparse_pages": [],
+      "page_leads": {
+        "traditional knowledge": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "nba-biodiversity-faq",
+      "package": "C1",
+      "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+      "terms": [
+        "biodiversity"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.nbaindia.nic.in/about-us/faqs",
+      "sha256": "5983ca911566882066f572cc7f0930a6e8e81320d63f16ed7da88cbb43ceeec0",
+      "bytes": 93568,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "f9415ce467f42d1de85f4be5f52052f34825c387005664396f54a5796cd74d7e",
+      "sparse_pages": [],
+      "page_leads": {
+        "biodiversity": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wipo-pct-faq",
+      "package": "C3",
+      "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "terms": [
+        "patent"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "sha256": "292b503ce78d317a7e9651ff0cefe6ebefdfc9b181dc987f3cfee231ed66a358",
+      "bytes": 208722,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "912577472f98dad5106aa774997ed50475155bf80b47b335d9189b56891f05b0",
+      "sparse_pages": [],
+      "page_leads": {
+        "patent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "tkdl-pointer",
+      "package": "C1",
+      "url": "https://www.csir.res.in/en/documents/tkdl",
+      "terms": [
+        "traditional knowledge"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.csir.res.in/en/documents/tkdl",
+      "sha256": "338254928b3def71a48ba7678e57b19e71d0eb852d354c9e2f51f485f8c966b6",
+      "bytes": 107329,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "8ded35c46e8027f0b138c5fe9b93dbcec9e3a1a823e374b0565aedf03edc1276",
+      "sparse_pages": [],
+      "page_leads": {
+        "traditional knowledge": [
+          1
+        ]
+      }
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

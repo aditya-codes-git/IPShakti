@@ -1,0 +1,459 @@
+[
+  {
+    "id": "ayush-drug-definitions",
+    "package": "C1",
+    "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+    "terms": [
+      "first schedule",
+      "proprietary medicine"
+    ],
+    "format": "pdf",
+    "expected_sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+    "local": "data/bootstrap/ayush-drugs-rules.pdf"
+  },
+  {
+    "id": "phase1-nba-abs-regulations-2025-scre",
+    "package": "C1",
+    "url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+    "terms": [
+      "benefit sharing",
+      "biological resources",
+      "rule 19"
+    ],
+    "format": "pdf",
+    "expected_sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+    "local": "data/bootstrap/nba-abs-regulations-2025.pdf"
+  },
+  {
+    "id": "phase1-nba-amendment-rules-2025-scre",
+    "package": "C1",
+    "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+    "terms": [
+      "benefit sharing",
+      "biological resources",
+      "rule 19"
+    ],
+    "format": "pdf",
+    "expected_sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+    "local": "data/bootstrap/nba-amendment-rules-2025.pdf"
+  },
+  {
+    "id": "phase1-nba-rules-2024-screened-v1",
+    "package": "C1",
+    "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+    "terms": [
+      "benefit sharing",
+      "biological resources",
+      "rule 19"
+    ],
+    "format": "pdf",
+    "expected_sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+    "local": "data/bootstrap/nba-rules-2024.pdf"
+  },
+  {
+    "id": "fssai-aahara-definition",
+    "package": "C1",
+    "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+    "terms": [
+      "ayurveda aahara",
+      "schedule",
+      "category"
+    ],
+    "format": "pdf",
+    "expected_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+    "local": "data/bootstrap/fssai-ayurveda-licensing-2025.pdf"
+  },
+  {
+    "id": "knowledge-59b9f1414a73bc58029e708bdf",
+    "package": "C1",
+    "url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+    "terms": [
+      "ayurveda aahara",
+      "schedule",
+      "category"
+    ],
+    "format": "pdf",
+    "expected_sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+    "local": "data/phase1/raw/9331a7c998980de4e365.bin"
+  },
+  {
+    "id": "phase1-5f5de99bea8321a5f45a-screened",
+    "package": "C1",
+    "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+    "terms": [
+      "ayurveda aahara",
+      "schedule",
+      "category"
+    ],
+    "format": "pdf",
+    "expected_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+    "local": "data/phase1/raw/5f5de99bea8321a5f45a.bin"
+  },
+  {
+    "id": "phase1-4f5b80e3d87f9abd4cfc-screened",
+    "package": "C1",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+    "terms": [
+      "traditional knowledge",
+      "admixture",
+      "specification"
+    ],
+    "format": "pdf",
+    "expected_sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+    "local": "data/phase1/raw/4f5b80e3d87f9abd4cfc.bin"
+  },
+  {
+    "id": "phase1-dccb9293854ca3107c1b-screened",
+    "package": "C1",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+    "terms": [
+      "traditional knowledge",
+      "admixture",
+      "specification"
+    ],
+    "format": "pdf",
+    "expected_sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+    "local": "data/phase1/raw/dccb9293854ca3107c1b.bin"
+  },
+  {
+    "id": "phase1-pct-treaty-screened-v1",
+    "package": "C3",
+    "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+    "terms": [
+      "international preliminary examination"
+    ],
+    "format": "pdf",
+    "expected_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+    "local": "data/bootstrap/pct-treaty.pdf"
+  },
+  {
+    "id": "drug-act",
+    "package": "C1",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/acts_and_rules/Drugs%20and%20Cosmetics%20Act%2C%201940.pdf",
+    "terms": [
+      "cosmetic",
+      "drug"
+    ],
+    "format": "pdf",
+    "expected_sha256": "56fdd3838e9f39da3593ad488d3db537f05139a4e112bdba693f8874139aa9cc",
+    "local": "data/processed/category-sources/cdsco-drugs-cosmetics-act.pdf"
+  },
+  {
+    "id": "new-drugs",
+    "package": "C1",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/new_DC_rules/NEW%20DRUGS%20ANDctrS%20RULE%2C%202019.pdf",
+    "terms": [
+      "phytopharmaceutical",
+      "new drug"
+    ],
+    "format": "pdf",
+    "expected_sha256": "e9c8a461a137d0c2f278f974bad5f45b59b2627ebb47c9e82bce9cb0b380f892",
+    "local": "data/bootstrap/cdsco-ndct-consolidation.pdf"
+  },
+  {
+    "id": "patents-rules-a",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/33524c6c-73dd-4fe0-bbd7-43c8f187413e.pdf",
+    "terms": [
+      "patents",
+      "rules"
+    ],
+    "format": "pdf",
+    "expected_sha256": "51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7",
+    "local": "data/phase1/raw/dd8b84f02e5d41c4a662.bin"
+  },
+  {
+    "id": "patents-rules-b",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/abe2c205-8792-4743-be37-716b51eb9a0e.pdf",
+    "terms": [
+      "patents",
+      "rules"
+    ],
+    "format": "pdf",
+    "expected_sha256": "f5b4f8806714c8820838eb00cc06290d51e5e7696d0a8b8d08c02bb731b8a760",
+    "local": "data/phase1/raw/d78ee66f735a533b4fa6.bin"
+  },
+  {
+    "id": "patents-rules-c",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/17e7b633-4b6f-4737-9408-8c8fe72c9cfc.pdf",
+    "terms": [
+      "patents",
+      "rules"
+    ],
+    "format": "pdf",
+    "expected_sha256": "2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2",
+    "local": "data/phase1/raw/7973900eaa1e12024ec2.bin"
+  },
+  {
+    "id": "patents-rules-d",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/530b41ba-96f5-4e6a-abf0-8761b4d0f684.pdf",
+    "terms": [
+      "patents",
+      "rules"
+    ],
+    "format": "pdf",
+    "expected_sha256": "9713a2aff6dc0befe74371ea5d5619800d3811accac33115a1224216f5ea7dde",
+    "local": "data/phase1/raw/40b774fe02185c1d6747.bin"
+  },
+  {
+    "id": "trips",
+    "package": "C3",
+    "url": "https://www.wto.org/english/docs_e/legal_e/downloads_e/TRIPS_e.pdf",
+    "terms": [
+      "article 27",
+      "undisclosed information"
+    ],
+    "format": "pdf",
+    "expected_sha256": "67054b0ac3658ce3f6c5d54ad9362ad6b88e4d0fe39a10d36649b9e0a25b1cc9",
+    "local": "data/bootstrap/trips-agreement.pdf"
+  },
+  {
+    "id": "pct-status",
+    "package": "C3",
+    "url": "https://www.wipo.int/treaties/en/docs/pdf/pct.pdf",
+    "terms": [
+      "india"
+    ],
+    "format": "pdf",
+    "expected_sha256": "00b2624c52bae85c821705cfd21df533c1a91bf9cae7fce2efe84054c024e79c",
+    "local": "data/bootstrap/pct-party-status.pdf"
+  },
+  {
+    "id": "labelling",
+    "package": "C2",
+    "url": "https://stg-old.fssai.gov.in/upload/notifications/2020/12/5fd87c6a0f6adGazette_Notification_Labelling_Display_14_12_2020.pdf",
+    "terms": [
+      "labelling"
+    ],
+    "format": "pdf",
+    "expected_sha256": "c23820b2952ca06ec22dca1cf7c14897441ffb2d290bd1940dd48b09a2f39b7a",
+    "local": "data/phase1/raw/c5e595d5d622ec62331e.bin"
+  },
+  {
+    "id": "advertising",
+    "package": "C2",
+    "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Gazette_Notification_Advertising_Claims_27_11_2018.pdf",
+    "terms": [
+      "claims"
+    ],
+    "format": "pdf",
+    "expected_sha256": "58184c716ad254e2ec698e3c4d212dfaacea4bf43cc09dcd48daeb590e94d9f4",
+    "local": "data/phase1/raw/ccac9f3d8af060c3aaf4.bin"
+  },
+  {
+    "id": "nutraceuticals",
+    "package": "C2",
+    "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Nutraceuticals_Regulations.pdf",
+    "terms": [
+      "nutraceutical"
+    ],
+    "format": "pdf",
+    "expected_sha256": "47aa80cbe9572a8cc64246fca4c82900d2538450237decf03452dee2608d7bc5",
+    "local": "data/phase1/raw/afcafe45ec3b03d7c9ac.bin"
+  },
+  {
+    "id": "marks",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/c9e8a57e-bc94-4b93-8518-6e8729c976bf.pdf",
+    "terms": [
+      "trade marks"
+    ],
+    "format": "pdf",
+    "expected_sha256": "07aa58f3262a4d764c087577b2d49c7de0f4f49a392818aa9bc38c0dba620f1f",
+    "local": "data/phase1/raw/f390de3b7bf41418ff83.bin"
+  },
+  {
+    "id": "designs",
+    "package": "C2",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/b86a073f-f3f5-4484-b98c-1ca21cd846a3.pdf",
+    "terms": [
+      "designs"
+    ],
+    "format": "pdf",
+    "expected_sha256": "e392e657bba992c763a4442d5cfe2d3ca089682590ae5bfa35a35c0381adc79f",
+    "local": "data/phase1/raw/c8ce580a9c902ac66103.bin"
+  },
+  {
+    "id": "abs-act",
+    "package": "C1",
+    "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=a2003-18.pdf&type=actfile",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "abs-notice",
+    "package": "C1",
+    "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=notification_bd_act%2C_2023.pdf&type=notification",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "abs-amendment",
+    "package": "C1",
+    "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2023-16.pdf",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "gi",
+    "package": "C2",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/1981/1/a199948.pdf",
+    "terms": [
+      "geographical indications"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "plant-variety",
+    "package": "C2",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/1909/1/A2001-53.pdf",
+    "terms": [
+      "plant varieties"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "copyright",
+    "package": "C2",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/1367/5/a1957-14.pdf",
+    "terms": [
+      "copyright"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "trade-secrets-guidance",
+    "package": "C2",
+    "url": "https://www.wipo.int/documents/d/trade-secrets/docs-overview-country-sheets-india-final.pdf",
+    "terms": [
+      "trade secrets"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "magic-remedies",
+    "package": "C2",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/1412/1/A1954-21.pdf",
+    "terms": [
+      "magic remedies"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "cosmetics",
+    "package": "C2",
+    "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+    "terms": [
+      "cosmetics"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "pharmacopoeia-index",
+    "package": "C2",
+    "url": "https://pcimh.gov.in/WriteReadData/RTF1984/APIpart1.pdf",
+    "terms": [
+      "pharmacopoeia"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "patent-judgment",
+    "package": "C2",
+    "url": "https://api.sci.gov.in/jonew/judis/40212.pdf",
+    "terms": [
+      "novartis"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "gi-registry",
+    "package": "C2",
+    "url": "https://www.ipindia.gov.in/writereaddata/Portal/Images/pdf/Total_Registered_GI_details_of_GI_Application_in_India_15_05_2025.pdf",
+    "terms": [
+      "geographical"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "cbd",
+    "package": "C3",
+    "url": "https://www.cbd.int/doc/legal/cbd-en.pdf",
+    "terms": [
+      "biological diversity"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "nagoya",
+    "package": "C3",
+    "url": "https://www.cbd.int/abs/doc/protocol/nagoya-protocol-en.pdf",
+    "terms": [
+      "nagoya protocol"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "gratk",
+    "package": "C3",
+    "url": "https://www.wipo.int/documents/d/treaties/docs-en-gratk.pdf",
+    "terms": [
+      "genetic resources"
+    ],
+    "format": "pdf"
+  },
+  {
+    "id": "madrid",
+    "package": "C3",
+    "url": "https://www.wipo.int/wipolex/en/text/283484",
+    "terms": [
+      "international registration"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "hague",
+    "package": "C3",
+    "url": "https://www.wipo.int/wipolex/en/text/285214",
+    "terms": [
+      "industrial designs"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "budapest",
+    "package": "C3",
+    "url": "https://www.wipo.int/wipolex/en/text/283784",
+    "terms": [
+      "budapest treaty"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "eu-herbal",
+    "package": "C3",
+    "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
+    "terms": [
+      "herbal medicinal products"
+    ],
+    "format": "html"
+  },
+  {
+    "id": "us-botanical",
+    "package": "C3",
+    "url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf",
+    "terms": [
+      "botanical drug"
+    ],
+    "format": "pdf"
+  }
+]

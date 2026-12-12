@@ -10,7 +10,7 @@ from typing import Literal
 OFFICIAL_HOSTS = ('ipindia.gov.in','wipo.int','nbaindia.nic.in','fssai.gov.in',
     'ayush.gov.in','cdsco.gov.in','indiacode.nic.in','egazette.gov.in','wto.org',
     'cbd.int','ema.europa.eu','fda.gov','pcimh.gov.in','sci.gov.in','drugscontrol.py.gov.in',
-    'dhsr.hp.gov.in','cari.gov.in')
+    'dhsr.hp.gov.in','cari.gov.in','csir.res.in')
 
 
 def official_url(value):

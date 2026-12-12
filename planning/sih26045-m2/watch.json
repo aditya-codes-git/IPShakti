@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-12-12T16:40:48.179107+00:00",
+  "mode": "report_only",
+  "results": [
+    {
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "observed_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "baseline_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "status": "unchanged",
+      "bytes": 256949,
+      "final_url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "owner": "food review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "observed_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "baseline_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "status": "unchanged",
+      "bytes": 2307105,
+      "final_url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "owner": "food review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+      "observed_sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "baseline_sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "status": "unchanged",
+      "bytes": 3084145,
+      "final_url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+      "owner": "patent review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+      "observed_sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "baseline_sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "status": "unchanged",
+      "bytes": 665996,
+      "final_url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+      "owner": "patent review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "observed_sha256": "ac7046d3f5ccf622ec9cf5721a157d78f21919989e441100f28e91813647879b",
+      "baseline_sha256": null,
+      "status": "no_archived_baseline",
+      "bytes": 261223,
+      "final_url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "owner": "patent review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "observed_sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "baseline_sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "status": "unchanged",
+      "bytes": 7536819,
+      "final_url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "owner": "ayush review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+      "observed_sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "baseline_sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "status": "unchanged",
+      "bytes": 1913922,
+      "final_url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+      "owner": "biodiversity review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+      "observed_sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "baseline_sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "status": "unchanged",
+      "bytes": 1512354,
+      "final_url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+      "owner": "biodiversity review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+      "observed_sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "baseline_sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "status": "unchanged",
+      "bytes": 2414630,
+      "final_url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+      "owner": "biodiversity review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+      "observed_sha256": "5983ca911566882066f572cc7f0930a6e8e81320d63f16ed7da88cbb43ceeec0",
+      "baseline_sha256": "5a7997d863f78704b3e9bd4b89a22b1512505ce9a6941219cf0d06f3908ba2b2",
+      "status": "changed",
+      "bytes": 93568,
+      "final_url": "https://www.nbaindia.nic.in/about-us/faqs",
+      "owner": "biodiversity review lead",
+      "cadence_days": 7
+    },
+    {
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "observed_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "baseline_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "status": "unchanged",
+      "bytes": 455402,
+      "final_url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "owner": "pct review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "observed_sha256": "5270a4d3609cd93e8021b28a4f950c25eb4ba73983cd2b06576e493dac4c0c9a",
+      "baseline_sha256": "9ed4d4ef9ee1110c31380e970cf4f1b1643f1cd3932eb45b3725dfdea194f367",
+      "status": "changed",
+      "bytes": 208720,
+      "final_url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "owner": "pct review lead",
+      "cadence_days": 7
+    },
+    {
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+      "observed_sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "baseline_sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "status": "unchanged",
+      "bytes": 9881569,
+      "final_url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+      "owner": "food review lead",
+      "cadence_days": 1
+    },
+    {
+      "url": "https://ipindia.gov.in/resource/patents-resources-rules",
+      "status": "new_links",
+      "new_links": [
+        "https://ipindia.gov.in/storage/uploads/docs-operator/050e327e-8995-4d5f-a67e-6f6c3a991e38.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/0969d947-413b-4249-a063-0a907c6507ae.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/20be0272-61e9-4b92-a04c-a05f7fe57a17.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/2748c8f6-ca59-4bb9-b5e9-690a7a934136.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/32806874-289e-4952-9cca-5d954246854b.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/4b4d40b6-2b67-4d22-aef5-16534542e602.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/5c2404f2-42f4-4aee-b0c9-dc06d687bbf5.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/5d2e1ea5-d2d0-4391-9439-d1722bc8842c.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/5dc469e5-15aa-47c4-904e-1f2026fb5ac3.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/5e48a6a3-fa23-4e8a-94bb-b81a19844281.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/635c12ea-9bad-4cc1-839c-0cd7e5e8de80.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/671e15cb-78e6-4ee8-9f08-745fa6ebf62d.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/785d6704-c4f2-4086-8210-c78e9da3db47.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/7dd1c5e6-c04f-4d76-be09-5b4fdd683ad3.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/8291d0c9-a871-44a4-8c9d-04ef631fb1ac.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/850c8668-478d-46a5-9685-87da93d39463.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/a8a5859a-eca9-4be5-a04d-0bca4ca2038c.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/b906a2bd-127b-4b6a-9711-dbb5925a9deb.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/c0e5f090-af22-4c35-9351-0ec674703fe0.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/d87e2f56-231b-4a4f-8a1f-6b9d437f949c.pdf",
+        "https://ipindia.gov.in/storage/uploads/docs-operator/e4c6f521-9895-4ad4-9f24-f371a5b8497a.pdf",
+        "https://ipindia.gov.in/storage/uploads/pages/pdfs/5peXVNWVbdtQkwLG4Dlo0AUE6SQ8ueAEXZFRGQg6.pdf",
+        "https://ipindia.gov.in/storage/uploads/pages/pdfs/WlPvnue76hL8Cb5bMkZZwWMsMkKFdLcuzz7hGxbQ.pdf"
+      ],
+      "owner": "publication review lead"
+    },
+    {
+      "url": "https://www.nbaindia.nic.in/index.php/acts-and-rules/rules",
+      "status": "unchanged",
+      "new_links": [],
+      "owner": "publication review lead"
+    },
+    {
+      "url": "https://cdsco.gov.in/opencms/en/Acts-and-rules/Cosmetics-Rules/",
+      "status": "new_links",
+      "new_links": [
+        "https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/SLA-List-6.pdf"
+      ],
+      "owner": "publication review lead"
+    },
+    {
+      "url": "https://www.wipo.int/en/web/treaties/ip/gratk/index",
+      "status": "new_links",
+      "new_links": [
+        "https://www.wipo.int/documents/d/traditional-knowledge/docs-en-faqs-gratk-treaty.pdf",
+        "https://www.wipo.int/edocs/mdocs/mdocs/en/gratk_dc/gratk_dc_summary_info.pdf"
+      ],
+      "owner": "publication review lead"
+    }
+  ],
+  "limits": "Byte changes can be formatting or site churn. Legal significance and effective dates require independent review. Nothing is automatically activated."
+}

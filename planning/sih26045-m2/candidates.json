@@ -1,0 +1,1530 @@
+{
+  "checked_at": "2026-12-12T16:29:23.892558+00:00",
+  "sources": [
+    {
+      "id": "ayush-drug-definitions",
+      "package": "C1",
+      "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "terms": [
+        "first schedule",
+        "proprietary medicine"
+      ],
+      "format": "pdf",
+      "expected_sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "local": "data/bootstrap/ayush-drugs-rules.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "bytes": 7536819,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 635,
+      "page_text_digest": "40091ce51f1dd507141657beec40f3730b36c146783fe8762d1c332f8910b04e",
+      "sparse_pages": [],
+      "page_leads": {
+        "first schedule": [
+          5,
+          6,
+          32,
+          35,
+          179,
+          182,
+          185,
+          186,
+          190,
+          191,
+          192,
+          277
+        ],
+        "proprietary medicine": [
+          8,
+          12,
+          14,
+          16,
+          26,
+          28,
+          37,
+          54,
+          59,
+          91,
+          93,
+          105
+        ]
+      }
+    },
+    {
+      "id": "phase1-nba-abs-regulations-2025-scre",
+      "package": "C1",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+      "terms": [
+        "benefit sharing",
+        "biological resources",
+        "rule 19"
+      ],
+      "format": "pdf",
+      "expected_sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "local": "data/bootstrap/nba-abs-regulations-2025.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "bytes": 1512354,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 28,
+      "page_text_digest": "2b0326ecd608d0d3d5648eb5c3b7b18d090c66720a77db13dfdf7fc1104d56f6",
+      "sparse_pages": [],
+      "page_leads": {
+        "benefit sharing": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          28
+        ],
+        "biological resources": [
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "id": "phase1-nba-amendment-rules-2025-scre",
+      "package": "C1",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+      "terms": [
+        "benefit sharing",
+        "biological resources",
+        "rule 19"
+      ],
+      "format": "pdf",
+      "expected_sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "local": "data/bootstrap/nba-amendment-rules-2025.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "bytes": 1913922,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 5,
+      "page_text_digest": "151eacf65eaf657141de79371742db0a1f5e6c4feceb4f5de75543ac898fa03d",
+      "sparse_pages": [],
+      "page_leads": {
+        "rule 19": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "phase1-nba-rules-2024-screened-v1",
+      "package": "C1",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+      "terms": [
+        "benefit sharing",
+        "biological resources",
+        "rule 19"
+      ],
+      "format": "pdf",
+      "expected_sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "local": "data/bootstrap/nba-rules-2024.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "bytes": 2414630,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 86,
+      "page_text_digest": "afc9044127838789202ea993aa4c2ab657850f4d29a3bdc59a43a058dc5c96b4",
+      "sparse_pages": [],
+      "page_leads": {
+        "biological resources": [
+          52,
+          53,
+          54,
+          57,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          74
+        ],
+        "benefit sharing": [
+          54,
+          55,
+          56,
+          58,
+          63,
+          65
+        ],
+        "rule 19": [
+          79,
+          80
+        ]
+      }
+    },
+    {
+      "id": "fssai-aahara-definition",
+      "package": "C1",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "terms": [
+        "ayurveda aahara",
+        "schedule",
+        "category"
+      ],
+      "format": "pdf",
+      "expected_sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "local": "data/bootstrap/fssai-ayurveda-licensing-2025.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "bytes": 256949,
+      "media_type": "application/pdf",
+      "status": "inspect_identity_or_ocr",
+      "pages": 2,
+      "page_text_digest": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e",
+      "sparse_pages": [
+        1,
+        2
+      ],
+      "page_leads": {}
+    },
+    {
+      "id": "knowledge-59b9f1414a73bc58029e708bdf",
+      "package": "C1",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+      "terms": [
+        "ayurveda aahara",
+        "schedule",
+        "category"
+      ],
+      "format": "pdf",
+      "expected_sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "local": "data/phase1/raw/9331a7c998980de4e365.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "bytes": 9881569,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 172,
+      "page_text_digest": "bfb1f40fc7307c88e39e5f2f45920cb9ff0421f687cf25b031ea6b95d2dac21f",
+      "sparse_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "page_leads": {
+        "ayurveda aahara": [
+          1,
+          2
+        ],
+        "schedule": [
+          1,
+          2
+        ],
+        "category": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "phase1-5f5de99bea8321a5f45a-screened",
+      "package": "C1",
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "terms": [
+        "ayurveda aahara",
+        "schedule",
+        "category"
+      ],
+      "format": "pdf",
+      "expected_sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "local": "data/phase1/raw/5f5de99bea8321a5f45a.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "bytes": 2307105,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 27,
+      "page_text_digest": "d9dc1e4e597022df6a8f86a01b31e12592fe0cf3674380678a9f10ec0d1c5e28",
+      "sparse_pages": [],
+      "page_leads": {
+        "ayurveda aahara": [
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "schedule": [
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25
+        ],
+        "category": [
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "id": "phase1-4f5b80e3d87f9abd4cfc-screened",
+      "package": "C1",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+      "terms": [
+        "traditional knowledge",
+        "admixture",
+        "specification"
+      ],
+      "format": "pdf",
+      "expected_sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "local": "data/phase1/raw/4f5b80e3d87f9abd4cfc.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "bytes": 3084145,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 20,
+      "page_text_digest": "b3c7f267d7c40a2492ed6c3d015e59f64a22508481711399de2a43e0d5dccfce",
+      "sparse_pages": [],
+      "page_leads": {
+        "traditional knowledge": [
+          5,
+          7,
+          9,
+          11
+        ],
+        "specification": [
+          6,
+          8,
+          16,
+          17
+        ],
+        "admixture": [
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "id": "phase1-dccb9293854ca3107c1b-screened",
+      "package": "C1",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+      "terms": [
+        "traditional knowledge",
+        "admixture",
+        "specification"
+      ],
+      "format": "pdf",
+      "expected_sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "local": "data/phase1/raw/dccb9293854ca3107c1b.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "bytes": 665996,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 69,
+      "page_text_digest": "6d26d38844ae478a5f0382652191dbcb68dbc4347ea8d95ad992a1b182609755",
+      "sparse_pages": [],
+      "page_leads": {
+        "specification": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "traditional knowledge": [
+          10
+        ],
+        "admixture": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "phase1-pct-treaty-screened-v1",
+      "package": "C3",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "terms": [
+        "international preliminary examination"
+      ],
+      "format": "pdf",
+      "expected_sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "local": "data/bootstrap/pct-treaty.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "bytes": 455402,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 53,
+      "page_text_digest": "7d66b0dc43c2f90e8dce80700bf933984d786d77508dad4ae09571f82c1bb34a",
+      "sparse_pages": [],
+      "page_leads": {
+        "international preliminary examination": [
+          4,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          52
+        ]
+      }
+    },
+    {
+      "id": "drug-act",
+      "package": "C1",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/acts_and_rules/Drugs%20and%20Cosmetics%20Act%2C%201940.pdf",
+      "terms": [
+        "cosmetic",
+        "drug"
+      ],
+      "format": "pdf",
+      "expected_sha256": "56fdd3838e9f39da3593ad488d3db537f05139a4e112bdba693f8874139aa9cc",
+      "local": "data/processed/category-sources/cdsco-drugs-cosmetics-act.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "56fdd3838e9f39da3593ad488d3db537f05139a4e112bdba693f8874139aa9cc",
+      "bytes": 702522,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 64,
+      "page_text_digest": "d8d76872678fbb7a3657b09212555bb1fa3c68157d682e51b7879301cfa061ab",
+      "sparse_pages": [],
+      "page_leads": {
+        "cosmetic": [
+          1,
+          2,
+          3,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "drug": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "id": "new-drugs",
+      "package": "C1",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/new_DC_rules/NEW%20DRUGS%20ANDctrS%20RULE%2C%202019.pdf",
+      "terms": [
+        "phytopharmaceutical",
+        "new drug"
+      ],
+      "format": "pdf",
+      "expected_sha256": "e9c8a461a137d0c2f278f974bad5f45b59b2627ebb47c9e82bce9cb0b380f892",
+      "local": "data/bootstrap/cdsco-ndct-consolidation.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "e9c8a461a137d0c2f278f974bad5f45b59b2627ebb47c9e82bce9cb0b380f892",
+      "bytes": 1853769,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 242,
+      "page_text_digest": "397f0ea6e8efa7f702ae5cba6785582866fc547cf471886b431d1a9428500b2c",
+      "sparse_pages": [],
+      "page_leads": {
+        "new drug": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          20,
+          21,
+          22,
+          23,
+          26,
+          27
+        ],
+        "phytopharmaceutical": [
+          5,
+          6,
+          135,
+          136,
+          138,
+          139,
+          140,
+          141,
+          189
+        ]
+      }
+    },
+    {
+      "id": "patents-rules-a",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/33524c6c-73dd-4fe0-bbd7-43c8f187413e.pdf",
+      "terms": [
+        "patents",
+        "rules"
+      ],
+      "format": "pdf",
+      "expected_sha256": "51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7",
+      "local": "data/phase1/raw/dd8b84f02e5d41c4a662.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7",
+      "bytes": 816242,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 9,
+      "page_text_digest": "46d6a071aa56441ceb34ec27cfa9c9858e122b7ebd3963415a90009be525a14a",
+      "sparse_pages": [],
+      "page_leads": {
+        "patents": [
+          6,
+          8
+        ],
+        "rules": [
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "patents-rules-b",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/abe2c205-8792-4743-be37-716b51eb9a0e.pdf",
+      "terms": [
+        "patents",
+        "rules"
+      ],
+      "format": "pdf",
+      "expected_sha256": "f5b4f8806714c8820838eb00cc06290d51e5e7696d0a8b8d08c02bb731b8a760",
+      "local": "data/phase1/raw/d78ee66f735a533b4fa6.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "f5b4f8806714c8820838eb00cc06290d51e5e7696d0a8b8d08c02bb731b8a760",
+      "bytes": 1788082,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 10,
+      "page_text_digest": "744c0521add34ef43ebee09ac346708ac8ecf3c8ea8457bd2a80f85577c3d6d1",
+      "sparse_pages": [],
+      "page_leads": {
+        "patents": [
+          6,
+          9
+        ],
+        "rules": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "patents-rules-c",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/17e7b633-4b6f-4737-9408-8c8fe72c9cfc.pdf",
+      "terms": [
+        "patents",
+        "rules"
+      ],
+      "format": "pdf",
+      "expected_sha256": "2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2",
+      "local": "data/phase1/raw/7973900eaa1e12024ec2.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2",
+      "bytes": 1876217,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 40,
+      "page_text_digest": "debe5753cb5fe5bd33947e50759355588c29733dad22a007dc7d6b0c91f0308c",
+      "sparse_pages": [],
+      "page_leads": {
+        "patents": [
+          22,
+          23,
+          27,
+          28,
+          30,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "rules": [
+          22,
+          23,
+          24,
+          25,
+          28,
+          30,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ]
+      }
+    },
+    {
+      "id": "patents-rules-d",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/530b41ba-96f5-4e6a-abf0-8761b4d0f684.pdf",
+      "terms": [
+        "patents",
+        "rules"
+      ],
+      "format": "pdf",
+      "expected_sha256": "9713a2aff6dc0befe74371ea5d5619800d3811accac33115a1224216f5ea7dde",
+      "local": "data/phase1/raw/40b774fe02185c1d6747.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "9713a2aff6dc0befe74371ea5d5619800d3811accac33115a1224216f5ea7dde",
+      "bytes": 1366272,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 15,
+      "page_text_digest": "32429699d756e5bc430f19d4ebaa525436e090d1539c8b441cb9d43cd3e6cf72",
+      "sparse_pages": [],
+      "page_leads": {
+        "patents": [
+          1,
+          9,
+          13,
+          14,
+          15
+        ],
+        "rules": [
+          9,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "trips",
+      "package": "C3",
+      "url": "https://www.wto.org/english/docs_e/legal_e/downloads_e/TRIPS_e.pdf",
+      "terms": [
+        "article 27",
+        "undisclosed information"
+      ],
+      "format": "pdf",
+      "expected_sha256": "67054b0ac3658ce3f6c5d54ad9362ad6b88e4d0fe39a10d36649b9e0a25b1cc9",
+      "local": "data/bootstrap/trips-agreement.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "67054b0ac3658ce3f6c5d54ad9362ad6b88e4d0fe39a10d36649b9e0a25b1cc9",
+      "bytes": 270958,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 31,
+      "page_text_digest": "5b2e441e07f7117c2d10ed759f7de73864865dfd9a2e5bd708d56b5523a4fff9",
+      "sparse_pages": [],
+      "page_leads": {
+        "undisclosed information": [
+          2,
+          18,
+          24
+        ],
+        "article 27": [
+          14,
+          30
+        ]
+      }
+    },
+    {
+      "id": "pct-status",
+      "package": "C3",
+      "url": "https://www.wipo.int/treaties/en/docs/pdf/pct.pdf",
+      "terms": [
+        "india"
+      ],
+      "format": "pdf",
+      "expected_sha256": "00b2624c52bae85c821705cfd21df533c1a91bf9cae7fce2efe84054c024e79c",
+      "local": "data/bootstrap/pct-party-status.pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "00b2624c52bae85c821705cfd21df533c1a91bf9cae7fce2efe84054c024e79c",
+      "bytes": 174812,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 2,
+      "page_text_digest": "33c1fa7b8e27438646cfadffcad684f860fbcc328708b7250e9865043657c068",
+      "sparse_pages": [],
+      "page_leads": {
+        "india": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "labelling",
+      "package": "C2",
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2020/12/5fd87c6a0f6adGazette_Notification_Labelling_Display_14_12_2020.pdf",
+      "terms": [
+        "labelling"
+      ],
+      "format": "pdf",
+      "expected_sha256": "c23820b2952ca06ec22dca1cf7c14897441ffb2d290bd1940dd48b09a2f39b7a",
+      "local": "data/phase1/raw/c5e595d5d622ec62331e.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "c23820b2952ca06ec22dca1cf7c14897441ffb2d290bd1940dd48b09a2f39b7a",
+      "bytes": 2369584,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 48,
+      "page_text_digest": "0728116cfea853e2328ace2a7e02ad4824567bb60a658bc46091422767f5d223",
+      "sparse_pages": [],
+      "page_leads": {
+        "labelling": [
+          27,
+          28,
+          29,
+          30,
+          33,
+          36,
+          37,
+          38,
+          39,
+          40,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "id": "advertising",
+      "package": "C2",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Gazette_Notification_Advertising_Claims_27_11_2018.pdf",
+      "terms": [
+        "claims"
+      ],
+      "format": "pdf",
+      "expected_sha256": "58184c716ad254e2ec698e3c4d212dfaacea4bf43cc09dcd48daeb590e94d9f4",
+      "local": "data/phase1/raw/ccac9f3d8af060c3aaf4.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "58184c716ad254e2ec698e3c4d212dfaacea4bf43cc09dcd48daeb590e94d9f4",
+      "bytes": 1178339,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 32,
+      "page_text_digest": "d1cc960dbb076d089149595f9428c9a33318fc3adc596df287fc0d0e0bd9b4cd",
+      "sparse_pages": [],
+      "page_leads": {
+        "claims": [
+          1,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30
+        ]
+      }
+    },
+    {
+      "id": "nutraceuticals",
+      "package": "C2",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Nutraceuticals_Regulations.pdf",
+      "terms": [
+        "nutraceutical"
+      ],
+      "format": "pdf",
+      "expected_sha256": "47aa80cbe9572a8cc64246fca4c82900d2538450237decf03452dee2608d7bc5",
+      "local": "data/phase1/raw/afcafe45ec3b03d7c9ac.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "47aa80cbe9572a8cc64246fca4c82900d2538450237decf03452dee2608d7bc5",
+      "bytes": 2199429,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 131,
+      "page_text_digest": "2f0ba37ab65b036a41e0c1ef41686d36747d19765755b2ee59f4b3e01d8b8203",
+      "sparse_pages": [],
+      "page_leads": {
+        "nutraceutical": [
+          72,
+          73,
+          74,
+          77,
+          78,
+          83,
+          113,
+          116,
+          122,
+          124,
+          125,
+          126
+        ]
+      }
+    },
+    {
+      "id": "marks",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/c9e8a57e-bc94-4b93-8518-6e8729c976bf.pdf",
+      "terms": [
+        "trade marks"
+      ],
+      "format": "pdf",
+      "expected_sha256": "07aa58f3262a4d764c087577b2d49c7de0f4f49a392818aa9bc38c0dba620f1f",
+      "local": "data/phase1/raw/f390de3b7bf41418ff83.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "07aa58f3262a4d764c087577b2d49c7de0f4f49a392818aa9bc38c0dba620f1f",
+      "bytes": 246049,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 51,
+      "page_text_digest": "11cd5f5906076542f64dceb687ae31203c1bed74510715c42fbe56aa79c92f5b",
+      "sparse_pages": [
+        1,
+        2
+      ],
+      "page_leads": {
+        "trade marks": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          16
+        ]
+      }
+    },
+    {
+      "id": "designs",
+      "package": "C2",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/b86a073f-f3f5-4484-b98c-1ca21cd846a3.pdf",
+      "terms": [
+        "designs"
+      ],
+      "format": "pdf",
+      "expected_sha256": "e392e657bba992c763a4442d5cfe2d3ca089682590ae5bfa35a35c0381adc79f",
+      "local": "data/phase1/raw/c8ce580a9c902ac66103.bin",
+      "review": "pending",
+      "serving": false,
+      "origin": "pinned_local",
+      "sha256": "e392e657bba992c763a4442d5cfe2d3ca089682590ae5bfa35a35c0381adc79f",
+      "bytes": 59068,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 19,
+      "page_text_digest": "aba87c0650a758127fb4ad1ac64ad9f0a18eb7e36b16514eda6b5082689ba5c5",
+      "sparse_pages": [],
+      "page_leads": {
+        "designs": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "id": "abs-act",
+      "package": "C1",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=a2003-18.pdf&type=actfile",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "abs-notice",
+      "package": "C1",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_000010_200318_1517807327125&filename=notification_bd_act%2C_2023.pdf&type=notification",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectTimeout"
+    },
+    {
+      "id": "abs-amendment",
+      "package": "C1",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2023-16.pdf",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "gi",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1981/1/a199948.pdf",
+      "terms": [
+        "geographical indications"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "plant-variety",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1909/1/A2001-53.pdf",
+      "terms": [
+        "plant varieties"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "copyright",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1367/5/a1957-14.pdf",
+      "terms": [
+        "copyright"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "trade-secrets-guidance",
+      "package": "C2",
+      "url": "https://www.wipo.int/documents/d/trade-secrets/docs-overview-country-sheets-india-final.pdf",
+      "terms": [
+        "trade secrets"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/documents/d/trade-secrets/docs-overview-country-sheets-india-final.pdf",
+      "sha256": "7278361b30b7c2f23b1223796862757207f716a3dde690a89287acf120df5a79",
+      "bytes": 30024,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 3,
+      "page_text_digest": "df38b224d5f08a14694de307f09809b6d3594517badfd8a9763190b7e9b0d0c5",
+      "sparse_pages": [],
+      "page_leads": {
+        "trade secrets": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "magic-remedies",
+      "package": "C2",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1412/1/A1954-21.pdf",
+      "terms": [
+        "magic remedies"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ReadTimeout"
+    },
+    {
+      "id": "cosmetics",
+      "package": "C2",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+      "terms": [
+        "cosmetics"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+      "sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+      "bytes": 791563,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 112,
+      "page_text_digest": "a87a751233aea61a6502fb511cdc5bd41bc27cbc82caa15f2b29fd88549ef964",
+      "sparse_pages": [],
+      "page_leads": {
+        "cosmetics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "id": "pharmacopoeia-index",
+      "package": "C2",
+      "url": "https://pcimh.gov.in/WriteReadData/RTF1984/APIpart1.pdf",
+      "terms": [
+        "pharmacopoeia"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ConnectError"
+    },
+    {
+      "id": "patent-judgment",
+      "package": "C2",
+      "url": "https://api.sci.gov.in/jonew/judis/40212.pdf",
+      "terms": [
+        "novartis"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "ValueError"
+    },
+    {
+      "id": "gi-registry",
+      "package": "C2",
+      "url": "https://www.ipindia.gov.in/writereaddata/Portal/Images/pdf/Total_Registered_GI_details_of_GI_Application_in_India_15_05_2025.pdf",
+      "terms": [
+        "geographical"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "status": "capture_failed",
+      "error": "HTTPStatusError"
+    },
+    {
+      "id": "cbd",
+      "package": "C3",
+      "url": "https://www.cbd.int/doc/legal/cbd-en.pdf",
+      "terms": [
+        "biological diversity"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.cbd.int/doc/legal/cbd-en.pdf",
+      "sha256": "9acd3886bfb0b3c3a4d75b254b53dd4ab084d7ad59915f09f03bbe92cdc75517",
+      "bytes": 4551079,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 36,
+      "page_text_digest": "b840136d0e44924f83354a04a8cf6a7a0193d8fc0dac283ee37eaac4b66f88a6",
+      "sparse_pages": [
+        2,
+        35
+      ],
+      "page_leads": {
+        "biological diversity": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "nagoya",
+      "package": "C3",
+      "url": "https://www.cbd.int/abs/doc/protocol/nagoya-protocol-en.pdf",
+      "terms": [
+        "nagoya protocol"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.cbd.int/abs/doc/protocol/nagoya-protocol-en.pdf",
+      "sha256": "cdbd496bd361317d3b7237124177974bebac4cc800cf1974896bc19234cce856",
+      "bytes": 502368,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 15,
+      "page_text_digest": "405dc19850298c1dc07adb444bb42dc129989aac86023d4bfa6c066c36c1f2bf",
+      "sparse_pages": [],
+      "page_leads": {
+        "nagoya protocol": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "id": "gratk",
+      "package": "C3",
+      "url": "https://www.wipo.int/documents/d/treaties/docs-en-gratk.pdf",
+      "terms": [
+        "genetic resources"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/documents/d/treaties/docs-en-gratk.pdf",
+      "sha256": "de85433b1d2f7939c4a55d691a73322c51af6d08288fa845ff0f57dd801629be",
+      "bytes": 109221,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "6491b88c873ef8fb1b6328bfdff562afdb3ad264a3b2dc1a7aa0a8d5f4d5f043",
+      "sparse_pages": [],
+      "page_leads": {
+        "genetic resources": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "madrid",
+      "package": "C3",
+      "url": "https://www.wipo.int/wipolex/en/text/283484",
+      "terms": [
+        "international registration"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/text/283484",
+      "sha256": "3eed6d01ff12c5f0df3d020a0fd9b06e311ff9dd74bba4e6b2f53d6479195744",
+      "bytes": 95877,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "29dbccad75498936780ba7983010864075680e72e1a4075ac369e17e7a85b6b9",
+      "sparse_pages": [],
+      "page_leads": {
+        "international registration": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "hague",
+      "package": "C3",
+      "url": "https://www.wipo.int/wipolex/en/text/285214",
+      "terms": [
+        "industrial designs"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/text/285214",
+      "sha256": "33cfe89405e541027ce815b83650aec992fee790938f7cf2c4896742f0e642b1",
+      "bytes": 99793,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "71b18d0fc30c8e27b57be104a637006093ab3e0ba8ddcfdaa34f11e1821e03f7",
+      "sparse_pages": [],
+      "page_leads": {
+        "industrial designs": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "budapest",
+      "package": "C3",
+      "url": "https://www.wipo.int/wipolex/en/text/283784",
+      "terms": [
+        "budapest treaty"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/text/283784",
+      "sha256": "0f96932c0b55d92257fc7ab8d3ff3a46c338ddbd0a1c48e5081b25762eb63880",
+      "bytes": 78424,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "41c565c64cb845335876cfb5a46838158c30bb37c4617bc8960fac750aff6d2a",
+      "sparse_pages": [],
+      "page_leads": {
+        "budapest treaty": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "eu-herbal",
+      "package": "C3",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
+      "terms": [
+        "herbal medicinal products"
+      ],
+      "format": "html",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
+      "sha256": "b6f8dc41ce465e9223cc1e75eababe021f9ce89fa270fba65c26a3aa3eb65d77",
+      "bytes": 73115,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "a9bd2c4010c23413896dfdc0ded71ca472ae7dd1391609e0eeef2dbe8db688f2",
+      "sparse_pages": [],
+      "page_leads": {
+        "herbal medicinal products": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "us-botanical",
+      "package": "C3",
+      "url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf",
+      "terms": [
+        "botanical drug"
+      ],
+      "format": "pdf",
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf",
+      "sha256": "092c67ceb8b6782e0c0bb553940d551d2a622f353d497e272c38529ee18d7877",
+      "bytes": 226664,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 34,
+      "page_text_digest": "0b26c5671a6ce3574db6af4a58f748538d1c4ff85b446258b50368abcc5f832e",
+      "sparse_pages": [],
+      "page_leads": {
+        "botanical drug": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

@@ -1,0 +1,605 @@
+{
+  "staging_records": [
+    {
+      "id": "ayush-drug-definitions",
+      "snapshot": "60a83e1394b328940591b77b7cdc7d2934e6de42ab7e339a6970805bfadb82b7",
+      "baseline": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "owner": "ayush review lead",
+      "review": "pending"
+    },
+    {
+      "id": "nba-biodiversity-faq",
+      "snapshot": "af6a4fc07c518d31e2c41629ac884a65c7d531cd95f21dc597970a0aca441890",
+      "baseline": "5a7997d863f78704b3e9bd4b89a22b1512505ce9a6941219cf0d06f3908ba2b2",
+      "owner": "biodiversity review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-nba-abs-regulations-2025-screened-v1",
+      "snapshot": "de7ef9bf7a4456362aecfe19d4f1f173775efad032c569b861a9669e80e66f21",
+      "baseline": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "owner": "biodiversity review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-nba-amendment-rules-2025-screened-v1",
+      "snapshot": "3ed7af86403ad91b8142e3b4dd1037e84f8c918a0eefc570e09b4c936cd720e0",
+      "baseline": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "owner": "biodiversity review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-nba-rules-2024-screened-v1",
+      "snapshot": "7783abef20dc70c8e53926f1593b766ea631b9a9ab84ae8e90bde38a8a4bcdda",
+      "baseline": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "owner": "biodiversity review lead",
+      "review": "pending"
+    },
+    {
+      "id": "fssai-aahara-definition",
+      "snapshot": "ca545429f3547912709355d912c7da0f8ed5ec53a6ac80a7dc9d109505fc8b7d",
+      "baseline": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "owner": "food review lead",
+      "review": "pending"
+    },
+    {
+      "id": "knowledge-59b9f1414a73bc58029e708bdf011182189b1035d61ffa25dcff728cdb07bef7",
+      "snapshot": "59b9f1414a73bc58029e708bdf011182189b1035d61ffa25dcff728cdb07bef7",
+      "baseline": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "owner": "food review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-5f5de99bea8321a5f45a-screened-v1",
+      "snapshot": "3cb63cb51965e9ce085e36a82af488b0bb778e8f9c73f3112f077dc2a69a7449",
+      "baseline": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "owner": "food review lead",
+      "review": "pending"
+    },
+    {
+      "id": "ipindia-patents-section-3",
+      "snapshot": "305a274f711cf97813fe347cefc8b5dcd363e9c488e16b3e789816eb528ae8b8",
+      "baseline": null,
+      "owner": "patent review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1",
+      "snapshot": "5e08c2216d3805d2b344a4c76ebf235a8d01e6f92100bb0c6173cf19a547eab6",
+      "baseline": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "owner": "patent review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-dccb9293854ca3107c1b-screened-v1",
+      "snapshot": "de681b3c4c655892676233b13f12f76be16f8eae541d3eb18c674b3093d57a87",
+      "baseline": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "owner": "patent review lead",
+      "review": "pending"
+    },
+    {
+      "id": "phase1-pct-treaty-screened-v1",
+      "snapshot": "99f84ff31c9ea6e29a616889bb47118a0a41f23413c7f07dd1915ca78ac91f7c",
+      "baseline": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "owner": "pct review lead",
+      "review": "pending"
+    },
+    {
+      "id": "wipo-pct-faq",
+      "snapshot": "884940ea973c0ab8b1b10c17d48f7c09b2cdd7fa2219a66dd7cbf69cfd976b8d",
+      "baseline": "9ed4d4ef9ee1110c31380e970cf4f1b1643f1cd3932eb45b3725dfdea194f367",
+      "owner": "pct review lead",
+      "review": "pending"
+    },
+    {
+      "id": "wipo-pct-treaty",
+      "snapshot": "99f84ff31c9ea6e29a616889bb47118a0a41f23413c7f07dd1915ca78ac91f7c",
+      "baseline": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "owner": "pct review lead",
+      "review": "pending"
+    }
+  ],
+  "prior_leads_matched": 7,
+  "distinct_watched": 13,
+  "verified_by_package": {
+    "C1": 16,
+    "C2": 18,
+    "C3": 13
+  },
+  "distinct_hashes": 47,
+  "states": {
+    "hold": 28,
+    "pending": 33
+  },
+  "approved": 0,
+  "queue": [
+    {
+      "id": "abs-act",
+      "package": "C1",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "abs-act-wipo",
+      "package": "C1",
+      "sha256": "341646b54ec22f0ff04878abc00d8e0fcd9209e4236618ab6a3a16356e88dc9b",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "abs-amendment",
+      "package": "C1",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "abs-amendment-wipo",
+      "package": "C1",
+      "sha256": "a7c5b4f786a61db96ca1423a8a53bce6fd61aa0a092d24a82e0d5cf65931aabf",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "abs-notice",
+      "package": "C1",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "advertising",
+      "package": "C2",
+      "sha256": "58184c716ad254e2ec698e3c4d212dfaacea4bf43cc09dcd48daeb590e94d9f4",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "advertising-cari",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "advertising-hp",
+      "package": "C2",
+      "sha256": "548868dce9ed238f87a081de200c7d380cb6aa1393f2732d618abcf2216d66a8",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "ayush-drug-definitions",
+      "package": "C1",
+      "sha256": "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "budapest",
+      "package": "C3",
+      "sha256": "0f96932c0b55d92257fc7ab8d3ff3a46c338ddbd0a1c48e5081b25762eb63880",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "cbd",
+      "package": "C3",
+      "sha256": "9acd3886bfb0b3c3a4d75b254b53dd4ab084d7ad59915f09f03bbe92cdc75517",
+      "state": "hold",
+      "reason": "Manual page and OCR reconciliation required.",
+      "serving": false
+    },
+    {
+      "id": "copyright",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "copyright-wipo",
+      "package": "C2",
+      "sha256": "05f47cc9ca63dfee32153beb07b12241298c92f6cadf3caed805887a3f843c4a",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "cosmetics",
+      "package": "C2",
+      "sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "designs",
+      "package": "C2",
+      "sha256": "e392e657bba992c763a4442d5cfe2d3ca089682590ae5bfa35a35c0381adc79f",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "drug-act",
+      "package": "C1",
+      "sha256": "56fdd3838e9f39da3593ad488d3db537f05139a4e112bdba693f8874139aa9cc",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "eu-herbal",
+      "package": "C3",
+      "sha256": "b6f8dc41ce465e9223cc1e75eababe021f9ce89fa270fba65c26a3aa3eb65d77",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "fssai-aahara-definition",
+      "package": "C1",
+      "sha256": "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da",
+      "state": "hold",
+      "reason": "Manual page and OCR reconciliation required.",
+      "serving": false
+    },
+    {
+      "id": "gi",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "gi-register",
+      "package": "C2",
+      "sha256": "7d006368d2498f2bbef618c1445561173d1ddadd80a5da248561b50ae00e27c9",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "gi-registry",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "gi-registry-index",
+      "package": "C2",
+      "sha256": "53a962c3871c8499f1646caf84c9b3a280b94fe42746558ef62c8ae75744313c",
+      "state": "hold",
+      "reason": "Index only. See gi-register for list review.",
+      "serving": false
+    },
+    {
+      "id": "gi-wipo",
+      "package": "C2",
+      "sha256": "1d28f42e033d485f0cc52f064b003b8f933c25080adb9c6254de0425968de33e",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "gratk",
+      "package": "C3",
+      "sha256": "de85433b1d2f7939c4a55d691a73322c51af6d08288fa845ff0f57dd801629be",
+      "state": "hold",
+      "reason": "Status sheet only. See gratk-text for article review.",
+      "serving": false
+    },
+    {
+      "id": "gratk-text",
+      "package": "C3",
+      "sha256": "c8393d26c41c0089ace03cdade43f99248acf4aae6dd6316af2dc64c6aca1599",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "hague",
+      "package": "C3",
+      "sha256": "33cfe89405e541027ce815b83650aec992fee790938f7cf2c4896742f0e642b1",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "ipindia-patents-section-3",
+      "package": "C1",
+      "sha256": "1854b8189e1c9533ebaef64d525e1435f578da94cb4d5f672a1219d261f37154",
+      "state": "hold",
+      "reason": "New capture. Missing staging baseline. Independently establish identity.",
+      "serving": false
+    },
+    {
+      "id": "judgment-wipo",
+      "package": "C2",
+      "sha256": "be6113ca0d3f204ab592fbd58720d0240b1aa8234f43ce06a34b794f2e51c265",
+      "state": "hold",
+      "reason": "Record page only. Judgment PDF retrieval failed.",
+      "serving": false
+    },
+    {
+      "id": "knowledge-59b9f1414a73bc58029e708bdf",
+      "package": "C1",
+      "sha256": "498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "state": "hold",
+      "reason": "Manual page and OCR reconciliation required.",
+      "serving": false
+    },
+    {
+      "id": "labelling",
+      "package": "C2",
+      "sha256": "c23820b2952ca06ec22dca1cf7c14897441ffb2d290bd1940dd48b09a2f39b7a",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "madrid",
+      "package": "C3",
+      "sha256": "3eed6d01ff12c5f0df3d020a0fd9b06e311ff9dd74bba4e6b2f53d6479195744",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "magic-remedies",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "magic-remedies-py",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "marks",
+      "package": "C2",
+      "sha256": "07aa58f3262a4d764c087577b2d49c7de0f4f49a392818aa9bc38c0dba620f1f",
+      "state": "hold",
+      "reason": "Manual page and OCR reconciliation required.",
+      "serving": false
+    },
+    {
+      "id": "nagoya",
+      "package": "C3",
+      "sha256": "cdbd496bd361317d3b7237124177974bebac4cc800cf1974896bc19234cce856",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "nba-biodiversity-faq",
+      "package": "C1",
+      "sha256": "5983ca911566882066f572cc7f0930a6e8e81320d63f16ed7da88cbb43ceeec0",
+      "state": "hold",
+      "reason": "Changed bytes. Confirm substantive difference before adopting.",
+      "serving": false
+    },
+    {
+      "id": "new-drugs",
+      "package": "C1",
+      "sha256": "e9c8a461a137d0c2f278f974bad5f45b59b2627ebb47c9e82bce9cb0b380f892",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "novartis-judgment",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "nutraceuticals",
+      "package": "C2",
+      "sha256": "47aa80cbe9572a8cc64246fca4c82900d2538450237decf03452dee2608d7bc5",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "patent-judgment",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "patents-rules-a",
+      "package": "C2",
+      "sha256": "51af3749e334fea6fc78d5504df26d5e0eff2086e8059543f55a5322a675a8a7",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "patents-rules-b",
+      "package": "C2",
+      "sha256": "f5b4f8806714c8820838eb00cc06290d51e5e7696d0a8b8d08c02bb731b8a760",
+      "state": "hold",
+      "reason": "GSR 689(E) is a 2020 notice. Reject the 2024 label.",
+      "serving": false
+    },
+    {
+      "id": "patents-rules-c",
+      "package": "C2",
+      "sha256": "2c7c546b595ce1137f08cbd977f9e17ba1668cbf78e9c2fd124ef8961158abe2",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "patents-rules-d",
+      "package": "C2",
+      "sha256": "9713a2aff6dc0befe74371ea5d5619800d3811accac33115a1224216f5ea7dde",
+      "state": "hold",
+      "reason": "GSR 08(E) draft. Exclude from operative rules.",
+      "serving": false
+    },
+    {
+      "id": "pcimh-index",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "pct-status",
+      "package": "C3",
+      "sha256": "00b2624c52bae85c821705cfd21df533c1a91bf9cae7fce2efe84054c024e79c",
+      "state": "hold",
+      "reason": "Official use marking. Check access and reproduction rights before any use.",
+      "serving": false
+    },
+    {
+      "id": "pharmacopoeia-index",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "phase1-4f5b80e3d87f9abd4cfc-screened",
+      "package": "C1",
+      "sha256": "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-5f5de99bea8321a5f45a-screened",
+      "package": "C1",
+      "sha256": "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-dccb9293854ca3107c1b-screened",
+      "package": "C1",
+      "sha256": "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-nba-abs-regulations-2025-scre",
+      "package": "C1",
+      "sha256": "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-nba-amendment-rules-2025-scre",
+      "package": "C1",
+      "sha256": "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-nba-rules-2024-screened-v1",
+      "package": "C1",
+      "sha256": "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "phase1-pct-treaty-screened-v1",
+      "package": "C3",
+      "sha256": "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "plant-variety",
+      "package": "C2",
+      "sha256": null,
+      "state": "hold",
+      "reason": "Capture failed. Check original or obtain permitted copy.",
+      "serving": false
+    },
+    {
+      "id": "plant-variety-wipo",
+      "package": "C2",
+      "sha256": "50ceaac03457397e295aee8c7c96b0c6c985a204dd20bb6f9e6b044aa3145036",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "tkdl-pointer",
+      "package": "C1",
+      "sha256": "338254928b3def71a48ba7678e57b19e71d0eb852d354c9e2f51f485f8c966b6",
+      "state": "hold",
+      "reason": "Public access information only. No protected collection rights inferred.",
+      "serving": false
+    },
+    {
+      "id": "trade-secrets-guidance",
+      "package": "C2",
+      "sha256": "7278361b30b7c2f23b1223796862757207f716a3dde690a89287acf120df5a79",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "trips",
+      "package": "C3",
+      "sha256": "67054b0ac3658ce3f6c5d54ad9362ad6b88e4d0fe39a10d36649b9e0a25b1cc9",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "us-botanical",
+      "package": "C3",
+      "sha256": "092c67ceb8b6782e0c0bb553940d551d2a622f353d497e272c38529ee18d7877",
+      "state": "pending",
+      "reason": null,
+      "serving": false
+    },
+    {
+      "id": "wipo-pct-faq",
+      "package": "C3",
+      "sha256": "292b503ce78d317a7e9651ff0cefe6ebefdfc9b181dc987f3cfee231ed66a358",
+      "state": "hold",
+      "reason": "Changed bytes. Confirm substantive difference before adopting.",
+      "serving": false
+    }
+  ]
+}

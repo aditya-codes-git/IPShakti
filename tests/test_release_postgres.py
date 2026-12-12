@@ -123,6 +123,38 @@ def test_amendment_and_revocation():
         assert not repo.count()
         with pytest.raises(ValueError):
             choose(correction,after)
+        # A corrigendum at the same legal boundary must have its own bytes and review.
+        from backend.knowledge_models import digest
+        fixed, snap3, source, chunk = [digest(uuid4().hex) for _ in range(4)]
+        wording = 'Synthetic statutory corrected wording'
+        body = b'%PDF-1.7 synthetic corrigendum ' + wording.encode()
+        sha = digest(body)
+        db.execute('''insert into ipshakti.knowledge_snapshots
+            (id,document_id,official_url,declared_hash,hash_kind,body,body_sha256,media_type,state)
+            select %s,document_id,official_url,%s,hash_kind,%s,%s,media_type,'technical_checked'
+            from ipshakti.knowledge_snapshots where id=%s''',(snap3,sha,body,sha,snap2))
+        db.execute('''insert into ipshakti.sources
+            (id,title,url,jurisdiction,topic,version,checked_on,review_status,active,sha256)
+            select %s,title,url,jurisdiction,topic,'Correction',current_date,review_status,true,%s
+            from ipshakti.sources where id=%s''',(source,sha,units[new]['source_id']))
+        db.execute('''insert into ipshakti.chunks
+            (id,source_id,locator,content,release,embedding_revision,embedding)
+            select %s,%s,locator,%s,release,embedding_revision,embedding
+            from ipshakti.chunks where id=%s''',(chunk,source,wording,units[new]['chunk_id']))
+        db.execute('''insert into ipshakti.knowledge_versions
+            (id,provision_id,snapshot_id,original_text,text_sha256,extraction_method,state,chunk_id)
+            select %s,provision_id,%s,%s,%s,'synthetic','technical_checked',%s
+            from ipshakti.knowledge_versions where id=%s''',(fixed,snap3,wording,digest(wording),chunk,new))
+        store.decide(fixed,decision('legal_approve',0,effective_from=boundary,dates_verified=True),first,legal=True)
+        store.decide(fixed,decision('activate',1),first,legal=True)
+        observe(db,snap3,fetch=lambda *args:(body,'application/pdf','https://ipindia.gov.in/test'))
+        replacement=seal(db,settings,second,[attest(old),attest(fixed)],[link.model_copy(update={'source':fixed})])
+        choose(replacement,after)
+        assert [r.text for r in repo.search('corrected',None,'India','patent',boundary)] == [wording]
+        assert not chat.cache_sources_current(selected,None,db)
+        with pytest.raises(ValueError):
+            choose(after,replacement)
+        assert repo.count()==1
     finally:
         db.rollback()
         db.close()

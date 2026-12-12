@@ -161,6 +161,8 @@ class ChatService:
                             context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False,
                             subject_question=normalized_subject if resolved else None)
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
+        if answer.routing.get('question_intent') == 'scope_switch':
+            return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
         result = self.languages.localize(answer, output_language)
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
             result.request_id, result.status, json.dumps(result.routing.get('attempts', []), separators=(',', ':')))

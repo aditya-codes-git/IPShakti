@@ -18,10 +18,17 @@ def inspect(response, expected):
         failures.add('claims_on_failure')
     if response.get('language', 'en') != expected.language:
         failures.add('language')
+    if expected.legal_as_of and response.get('retrieval', {}).get('legal_as_of') != expected.legal_as_of:
+        failures.add('date')
+    facts = response.get('facts_used') or {}
+    if any(facts.get(key) != value for key, value in expected.facts.items()):
+        failures.add('facts')
     if expected.approved_messages and response['message'] not in expected.approved_messages:
         failures.add('message')
     visible = [response['message'], *response.get('limitations', []), *response.get('fact_notes', []),
-               response.get('classification', {}).get('rationale', ''), response.get('disclaimer', '')]
+               response.get('classification', {}).get('rationale', ''), response.get('disclaimer', ''),
+               response.get('classification', {}).get('category', ''), response.get('evidence_status',''),
+               (response.get('review') or {}).get('scope','')]
     for key, fields in [('coverage', ('title','note')), ('clarification_questions', ('question',)),
                         ('next_steps', ('label',)), ('claims', ('text',))]:
         for item in response.get(key, []):

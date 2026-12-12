@@ -25,10 +25,13 @@ class Scope:
             r'biological diversity act|ip india|nba|ayush rules?)\b', text, re.I)
         return bool(international if self.jurisdiction == 'India' else domestic)
 
-    def switch(self, release):
+    def switch(self, release, language='en'):
         other = 'International' if self.jurisdiction == 'India' else 'India'
-        return ChatResponse(status='abstained', jurisdiction=self.jurisdiction,
-            message=f'Choose {other} for that part of the question. Ask about each jurisdiction separately to keep the sources distinct.',
+        message = {'hi':f'उस प्रश्न के लिए {other} चुनें। दोनों क्षेत्रों के प्रश्न अलग-अलग पूछें।',
+                   'mr':f'त्या प्रश्नासाठी {other} निवडा. प्रत्येक क्षेत्राबद्दल स्वतंत्र प्रश्न विचारा.',
+                   'hi-Latn':f'Us sawaal ke liye {other} chunein. Dono kshetron ke sawaal alag poochhein.'}.get(
+                       language, f'Choose {other} for that part of the question. Ask about each jurisdiction separately to keep the sources distinct.')
+        return ChatResponse(status='abstained', jurisdiction=self.jurisdiction, language=language, message=message,
             classification=classify(ProductFacts()), request_id=str(uuid4()), corpus_release=release,
             retrieval={'mode':'not_run'}, routing={'question_intent':'scope_switch'})
 
@@ -48,6 +51,16 @@ def conversational_reply(question, language):
     if product:
         return str(int(product[1]) * int(product[2]))
     return None
+
+
+def intake_only(question, options):
+    """Reject declarative introductions, links and legal determinations in planner-supplied intake."""
+    if not question.strip().endswith(('?', '？')):
+        return False
+    return not any(re.search(
+        r'https?://|[.!?।]\s+\S|\b(?:must|shall|prohibited|mandatory|guaranteed|'
+        r'(?:is|are|was|were)\s+(?:legally\s+)?(?:approved|permitted|eligible|required|exempt|illegal))\b',
+        value, re.I) for value in [question,*options])
 
 
 def valid_packet(data, jurisdiction):

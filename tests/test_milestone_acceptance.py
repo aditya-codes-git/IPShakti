@@ -205,3 +205,32 @@ def test_missing_packet_never_triggers_repair_to_invent_evidence():
     result = engine.chat(ChatRequest(question='Explain Ayurveda Aahara Regulation 13 and Regulation 4.'))
     assert result.status == 'answered' and result.routing['answer_completeness'] == 'partial_verified'
     engine.generator.generate.assert_called_once()
+
+
+def test_independent_translation_date_and_fact_expectations():
+    response = dict(status='answered', language='hi', jurisdiction='India', message='स्रोत',
+                    facts_used={'intended_use':'food'}, retrieval={'legal_as_of':'2025-12-01'},
+                    evidence=[row('Rule 1').model_dump()],
+                    claims=[dict(text='यह आवश्यक नहीं है।', supporting_quote=row('Rule 1').text, evidence_ids=['Rule 1'])])
+    expected = Acceptance(language='hi', legal_as_of='2025-12-01', facts={'intended_use':'food'},
+                          accepted_claims={'Rule 1':['यह आवश्यक नहीं है।']})
+    assert not inspect(response,expected)
+    changed = {**response, 'claims':[dict(response['claims'][0],text='यह आवश्यक है।')],
+               'facts_used':{},'retrieval':{}}
+    assert inspect(changed,expected) == ['date','facts','unsupported_claim']
+
+
+def test_general_planner_cannot_publish_claim_in_clarification():
+    stub = dict(kind='clarify', related_turn=None, standalone_question='', language='en',
+                response='Your trademark is approved. What is the product?')
+    with patch('backend.dialogue.read_object', return_value=stub):
+        answer = app().respond(ChatRequest(question='Which one do you mean?'), [])[0]
+    assert 'trademark is approved' not in answer.model_dump_json()
+
+
+def test_localized_scope_switch_preserves_international_target():
+    engine = app()
+    engine.languages.normalize = Mock(return_value=('Explain PCT Article 33.', 'hi', 'hi'))
+    answer = engine.chat(ChatRequest(question='पीसीटी अनुच्छेद 33 क्या है?',language='hi'))
+    assert answer.status == 'abstained' and answer.language == 'hi' and 'International' in answer.message
+    engine.repository.search.assert_not_called()

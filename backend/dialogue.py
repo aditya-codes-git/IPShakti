@@ -264,7 +264,7 @@ class DialogueInterpreter:
 def respond(service, request, rows):
     """Shared by saved-chat and standalone HTTP routes; only legal mode enters RAG."""
     from uuid import uuid4
-    from .answer_policy import Scope, conversational_reply, enforce_packet
+    from .answer_policy import Scope, conversational_reply, enforce_packet, intake_only
     from .conversation_context import resolve_context as resolve_user_context, finalize_snapshot, CONTEXT_VERSION, ANSWER_VERSION, contextual_turn
     from .classification import classify, route_topics
     from .models import ChatRequest, ChatResponse, ProductFacts, Evidence
@@ -307,7 +307,8 @@ def respond(service, request, rows):
         scope = Scope(request.jurisdiction)
         if scope.conflict(normalized_user_text or request.question):
             _,snapshot,_ = resolve_context(request, [], service.settings.corpus_release)
-            return result(scope.switch(service.settings.corpus_release), request, snapshot)
+            language = normalized_language or match_hindi_script(request.question,'en',request.language)
+            return result(scope.switch(service.settings.corpus_release, language), request, snapshot)
         if clarification_parent is None:
             from .research_status import status_reference, status_message
             status = status_reference(request,rows,normalized_user_text)
@@ -557,6 +558,11 @@ def respond(service, request, rows):
         answer=service.chat(ChatRequest(**payload.model_dump(exclude={'id'})), **options)
     elif decision.kind=='clarify':
         questions=decision.questions or [ClarificationQuestion(id='context',question=decision.response[:160],options=[])]
+        if any(not intake_only(item.question,item.options) for item in questions):
+            prompt = {'hi':'आप किस विषय के बारे में पूछ रहे हैं?', 'mr':'तुम्ही कोणत्या विषयाबद्दल विचारत आहात?',
+                      'hi-Latn':'Aap kis vishay ke baare mein pooch rahe hain?'}.get(
+                          decision.language, 'Which topic or product should I check?')
+            questions=[ClarificationQuestion(id='context',question=prompt,options=[])]
         answer=ChatResponse(status='clarification',message=static_message('clarification',decision.language) or 'A few details will help me answer your question.',
             clarification_questions=questions,language=decision.language,jurisdiction=request.jurisdiction,
             classification=classify(payload.facts),facts_used=payload.facts,

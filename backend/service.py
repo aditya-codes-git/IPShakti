@@ -351,6 +351,20 @@ class ChatService:
                             for claim in generated.claims:
                                 claim_assignments[claim_key(claim)] = getattr(claim, 'issue_ids', [])
                         claims, errors = verify(generated, evidence)
+                        if planned and claims and attempt == 0:
+                            # Use the existing single repair slot only when the omitted authority is in hand.
+                            omitted = [item['requested_locator'] for item in issue_metadata
+                                       if item['requested_locator'] and item['evidence_ids'] and not any(
+                                           item['id'] in claim_assignments.get(claim_key(claim), ())
+                                           and set(item['evidence_ids']).intersection(claim.evidence_ids)
+                                           for claim in claims)]
+                            if omitted:
+                                diagnostic['outcome'] = 'missing_requested_provision'
+                                feedback = ['Address each supported named provision before adding details. '
+                                            'Check the supplied evidence for ' + ', '.join(omitted)
+                                            + '. Keep the other supported points. Omit anything unsupported.']
+                                claims = []
+                                continue
                         support_rejected = False
                         support_feedback = []
                         support_report = {}

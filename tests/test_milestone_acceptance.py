@@ -181,3 +181,27 @@ def test_requested_reference_survives_followup_rewrite():
         response='',language='en'),root,{'kind':'legal'})
     result = engine.respond(ChatRequest(question='And Regulation 13 and Regulation 4?'),[root])[0]
     assert not inspect(result.model_dump(), Acceptance(required=[['Regulation 13'], ['Regulation 4']]))
+
+
+def test_draft_cannot_spend_every_claim_on_one_named_provision():
+    engine = app([row('Regulation 13'),row('Regulation 4')])
+    complete = engine.generator.generate.side_effect
+    def draft(*args, **options):
+        answer = complete(*args, **options)
+        if not options.get('repair_feedback'):
+            answer.claims = answer.claims[:1]
+        else:
+            assert 'Regulation 4' in str(options['repair_feedback'])
+        return answer
+    engine.generator.generate.side_effect = draft
+    result = engine.chat(ChatRequest(question='Explain Ayurveda Aahara Regulation 13 and Regulation 4.'))
+    assert not inspect(result.model_dump(), Acceptance(required=[['Regulation 13'],['Regulation 4']]))
+    assert engine.generator.generate.call_count == 2
+    engine.generator.check_support.assert_called_once()
+
+
+def test_missing_packet_never_triggers_repair_to_invent_evidence():
+    engine = app([row('Regulation 13')])
+    result = engine.chat(ChatRequest(question='Explain Ayurveda Aahara Regulation 13 and Regulation 4.'))
+    assert result.status == 'answered' and result.routing['answer_completeness'] == 'partial_verified'
+    engine.generator.generate.assert_called_once()

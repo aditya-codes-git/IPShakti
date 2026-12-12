@@ -316,6 +316,10 @@ For pre-printing label checks, prioritize the mandatory product designation, log
 Use concise practical check wording only for requirements explicitly present in the passages. Never invent a licence, approval, schedule entry or individual eligibility decision.
 Do not fill gaps with generic neighbouring rules. Unsupported issues may have no claims; the application will identify those gaps.
 Return at most eight narrow claims across the issues, not eight claims per issue.'''
+                if sum(bool(item.get('requested_locator')) for item in question_plan) > 1:
+                    system += '''\nFor separately named provisions, give one concise point per supported
+requested_locator before elaborating on any provision. Use that issue's own evidence and issue ID.
+Avoid enumerating every subclause of a single provision. Skip unsupported points.'''
             if plain_requested:
                 system += '''\nThe plain-language limit takes priority over the general eight-claim allowance:
 return at most three claims, each under 340 characters. Keep only the requested distinction and its material conditions.

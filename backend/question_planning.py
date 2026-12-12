@@ -303,6 +303,7 @@ def select_issue_evidence(issues, groups, max_passages=8, max_characters=18000):
         candidates = {source.id for source in group}
         relevant = [source for source in selected if source.id in candidates]
         metadata.append({'id':issue.id, 'title':issue.title, 'topic':issue.topic,
+            'requested_locator':issue.anchors[0] if issue.requested else None,
             'evidence_ids':[source.id for source in relevant],
             'required_concepts':list(issue.source_terms),
             'missing_anchors':[anchor for anchor in issue.anchors if not any(anchor_matches(source, anchor) for source in relevant)]})

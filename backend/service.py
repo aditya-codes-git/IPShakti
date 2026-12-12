@@ -117,6 +117,21 @@ class ChatService:
         return respond(self, request, rows)
 
     @observed('answer_pipeline')
+    def _recheck_package(self, result, request):
+        if self.settings.knowledge_channel and result.evidence:
+            manifest = result.retrieval.get('manifest')
+            try:
+                eligible = manifest and self.repository.evidence_still_eligible(
+                    {e.id for e in result.evidence},request.legal_as_of,manifest=manifest)
+            except Exception:
+                retrieval_logger.warning('reviewed_package_recheck_failed request_id=%s',result.request_id)
+                eligible = False
+            if not eligible:
+                return ChatResponse(status='abstained', jurisdiction=request.jurisdiction,
+                    classification=classify(ProductFacts()), request_id=result.request_id,
+                    corpus_release=self.settings.corpus_release, message='The reviewed package changed. Please retry.')
+        return result
+
     @bounded_answer
     def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
@@ -146,7 +161,7 @@ class ChatService:
                 corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()))
         if request.label is not None:
             from .label_review import review_label
-            return enforce_packet(review_label(self, request), request.jurisdiction)
+            return self._recheck_package(enforce_packet(review_label(self, request), request.jurisdiction), request)
         try:
             question, input_language, output_language = self.languages.normalize(request.question, request.language)
             normalized_subject=self.languages.normalize(subject_question,request.language)[0] if subject_question is not None else None
@@ -164,18 +179,7 @@ class ChatService:
         if answer.routing.get('question_intent') == 'scope_switch':
             return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
         result = self.languages.localize(answer, output_language)
-        if self.settings.knowledge_channel and result.evidence:
-            manifest = result.retrieval.get('manifest')
-            try:
-                eligible = manifest and self.repository.evidence_still_eligible(
-                    {e.id for e in result.evidence},request.legal_as_of,manifest=manifest)
-            except Exception:
-                retrieval_logger.warning('reviewed_package_recheck_failed request_id=%s',result.request_id)
-                eligible = False
-            if not eligible:
-                return ChatResponse(status='abstained', jurisdiction=request.jurisdiction,
-                    classification=classify(ProductFacts()), request_id=result.request_id,
-                    corpus_release=self.settings.corpus_release, message='The reviewed package changed. Please retry.')
+        result = self._recheck_package(result, request)
         retrieval_logger.info('answer_recovery_complete request_id=%s status=%s attempts=%s',
             result.request_id, result.status, json.dumps(result.routing.get('attempts', []), separators=(',', ':')))
         retrieval_logger.info('answer_routing_complete request_id=%s difficulty=%s preferred=%s used=%s language=%s language_status=%s',

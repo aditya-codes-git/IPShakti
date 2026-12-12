@@ -65,6 +65,11 @@ def test_amendment_and_revocation():
             seal(db,settings,first,[attest(old)],[])
         with pytest.raises(ValueError):
             seal(db,settings,second,[attest(old,dependencies=[new])],[])
+        with db.transaction(force_rollback=True):
+            db.execute('''insert into ipshakti.knowledge_tables(id,snapshot_id,version_id,page,payload,payload_sha256)
+                values (%s,%s,%s,1,'{}',%s)''',(uuid4().hex,snap1,old,'0'*64))
+            with pytest.raises(ValueError):
+                seal(db,settings,second,[attest(old)],[])
         before=seal(db,settings,second,[attest(old)],[])
         with pytest.raises(ValueError):
             choose(before,None)

@@ -34,7 +34,9 @@ select v.id, v.chunk_id, v.snapshot_id, v.provision_id, v.effective_from,v.effec
        encode(sha256(convert_to(jsonb_build_array(v.id,v.revision,v.state,v.effective_from,v.effective_until,
          v.reviewed_by,v.text_sha256,k.id,k.body_sha256,d.id,d.language,d.authority,d.document_type,
          s.id,s.title,s.url,s.version,s.jurisdiction,s.topic,c.id,c.locator,c.release,c.embedding_revision,
-         c.embedding::text,t.fingerprint)::text,'UTF8')),'hex') as fingerprint
+         c.embedding::text,t.fingerprint,
+         (select jsonb_agg(to_jsonb(l) order by l.id) from ipshakti.knowledge_links l
+          where l.from_version=v.id))::text,'UTF8')),'hex') as fingerprint
 from ipshakti.knowledge_versions v
 join ipshakti.knowledge_snapshots k on k.id=v.snapshot_id
 join ipshakti.knowledge_documents d on d.id=k.document_id

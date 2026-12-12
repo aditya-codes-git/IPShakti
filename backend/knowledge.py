@@ -279,4 +279,7 @@ def knowledge_router(store,settings):
         return {**store.export_candidate(),'serving_release':settings.corpus_release,
                 'embedding_profile':{'model':settings.embedding_model,'revision':settings.embedding_revision,'dimensions':1024}}
 
+    if settings.app_env == 'staging' and settings.knowledge_channel:
+        from .review_routes import register as register_review_routes
+        register_review_routes(router,store,settings,allowed,reviewers)
     return router

@@ -61,7 +61,7 @@ def check_unit(row):
 def validate_graph(rows, attestations, links):
     last = {}
     for row in sorted(rows.values(),key=lambda r:r['effective_from']):
-        key = (row['instrument'],row['locator'].casefold().strip(),row['language'])
+        key = (row['instrument'],' '.join(row['locator'].casefold().split()),row['language'])
         if key in last and last[key] > row['effective_from']:
             raise ValueError('Overlapping legal versions.')
         last[key] = row['effective_until'] or date.max
@@ -111,9 +111,8 @@ def seal(conn, settings, actor, attestations, links):
         authorize(settings,row['reviewed_by'])
         if len({actor,item.preparer,row['reviewed_by']}) != 3:
             raise ValueError('Preparation and both reviews must be independent.')
-        if conn.execute("""select 1 from ipshakti.knowledge_links where from_version=%s
-                and (not reviewed or target_provision is null) limit 1""",(item.id,)).fetchone():
-            raise ValueError('Unresolved registry reference.')
+        row['references'] = conn.execute('''select target_provision,reviewed
+            from ipshakti.knowledge_links where from_version=%s''',(item.id,)).fetchall()
         rows[item.id] = row
         members.append({**item.model_dump(mode='json'), 'dependencies':sorted(set(item.dependencies)),
             **{key:str(row[key]) for key in ('instrument','authority','language','document_type','jurisdiction',
@@ -122,6 +121,10 @@ def seal(conn, settings, actor, attestations, links):
             'effective_until':row['effective_until'].isoformat() if row['effective_until'] else None})
         del row['body']
     validate_graph(rows,attestations,links)
+    for ident,row in rows.items():
+        linked = {rows[edge.target]['provision_id'] for edge in links if edge.source==ident}
+        if any(not ref['reviewed'] or ref['target_provision'] not in linked for ref in row['references']):
+            raise ValueError('Unresolved registry reference.')
     payload = canonical(dict(revision=settings.embedding_revision, model=settings.embedding_model,
         approver=str(actor),members=members,links=[e.model_dump(mode='json') for e in links]))
     key = manifest_id(payload)

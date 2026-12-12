@@ -46,7 +46,7 @@ class SourceCandidate(BaseModel):
     authority:str=Field(min_length=2,max_length=120)
     url:str=Field(max_length=1500)
     document_type:Literal['act','rules','regulations','guidance','treaty','faq','notification','other']='other'
-    topic:Literal['patent','pct','ayush','food','biodiversity']
+    topic:Literal['patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access']
     jurisdiction:Literal['India','International']='India'
     language:Literal['en','hi','mr']='en'
     notification_date:date|None=None

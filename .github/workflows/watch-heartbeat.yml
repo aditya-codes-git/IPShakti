@@ -1,0 +1,20 @@
+name: Check official source monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions:
+  actions: read
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {data} = await github.rest.actions.listArtifactsForRepo({
+              ...context.repo, name: 'official-source-change-candidates-schedule'
+            })
+            const recent = data.artifacts.some(a =>
+              !a.expired && Date.now() - Date.parse(a.created_at) < 24 * 3600000)
+            if (!recent) core.setFailed('Missing scheduled source report. Knowledge lead must investigate today.')

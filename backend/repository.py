@@ -130,7 +130,10 @@ class Repository:
             self._pool.close()
 
     def count(self) -> int:
-        return sum(row['eligible_passages'] for row in self.source_inventory())
+        predicate, params = evidence_scope(self)
+        with self.pool.connection() as conn:
+            return conn.execute(f'''select count(*) as n from ipshakti.chunks c
+                join ipshakti.sources s on s.id=c.source_id where {predicate}''', params).fetchone()['n']
 
     def source_inventory(self):
         predicate, params = evidence_scope(self)

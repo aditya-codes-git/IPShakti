@@ -1,6 +1,8 @@
 name: Review official source changes
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
 jobs:
   detect:
     runs-on: ubuntu-latest
@@ -13,10 +15,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r deployment/requirements.txt
-      - run: python scripts/watch_knowledge.py --limit 12 --output source-watch.json
+      - run: python scripts/watch_knowledge.py --scheduled --discover --alert --output source-watch.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: official-source-change-candidates
+          name: official-source-change-candidates-${{ github.event_name }}
           path: source-watch.json
           retention-days: 7
 # No database/provider secrets, automatic publishing, legal approval or activation.

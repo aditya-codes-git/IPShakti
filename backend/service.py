@@ -344,8 +344,9 @@ class ChatService:
             fallback_reason = None
             base['routing']['attempts'] = []
             partial = False
-            audit_question = (user_query+'\nResolved subject for context only: '+intent_question
-                              if user_query and user_query!=intent_question else intent_question)
+            # Verify against the user's request. Only the saved conversation
+            # wrapper can clarify its subject. Search expansions are not intent.
+            audit_question = request.question if user_query else intent_question
             partial_candidate = []
             claim_assignments = {}
             for index, generator in enumerate(providers):

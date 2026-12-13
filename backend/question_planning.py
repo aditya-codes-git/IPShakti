@@ -183,7 +183,9 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None, objective
             subject=SUBJECT_INDEX.get((topic,objective))
             if subject:
                 title,description,locator=subject
-                focused.append(Issue(topic+'_'+objective,title,topic,locator+' '+description,(locator,)))
+                # Let the locator rank a candidate via requested_locator_pattern.
+                # A predicted objective must never exclude every other passage.
+                focused.append(Issue(topic+'_'+objective,title,topic,locator+' '+description))
         if topic == 'biodiversity':
             for ident, title, trigger, focus in (
                 ('cultivation','Cultivation records and certificates',r'cultivat|farmers?|certificate of origin','cultivated medicinal plants cultivation records certificate of origin application forms'),

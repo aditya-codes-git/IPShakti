@@ -16,6 +16,14 @@ def test_request_structure_controls_breadth(scope,count):
     assert decision.kind=='legal' and len(decision.domains)==count
 
 
+def test_inferred_objective_can_rank_but_never_hide_another_provision():
+    from backend.question_planning import issue_query
+    issues,_=plan_issues('research question',['patent'],objective='rights')
+    assert 'Section 48' in issue_query(issues[0],'research question')
+    alternative=row('Section 72')
+    assert select_issue_evidence(issues,[[alternative]])[0]==[alternative]
+
+
 def test_resource_name_survives_rewrite_and_needs_direct_evidence():
     with patch('backend.research_scope.resources',return_value={('Public Record System','PRS'):'patent'}):
         issues,_=plan_issues('traditional knowledge', ['patent'], original='How do I use PRS?')

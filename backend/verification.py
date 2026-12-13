@@ -120,12 +120,38 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         if not all(spans):
             errors.append('A supporting quote could not be matched to its cited passage.'); continue
         matched_quote = spans[0]
+        # Quotation marks around a statement promise verbatim support. A
+        # different subsection in the same document cannot supply that quote.
+        literal_spans = re.findall(r'["“]([^"“”\n]+)["”]', claim.text)
+        if any(len(span.split()) >= 5 and source_quote(span, matched_quote) is None
+               for span in literal_spans):
+            errors.append('A direct quotation is absent from the selected passage span. '
+                          'Quote it exactly from the supporting span or omit it.')
+            continue
         if re.search(r'https?://', claim.text):
             errors.append('Unverified links were removed from the answer.'); continue
         # A real quote must not be used to strengthen a discretionary action into
         # a mandatory one, or call an expressly required inclusion request optional.
         quote_normalized=normalize(matched_quote)
         claim_normalized=normalize(claim.text)
+        # Operational references and quantitative thresholds must travel with
+        # the selected span. A neighbouring clause may govern a different party.
+        detail_pattern = (r'\b(?:forms?|annexure|appendix|table)\s+(?:no\.?\s*)?\d+[a-z]?\b'
+                          r'|\b\d+(?:\.\d+)?\s*(?:%|percent\b|per cent\b)')
+        def details(value):
+            return {re.sub(r'\s+|no\.?', '', term).replace('percent','%').replace('forms','form')
+                    for term in re.findall(detail_pattern,value)}
+        if details(claim_normalized)-details(quote_normalized):
+            # A partial quotation may end before the identifier in its own
+            # sentence. Expand only a unique contiguous match, never siblings.
+            matches=[span for span in re.split(r'(?<=[.!?;])\s+',packet[ids[0]].text)
+                     if matched_quote in span] if len(ids)==1 else []
+            if (len(matches)!=1 or len(matches[0])>1400
+                    or details(claim_normalized)-details(normalize(matches[0]))):
+                errors.append('An operational identifier or percentage is missing from its selected quotation. Cite the exact branch or omit that detail.')
+                continue
+            matched_quote=matches[0]
+            quote_normalized=normalize(matched_quote)
         cited_text = normalize(' '.join(packet[i].text for i in ids))
         # Legal concepts in a claim need a basis in its own citation. A different
         # passage elsewhere in the answer cannot supply the missing premise.

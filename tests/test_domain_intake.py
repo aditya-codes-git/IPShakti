@@ -12,6 +12,33 @@ from scripts.prepare_intake import CATALOG, OUT
 from tests.test_verification_recovery import source
 
 
+def test_direct_quotation_needs_its_own_span():
+    from backend.verification import verify
+    from backend.models import GeneratedAnswer, GeneratedClaim
+    evidence=source()
+    first='A permit may be granted to the applicant.'
+    second='A receipt must be retained by the owner.'
+    evidence.text=first+' '+second
+    claim=GeneratedClaim(text='The rule states "'+second+'"',supporting_quote=first,
+                         evidence_ids=[evidence.id])
+    answer=GeneratedAnswer(claims=[claim])
+    assert not verify(answer,[evidence])[0]
+    claim.supporting_quote=second
+    assert verify(answer,[evidence])[0]
+
+
+@pytest.mark.parametrize('extra',['Form 27B','5 percent','Appendix 4'])
+def test_detail_elsewhere_in_passage_is_not_support(extra):
+    from backend.verification import verify
+    from backend.models import GeneratedAnswer, GeneratedClaim
+    evidence=source()
+    first='The second category has a separate procedure.'
+    evidence.text=first+' For the third category see '+extra+'.'
+    claim=GeneratedClaim(text='For the second category see '+extra+'.',
+                         supporting_quote=first,evidence_ids=[evidence.id])
+    assert not verify(GeneratedAnswer(claims=[claim]),[evidence])[0]
+
+
 def test_every_serving_topic_has_an_intake_path():
     expected=INDEXED|set(DIRECTORY)
     assert expected=={entry[0] for entry in CATALOG.values()}

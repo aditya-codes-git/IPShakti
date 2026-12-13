@@ -67,24 +67,39 @@ class KnowledgeStore:
             raise ValueError('Search needs 2 to 300 characters')
         with self.repository.pool.connection() as conn:
             return conn.execute("""with terms as (
-                  select to_tsquery('english',string_agg(quote_literal(term),' | ')) q
-                  from unnest(tsvector_to_array(to_tsvector('english',%(query)s))) term)
-                select v.id,v.snapshot_id,p.locator,d.topic,d.title,d.authority,d.jurisdiction,
-                  s.official_url,s.body_sha256,v.text_sha256,v.page_start,v.page_end,
-                  v.table_based,v.state,ts_headline('english',v.original_text,terms.q,
-                    'StartSel=[,StopSel=],MaxWords=40,MinWords=16') excerpt
-                from ipshakti.knowledge_versions v
-                join ipshakti.knowledge_snapshots s on s.id=v.snapshot_id
-                join ipshakti.knowledge_provisions p on p.id=v.provision_id and p.document_id=s.document_id
-                join ipshakti.knowledge_documents d on d.id=s.document_id cross join terms
-                where v.state='extracted' and s.state in ('extracted','technical_checked')
-                  and v.chunk_id is null and s.body_sha256 is not null
-                  and (%(topic)s::text is null or d.topic=%(topic)s)
-                  and (to_tsvector('english',v.original_text) @@ terms.q
-                       or lower(p.locator)=lower(%(query)s))
-                order by (lower(p.locator)=lower(%(query)s)) desc,
-                  ts_rank_cd(to_tsvector('english',v.original_text),terms.q,32) desc,
-                  v.id limit 10""",dict(query=query.strip(),topic=topic)).fetchall()
+                  select to_tsquery('english',string_agg(quote_literal(term),' | ')) q,
+                         array_agg(term) words
+                  from unnest(tsvector_to_array(to_tsvector('english',%(query)s))) term),
+                pool as materialized (
+                  select v.id,v.snapshot_id,p.locator,d.topic,d.title,d.authority,d.jurisdiction,
+                    s.official_url,s.body_sha256,v.text_sha256,v.page_start,v.page_end,
+                    v.table_based,v.state,v.original_text,
+                    lower(p.locator)=lower(%(query)s) exact,
+                    to_tsvector('english',v.original_text) body
+                  from ipshakti.knowledge_versions v
+                  join ipshakti.knowledge_snapshots s on s.id=v.snapshot_id
+                  join ipshakti.knowledge_provisions p on p.id=v.provision_id and p.document_id=s.document_id
+                  join ipshakti.knowledge_documents d on d.id=s.document_id cross join terms
+                  where v.state='extracted' and s.state in ('extracted','technical_checked')
+                    and v.chunk_id is null and s.body_sha256 is not null
+                    and (%(topic)s::text is null or d.topic=%(topic)s)
+                    and (to_tsvector('english',v.original_text) @@ terms.q
+                         or lower(p.locator)=lower(%(query)s))),
+                matches as (
+                  select id,word,count(*) over(partition by word) frequency,
+                    word=any(tsvector_to_array(to_tsvector('english',left(original_text,120)))) near_heading
+                  from pool cross join terms cross join lateral unnest(terms.words) word
+                  where word=any(tsvector_to_array(body))),
+                scores as (
+                  select id,sum((1+near_heading::int)*ln(1+(select count(*) from pool)::float/frequency)) score
+                  from matches group by id)
+                select id,snapshot_id,locator,topic,title,authority,jurisdiction,official_url,body_sha256,
+                       text_sha256,page_start,page_end,table_based,state,
+                       ts_headline('english',original_text,terms.q,
+                          'StartSel=[,StopSel=],MaxWords=40,MinWords=16') excerpt
+                from pool left join scores using(id) cross join terms
+                order by exact desc, score desc nulls last,ts_rank_cd(body,terms.q,32) desc,id limit 10""",
+                dict(query=query.strip(),topic=topic)).fetchall()
 
     def detail(self,ident):
         with self.repository.pool.connection() as conn:

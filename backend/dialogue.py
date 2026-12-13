@@ -100,6 +100,9 @@ If a reference cannot be resolved and no meaningful options exist, leave questio
 Use simple everyday words and keep each question focused. Questions and options must match the requested language.
 Ask one fact per question. Never bundle product type, use and claims into one question or option.
 If several independent facts are missing, use 2–4 questions rather than one combined question.
+For a first request solely to help classify a particular product with no known use or other facts,
+choose clarify with task product_assessment and just one question with id intended_use.
+Keep specific legal questions and multi-part requests on the legal path.
 Do not ask users to pick the legal category they are asking you to determine. Ask for observable facts:
 for example a drink, tablets, powder or skin cream; what it is used for; what the packaging will claim.
 For formulation basis, ask whether a recipe comes from a recognised Ayurvedic book, has been changed,
@@ -307,7 +310,9 @@ def respond(service, request, rows):
     interpreter=getattr(service,'dialogue_interpreter',None) or DialogueInterpreter(service.settings)
     try:
         from .languages import LanguageSupport
+        from .intake import pending_reply
         if (clarification_parent is None and needs_normalization(request.question)
+                and not pending_reply(request,rows,request.question)
                 and isinstance(getattr(service,'languages',None),LanguageSupport)):
             # Normalize before intake: otherwise non-English facts can reach the
             # planner but remain invisible to the deterministic question gate.
@@ -318,12 +323,12 @@ def respond(service, request, rows):
             language = normalized_language or match_hindi_script(request.question,'en',request.language)
             return result(scope.switch(service.settings.corpus_release, language), request, snapshot)
         from .intake import guided, display_checks
-        flow=guided(request,rows,clarification_parent,service.settings.corpus_release)
-        if flow:
+        def finish_review(flow):
+            nonlocal reference
             answer,plan,reference=flow
             payload=request.model_copy(update={'facts':answer.facts_used})
             decision=DialogueDecision(kind='legal',related_turn=None,standalone_question=request.question[:900],
-                                      response='',language='en')
+                                      response='',language=answer.language)
             _,snapshot,_=resolve_context(payload,rows,service.settings.corpus_release,decision,reference)
             snapshot['facts']=answer.facts_used.model_dump()
             snapshot['assessment_v2']=plan
@@ -341,7 +346,18 @@ def respond(service, request, rows):
                     from .intake import attach_reviewed
                     attach_reviewed(service.repository,request,answer,plan)
                     answer=service._recheck_package(answer,request)
+            if decision.language!='en':
+                if answer.status in ('clarification','abstained'):
+                    from .review_language import local_copy
+                    local_copy(answer,decision.language,plan)
+                else:
+                    answer=service.languages.localize(answer.model_copy(update={'language':'en'}),decision.language)
+                    answer=service._recheck_package(answer,request)
             return result(answer,payload,snapshot)
+        flow=guided(request,rows,clarification_parent,service.settings.corpus_release,
+                    normalized_user_text,normalized_language)
+        if flow:
+            return finish_review(flow)
         if clarification_parent is None:
             from .research_status import status_reference, status_message
             status = status_reference(request,rows,normalized_user_text)
@@ -494,6 +510,14 @@ def respond(service, request, rows):
             if expected and not set(expected).intersection(actual):
                 decision=decision.model_copy(update={'standalone_question':retrieval_question(request.question,reference)})
     payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,reference)
+    # Resolve user statements first, including translated facts the planner missed.
+    if (decision.kind=='clarify' and decision.task=='product_assessment'
+            and [q.id for q in decision.questions]==['intended_use']
+            and not snapshot['fact_provenance'] and not rows and not decision.fact_updates
+            and payload.facts==ProductFacts() and request.jurisdiction=='India'):
+        return finish_review(guided(request,rows,None,service.settings.corpus_release,
+            normalized_user_text,normalized_language or match_hindi_script(
+                request.question,decision.language,request.language),semantic=True))
     answered=answered_questions(reference,compatible_rows(request,rows))
     from .conversation_memory import explicit_unknown_fields
     answered += [{'field':field, 'question':'Explicit current uncertainty', 'answer':request.question}

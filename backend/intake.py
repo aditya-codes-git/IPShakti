@@ -5,6 +5,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from .assessment import assess
 from .conversation_memory import compatible_rows
+from .review_language import COPY
 from .models import ChatResponse, ClarificationQuestion, Classification, IssueCoverage, ProductFacts
 
 OPTIONS = {
@@ -112,7 +113,11 @@ def decode(key, text):
     return 'unknown'
 
 
-def question(key):
+def question(key, language='en'):
+    if language in COPY:
+        prompt, choices = COPY[language][key]
+        return ClarificationQuestion(id='review_'+key, question=prompt,
+            options=choices+[COPY[language]['unknown']] if choices else [])
     choices=[v.replace('_',' ').capitalize() for v in OPTIONS.get(key,())]
     if key=='formulation_basis':
         choices=list(BASIS_LABELS.values())
@@ -120,10 +125,75 @@ def question(key):
                                  options=choices+['Not sure'] if choices else [])
 
 
-def guided(request, rows, parent, release):
-    """Only explicit review requests and replies enter this deterministic workflow."""
-    if request.jurisdiction!='India' or request.language not in ('auto','en'):
+def short_reply(key, text, language):
+    """Only consume complete, unambiguous responses to the pending field."""
+    clean = ' '.join(text.casefold().replace('’', "'").split()).rstrip('.!।')
+    if clean in ("i'm not sure", "i am not sure", "i don't know", "not sure", "unsure", "unknown",
+                 COPY.get(language, {}).get('unknown','not sure').casefold()):
+        return 'unknown'
+    if key not in OPTIONS:
+        if key=='proposed_wording':
+            quote = re.fullmatch(r'(?:the label (?:says|will say) )?["“]([^"”]{1,300})["”]', text.strip(), re.I)
+            if quote:
+                return quote[1]
         return
+    for lang in (language, 'en'):
+        if lang in COPY and key not in COPY[lang]:
+            continue
+        for label, value in zip(question(key, lang).options, OPTIONS[key]):
+            if label.casefold() == clean:
+                return value
+    if key == 'intended_use':
+        use = re.fullmatch(r"(?:(?:it's|it is|(?:i|we) (?:(?:want|plan) to )?(?:sell|market) it as|as) )?(?:a )?(food|medicine|cosmetic|research)", clean)
+        if use:
+            return use[1]
+    if key == 'therapeutic_claims':
+        if re.fullmatch(r"(?:no,? )?(?:(?:i|we) make )?no (?:disease|medical|therapeutic|health) claims?", clean):
+            return 'no'
+        if clean in ('yes, we do','yes, i do'):
+            return 'yes'
+    if key == 'formulation_basis' and clean in ('new recipe','a new recipe','a new formulation'):
+        return 'new'
+
+
+def pending_reply(request, rows, text):
+    compatible = compatible_rows(request, rows)
+    if request.jurisdiction != 'India' or not compatible or request.clarification_reply:
+        return
+    answer = compatible[0].get('answer') or {}
+    plan = (answer.get('context') or {}).get('assessment_v2') or {}
+    keys = plan.get('questions', [])
+    if answer.get('status') == 'clarification' and plan.get('guided') and len(keys) == 1:
+        if keys[0]=='proposed_wording' and text!=request.question:
+            return  # Never replace a user's proposed wording with a translation.
+        value = short_reply(keys[0], text, answer.get('language','en'))
+        if value is not None:
+            return {keys[0]:value}
+
+
+def navigation(text, state):
+    """Fast path for navigation only. Leave substantive or mixed questions to the planner."""
+    clean = ' '.join(text.casefold().replace('’', "'").split()).rstrip('?.!')
+    if state.get('guided'):
+        for domain, topic in (
+            ('ip', r'protecting (?:it|this product)|ip protection|intellectual property'),
+            ('abs', r'abs|benefit[- ]sharing|sharing benefits(?: with growers)?'),
+            ('marketing', r'(?:the )?wording on (?:my|our|the) label|advertising|labelling|marketing'),
+        ):
+            if re.fullmatch(r'(?:what|how) about (?:'+topic+r')', clean):
+                return domain, {}
+    product = r'(?:my|our|this) (?:(?:ayurvedic|herbal|herb|skin|hair|plant-based) ){0,3}(?:product|formulation|capsules?|tablets?|cream|oil|powder|drink|tea|syrup|tonic)'
+    prefix = r'(?:(?:i|we) (?:sell|market) it as (?:a )?(food|medicine|cosmetic)\. )?'
+    verb = r'(?:(?:can|could|would) you )?(?:please )?(?:help (?:me|us) (?:figure out how to )?)?classify'
+    match = re.fullmatch(prefix + rf'(?:(?:{verb}|how (?:do|can) (?:i|we) classify) {product}|(?:which|what) category does {product} (?:belong to|fall (?:into|under)))', clean)
+    if match:
+        return 'product', {'intended_use':match[1]} if match[1] else {}
+
+
+def guided(request, rows, parent, release, normalized=None, language=None, *, semantic=False):
+    if request.jurisdiction!='India':
+        return
+    text = normalized or request.question
     compatible=compatible_rows(request,rows)
     previous=compatible[0] if compatible else None
     prior=((previous or {}).get('answer') or {}).get('context') or {}
@@ -132,7 +202,12 @@ def guided(request, rows, parent, release):
     correction=re.fullmatch(r'(?:correct|change|update) ([a-z _]+?)(?: to |: )(.+)',request.question.strip(),re.I)
     updates={}
     from .conversation_context import corrections
-    natural=corrections(request.question) if state.get('guided') else {}
+    natural=corrections(text) if state.get('guided') and '?' not in text else {}
+    reply=pending_reply(request,rows,text)
+    compact=state.get('compact',False)
+    language=language or request.language
+    if language=='auto':
+        language=((previous or {}).get('answer') or {}).get('language','en') if state else 'en'
     if parent:
         saved=(parent['answer'].get('context') or {}).get('assessment_v2',{})
         if not saved.get('guided'):
@@ -142,7 +217,11 @@ def guided(request, rows, parent, release):
         focus=saved['focus']
         for item in request.clarification_reply.answers:
             key=item.question_id.removeprefix('review_')
-            updates[key]=decode(key,item.answer)
+            value=short_reply(key,item.answer,parent['answer'].get('language','en'))
+            updates[key]=value if value is not None else decode(key,item.answer)
+    elif reply:
+        focus=state['focus']
+        updates=reply
     elif natural:
         updates=natural
         focus=state["focus"]
@@ -153,26 +232,36 @@ def guided(request, rows, parent, release):
         updates[key]=decode(key,correction[2])
         focus=state['focus']
     elif start:
+        compact=False
         focus=start[1].lower().replace('formulation','product')
         if focus=='product' and 'this' not in request.question.lower():
             previous=None
             state={}
     else:
-        return
+        intent=('product',{}) if semantic else navigation(text,state)
+        if not intent:
+            return
+        focus,updates=intent
+        compact=True
+        if focus=='product' and 'this ' not in text.lower():
+            previous=None
+            state={}
     supplied=dict(state.get('facts',{}))
     if not parent:
         # The composer can retain a previous form after a correction in chat.
         for key,value in request.facts.model_dump().items():
+            if not state and compatible and value==(compatible[0].get('facts') or {}).get(key):
+                continue
             if value!='unknown' and key not in supplied:
                 supplied[key]=value
-    if 'intended_use' in updates and supplied.get('intended_use')!=updates['intended_use'] and state.get('revision',0)>1:
+    if 'intended_use' in updates and supplied.get('intended_use') not in (None,updates['intended_use']):
         # Preserve the physical recipe, discard interpretations tied to prior positioning.
         for key in ('new_indication','function','food_type','therapeutic_claims','proposed_wording'):
             if key not in updates:
                 supplied.pop(key,None)
     if 'formulation_basis' in updates and supplied.get('formulation_basis') not in (None,updates['formulation_basis']):
         from .assessment import ROUTES
-        for key in ROUTES[state['route']]:
+        for key in ROUTES[state.get('route','unresolved')]:
             supplied.pop(key,None)
     for parent_key,dependent in [('transfer','recipient'),('source','origin_certificate'),('actor','control')]:
         if parent_key in updates and parent_key in supplied and updates[parent_key]!=supplied[parent_key]:
@@ -181,6 +270,7 @@ def guided(request, rows, parent, release):
     legacy=ProductFacts(**{k:v for k,v in supplied.items() if k in ProductFacts.model_fields})
     plan=assess(legacy,supplied,focus)
     plan['guided']=True
+    plan['compact']=compact or language in COPY
     plan['revision']=state.get('revision',0)+1
     plan['updated']=sorted(updates)
     plan['invalidated']=sorted(set(state.get('facts',{}))-set(supplied))
@@ -191,8 +281,12 @@ def guided(request, rows, parent, release):
         batch=[]
     if correction or natural:
         batch=[key for key in batch if key in ProductFacts.model_fields]
+    if plan['compact']:
+        decisive={'product':set(ProductFacts.model_fields), 'ip':{'asset'}, 'abs':{'actor'},
+                  'marketing':{'proposed_wording'}}
+        batch=[key for key in batch if key in decisive[focus]][:1]
     plan['questions']=batch
-    questions=[question(k) for k in batch]
+    questions=[question(k,language) for k in batch]
     hint=HINTS[plan['route']]
     check=HINT_BY_DOMAIN.get(focus,hint)
     if batch==['intended_use']:
@@ -204,15 +298,24 @@ def guided(request, rows, parent, release):
     message=(check+' These details narrow the review. Choose Not sure if needed. Omit confidential formulas.'
              if questions else check+' I cannot verify a decision from the reviewed sources available. '
              'Take the open checks to an IP or regulatory facilitator.')
-    if not questions:
-        message+=' You can ask "Check ABS", "Check IP" or "Check marketing" for this product.'
+    if questions and plan['compact']:
+        message='Answer in your own words or choose an option. Leave out confidential details.'
+    if not questions and plan['compact'] and focus=='product' and plan['route']!='unresolved':
+        route={'classical':'classical medicine', 'proprietary':'proprietary medicine',
+               'new_drug':'new drug', 'phytopharmaceutical':'phytopharmaceutical',
+               'food':'food', 'cosmetic':'cosmetic', 'research':'research'}[plan['route']]
+        message=f'A starting point for review is the {route} category. '+message
     answer=ChatResponse(status='clarification' if questions else 'abstained',message=message,
-        jurisdiction='India',classification=Classification(category='Product review',rationale=hint),
+        jurisdiction='India',language=language,classification=Classification(category='Product review',rationale=hint),
         facts_used=legacy,request_id=str(uuid4()),corpus_release=release,clarification_questions=questions,
         routing={'question_intent':'guided_assessment'},retrieval={'mode':'not_run'})
     if not questions:
         from .service import PORTALS
         portals={'abs':['biodiversity'],'ip':['patent'],'marketing':['food' if plan['route']=='food' else 'ayush']}
+        if plan['compact']:
+            portals['product']={'food':['food'],'classical':['ayush'],'proprietary':['ayush']}.get(plan['route'],[])
+            if supplied.get('asset')!='invention':
+                portals['ip']=[]
         for portal in portals.get(focus,['patent','biodiversity']):
             answer.next_steps.extend(PORTALS[portal])
     return answer,plan,previous if state else None
@@ -245,8 +348,6 @@ def display_checks(answer,plan):
             missing=item['missing']
             note+=' Still unknown: '+', '.join(k.replace('_',' ') for k in missing[:3])
             note+=f' and {len(missing)-3} more.' if len(missing)>3 else '.'
-        if not plan.get('guided') and domain!='product':
-            note+=' Ask "Check '+('ABS' if domain=='abs' else 'IP' if domain=='ip' else 'marketing')+'".'
         answer.coverage.append(IssueCoverage(id='review_'+domain,title=TITLES[domain],
                                              status='coverage_gap',note=note))
 

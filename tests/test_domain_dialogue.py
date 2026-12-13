@@ -104,3 +104,10 @@ def test_related_rule_does_not_answer_missing_subject():
     with patch('backend.dialogue.read_object',return_value=intent('pct','Does a deposit qualify?')):
         answer,_,_=engine.respond(ChatRequest(question='Does a deposit qualify?',jurisdiction='International'),[])
     assert answer.status=='abstained' and not answer.claims
+
+
+def test_planner_expansion_is_not_a_user_requested_condition():
+    engine=app([row('Section 8',text='A synthetic condition applies only to this type of application.')])
+    with patch('backend.dialogue.read_object',return_value=intent('patent','What about novelty for this application?')):
+        answer,_,_=engine.respond(ChatRequest(question='Which condition applies to this application?'),[])
+    assert answer.status=='answered' and answer.claims

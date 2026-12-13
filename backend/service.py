@@ -133,7 +133,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=()) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -175,7 +175,8 @@ class ChatService:
         answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None,
                             context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False,
                             subject_question=normalized_subject if resolved else None,
-                            planned_topics=planned_topics if resolved else ())
+                            planned_topics=planned_topics if resolved else (),
+                            user_query=user_query if resolved else None)
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         if answer.routing.get('question_intent') == 'scope_switch':
             return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
@@ -187,7 +188,7 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return enforce_packet(result, request.jurisdiction)
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=()) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         intent_question=subject_question if subject_question is not None else request.question
@@ -212,7 +213,7 @@ class ChatService:
         topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics, facts=facts)
         if planned and planned_topics:
             from .classification import excluded_request
-            allowed = not excluded_request(request.question) and not excluded_request(intent_question)
+            allowed = not excluded_request(user_query or request.question) and not excluded_request(intent_question)
             if scope.conflict(request.question):
                 return scope.switch(self.settings.corpus_release)
             topics = list(dict.fromkeys(planned_topics)) if allowed else []
@@ -473,7 +474,7 @@ class ChatService:
             if planned:
                 claims=ordered_claims(issues,claims,claim_assignments)
             from .verification import addresses_request
-            if planned_topics and not addresses_request(intent_question,claims,evidence):
+            if planned_topics and not addresses_request(user_query or intent_question,claims,evidence):
                 return ChatResponse(**base,status='abstained',
                     message='The passages I found do not address the specific point you asked about.')
             used = {i for c in claims for i in c.evidence_ids}

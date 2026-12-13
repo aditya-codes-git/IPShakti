@@ -664,6 +664,7 @@ def respond(service, request, rows):
         options={'resolved':True,'skip_fact_form':True}
         if indexed:
             options['planned_topics']=indexed
+            options['user_query']=normalized_user_text or request.question
             options['subject_question']=decision.standalone_question
         if clarification_parent is not None:
             options['subject_question']=subject

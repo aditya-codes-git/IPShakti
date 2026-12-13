@@ -13,6 +13,7 @@ from backend.embeddings import create_embedder
 from backend.generation import Generator
 from backend.repository import Repository
 from backend.service import ChatService
+from backend.telemetry import trace_request
 from backend.answer_policy import valid_packet
 from psycopg.conninfo import make_conninfo
 
@@ -121,7 +122,10 @@ def main():
             start=perf_counter()
             record=dict(case=name,question=question,scope=scope)
             try:
-                answer,payload,context=engine.respond(req,rows)
+                with trace_request() as trace:
+                    answer,payload,context=engine.respond(req,rows)
+                record.update(stages=trace.stages,providers=trace.providers,
+                              language_status=answer.language_status)
                 packet=answer.model_dump(mode='json')
                 rows.insert(0,dict(id=req.id,question=question,jurisdiction=scope,input_type='text',
                     legal_as_of=None,facts=req.facts.model_dump(),answer=packet))

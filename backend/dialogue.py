@@ -6,6 +6,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .models import ClarificationQuestion
 from .followups import is_followup, semantic_text
+from .domain_scope import named_domains
 from .classification import needs_product_facts
 from .generation import Generator
 from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
@@ -27,7 +28,12 @@ class DialogueFact(BaseModel):
     source_quote: str = Field(min_length=5,max_length=250)
 
 
+ResearchObjective = Literal['rights','eligibility','prior_art','other']
+
+
 class DialogueDecision(BaseModel):
+    objective: ResearchObjective = 'other'
+    multi_subject: bool = False
     model_config = ConfigDict(extra='forbid')
     kind: Literal['legal', 'general', 'verification', 'clarify']
     related_turn: str | None
@@ -63,8 +69,10 @@ class TurnIntent(BaseModel):
     model_config = ConfigDict(extra='forbid')
     search: str = Field(max_length=1500)
     use_is_decisive_and_missing: bool = False
+    scope: Literal['single','comparison','options','multiple'] = 'single'
     domains: list[str] = Field(min_length=1,max_length=6)
     separate_questions: bool = False
+    objective: ResearchObjective = 'other'
     action: Literal['research','classify_product','supply_facts','ambiguous','verification','general']
     reference: str
     language: Literal['en','hi','hi-Latn','mr']
@@ -73,15 +81,24 @@ class TurnIntent(BaseModel):
 
     def decision(self, question):
         updates=[item for item in self.fact_updates if item.source_quote in question]
-        product=self.action in ('classify_product','supply_facts') or self.use_is_decisive_and_missing
+        # Missing intended use can block classification, never independent IP research.
+        product=self.action in ('classify_product','supply_facts') or (
+            self.use_is_decisive_and_missing and self.action!='research')
         kind={'ambiguous':'clarify','verification':'verification','general':'general'}.get(self.action,'legal')
-        if (self.action=='classify_product' or self.use_is_decisive_and_missing) and not any(item.field=='intended_use' for item in updates):
+        if product and (self.action=='classify_product' or self.use_is_decisive_and_missing) and not any(item.field=='intended_use' for item in updates):
             kind='clarify'
+        multiple=self.scope!='single' or ('scope' not in self.model_fields_set and self.separate_questions)
+        # A comparison may be one question. Retain the planner's alternative
+        # protection routes, but do not import product-law and IP cross-sells.
+        from .research_scope import protection_domains
+        domains=self.domains if multiple else protection_domains(self.domains,self.objective)
+        multiple=multiple or len(domains)>1
+        objective={'comparison':'rights','options':'eligibility'}.get(self.scope,self.objective) if self.objective=='other' else self.objective
         return DialogueDecision(kind=kind,task='product_assessment' if product else 'explanation',
             related_turn=None if self.reference=='none' else self.reference,
             standalone_question=self.search or question[:900],language=self.language,
             response=self.clarification or ('What is the main purpose of the product?' if product and kind=='clarify' else ''),
-            domains=[d for d in (self.domains if self.separate_questions else self.domains[:1])
+            objective=objective, multi_subject=multiple, domains=[d for d in domains
                      if d!='unclassified'],fact_updates=updates)
 
 
@@ -92,8 +109,21 @@ Set use_is_decisive_and_missing only when deciding a formulation category depend
 Do not guess competing product uses. Explanations, filing, sourcing and intellectual property questions do not require intended use.
 Only add a domain if the user asks about it. A medicine definition is not advertising. Follow-ups can change topics.
 Resolve pronouns and short replies using the most recent relevant history key in reference. Otherwise set reference to none.
-Put the primary legal domain FIRST. Only include more if separate_questions is true, meaning the user
-explicitly requests multiple issues. Never add domains based on the industry or ingredients.
+Set scope before domains. Use single for a single subject, including business compliance, one
+specific right or one database. A business launch does not request intellectual property protection.
+Use comparison for contrasting regimes, options for open-ended IP strategy on a described asset,
+and multiple for several independent requests. For options prefer eligibility over scope of granted rights.
+Put the primary legal domain FIRST. Include every independently requested subject even within one
+comparison or decision. For open protection strategy consider each plausible mechanism for the assets
+described, including secrecy and potential technical innovation. Do not assume novelty or confidentiality.
+Omit incidental, negated and unrelated domains. Never infer rights solely from industry or ingredients.
+Set objective to rights for scope or comparison of rights, eligibility for protection criteria or options,
+prior_art for searching previous disclosures and examination databases, otherwise other.
+Preserve the exact name of a requested register or information service. Include it in follow-up search.
+A domain is a requested legal subject, not an associated industry. When comparing two protections,
+list both in domains even when the user asks one question. If the user requests protection options
+for know-how without naming a right, evaluate confidential know-how and technical advances separately.
+For each domain include useful search terms in search. Do not supply a legal conclusion.
 For follow-ups keep the same domain unless the user changes it. Use unclassified for unrelated conversation or unresolved topics.
 Use trademark for names, copyright for original expression, design for appearance, gi for place-linked goods,
 plant_variety for breeders, trade_secret for confidential knowledge and patent for inventions.
@@ -182,6 +212,10 @@ class DialogueInterpreter:
                 generator = language_generator(self.settings) if dedicated else self.providers[name]
                 system=SYSTEM + ('\nRetry with the exact schema, valid reference key and language code. Omit uncertain facts.' if repair else '')
                 schema=TurnIntent.model_json_schema()
+                schema['required'].extend(['scope','objective'])
+                for key in ('scope','objective'):
+                    schema['properties'][key].pop('default',None)
+                schema['properties'].pop('separate_questions')  # legacy saved plans only
                 schema['properties']['reference']['enum']=['none',*aliases]
                 schema['properties']['domains']=DialogueDecision.model_json_schema()['properties']['domains']
                 from .domain_scope import INTERNATIONAL
@@ -237,7 +271,7 @@ class DialogueInterpreter:
                     raise ValueError('Legal content cannot bypass retrieval')
                 if decision.kind=='general' and re.search(r'https?://',decision.response):
                     raise ValueError('Unverified links are not conversational evidence')
-                return decision, reference, {'provider':name,'attempts':errors+[{'provider':name,'outcome':'accepted'}]}
+                return decision, reference, {'provider':name,'objective':decision.objective,'multi_subject':decision.multi_subject,'attempts':errors+[{'provider':name,'outcome':'accepted'}]}
             except ProviderRefusal:
                 raise
             except (httpx.HTTPError,ValueError) as exc:
@@ -381,7 +415,10 @@ def respond(service, request, rows):
             decision=DialogueDecision(kind='legal',related_turn=None,standalone_question='',response='',language=request.language)
             reference=clarification_parent
             diagnostic={'provider':'server','policy':'owned_clarification_v2'}
-        elif explicit_definition(request.question) and route_topics(request.question, request.jurisdiction, True):
+        elif (explicit_definition(request.question) and not general_comparison(request.question)
+              and len(named_domains(request.question))==1
+              and named_domains(request.question)==route_topics(request.question,request.jurisdiction,True)
+              and not re.search(r'\b(?:and|or|versus|vs)\b|[&,;]',request.question,re.I)):
             # Clear named definitions need retrieval, not probabilistic product
             # intake. Preserve original wording alongside the search question.
             decision=DialogueDecision(kind='legal',related_turn=None,
@@ -527,17 +564,27 @@ def respond(service, request, rows):
                 normalized_user_text,decision.language,semantic=True))
     # A named legal instrument overrides a conflicting inferred domain.
     # Never treat an inferred product use as a named authority.
-    from .domain_scope import named_domains
     named=named_domains(normalized_user_text or request.question)
-    if named and (domains or diagnostic.get('provider') in ('groq','nvidia')) and decision.kind=='legal' and not set(domains).intersection(named):
-        domains=named
-        if not reference:
-            decision=decision.model_copy(update={'standalone_question':normalized_user_text or semantic_text(request.question)})
-            payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,None)
+    if decision.kind=='legal':
+        if named and (domains or diagnostic.get('provider') in ('groq','nvidia')):
+            if decision.multi_subject or set(domains).intersection(named):
+                domains=list(dict.fromkeys(domains+named))
+            else:
+                domains=named
+                if not reference:
+                    decision=decision.model_copy(update={'standalone_question':normalized_user_text or semantic_text(request.question)})
+                    payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,None)
+        from .research_scope import named_resources
+        entities=named_resources(normalized_user_text or request.question)
+        if not entities and reference:
+            entities=named_resources(decision.standalone_question)
+        if entities and not named and request.jurisdiction=='India':
+            subjects=[topic for _,topic in entities]
+            domains=list(dict.fromkeys(subjects+(domains if decision.multi_subject else [])))
     previous_domains = ((reference or {}).get('answer') or {}).get('routing',{}).get('domains',[])
     if normalized_user_text and not named and decision.kind=='legal':
         explicit=route_topics(normalized_user_text,request.jurisdiction,True)
-        if explicit and not set(domains).intersection(DIRECTORY):
+        if explicit and not domains:
             domains=explicit
     if not domains and reference and decision.kind=='legal':
         domains=[d for d in previous_domains if d in INDEXED or d in DIRECTORY]
@@ -564,7 +611,7 @@ def respond(service, request, rows):
             routing={'domains':domains,'dialogue':diagnostic},request_id=str(uuid4()))
         explain_gaps(answer,gaps)
         if answer.next_steps and decision.language=='en':
-            answer.message+=' You can check the linked material directly.'
+            answer.message+=' Check the linked source and confirm its current version.'
         if decision.language!='en':
             answer.message=static_message('abstained',decision.language) or answer.message
             for item in answer.coverage:
@@ -664,6 +711,8 @@ def respond(service, request, rows):
         options={'resolved':True,'skip_fact_form':True}
         if indexed:
             options['planned_topics']=indexed
+            options['objective']=decision.objective
+            options['uncovered']=tuple(DIRECTORY[d][0] for d in gaps)
             options['user_query']=normalized_user_text or request.question
             options['subject_question']=decision.standalone_question
         if clarification_parent is not None:

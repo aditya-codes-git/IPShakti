@@ -262,12 +262,20 @@ class Generator:
             system = SYSTEM[:begin] + '''Only explain what the passages support. Every claim must
 select a supplied supporting_quote_id. Keep each claim narrow enough for that span to support it.
 Do not write quotations yourself. Do not include URLs in prose.
-Answer the latest request first in everyday language. Prefer two or three short claims unless
+Answer the latest request first in everyday language. Explain what the named subject is and
+how it works when asked. Separate general criteria from decisions about a particular product.
+For searches or registers distinguish who uses the resource from who can obtain access.
+Do not substitute a related rule for an explanation of the requested subject. Prefer two or three short claims unless
 more are needed for separate issues. Avoid textbook lists. On follow-ups explain what changed
 or directly answer the new question. Do not repeat the whole earlier explanation.
 A product description cannot prove that a particular legal category or listing applies.
 ''' + SYSTEM[end:]
-            if re.search(r'\b(?:different from|difference between|compare|versus|distinguish)\b',question,re.I):
+            if question_plan and question_plan[0].get('unavailable_domains'):
+                system += '''\nThis is a partial research task. Answer ONLY the requested issues with evidence.
+For a comparison, explain the supported side on its own, including what it protects or requires
+and material qualifications. Never describe, compare with or infer the unavailable side.
+The application identifies unavailable_domains separately. Do not abstain solely because of them.'''
+            elif re.search(r'\b(?:different from|difference between|compare|versus|distinguish)\b',question,re.I):
                 packet['presentation_request']={'style':'focused comparison','goal':'Explain each framework in separately supported short claims.'}
                 system += '''\nThis is a comparison. Give two to four focused points, using one separately cited rule
 per framework. Do not attach one framework's exclusions or category terms to the other framework's
@@ -278,8 +286,7 @@ a cross-regime conclusion: the separately sourced purpose and criteria can show 
             if plain_requested:
                 packet['presentation_request']={'style':'plain everyday language','goal':'Explain the requested distinction, rather than repeat the statutory definition.'}
                 system += '''\nThe user asks for simple words. Lead with the practical distinction in everyday language.
-Use short sentences and at most three focused claims, each under 340 characters. Say "food", "medicine", "recognised books"
-and "made exactly to those formulas" where faithful to the source. Explain necessary technical terms.
+Use short sentences and at most three focused claims, each under 340 characters. Use familiar words faithful to the cited text. Explain necessary technical terms.
 Do not repeat a long statutory definition or catalogue of exclusions as the explanation.
 Preserve all conditions material to the requested distinction; do not imply approval or eligibility.
 When explaining a category definition, keep BOTH its intended purpose and its formulation criteria.
@@ -310,7 +317,8 @@ Do not decide an individual product's eligibility. Avoid adding statutory cross-
                 aliases = {source.id: f'e{i}' for i, source in enumerate(evidence, 1)}
                 packet['requested_issues'] = [{**issue, 'evidence_ids':[aliases[eid] for eid in issue['evidence_ids'] if eid in aliases]} for issue in question_plan]
                 schema['$defs'][claim_type]['properties']['issue_ids']['items']['enum'] = [issue['id'] for issue in question_plan]
-                system += '''\nAddress the requested issues separately. Attach only the applicable supplied issue_ids to each claim.
+                system += '''\nAddress the requested issues separately. Cover each supported issue once before adding
+a second detail to any issue. Do not fill a missing answer with details from another topic. Attach only the applicable supplied issue_ids to each claim.
 Answer the user's proposed wording, category question and practical checks directly where the passages support that explanation.
 For a proposed disease-related label statement, discuss it against the cited claims rule; distinguish disease-treatment claims from health or disease-risk-reduction claims. Never deem the exact wording approved.
 State source-backed prerequisites before any labelling checklist; botanical ingredients alone do not establish eligibility.
@@ -382,6 +390,9 @@ from a prohibition, exception or mandatory step. A hypothetical must preserve al
         if question is not None:
             packet['current_question'] = question
             system += '''\nAlso check relevance to current_question. Its latest user request is the task; earlier subject text only resolves context.
+A search rewrite cannot add a requested issue. Reject claims about separate activities the user
+never mentioned, even if common in the same industry. A general question about starting a business
+does not establish that the user is applying for IP rights.
 Mark a claim unsupported if it is a tangential legal definition or rule that does not address any requested point,
 even when its quotation is genuine. Do not require every claim to answer the entire question or decide product eligibility.
 A narrow general rule relevant to the requested explanation can pass. Never treat the question itself as evidence.'''

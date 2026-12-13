@@ -133,7 +133,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None, objective='other', uncovered=()) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -176,7 +176,8 @@ class ChatService:
                             context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False,
                             subject_question=normalized_subject if resolved else None,
                             planned_topics=planned_topics if resolved else (),
-                            user_query=user_query if resolved else None)
+                            user_query=user_query if resolved else None,
+                            objective=objective if resolved else 'other', uncovered=uncovered if resolved else ())
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         if answer.routing.get('question_intent') == 'scope_switch':
             return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
@@ -188,7 +189,7 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return enforce_packet(result, request.jurisdiction)
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=(), user_query=None, objective='other', uncovered=()) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         intent_question=subject_question if subject_question is not None else request.question
@@ -220,7 +221,8 @@ class ChatService:
         if any(not scope.permits(topic) for topic in topics):
             return scope.switch(self.settings.corpus_release)
         recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
-        issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog, facts=facts) if planned else ([], [])
+        issues, deferred = plan_issues(intent_question, topics, recipe_catalog=recipe_catalog, facts=facts,
+                                       objective=objective, original=user_query) if planned else ([], [])
         if planned:
             base.update(facts_used=facts, fact_notes=fact_notes)
             base['retrieval']['policy'] = 'issues_v1'
@@ -342,6 +344,9 @@ class ChatService:
             fallback_reason = None
             base['routing']['attempts'] = []
             partial = False
+            audit_question = (user_query+'\nResolved subject for context only: '+intent_question
+                              if user_query and user_query!=intent_question else intent_question)
+            partial_candidate = []
             claim_assignments = {}
             for index, generator in enumerate(providers):
                 provider = getattr(generator, 'provider', None)
@@ -356,7 +361,6 @@ class ChatService:
                 recovery = provider in ('groq', 'nvidia')
                 try:
                     feedback = None
-                    partial_candidate = []
                     for attempt in range(2 if expanded else 1):
                         diagnostic = {'provider': base['routing']['used_provider'], 'attempt': attempt + 1, 'stage': 'generation'}
                         base['routing']['attempts'].append(diagnostic)
@@ -366,6 +370,9 @@ class ChatService:
                                 options['repair_feedback'] = feedback
                             if planned:
                                 options['question_plan'] = issue_metadata
+                                if uncovered:
+                                    options['question_plan'] = [dict(item, unavailable_domains=list(uncovered))
+                                                                for item in issue_metadata]
                             generated = generator.generate(request.question, facts, request.jurisdiction, evidence, **options)
                         except ProviderRefusal:
                             raise
@@ -388,6 +395,15 @@ class ChatService:
                             for claim in generated.claims:
                                 claim_assignments[claim_key(claim)] = getattr(claim, 'issue_ids', [])
                         claims, errors = verify(generated, evidence)
+                        if errors and planned and not generated.abstain and isinstance(generator,Generator):
+                            diagnostic['citation_errors']=len(errors)
+                            # Independent issues may survive a failed sibling. Never
+                            # detach caveats or conditions within the same issue.
+                            if len(issues)>1:
+                                from .verification import independent_groups
+                                subset=independent_groups(generated,evidence,issue_metadata)
+                                if len(subset)>len(partial_candidate):
+                                    partial_candidate=subset
                         if planned and claims and attempt == 0:
                             # Use the existing single repair slot only when the omitted authority is in hand.
                             omitted = [item['requested_locator'] for item in issue_metadata
@@ -395,6 +411,19 @@ class ChatService:
                                            item['id'] in claim_assignments.get(claim_key(claim), ())
                                            and set(item['evidence_ids']).intersection(claim.evidence_ids)
                                            for claim in claims)]
+                            missing_topics=[item['title'] for item in issue_metadata
+                                            if item['evidence_ids'] and not any(
+                                                item['id'] in claim_assignments.get(claim_key(claim), ())
+                                                and set(item['evidence_ids']).intersection(claim.evidence_ids)
+                                                for claim in claims)]
+                            if missing_topics and not omitted and len(issues)>1:
+                                # Keep the original for a fresh support check if repair fails.
+                                if isinstance(generator,Generator) and len(claims)>len(partial_candidate):
+                                    partial_candidate=claims
+                                    diagnostic['outcome']='missing_issue'
+                                    feedback=['Address these issues if supported, keeping the other points: '+', '.join(missing_topics)]
+                                    claims=[]
+                                    continue
                             if omitted:
                                 diagnostic['outcome'] = 'missing_requested_provision'
                                 feedback = ['Address each supported named provision before adding details. '
@@ -406,7 +435,7 @@ class ChatService:
                         support_feedback = []
                         support_report = {}
                         if claims:
-                            supported = (self._audit(generator, providers, claims, evidence, base['routing'], feedback=support_feedback, report=support_report, question=intent_question)
+                            supported = (self._audit(generator, providers, claims, evidence, base['routing'], feedback=support_feedback, report=support_report, question=audit_question)
                                          if isinstance(generator, Generator) else generator.check_support(claims, evidence))
                             if not supported:
                                 subset = [claims[i] for i in support_report.get('supported', [])]
@@ -426,7 +455,7 @@ class ChatService:
                     if not claims and not has_fallback and partial_candidate:
                         diagnostic = {'provider': base['routing']['used_provider'], 'stage': 'partial_support_check', 'attempt': 1}
                         base['routing']['attempts'].append(diagnostic)
-                        if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check', question=intent_question):
+                        if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check', question=audit_question):
                             claims = partial_candidate
                             partial = True
                             # Do not re-display rejected legal assertions through

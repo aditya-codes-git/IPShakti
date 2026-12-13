@@ -51,12 +51,27 @@ def directory():
             if urlsplit(item['url']).scheme == 'https'}
 
 
+# Preparation prompts, never assertions about applicable law.
+PREPARATION = {
+    'cosmetics': 'Write down the intended use, exact packaging claims and whether you will make, outsource or import the product. Ask the regulator which permissions and label checks apply before launch.',
+    'trademark': 'List the proposed name, logo and goods. Check for similar marks before committing to packaging.',
+    'gi': 'Identify the place, producer group and evidence connecting the goods to that place. Check the register for existing entries.',
+    'trade_secret': 'Without sharing the formula, record who knows it, what has already been disclosed and which agreements cover each recipient.',
+    'copyright': 'Keep dated drafts and check who created the work and what the commission or licence covers.',
+    'design': 'Collect dated views of the appearance and note any public displays.',
+    'plant_variety': 'Record breeding history, distinguishing traits and dates of any sales.',
+}
+
+
 def explain_gaps(answer, domains):
     links = directory()
     for domain in domains:
         title, key = DIRECTORY[domain]
+        guidance=PREPARATION.get(domain,'') if answer.language=='en' else ''
+        if answer.status=='abstained' and guidance:
+            answer.message+=' '+guidance
         if answer.status=='answered':
             answer.coverage.append(IssueCoverage(id='missing_'+domain,title=title,status='coverage_gap',
-                note='The active collection has no verified passages for this topic.'))
+                note=('I could not verify this part. '+guidance).strip()))
         if key in links:
             answer.next_steps.append(NextStep(label=title+' · '+urlsplit(links[key]).hostname,url=links[key]))

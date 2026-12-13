@@ -90,7 +90,7 @@ def quoted_wording(question):
     return sorted((next(part for part in quote if part) for quote in quotes), key=len)
 
 
-def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
+def plan_issues(question, topics, *, recipe_catalog=False, facts=None, objective='other', original=None):
     focus_question=active_request(question)
     q = focus_question.lower()
     issues = []
@@ -171,6 +171,19 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
                 if any(i.topic == topic for i in issues):
                     continue
         focused = []
+        from .research_scope import named_resources, SUBJECT_INDEX
+        if not refs:
+            names=[aliases for aliases,domain in named_resources(original or focus_question) if domain==topic]
+            if not names and (objective=='prior_art' or original and original!=focus_question):
+                names=[aliases for aliases,domain in named_resources(focus_question) if domain==topic]
+            if names:
+                for aliases in names:
+                    issues.append(Issue(topic+'_resource',aliases[0],topic,' '.join(aliases),source_terms=aliases))
+                continue
+            subject=SUBJECT_INDEX.get((topic,objective))
+            if subject:
+                title,description,locator=subject
+                focused.append(Issue(topic+'_'+objective,title,topic,locator+' '+description,(locator,)))
         if topic == 'biodiversity':
             for ident, title, trigger, focus in (
                 ('cultivation','Cultivation records and certificates',r'cultivat|farmers?|certificate of origin','cultivated medicinal plants cultivation records certificate of origin application forms'),
@@ -181,7 +194,7 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
                 if re.search(trigger, q):
                     focused.append(Issue(ident, title, topic, focus))
         if topic == 'patent' and not re.search(r'\bsection\s+\d', q):
-            if re.search(r'traditional knowledge|old.*(?:recipe|formulation)', q):
+            if objective!='prior_art' and re.search(r'traditional knowledge|old.*(?:recipe|formulation)', q):
                 focused.append(Issue('patent_tk', 'Traditional knowledge exclusion', topic, 'Section 3(p) traditional knowledge exclusion conditions', ('Section 3(p)',)))
             if re.search(r'admixture|synerg|combination|mixture', q):
                 focused.append(Issue('patent_mixture', 'Mixtures and demonstrated effects', topic, 'Section 3(e) mere admixture aggregation properties combination conditions', ('Section 3(e)',)))

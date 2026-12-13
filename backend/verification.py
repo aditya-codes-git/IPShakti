@@ -12,6 +12,26 @@ LEGAL_CONCEPTS = (
 )
 
 
+def independent_groups(answer, evidence, metadata):
+    if answer.abstain:
+        return []
+    grouped={}
+    allowed={item['id']:set(item['evidence_ids']) for item in metadata}
+    for claim in answer.claims:
+        ids=getattr(claim,'issue_ids',[])
+        if len(ids)!=1 or ids[0] not in allowed:
+            return []
+        grouped.setdefault(ids[0],[]).append(claim)
+    if len(grouped)<2:
+        return []
+    result=[]
+    for issue,group in grouped.items():
+        if all(set(c.evidence_ids)<=allowed[issue] for c in group):
+            verified,_=verify(answer.model_copy(update={'claims':group}),evidence)
+            result.extend(verified)
+    return result
+
+
 def addresses_request(question, claims, evidence):
     """A nearby provision cannot stand in for the entire subject of a question."""
     used={ident for claim in claims for ident in claim.evidence_ids}

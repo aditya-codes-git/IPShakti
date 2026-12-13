@@ -92,6 +92,8 @@ def main():
                 record.update(status=answer.status,valid=valid_packet(packet,scope),message=answer.message,
                     claims=[c.text for c in answer.claims],sources=[e.locator for e in answer.evidence],
                     topics=answer.retrieval.get('topics'),domains=answer.routing.get('domains'),
+                    objective=answer.routing.get('dialogue',{}).get('objective'),
+                    multi_subject=answer.routing.get('dialogue',{}).get('multi_subject'),
                     attempts=answer.routing.get('dialogue',{}).get('attempts'),
                     checks=answer.routing.get('attempts'),issues=answer.retrieval.get('issues'),
                     coverage=[i.model_dump() for i in answer.coverage],

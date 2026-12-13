@@ -355,7 +355,9 @@ def conversation_router(store, service, settings):
             answer.context = snapshot
             answer.routing.update(context_policy=CONTEXT_VERSION, answer_version=ANSWER_VERSION)
             if snapshot['intent'] == 'followup':
-                answer.routing.update(followup_policy=CONTEXT_VERSION, followup_context_turn_id=snapshot['root_turn_id'])
+                # Legacy chat-only adapters use the deterministic follow-up resolver.
+                policy = CONTEXT_VERSION if callable(getattr(type(service), 'respond', None)) else 'conversation_v3'
+                answer.routing.update(followup_policy=policy, followup_context_turn_id=snapshot['root_turn_id'])
             logging.getLogger('uvicorn.error').info('conversation_context_complete request_id=%s policy=%s resolution=%s references=%s',
                 answer.request_id, CONTEXT_VERSION, snapshot['resolution'], len(snapshot['source_turn_ids']))
         except HTTPException as error:

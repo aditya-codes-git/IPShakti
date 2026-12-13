@@ -251,7 +251,9 @@ class ChatService:
             semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:
-                vectors = self.embedder.encode(semantic_queries)
+                from .question_planning import REFERENCE
+                exact_only = planned and bool(queries) and all(REFERENCE.fullmatch(q) for q in queries)
+                vectors = [None] * len(queries) if exact_only else self.embedder.encode(semantic_queries)
                 if len(vectors) != len(semantic_queries):
                     raise ValueError('Embedding batch did not match planned queries.')
                 vector = vectors[0]

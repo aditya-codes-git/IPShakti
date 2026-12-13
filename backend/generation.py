@@ -261,6 +261,8 @@ class Generator:
             end = SYSTEM.index('Preserve exceptions and qualifiers.')
             system = SYSTEM[:begin] + '''Only explain what the passages support. Every claim must
 select a supplied supporting_quote_id. Keep each claim narrow enough for that span to support it.
+Keep separate branches of an enumerated rule distinct. Preserve which action belongs to
+which subject, any exceptions, and territorial limits. Never mix permissions across branches.
 Do not write quotations yourself. Do not include URLs in prose.
 Answer the latest request first in everyday language. Explain what the named subject is and
 how it works when asked. Separate general criteria from decisions about a particular product.
@@ -387,6 +389,12 @@ from a prohibition, exception or mandatory step. A hypothetical must preserve al
         packet = {'claims': [{'index': index, 'text': c.text, 'evidence_ids': [aliases[eid] for eid in c.evidence_ids],
                               'supporting_quote': c.supporting_quote} for index, c in enumerate(claims)],
                   'evidence': [prompt_source(e, aliases[e.id]) for e in sources]}
+        if translation_pairs is None:
+            system += '''\nEach supporting_quote must establish the operative point of its claim.
+Use surrounding text for context and restrictions, never to supply a missing independent rule.
+Reject any transfer of an action, amount or exception from one branch of a rule to another.
+Check the actor, activity, object and territory separately. Reject an answer about a different
+actor's powers when asked about the user's own permission. Silence cannot establish a restriction.'''
         if question is not None:
             packet['current_question'] = question
             system += '''\nAlso check relevance to current_question. Its latest user request is the task; earlier subject text only resolves context.

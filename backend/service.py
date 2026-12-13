@@ -418,7 +418,7 @@ class ChatService:
                                                 for claim in claims)]
                             if missing_topics and not omitted and len(issues)>1:
                                 # Keep the original for a fresh support check if repair fails.
-                                if isinstance(generator,Generator) and len(claims)>len(partial_candidate):
+                                if isinstance(generator,Generator) and not has_fallback and not partial_candidate:
                                     partial_candidate=claims
                                     diagnostic['outcome']='missing_issue'
                                     feedback=['Address these issues if supported, keeping the other points: '+', '.join(missing_topics)]

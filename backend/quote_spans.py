@@ -59,6 +59,10 @@ def resolve_selected_answer(answer: SelectedSpanAnswer, spans):
 
 def source_spans(text: str) -> list[str]:
     """Partition text in order, retaining exact source substrings and all conditions."""
+    # A semicolon within an enumerated rule can separate alternatives governed
+    # by the same qualification. Keep compact lists verbatim under the span cap.
+    if len(text)<=1400 and re.search(r';\s*(?:\([a-z0-9]+\)|provided\s+that\b)', text, re.I):
+        return [text.strip()]
     boundaries = [0] + [m.end() for m in re.finditer(r'[.;](?=\s)', text)] + [len(text)]
     intervals = []
     start = 0

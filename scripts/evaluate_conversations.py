@@ -67,7 +67,10 @@ def main():
     parser.add_argument('--workers',type=int,choices=(1,2,3),default=1)
     parser.add_argument('--manual',action='store_true')
     parser.add_argument('--transfer',action='store_true')
+    parser.add_argument('--validation',type=Path)
     args=parser.parse_args()
+    if args.validation and (args.manual or args.transfer or args.unseen or args.cases):
+        parser.error('Run a new validation set separately')
     if args.transfer and (args.manual or args.unseen or args.cases):
         parser.error('Run the entire transfer set separately')
     settings=Settings(_env_file='.env.staging')
@@ -115,6 +118,8 @@ def main():
         cases = MANUAL if args.manual else UNSEEN if args.unseen else CASES
         if args.transfer:
             cases=json.loads((Path(__file__).resolve().parents[1]/'planning/sih26045-m3/transfer.json').read_text(encoding='utf8'))
+        if args.validation:
+            cases=json.loads(args.validation.read_bytes())
         list(pool.map(run,[c for c in cases if not args.cases or c[0] in args.cases]))
     repo.close()
 

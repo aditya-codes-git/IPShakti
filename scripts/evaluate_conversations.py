@@ -35,10 +35,22 @@ CASES = [
 ]
 
 
+# Keep separate from the original comparison set. Do not tune prompts from these.
+UNSEEN = [
+    ('packaging-rights','India','We commissioned a watercolor for our tea carton. Who owns the reproduction rights?', 'Can our printer reuse it on another box?'),
+    ('cultivar','India','My nursery bred a stable strain of ashwagandha. Which register covers the breeder?', 'Would selling seedlings last summer matter?'),
+    ('inventive-step','India','Would a routine substitution that any skilled formulator could make pose a problem for patentability?', 'How is that different from novelty?'),
+    ('personal-care','India','A bath powder is used to clean the skin without treating illness. What rules cover its sale?', 'What should be on its container?'),
+    ('deposit','International','Our patent application relies on a deposited culture. Which treaty deals with recognition of deposits?', 'Does one deposit count in every country?'),
+    ('food-label','India','For Ayurveda Aahara, must a carton mention how long to consume it?', 'And who it is meant for?'),
+]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--cases',nargs='+')
+    parser.add_argument('--unseen',action='store_true')
     args=parser.parse_args()
     settings=Settings(_env_file='.env.staging')
     if settings.app_env!='staging':
@@ -61,7 +73,9 @@ def main():
                     legal_as_of=None,facts=req.facts.model_dump(),answer=packet))
                 record.update(status=answer.status,valid=valid_packet(packet,scope),message=answer.message,
                     claims=[c.text for c in answer.claims],sources=[e.locator for e in answer.evidence],
-                    topics=answer.retrieval.get('topics'),facts=payload.facts.model_dump(),
+                    topics=answer.retrieval.get('topics'),domains=answer.routing.get('domains'),
+                    attempts=answer.routing.get('dialogue',{}).get('attempts'),
+                    facts=payload.facts.model_dump(),
                     focus=context.get('resolved_focus'),language=answer.language,
                     questions=[q.question for q in answer.clarification_questions])
             except Exception as exc:
@@ -73,8 +87,9 @@ def main():
                 print(name,record['status'],record['seconds'],flush=True)
     from threading import Lock
     lock=Lock()
-    with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(3) as pool:
-        list(pool.map(run,[c for c in CASES if not args.cases or c[0] in args.cases]))
+    with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(1) as pool:
+        cases = UNSEEN if args.unseen else CASES
+        list(pool.map(run,[c for c in cases if not args.cases or c[0] in args.cases]))
     repo.close()
 
 

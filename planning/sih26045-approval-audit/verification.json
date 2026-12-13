@@ -1,0 +1,858 @@
+{
+  "sampled": "2026-12-13 13:53:59.123908+00",
+  "manifests": 0,
+  "channels": 0,
+  "observations": 0,
+  "indexed": 436,
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "channel": false,
+  "eligible": 436,
+  "sources": 14,
+  "invalid_index": 0,
+  "by_release": {
+    "ipshakti-phase1-2026-12-07-cloudflare-v1": 342,
+    "knowledge-aahara-2025-v1": 94
+  },
+  "intake_events": [
+    {
+      "entity_type": "snapshot",
+      "action": "extracted",
+      "n": 25
+    },
+    {
+      "entity_type": "snapshot",
+      "action": "technical_approve",
+      "n": 25
+    },
+    {
+      "entity_type": "version",
+      "action": "extracted",
+      "n": 1193
+    },
+    {
+      "entity_type": "version",
+      "action": "technical_approve",
+      "n": 25
+    }
+  ],
+  "technical": [
+    {
+      "id": "54a8c56264d4b50d5615e69e122d35bf0f2e244ffc18368d667abcefb13485e5",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "ayush",
+      "locator": "Rule 104",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "cd7f637e9bbf885097828a3b3cce21ecd05255956560263b88e41effbf2cd6a9",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "ayush",
+      "locator": "Rule 105",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "0944a167ed8143e4dd45804b0d9836367b20f2d439142e227dc998bc5b630d42",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "ayush",
+      "locator": "Rule 106",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "f4b4a977b572ce09942da598d5ee0a803830cf0ba7914cde46d0979e8683ac7a",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "ayush",
+      "locator": "Rule 3",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "6c48521ac36507f331d7ae249b559a0e87d327ddaa0479855ef93dea6f43c274",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "ayush",
+      "locator": "Rule 44",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "5156f20a8079210b7e19b314274ac0978369da0ae43e134ae836eac773d0eccc",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "biodiversity",
+      "locator": "Section 33",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "aaac5075bba6c3a5b9204195c2de901a7c2b4529ecd0a8a4655e8c158e26b287",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "biodiversity",
+      "locator": "Section 42",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "275664ba120a4a0170134297d9e849b185c7e694d14ab5c1b24603e7bfc11f59",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "cosmetics",
+      "locator": "Rule 1",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "5d7a56a066deb41935a920629f2b7debb590a74ccdcb04df909ad112b5c05f3e",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "cosmetics",
+      "locator": "Rule 25",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "b6585df5487b0c3c9bb582b3a281f9e93578a6b1d8625656812fb8617959e4d6",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "cosmetics",
+      "locator": "Rule 61",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "980c0db7ffbcbff8fa66d5c0cc43a38e6e9ab2723853ed483a7e36b59a49bc4d",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "cosmetics",
+      "locator": "Rule 70",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "41ec4412bca27e4140be1a06e2cab49c403ee79f59b290bf9f6c425b9f07d9d3",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "gi",
+      "locator": "Section 76",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "2118868c01897e4b024ed4fed9fd17fa90c78339ad59c87c88581a48c640daf9",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "gi",
+      "locator": "Section 77",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "154dd31aa74800828525f56d98c7debbd95e498285db03d3607455bf38c23c6d",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "gi",
+      "locator": "Section 79",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "6427955f9ce29335bcc6dc3ea042d1b0991f0db3f79c45c98d83efe8422d8bcc",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "gi",
+      "locator": "Section 83",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "bee37391dbbd2e7e97be06e6cf64610f2d6ea3657b7db5d58560c111f45b6534",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "patent",
+      "locator": "Rule 1",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "1af7f2cea719350792746c60c6dc0bcd04e5e5ad4dbed748846d07fa0d68c845",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 30",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "72f1ce86e2a4fad368679f8be2dacd61a9b6b280a211177a8bf730db5214b620",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 44",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "2a91cd0648d33f17d29bb4b638576ba8b6425be9ed5d88d0e8dc11973e83cf04",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 65",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "e9715b460a34fd1e0c4281fc830b8b49366926c76842783f800bdb036c5bc1ba",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 70",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "466530bfaeadefbeccafd2ced2ea22a78b600172cdd5748d944389cdfd6619eb",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 83",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "004ed837cd0746784994e45986a7087e3f45ed0d4e16f553607e495ee00b7c0b",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 86",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "f1739452ab532d7e723dba876e75a7b4acaf63fd88ee5c441b1f759a35d547ef",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "plant_variety",
+      "locator": "Section 88",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "411a2ba5c838b3be6556b7d7a90c2ead3c6a402b273fa889fb0d58084827a5c3",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "trademark",
+      "locator": "Section 12",
+      "snapshot_state": "technical_checked"
+    },
+    {
+      "id": "3add02c9f3e70d2940022f72c8fbacdf30d4405c2cfea50ba247d8ab8799fc3b",
+      "state": "technical_checked",
+      "dates_verified": false,
+      "chunk_id": null,
+      "table_based": false,
+      "topic": "trademark",
+      "locator": "Section 64",
+      "snapshot_state": "technical_checked"
+    }
+  ],
+  "intake_chunks": 0,
+  "dates": 0,
+  "citation_checks": [
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "nutraceutical",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "nutraceutical",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "food",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "patent",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "patent",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "patent",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "patent",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "pct",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "pct",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "hi",
+      "quote": true,
+      "locators": true
+    },
+    {
+      "case": "hi",
+      "quote": true,
+      "locators": true
+    }
+  ],
+  "domains": {
+    "ayush": {
+      "eligible": 2,
+      "intake": 142,
+      "technical": 5,
+      "lexical": [
+        "Section 3(h)(i) \u00b7 PDF page 8",
+        "Section 3(a) \u00b7 PDF page 6"
+      ],
+      "hybrid": [
+        "Section 3(a) \u00b7 PDF page 6",
+        "Section 3(h)(i) \u00b7 PDF page 8"
+      ],
+      "review_only": [
+        "Section 33",
+        "Section 12",
+        "Section 24",
+        "Rule 2",
+        "Rule 73",
+        "Rule 66",
+        "Rule 49",
+        "Section 33N",
+        "Rule 93",
+        "Rule 11"
+      ]
+    },
+    "biodiversity": {
+      "eligible": 43,
+      "intake": 58,
+      "technical": 2,
+      "lexical": [
+        "Rule 20 \u00b7 PDF pages 57\u201358",
+        "Regulation 7 \u00b7 PDF pages 19\u201319",
+        "Rule 15 \u00b7 PDF pages 54\u201355",
+        "Regulation 10 \u00b7 PDF pages 20\u201320",
+        "Rule 19 \u00b7 PDF pages 4\u20134",
+        "Regulation 12 \u00b7 PDF pages 20\u201321"
+      ],
+      "hybrid": [
+        "Rule 20 \u00b7 PDF pages 57\u201358",
+        "Regulation 7 \u00b7 PDF pages 19\u201319",
+        "Regulation 10 \u00b7 PDF pages 20\u201320",
+        "Rule 15 \u00b7 PDF pages 54\u201355",
+        "Rule 18 \u00b7 PDF pages 57\u201357",
+        "Rule 19 \u00b7 PDF pages 4\u20134"
+      ],
+      "review_only": [
+        "Section 4",
+        "Section 20",
+        "Section 21",
+        "Section 35",
+        "Section 6",
+        "Section 36B",
+        "Section 57",
+        "Section 19",
+        "Section 8",
+        "Section 39"
+      ]
+    },
+    "cosmetics": {
+      "eligible": 0,
+      "intake": 71,
+      "technical": 4,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Rule 12",
+        "Rule 34",
+        "Rule 13",
+        "Rule 16",
+        "Rule 14",
+        "Rule 31",
+        "Rule 17",
+        "Rule 15",
+        "Rule 3",
+        "Rule 11"
+      ]
+    },
+    "copyright": {
+      "eligible": 0,
+      "intake": 74,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 19",
+        "Section 31C",
+        "Section 78",
+        "Section 36A",
+        "Section 38B",
+        "Section 7",
+        "Section 32B",
+        "Section 17",
+        "Section 51",
+        "Section 2"
+      ]
+    },
+    "design": {
+      "eligible": 0,
+      "intake": 46,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 4",
+        "Section 15",
+        "Section 47",
+        "Section 2",
+        "Section 14",
+        "Section 19",
+        "Section 7",
+        "Section 24",
+        "Section 9",
+        "Section 6"
+      ]
+    },
+    "drug_advertising": {
+      "eligible": 0,
+      "intake": 14,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 2",
+        "Section 3"
+      ]
+    },
+    "food": {
+      "eligible": 109,
+      "intake": 11,
+      "technical": 0,
+      "lexical": [
+        "Order paragraph 2 \u00b7 PDF page 1",
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Order paragraph 1 \u00b7 PDF page 1",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 10 \u00b7 PDF pages 16\u201316",
+        "Regulation 6 \u00b7 PDF pages 16\u201316"
+      ],
+      "hybrid": [
+        "Regulation 13 \u00b7 PDF pages 16\u201317",
+        "Regulation 12 \u00b7 PDF pages 16\u201316",
+        "Regulation 6 \u00b7 PDF pages 16\u201316",
+        "Regulation 3 \u00b7 PDF pages 15\u201316",
+        "Order paragraph 2 \u00b7 PDF page 1",
+        "Order paragraph 1 \u00b7 PDF page 1"
+      ],
+      "review_only": [
+        "Regulation 2",
+        "Regulation 4",
+        "Regulation 6",
+        "Regulation 10",
+        "Regulation 7",
+        "Regulation 11",
+        "Regulation 9",
+        "Regulation 8"
+      ]
+    },
+    "gi": {
+      "eligible": 0,
+      "intake": 186,
+      "technical": 4,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 26",
+        "Section 9",
+        "Rule 79",
+        "Rule 93",
+        "Rule 1",
+        "Rule 31",
+        "Section 22",
+        "Section 42",
+        "Rule 97",
+        "Section 21"
+      ]
+    },
+    "nutraceutical": {
+      "eligible": 0,
+      "intake": 12,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Regulation 9",
+        "Regulation 6",
+        "Regulation 8",
+        "Regulation 3",
+        "Regulation 4",
+        "Regulation 2",
+        "Regulation 12",
+        "Regulation 1"
+      ]
+    },
+    "patent": {
+      "eligible": 207,
+      "intake": 14,
+      "technical": 1,
+      "lexical": [
+        "Section 3(d)",
+        "Section 39 \u00b7 PDF pages 26\u201326",
+        "Section 120 \u00b7 PDF pages 55\u201355",
+        "Section 157A \u00b7 PDF pages 64\u201364",
+        "Section 133 \u00b7 PDF pages 58\u201358",
+        "Section 64 \u00b7 PDF pages 34\u201336 \u00b7 excerpt 1/3"
+      ],
+      "hybrid": [
+        "Guideline 2.1 \u00b7 PDF pages 5\u20137 \u00b7 excerpt 2/2",
+        "Section 133 \u00b7 PDF pages 58\u201358",
+        "Guideline 1 \u00b7 PDF pages 5\u20135",
+        "Section 39 \u00b7 PDF pages 26\u201326",
+        "Section 7 \u00b7 PDF pages 10\u201311",
+        "Section 84 \u00b7 PDF pages 41\u201342 \u00b7 excerpt 2/2"
+      ],
+      "review_only": [
+        "Rule 2",
+        "Rule 12",
+        "Rule 11",
+        "Rule 3",
+        "Rule 4",
+        "Rule 9",
+        "Rule 7"
+      ]
+    },
+    "plant_variety": {
+      "eligible": 0,
+      "intake": 92,
+      "technical": 7,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 39",
+        "Section 2",
+        "Section 3",
+        "Section 24",
+        "Section 1",
+        "Section 8",
+        "Section 42",
+        "Section 34",
+        "Section 43",
+        "Section 51"
+      ]
+    },
+    "trade_secret": {
+      "eligible": 0,
+      "intake": 7,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Heading 5",
+        "Heading 2",
+        "Heading 1",
+        "Heading 4",
+        "Heading 7",
+        "Heading 3",
+        "Heading 6"
+      ]
+    },
+    "trademark": {
+      "eligible": 0,
+      "intake": 82,
+      "technical": 2,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Section 11",
+        "Section 55",
+        "Section 33",
+        "Section 13",
+        "Section 29",
+        "Section 15",
+        "Section 34",
+        "Section 16",
+        "Section 9",
+        "Section 36"
+      ]
+    },
+    "budapest": {
+      "eligible": 0,
+      "intake": 19,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 4",
+        "Article 6",
+        "Article 3",
+        "Article 2",
+        "Article 12",
+        "Article 8",
+        "Article 19",
+        "Article 18",
+        "Article 15",
+        "Article 7"
+      ]
+    },
+    "cbd": {
+      "eligible": 0,
+      "intake": 34,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 15",
+        "Article 16",
+        "Article 21",
+        "Article 19",
+        "Article 20",
+        "Article 9",
+        "Article 35",
+        "Article 12",
+        "Article 39",
+        "Article 28"
+      ]
+    },
+    "eu_herbal": {
+      "eligible": 0,
+      "intake": 8,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 16c",
+        "Article 16f",
+        "Article 16a",
+        "Article 16h",
+        "Article 16e",
+        "Article 16d",
+        "Article 16b",
+        "Article 16g"
+      ]
+    },
+    "gratk": {
+      "eligible": 0,
+      "intake": 21,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 3",
+        "Article 2",
+        "Article 6",
+        "Article 21",
+        "Article 1",
+        "Article 5",
+        "Article 4",
+        "Article 19",
+        "Article 10",
+        "Article 12"
+      ]
+    },
+    "hague": {
+      "eligible": 0,
+      "intake": 33,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 5",
+        "Article 1",
+        "Article 19",
+        "Article 7",
+        "Article 13",
+        "Article 23",
+        "Article 20",
+        "Article 12",
+        "Article 11",
+        "Article 16"
+      ]
+    },
+    "madrid": {
+      "eligible": 0,
+      "intake": 25,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 6",
+        "Article 2",
+        "Article 9quinquies",
+        "Article 15",
+        "Article 9bis",
+        "Article 5",
+        "Article 8",
+        "Article 7",
+        "Article 3",
+        "Article 4bis"
+      ]
+    },
+    "nagoya": {
+      "eligible": 0,
+      "intake": 35,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 17",
+        "Article 4",
+        "Article 22",
+        "Article 30",
+        "Article 15",
+        "Article 16",
+        "Article 18",
+        "Article 26",
+        "Article 21",
+        "Article 8"
+      ]
+    },
+    "pct": {
+      "eligible": 75,
+      "intake": 113,
+      "technical": 0,
+      "lexical": [
+        "FAQ 1 \u00b7 What is the PCT?",
+        "Article 45 \u00b7 PDF pages 34\u201335",
+        "Article 21 \u00b7 PDF pages 19\u201319",
+        "Article 29 \u00b7 PDF pages 24\u201325",
+        "Article 2 \u00b7 PDF pages 7\u20139 \u00b7 excerpt 1/2",
+        "Article 4"
+      ],
+      "hybrid": [
+        "Article 21 \u00b7 PDF pages 19\u201319",
+        "Article 29 \u00b7 PDF pages 24\u201325",
+        "Article 30 \u00b7 PDF pages 25\u201326",
+        "Article 64 \u00b7 PDF pages 50\u201351 \u00b7 excerpt 1/2",
+        "FAQ 1 \u00b7 What is the PCT?",
+        "Article 28 \u00b7 PDF pages 24\u201324"
+      ],
+      "review_only": [
+        "Rule 92",
+        "Rule 17",
+        "Rule 48",
+        "Rule 51bis",
+        "Rule 13bis",
+        "Rule 70",
+        "Rule 90bis",
+        "Rule 87",
+        "Rule 43",
+        "Rule 64"
+      ]
+    },
+    "trips": {
+      "eligible": 0,
+      "intake": 72,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Article 57",
+        "Article 34",
+        "Article 31",
+        "Article 29",
+        "Article 53",
+        "Article 63",
+        "Article 23",
+        "Article 42",
+        "Article 38",
+        "Article 70"
+      ]
+    },
+    "us_botanical": {
+      "eligible": 0,
+      "intake": 24,
+      "technical": 0,
+      "lexical": [],
+      "hybrid": [],
+      "review_only": [
+        "Heading V",
+        "Heading I",
+        "Heading VI.F",
+        "Heading IV",
+        "Heading V.A",
+        "Heading V.C",
+        "Heading V.E",
+        "Heading III.B",
+        "Heading VII",
+        "Heading VII.C"
+      ]
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "utc": "2026-12-13T03:38:15.390998+00:00",
+  "mode": "hybrid",
+  "runs": [
+    {
+      "case": "tea_category_claims_labels",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 28.297,
+      "selected": [],
+      "missing": [
+        "Regulation 2",
+        "Regulation 3",
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "juice_claims_labels",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 9.156,
+      "selected": [],
+      "missing": [
+        "Regulation 8",
+        "Regulation 9",
+        "Regulation 12",
+        "Regulation 13"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "direct_label_provision",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Regulation 13"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "food_definition",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 7.438,
+      "selected": [],
+      "missing": [
+        "Regulation 2",
+        "Regulation 3"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "patent_provisions",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "pct_provisions",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Article 27",
+        "Article 33"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "paired",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Regulation 13",
+        "Regulation 4"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "single",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Regulation 4"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "definition",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 5.484,
+      "selected": [],
+      "missing": [
+        "Regulation 2"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "exclusion",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.016,
+      "selected": [],
+      "missing": [
+        "Section 3(p)"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "switch",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "mixed",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": true
+    },
+    {
+      "case": "six",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 0.0,
+      "selected": [],
+      "missing": [
+        "Section 3(p)",
+        "Section 3(e)",
+        "Section 10",
+        "Section 39",
+        "Section 48",
+        "Section 6"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "paraphrase",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 25.969,
+      "selected": [],
+      "missing": [
+        "Section 3(p)"
+      ],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "phyto",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 17.64,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "cosmetic",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 5.516,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    },
+    {
+      "case": "nutraceutical",
+      "requested": "hybrid",
+      "actual": "not_run",
+      "seconds": 3.14,
+      "selected": [],
+      "missing": [],
+      "deferred": [],
+      "passed": false
+    }
+  ],
+  "revision": "3300116d2b6545baf8f7168d99f4668960c81da8",
+  "fixture": "fe7f9385da857e868d279be5f08c8a6fa0c43fa6af31312e160c13c847dc5ec1",
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "settings": {
+    "retrieval_policy": "issues_v1",
+    "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+    "groq_model": "openai/gpt-oss-120b",
+    "groq_language_model": "openai/gpt-oss-20b",
+    "nvidia_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "eligible": 436
+}

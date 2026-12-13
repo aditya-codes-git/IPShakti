@@ -1,0 +1,173 @@
+{
+  "utc": "2026-12-13T03:40:00.813995+00:00",
+  "mode": "live",
+  "runs": [
+    {
+      "case": "gi",
+      "status": "abstained",
+      "seconds": 0.062,
+      "locators": [],
+      "claims": 0,
+      "attempts": [],
+      "usage": [],
+      "passed": true
+    },
+    {
+      "case": "switch",
+      "status": "abstained",
+      "seconds": 0.0,
+      "locators": [],
+      "claims": 0,
+      "attempts": [],
+      "usage": [],
+      "passed": true
+    },
+    {
+      "case": "mixed",
+      "status": "abstained",
+      "seconds": 0.0,
+      "locators": [],
+      "claims": 0,
+      "attempts": [],
+      "usage": [],
+      "passed": true
+    },
+    {
+      "case": "phyto",
+      "status": "abstained",
+      "seconds": 28.344,
+      "locators": [],
+      "claims": 0,
+      "attempts": [],
+      "usage": [],
+      "passed": true
+    },
+    {
+      "case": "paired",
+      "status": "answered",
+      "seconds": 52.515,
+      "locators": [
+        "Regulation 13",
+        "Regulation 4"
+      ],
+      "claims": 3,
+      "attempts": [
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "prompt_sha256": "1d3f629f45a046bc6ef10442a8626376894111ca9b0220f7aff1ce24942b3115",
+          "outcome": "ok",
+          "http_status": null
+        },
+        {
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "prompt_sha256": "4af3b59fe80e9bc72af1e14eabd5a9bcc7af2b1784f09284db37315bfe280184",
+          "outcome": "ok",
+          "http_status": null
+        }
+      ],
+      "usage": [
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 5237.0
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 2563,
+          "output_tokens": 443,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1484,
+          "output_tokens": 25,
+          "characters": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "definition",
+      "status": "answered",
+      "seconds": 97.438,
+      "locators": [
+        "Regulation 2"
+      ],
+      "claims": 1,
+      "attempts": [
+        {
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "prompt_sha256": "dbd6c11637ee5f20920de4b1411cb0cc652cdde008e3729116d4ff1d6d7e9fcd",
+          "outcome": "ok",
+          "http_status": null
+        },
+        {
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "prompt_sha256": "4af3b59fe80e9bc72af1e14eabd5a9bcc7af2b1784f09284db37315bfe280184",
+          "outcome": "ok",
+          "http_status": null
+        }
+      ],
+      "usage": [
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 3036,
+          "output_tokens": 109,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1353,
+          "output_tokens": 19,
+          "characters": null
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "revision": "3300116d2b6545baf8f7168d99f4668960c81da8",
+  "fixture": "fe7f9385da857e868d279be5f08c8a6fa0c43fa6af31312e160c13c847dc5ec1",
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "settings": {
+    "retrieval_policy": "issues_v1",
+    "embedding_revision": "cloudflare-bge-m3-normalized-1024-v1",
+    "groq_model": "openai/gpt-oss-120b",
+    "groq_language_model": "openai/gpt-oss-20b",
+    "nvidia_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "eligible": 436
+}

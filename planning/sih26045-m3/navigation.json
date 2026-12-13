@@ -1,0 +1,497 @@
+[
+  {
+    "use": "Medicine",
+    "basis": "Authoritative unchanged",
+    "route": "classical",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "formulation_basis"
+      ],
+      [
+        "text_edition",
+        "method_changed",
+        "ingredient_substitution",
+        "new_indication"
+      ]
+    ],
+    "questions": 6,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "text_edition",
+          "method_changed",
+          "ingredient_substitution",
+          "new_indication"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Medicine",
+    "basis": "Authoritative modified",
+    "route": "proprietary",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "formulation_basis"
+      ],
+      [
+        "listed_ingredients",
+        "method_changed",
+        "ingredient_substitution",
+        "new_indication"
+      ]
+    ],
+    "questions": 6,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "listed_ingredients",
+          "method_changed",
+          "ingredient_substitution",
+          "new_indication"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Medicine",
+    "basis": "New",
+    "route": "new_drug",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "formulation_basis"
+      ],
+      [
+        "innovation",
+        "new_indication",
+        "administration",
+        "safety_evidence"
+      ]
+    ],
+    "questions": 6,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "innovation",
+          "new_indication",
+          "administration",
+          "safety_evidence"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Medicine",
+    "basis": "Purified fraction",
+    "route": "phytopharmaceutical",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "formulation_basis"
+      ],
+      [
+        "standardised",
+        "constituents",
+        "administration",
+        "safety_evidence"
+      ]
+    ],
+    "questions": 6,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "standardised",
+          "constituents",
+          "administration",
+          "safety_evidence"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Food",
+    "basis": null,
+    "route": "food",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "therapeutic_claims"
+      ],
+      [
+        "food_type",
+        "recipe_source",
+        "listed_ingredients",
+        "method_changed"
+      ]
+    ],
+    "questions": 6,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "food_type",
+          "recipe_source",
+          "listed_ingredients",
+          "method_changed"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Cosmetic",
+    "basis": null,
+    "route": "cosmetic",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "therapeutic_claims"
+      ],
+      [
+        "function",
+        "presentation",
+        "ingredient_review"
+      ]
+    ],
+    "questions": 5,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "function",
+          "presentation",
+          "ingredient_review"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Research",
+    "basis": null,
+    "route": "research",
+    "question_batches": [
+      [
+        "intended_use"
+      ],
+      [
+        "research_purpose"
+      ]
+    ],
+    "questions": 2,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "research_purpose"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "commercial_use"
+        ]
+      }
+    }
+  },
+  {
+    "use": "Not sure",
+    "basis": null,
+    "route": "unresolved",
+    "question_batches": [
+      [
+        "intended_use"
+      ]
+    ],
+    "questions": 1,
+    "disposition": "abstained",
+    "checks": {
+      "product": {
+        "status": "coverage_gap",
+        "missing": [
+          "intended_use"
+        ]
+      },
+      "abs": {
+        "status": "coverage_gap",
+        "missing": [
+          "actor",
+          "control",
+          "resource",
+          "origin",
+          "source",
+          "community_knowledge",
+          "access_date",
+          "use",
+          "commercial_use",
+          "transfer",
+          "ip_stage"
+        ]
+      },
+      "ip": {
+        "status": "coverage_gap",
+        "missing": [
+          "asset",
+          "prior_disclosure",
+          "collaborators",
+          "traditional_basis"
+        ]
+      },
+      "marketing": {
+        "status": "coverage_gap",
+        "missing": [
+          "presentation",
+          "proposed_wording",
+          "confirmed_label"
+        ]
+      }
+    }
+  }
+]

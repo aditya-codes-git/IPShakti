@@ -1,0 +1,82 @@
+"""Read-only staging probes. Use synthetic prompts only. No account history."""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from time import perf_counter
+from uuid import uuid4
+import argparse
+import json
+
+from backend.config import Settings
+from backend.conversations import SavedTurnRequest
+from backend.embeddings import create_embedder
+from backend.generation import Generator
+from backend.repository import Repository
+from backend.service import ChatService
+from backend.answer_policy import valid_packet
+from psycopg.conninfo import make_conninfo
+
+CASES = [
+    ('food','India','Where would my spiced sesame oil fit as a product?', 'We eat it with rice. No health claims.','Does using a family recipe change that?'),
+    ('patent','India','Our lab only mixed two herbs whose effects were already known. What obstacle might a patent examiner raise?', 'How does that differ from the traditional knowledge objection?'),
+    ('biodiversity','India','We grow medicinal roots ourselves. What record helps show cultivated origin for biodiversity purposes?', 'Who issues that document?'),
+    ('pct','International','What does the written opinion in a PCT search tell my startup?', 'Does that alone give us rights everywhere?'),
+    ('ayush','India','How do the drug definitions distinguish a book formula from a proprietary Ayurvedic medicine?', 'What if the second one is injected?'),
+    ('trademark','India','A rival sells oils under a name sounding like ours. What can we register to protect the name?', 'Would the same registration cover the artwork?'),
+    ('gi','India','Could growers reserve a regional name for a locally grown medicinal root through a GI?', 'Who can apply on their behalf?'),
+    ('madrid','International','Would the Madrid system help extend my herbal brand abroad?', 'Does it protect the bottle shape too?'),
+    ('design','India','Can a distinctive ribbed bottle qualify for design registration?', 'What happens if we showed it at a fair?'),
+    ('copyright','India','Does copyright in our recipe booklet stop others cooking from it?', 'What if they copy the illustrations?'),
+    ('plant variety','India','Can a breeder register a new variety of tulsi?', 'What may growers save for next season?'),
+    ('trade secret','India','How can I keep our extraction know-how confidential when outsourcing?', 'What should we ask the contractor to sign?'),
+    ('advertising','India','Does the magic remedies law restrict cure claims for a herbal balm?', 'Even on a social media reel?'),
+    ('cosmetic','India','Our herbal cleanser is for washing hair only. What cosmetic rules apply?', 'Which label details are compulsory?'),
+    ('nagoya','International','What is prior informed consent under the Nagoya Protocol?', 'Who normally gives it?'),
+    ('hi','India','आयुर्वेद आहार के पैकेट पर बीमारी ठीक करने का दावा कर सकते हैं?', 'विज्ञापन में भी?'),
+]
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--cases',nargs='+')
+    args=parser.parse_args()
+    settings=Settings(_env_file='.env.staging')
+    if settings.app_env!='staging':
+        raise SystemExit('Staging only')
+    settings.database_url=make_conninfo(settings.database_url,options='-c default_transaction_read_only=on -c statement_timeout=20000')
+    repo=Repository(settings)
+    def run(case):
+        name,scope,*messages=case
+        engine=ChatService(settings,repo,create_embedder(settings),Generator(settings),
+            Generator(settings,'nvidia') if settings.nvidia_api_key else None, fallback_only_capacity=True)
+        rows=[]
+        for question in messages:
+            req=SavedTurnRequest(id=uuid4(),question=question,jurisdiction=scope)
+            start=perf_counter()
+            record=dict(case=name,question=question,scope=scope)
+            try:
+                answer,payload,context=engine.respond(req,rows)
+                packet=answer.model_dump(mode='json')
+                rows.insert(0,dict(id=req.id,question=question,jurisdiction=scope,input_type='text',
+                    legal_as_of=None,facts=req.facts.model_dump(),answer=packet))
+                record.update(status=answer.status,valid=valid_packet(packet,scope),message=answer.message,
+                    claims=[c.text for c in answer.claims],sources=[e.locator for e in answer.evidence],
+                    topics=answer.retrieval.get('topics'),facts=payload.facts.model_dump(),
+                    focus=context.get('resolved_focus'),language=answer.language,
+                    questions=[q.question for q in answer.clarification_questions])
+            except Exception as exc:
+                record.update(status='error',error=type(exc).__name__)
+            record['seconds']=round(perf_counter()-start,2)
+            with lock:
+                out.write(json.dumps(record,ensure_ascii=False)+'\n')
+                out.flush()
+                print(name,record['status'],record['seconds'],flush=True)
+    from threading import Lock
+    lock=Lock()
+    with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(3) as pool:
+        list(pool.map(run,[c for c in CASES if not args.cases or c[0] in args.cases]))
+    repo.close()
+
+
+if __name__=='__main__':
+    main()

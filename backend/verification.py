@@ -12,6 +12,29 @@ LEGAL_CONCEPTS = (
 )
 
 
+_NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+_DURATION = re.compile(
+    r'\b(?:(within|earlier than|later than|at least|at most|more than|less than)\s+)?'
+    r'((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -](?:one|two|three|four|five|six|seven|eight|nine)|'
+    r'\d+(?:\.\d+)?|' + '|'.join(_NUMBER_WORDS) +
+    r')[ -]+((?:working |business |calendar )?(?:hour|day|week|month|year))s?\b'
+    r'(?:\s+(before|after|from|following|prior to)\b)?')
+
+
+def unsupported_period(claim, quote):
+    """A term in a proviso does not establish a different deadline in the main rule."""
+    def periods(text):
+        for bound,count,unit,relation in _DURATION.findall(text):
+            value = str(_NUMBER_WORDS.index(count)) if count in _NUMBER_WORDS else count
+            yield bound, value, unit, {'prior to':'before','following':'after'}.get(relation,relation)
+    available = set(periods(quote))
+    for bound,value,unit,relation in periods(claim):
+        if not any(value == n and unit == u and (not relation or relation == r)
+                   and (not bound or bound == b) for b,n,u,r in available):
+            return True
+    return False
+
+
 def unsupported_entitlement(claim, quote):
     """A downstream entitlement or silence cannot prove a right to obtain protection."""
     if re.search(r"\b(?:does not (?:limit|restrict|exclude|prohibit)|no (?:express )?(?:bar|restriction|prohibition)|silent on)\b", claim):
@@ -201,6 +224,9 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             matched_quote=matches[0]
             quote_normalized=normalize(matched_quote)
         cited_text = normalize(' '.join(packet[i].text for i in ids))
+        if unsupported_period(claim_normalized,quote_normalized):
+            errors.append('The duration or its timing relative to an event is not stated in the selected quote. Preserve the source wording and omit inferred deadlines.')
+            continue
         if misplaced_exception(claim_normalized,quote_normalized):
             errors.append('Keep the exception attached to its own named subject or omit the unrelated branch.')
             continue

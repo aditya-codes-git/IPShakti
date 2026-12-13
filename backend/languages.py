@@ -61,6 +61,11 @@ def match_hindi_script(question, language, requested_language):
     # Only override a model guess with at least two distinct grammatical markers.
     marathi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:काय|आहेत|आहे|म्हणजे|सांगा|सांगते|शकतो|शकते|करावे|कुठे|कधी|कसे|कशी|कोण|नाही|आणि|असते|येते|होते)(?![\u0900-\u097f])',question))
     hindi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:क्या|हैं|है|क्यों|कैसे|बताइए|बताओ|चाहिए|कहाँ|कहां|कब|कौन|नहीं|और|में|पर|के|की|का|को|से)(?![\u0900-\u097f])',question))
+    # Marathi often attaches postpositions and genitive endings to nouns.
+    # Count distinct endings, never individual topic words or the shared script.
+    marathi_markers.update(re.findall(
+        r'[\u0900-\u097f]{2,}?(च्या|ाचा|ाची|ाचे|ातून|ांवर|वर|ामध्ये|ांसाठी|ासाठी|ांना|ांतील|तोय|ावे|तेय)(?![\u0900-\u097f])',
+        question))
     if len(marathi_markers)>=2 and len(hindi_markers)<2:
         return 'mr'
     if len(hindi_markers)>=2 and len(marathi_markers)<2:
@@ -337,7 +342,7 @@ class LanguageSupport:
                         '. Copy every [[REF0]] style placeholder exactly once in its original string and order. '
                         'Do not copy English sentences. Output only JSON matching the schema.' + repair_note
                         + ' Target for every field: ' + NAMES[language] + '. ' + language_style(language),
-                        {'texts': protected}, schema, 3000,
+                        {'texts': protected, 'language': language}, schema, 3000,
                         lambda data: checked_translation(restore_pinpoints(data, keys), answer, texts, language))
                     stage = 'translation_audit'
                     audit = {}

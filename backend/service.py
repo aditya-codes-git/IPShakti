@@ -330,6 +330,10 @@ class ChatService:
                     break
             issue_metadata, context_characters = [], 0
             if planned:
+                # Retain complete passages. Never prune requested provisions or
+                # cross-topic comparisons to fit the ordinary one-issue budget.
+                if len(issues)==1 and not issues[0].anchors and not issues[0].source_terms and not issues[0].source_kinds and not issues[0].definition_term:
+                    groups = [groups[0][:3]]
                 evidence, issue_metadata, context_characters = select_issue_evidence(issues, groups)
                 base['coverage'] = issue_coverage(issues, issue_metadata, [], {}, deferred)
                 primary = [i for i, issue in enumerate(issues) if issue.primary]

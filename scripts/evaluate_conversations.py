@@ -83,10 +83,13 @@ def main():
     parser.add_argument('--manual',action='store_true')
     parser.add_argument('--transfer',action='store_true')
     parser.add_argument('--validation',type=Path)
+    parser.add_argument('--rerank',action='store_true',help='Use pinned local passage ranker on development evidence')
     parser.add_argument('--local-model',help='Unverified development only. Use an installed Ollama model for text generation.')
     parser.add_argument('--unverified-development',action='store_true',
         help='Synthetic prompts only. Send pinned public intake excerpts to configured model providers.')
     args=parser.parse_args()
+    if args.rerank and not args.unverified_development:
+        parser.error('Reranking experiment requires --unverified-development')
     if args.local_model and (not args.unverified_development or args.workers!=1):
         parser.error('Local model requires --unverified-development and one worker')
     if args.validation and (args.manual or args.transfer or args.unseen or args.cases):
@@ -102,7 +105,11 @@ def main():
         if not args.validation or not args.output.name.endswith('.unverified.jsonl'):
             parser.error('Supply synthetic --validation prompts and a new *.unverified.jsonl file')
         from scripts.unverified_corpus import ExperimentalCorpus, WARNING
-        repo=ExperimentalCorpus(repo,offline=bool(args.local_model))
+        ranker=None
+        if args.rerank:
+            from scripts.passage_ranker import PassageRanker
+            ranker=PassageRanker()
+        repo=ExperimentalCorpus(repo,offline=bool(args.local_model),ranker=ranker)
     def run(case):
         name,scope,*messages=case
         engine=ChatService(settings,repo,create_embedder(settings),Generator(settings),
@@ -146,7 +153,7 @@ def main():
                 record.update(status='error',error=type(exc).__name__)
             record['seconds']=round(perf_counter()-start,2)
             if args.unverified_development:
-                record.update(unverified=True,warning=WARNING,local_model=args.local_model,
+                record.update(unverified=True,warning=WARNING,local_model=args.local_model,reranked=args.rerank,
                     message=WARNING+' '+record.get('message',''),
                     experimental_sources=[dict(id=e.id,url=e.url,locator=e.locator)
                         for e in answer.evidence if e.review_status=='unverified']

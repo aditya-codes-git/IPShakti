@@ -9,7 +9,7 @@ from backend.knowledge_models import digest
 from backend.models import Evidence
 from backend.generation import Generator
 from backend.generation_recovery import request_timeout
-from backend.question_planning import merge_rankings, REFERENCE
+from backend.question_planning import anchor_matches, merge_rankings, REFERENCE
 
 WARNING = 'UNVERIFIED DEVELOPMENT TEST ONLY — source editions, dates and applicability require legal review.'
 
@@ -30,7 +30,7 @@ class LocalExperiment(Generator):
         timeout = request_timeout(self.provider)
         messages=[{'role':'system','content':system+' Return JSON matching '+json.dumps(schema)},
                   {'role':'user','content':json.dumps(packet,ensure_ascii=False)}]
-        if 'text_0' in packet:
+        if any(key.startswith('text_') for key in packet):
             # Devanagari needs more tokens than English on the local model.
             # Retain the overall request deadline and all translation checks.
             budget = current_budget.get()
@@ -50,8 +50,10 @@ class LocalExperiment(Generator):
 
 class ExperimentalCorpus:
     additional_topics = True
+    ranker = None
 
-    def __init__(self, repo, *, offline=False):
+    def __init__(self, repo, *, offline=False, ranker=None):
+        self.ranker = ranker
         self.repo = repo
         self.settings = s = repo.settings
         if s.app_env != 'staging' or s.knowledge_channel or not s.knowledge_enabled:
@@ -140,11 +142,17 @@ class ExperimentalCorpus:
             return serving
         with self.lock:
             matches = self.lookup(question,jurisdiction,topic)
-        return merge_rankings(serving,matches)[:8]
+        candidates = merge_rankings(serving,matches)
+        if self.ranker and len(candidates)>1 and not REFERENCE.fullmatch(question.strip()):
+            candidates = self.ranker(question,candidates)
+        return candidates[:8]
 
     def lookup(self, question, scope, topic):
         if REFERENCE.fullmatch(question.strip()):
-            where, value = 'lower(locator)=lower(?)', question.strip()
+            # PDF page metadata follows the pinpoint in the archived base corpus.
+            rows = self.db.execute("""select key from docs where scope=? and topic=?
+                and locator like ? order by key""",(scope,topic,question.strip()+'%'))
+            return [self.records[k] for k, in rows if anchor_matches(self.records[k],question.strip())][:8]
         else:
             terms = dict.fromkeys(re.findall(r'[a-z]{3,}',question.lower()))
             value = ' OR '.join('"'+term+'"' for term in list(terms)[:60])
@@ -152,7 +160,7 @@ class ExperimentalCorpus:
                 return []
             where = 'docs match ?'
         rows = self.db.execute(f"""select key from docs where scope=? and topic=? and {where}
-            order by rank,key limit 6""",(scope,topic,value))
+              order by rank,key limit ?""",(scope,topic,value,20 if self.ranker else 6))
         return [self.records[key] for key, in rows]
 
     def evidence_still_eligible(self, ids, legal_as_of=None):

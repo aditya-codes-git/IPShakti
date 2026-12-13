@@ -4,7 +4,7 @@ from typing import Literal
 import os
 from urllib.parse import urlparse
 
-from pydantic import Field, model_validator
+from pydantic import Field, PrivateAttr, model_validator
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
+    # Process-local capacity signals. Only monotonic deadlines, never requests or keys.
+    _provider_resume: dict = PrivateAttr(default_factory=dict)
     model_config = SettingsConfigDict(env_file=os.environ.get('IPShakti_ENV_FILE', ROOT / '.env'), extra='ignore', hide_input_in_errors=True)
     app_env: Literal['production', 'development', 'staging'] = 'production'
     staging_project_ref: str = ''

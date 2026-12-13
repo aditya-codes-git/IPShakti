@@ -73,7 +73,7 @@ def local_copy(answer, language, plan):
         index = domains.index(issue.id.removeprefix('review_'))
         issue.title = copy['titles'][index]
         issue.note = copy['notes'][index]
-    answer.message = (copy['ask'] if answer.clarification_questions else
+    answer.message = (answer.clarification_questions[0].question if answer.clarification_questions else
                       copy['notes'][domains.index(focus)] + ' ' + copy['stop'])
     if not answer.clarification_questions and focus == 'product' and plan['route'] in copy['routes']:
         answer.message = copy['start'].format(copy['routes'][plan['route']]) + answer.message

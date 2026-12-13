@@ -170,7 +170,7 @@ class DialogueInterpreter:
             key=f'h{index}'
             answer = row.get('answer') or {}
             item={'key':key,'user':row['question'][:800],
-                'assistant_context_only':{'message':answer.get('message','')[:160],
+                'assistant_context_only':{'message':answer.get('message','')[:450],
                     'points':[claim['text'][:250] for claim in answer.get('claims',[])[:2]]},
                 'asked_questions':answer.get('clarification_questions', [])[:4]}
             size=len(json.dumps(item,ensure_ascii=False))
@@ -341,7 +341,11 @@ def respond(service, request, rows):
             if clarification_parent:
                 snapshot['clarification']=request.clarification_reply.model_dump(mode='json')
             if not answer.clarification_questions:
-                display_checks(answer,plan)
+                if plan.get('compact') and plan['focus']=='product' and not service.settings.knowledge_channel:
+                    from .product_guidance import explain
+                    explain(service,request,answer,plan)
+                else:
+                    display_checks(answer,plan)
                 if service.settings.knowledge_channel:
                     from .intake import attach_reviewed
                     attach_reviewed(service.repository,request,answer,plan)

@@ -64,3 +64,23 @@ def test_disease_claim_conflict(chat):
     assert answer.context['assessment_v2']['route'] == 'unresolved'
     assert any(e.locator.startswith('Regulation 8 ') for e in answer.evidence)
     assert 'claim' in answer.message.lower()
+
+
+def test_medicine_buttons_keep_drug_definitions_separate(chat):
+    engine, _, _ = chat
+    rows = []
+    turn(engine, rows, 'Which category does my herbal oil belong to?')
+    turn(engine, rows, 'reply', {'intended_use':'Medicine'})
+    result = turn(engine, rows, 'reply', {'formulation_basis':'New formulation'})
+    assert result.status == 'answered'
+    assert {e.locator.split(' · ')[0] for e in result.evidence} == {'Section 3(a)', 'Section 3(h)(i)'}
+    assert 'alone does not settle' in result.message
+
+
+def test_strict_channel_never_uses_snapshot_guidance(chat):
+    engine, repo, _ = chat
+    engine.settings.knowledge_channel = 'reviewed'
+    repo.reviewed_clauses.return_value = []
+    result = oil(engine, [])
+    assert not result.claims and not result.evidence
+    repo.search_lexical.assert_not_called()

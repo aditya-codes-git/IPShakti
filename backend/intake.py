@@ -173,6 +173,10 @@ def pending_reply(request, rows, text):
 
 def navigation(text, state):
     """Fast path for navigation only. Leave substantive or mixed questions to the planner."""
+    from .product_guidance import food_reply
+    detail = food_reply(text, state)
+    if detail:
+        return 'product', detail
     clean = ' '.join(text.casefold().replace('’', "'").split()).rstrip('?.!')
     if state.get('guided'):
         for domain, topic in (
@@ -243,7 +247,7 @@ def guided(request, rows, parent, release, normalized=None, language=None, *, se
             return
         focus,updates=intent
         compact=True
-        if focus=='product' and 'this ' not in text.lower():
+        if focus=='product' and 'this ' not in text.lower() and 'food_type' not in updates:
             previous=None
             state={}
     supplied=dict(state.get('facts',{}))
@@ -299,16 +303,13 @@ def guided(request, rows, parent, release, normalized=None, language=None, *, se
              if questions else check+' I cannot verify a decision from the reviewed sources available. '
              'Take the open checks to an IP or regulatory facilitator.')
     if questions and plan['compact']:
-        message='Answer in your own words or choose an option. Leave out confidential details.'
-    if not questions and plan['compact'] and focus=='product' and plan['route']!='unresolved':
-        route={'classical':'classical medicine', 'proprietary':'proprietary medicine',
-               'new_drug':'new drug', 'phytopharmaceutical':'phytopharmaceutical',
-               'food':'food', 'cosmetic':'cosmetic', 'research':'research'}[plan['route']]
-        message=f'A starting point for review is the {route} category. '+message
+        message=questions[0].question
     answer=ChatResponse(status='clarification' if questions else 'abstained',message=message,
         jurisdiction='India',language=language,classification=Classification(category='Product review',rationale=hint),
         facts_used=legacy,request_id=str(uuid4()),corpus_release=release,clarification_questions=questions,
         routing={'question_intent':'guided_assessment'},retrieval={'mode':'not_run'})
+    if plan['compact']:
+        answer.classification=Classification(category='Not yet classified',rationale=hint)
     if not questions:
         from .service import PORTALS
         portals={'abs':['biodiversity'],'ip':['patent'],'marketing':['food' if plan['route']=='food' else 'ayush']}

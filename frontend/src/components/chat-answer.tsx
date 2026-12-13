@@ -20,6 +20,9 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const sourcePanelId = useId();
   const answer = turn.answer;
+  const replies = turn.clarification_reply?.answers;
+  const shortReply = replies?.length === 1 && replies[0].question_id.startsWith('review_')
+    ? replies[0].answer : undefined;
   // Hide only the generic success preamble, never partial-answer or failure notices.
   const intro = answer?.status === 'answered' && answer.message === 'Source-backed orientation for your selected jurisdiction.' ? '' : answer?.message ?? '';
   const { count, finished } = useAnswerReveal(answer, turn.restored ? true : reducedMotion, intro);
@@ -40,12 +43,12 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   }
 
   return <motion.section className="turn answer-clean" initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .2 }}>
-    <UserMessage question={turn.question}/>
+    <UserMessage question={shortReply ?? turn.question}/>
     {turn.label && <details className="confirmed-label"><summary>Confirmed label details{turn.label.product_name ? ` · ${turn.label.product_name}` : ''}</summary><p>{turn.label.label_text}</p><small>Photos were not retained. These are user-confirmed observations, not official legal sources.</small></details>}
     <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
       <div className="assistant-body">
         {!turn.error && <ThoughtLine working={!answer} label={turn.progress||'Preparing your research…'} steps={turn.trace??[]} elapsed={turn.seconds} answer={answer} heavy={turn.trace?.includes('Researching a multi-part question…')||answer?.routing?.difficulty==='complex'}/>}
-        {turn.context_notice && <p className="notice" role="status">{turn.context_notice}</p>}
+        {turn.context_notice && !(answer?.status === 'clarification' && turn.context_notice.startsWith('Product facts changed')) && <p className="notice" role="status">{turn.context_notice}</p>}
         {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
           {intro && <p className={`answer-message ${count < intro.length ? 'is-writing' : ''}`}>{intro.slice(0, count)}</p>}
           {answer.claims.map((claim, index) => {

@@ -16,6 +16,12 @@ These English commands remain available for detailed intake. The shorter convers
 
 ## Natural conversation follow-up
 
+### Herbal oil replay update
+
+The earlier abstention expectation below applies when no eligible reference is available. The original short intake skipped snapshot retrieval. The new snapshot path looks up exact provisions through the repository and checks jurisdiction, URL, passage digest and continued eligibility before showing a plain-language explanation with the original quote. Reviewed channels still require sealed clauses. This change covers selected food and medicine definitions and disease claims. It does not decide approval or provide a complete classification service.
+
+The reported Food and No exchange returned FSSAI Regulations 2 and 3 against staging data. A cooking follow-up kept the product. Changing No to Yes in a separate run returned Regulation 8. Medicine with a new formulation returned Sections 3(a) and 3(h)(i) from the dated compilation. The first five regression cases failed before the fix. All seven now pass. Offline results were 831 passed and 36 skipped. The database-enabled subset passed 54 tests. The frontend build and seven question tests passed. The staging service replay used real repository reads and simulated conversation storage. Browser sign-in, live translation, broad conversational accuracy and independent legal review remain unverified.
+
 In India mode, ask “Which category does my herbal oil belong to?” Reply “It's a food.” Then answer “No” to the disease claim question. Expect a food review starting point and an abstention without reviewed authority. Follow up with “What about sharing benefits with growers?” Expect one question about who obtains the resource. Try “Actually, it's a cosmetic” immediately after the food review in a separate run. The old claim answer should clear.
 
 Clear classification requests and short, unambiguous replies use local handling. Other wording goes through the existing interpreter. A first classification plan asking only about use can enter the same flow after the server resolves stated facts. The short path collects decisive product facts or one initial domain detail. The remaining checks stay open. Specific legal questions still need retrieval. No authority was added.

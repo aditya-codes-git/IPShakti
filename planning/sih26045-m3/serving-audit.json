@@ -1,0 +1,963 @@
+{
+  "releases": [
+    "ipshakti-phase1-2026-12-07-cloudflare-v1",
+    "knowledge-aahara-2025-v1"
+  ],
+  "topics": {
+    "ayush": 2,
+    "biodiversity": 43,
+    "budapest": 0,
+    "cbd": 0,
+    "copyright": 0,
+    "cosmetics": 0,
+    "design": 0,
+    "drug_advertising": 0,
+    "eu_herbal": 0,
+    "food": 109,
+    "gi": 0,
+    "gratk": 0,
+    "hague": 0,
+    "madrid": 0,
+    "nagoya": 0,
+    "nutraceutical": 0,
+    "patent": 207,
+    "pct": 75,
+    "plant_variety": 0,
+    "trade_secret": 0,
+    "trademark": 0,
+    "trips": 0,
+    "us_botanical": 0
+  },
+  "sources": [
+    {
+      "id": "ayush-drug-definitions",
+      "title": "AYUSH \u00b7 Drugs and Cosmetics Act, 1940 \u00b7 selected definitions",
+      "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+      "topic": "ayush",
+      "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 2,
+      "eligible_passages": 2,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 2
+      },
+      "probe": {
+        "query": "Section 3(h)(i)",
+        "expected_id": "ayush-3-h-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "nba-biodiversity-faq",
+      "title": "NBA \u00b7 Biodiversity FAQ \u00b7 core objectives",
+      "url": "https://www.nbaindia.nic.in/about-us/faqs?page=0",
+      "topic": "biodiversity",
+      "version": "Official FAQ snapshot 3 December 2026; FAQ 2 only, not approval or exemption advice",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "flags": {},
+      "probe": {
+        "query": "FAQ 2",
+        "expected_id": "nba-faq-objectives-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-nba-abs-regulations-2025-screened-v1",
+      "title": "Biological Diversity ABS Regulations, 2025 \u00b7 selected text provisions",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-07/GNABSREG_2025.pdf",
+      "topic": "biodiversity",
+      "version": "Notification 29 April 2025. Regulations 3\u20136 contain tables or fee context and are excluded pending structured review. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 10,
+      "eligible_passages": 10,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 7,
+        "long": 1
+      },
+      "probe": {
+        "query": "Regulation 14",
+        "expected_id": "phase1-nba-abs-regulations-2025-screened-v1-14-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-nba-amendment-rules-2025-screened-v1",
+      "title": "Biological Diversity (Amendment) Rules, 2025 \u00b7 substituted Rule 19",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/AmendmentBD_Rules.pdf",
+      "topic": "biodiversity",
+      "version": "G.S.R. 295(E), 6 May 2025; effective 1 November 2025. Substituted Rule 19 only. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 1
+      },
+      "probe": {
+        "query": "Rule 19",
+        "expected_id": "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-nba-rules-2024-screened-v1",
+      "title": "Biological Diversity Rules, 2024 \u00b7 rule text excluding superseded Rule 19",
+      "url": "https://www.nbaindia.nic.in/sites/default/files/2026-05/BD_Rules.pdf",
+      "topic": "biodiversity",
+      "version": "G.S.R. 665(E), 22 October 2024. Rule 19 excluded because replaced effective 1 November 2025. Selected 2024 Rules, substituted Rule 19 effective 1 November 2025, and selected 2025 ABS Regulations. This is not a complete Act/amendment consolidation or an approval, exemption or payment determination.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 31,
+      "eligible_passages": 31,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 16,
+        "long": 6
+      },
+      "probe": {
+        "query": "Rule 20",
+        "expected_id": "phase1-nba-rules-2024-screened-v1-20-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "fssai-aahara-definition",
+      "title": "FSSAI \u00b7 Ayurveda Aahara order \u00b7 selected definition",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/09/68b67efa6f47520250902103601289.pdf",
+      "topic": "food",
+      "version": "Order dated 1 September 2025; paragraph (b) only; scanned page visually checked",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 1
+      },
+      "probe": {
+        "query": "Order paragraph (b)",
+        "expected_id": "fssai-aahara-b-phase1-v1",
+        "rank": 4
+      }
+    },
+    {
+      "id": "knowledge-59b9f1414a73bc58029e708bdf011182189b1035d61ffa25dcff728cdb07bef7",
+      "title": "FSSAI \u00b7 Category A Ayurveda Aahara recipes \u00b7 order dated 25 July 2025",
+      "url": "https://www.fssai.gov.in/upload/advisories/2025/07/68835f872eaf4Order%20dated%2025-07-2025%20enclosing%20Ayurveda%20Aahara.pdf",
+      "topic": "food",
+      "version": "Reviewed immutable snapshot 498d6f579357e7bb8e8d7b9f7741db5863f6eea8d29ffd559ff9add7d32d7edc",
+      "source_checked_on": "2026-12-10",
+      "indexed_passages": 94,
+      "eligible_passages": 94,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 7
+      },
+      "probe": {
+        "query": "Recipe 03.3",
+        "expected_id": "knowledge-6b585bbab5c5f0e6330b3d73f10b7c483b86b8852bcd45b6202cff38d0e1f5f9",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-5f5de99bea8321a5f45a-screened-v1",
+      "title": "FSSAI \u00b7 Ayurveda Aahara Regulations, 2022 \u00b7 regulations 1\u201314",
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+      "topic": "food",
+      "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 14,
+      "eligible_passages": 14,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 7,
+        "short": 1
+      },
+      "probe": {
+        "query": "Regulation 3",
+        "expected_id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "ipindia-patents-section-3",
+      "title": "Patents Act, 1970 \u00b7 What are not inventions",
+      "url": "https://ipindia.gov.in/acts/patent-act-1970/section-3",
+      "topic": "patent",
+      "version": "Official web snapshot 2026-12-03",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 6,
+      "eligible_passages": 6,
+      "source_records": 1,
+      "flags": {
+        "short": 1,
+        "dependencies": 1
+      },
+      "probe": {
+        "query": "Section 3(i)",
+        "expected_id": "patents-3-i-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1",
+      "title": "IP India \u00b7 Guidelines for Examination of Ayush Related Inventions, 2025",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/335e2746-58c1-4b56-a1e5-cdd172a92a3c.pdf",
+      "topic": "patent",
+      "version": "Final guidelines 2025; explanatory guidance, not an independent statutory instrument. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 14,
+      "eligible_passages": 14,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 4,
+        "long": 5,
+        "short": 1
+      },
+      "probe": {
+        "query": "Guideline 3.2",
+        "expected_id": "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-dccb9293854ca3107c1b-screened-v1",
+      "title": "Patents Act, 1970 \u00b7 consolidation through 1 August 2024",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/73b5bf10-b04e-4f45-abef-87ff117315dc.pdf",
+      "topic": "patent",
+      "version": "Official consolidated snapshot through 1 August 2024. Patents Act consolidation through 1 August 2024 and final AYUSH examination guidelines dated 2025. Later amendments and individual patentability are not established.",
+      "source_checked_on": "2026-12-07",
+      "indexed_passages": 187,
+      "eligible_passages": 187,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 105,
+        "long": 7,
+        "short": 6
+      },
+      "probe": {
+        "query": "Section 17",
+        "expected_id": "phase1-dccb9293854ca3107c1b-screened-v1-17-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "phase1-pct-treaty-screened-v1",
+      "title": "Patent Cooperation Treaty \u00b7 complete article text",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "topic": "pct",
+      "version": "Treaty modified 3 October 2001. PCT treaty modified October 2001 and official FAQ snapshot December 2026. National phase requirements, current fees and country-specific deadlines need separate verification.",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 68,
+      "eligible_passages": 68,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 41,
+        "long": 5
+      },
+      "probe": {
+        "query": "Article 44",
+        "expected_id": "phase1-pct-treaty-screened-v1-44-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "wipo-pct-faq",
+      "title": "WIPO PCT FAQs \u00b7 official explanatory guidance",
+      "url": "https://www.wipo.int/en/web/pct-system/faqs/faqs",
+      "topic": "pct",
+      "version": "FAQ updated August 2026; checked 3 December 2026",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 1,
+      "eligible_passages": 1,
+      "source_records": 1,
+      "flags": {},
+      "probe": {
+        "query": "FAQ 1",
+        "expected_id": "pct-faq-1-phase1-v1",
+        "rank": 1
+      }
+    },
+    {
+      "id": "wipo-pct-treaty",
+      "title": "Patent Cooperation Treaty",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct.pdf",
+      "topic": "pct",
+      "version": "Treaty modified 3 October 2001; checked 3 December 2026",
+      "source_checked_on": "2026-12-03",
+      "indexed_passages": 6,
+      "eligible_passages": 6,
+      "source_records": 1,
+      "flags": {
+        "dependencies": 5,
+        "long": 1
+      },
+      "probe": {
+        "query": "Article 3",
+        "expected_id": "pct-article-3-phase1-v1",
+        "rank": 1
+      }
+    }
+  ],
+  "flags": {
+    "dependencies": 197,
+    "short": 9,
+    "long": 25
+  },
+  "flagged_ids": {
+    "ayush-3-a-phase1-v1": [
+      "dependencies"
+    ],
+    "ayush-3-h-phase1-v1": [
+      "dependencies"
+    ],
+    "fssai-aahara-b-phase1-v1": [
+      "dependencies"
+    ],
+    "patents-3-a-phase1-v1": [
+      "short"
+    ],
+    "patents-3-d-phase1-v1": [
+      "dependencies"
+    ],
+    "knowledge-0e80adaf8c79cd5e1d84b5a5516b246d3e1fa8b0191e80e2bd4a1cf302280aef": [
+      "dependencies"
+    ],
+    "knowledge-25687a2d269c87e08260c3fe2b831b8d5b6e99381a7e528ae88fe35d8bdd28ce": [
+      "dependencies"
+    ],
+    "knowledge-4e9e61e06d5887c3e1ab2830f6f5a99fe556f1af654737d7977cd4a0bac6c992": [
+      "dependencies"
+    ],
+    "knowledge-89ec26fc1eaf05673e374858260e204d7ee3caa98d962e78e99069517ad2b2fe": [
+      "dependencies"
+    ],
+    "knowledge-c2874898802d02695d5ad6855114f82e1976a6c2a4a3b65897331d512bac7510": [
+      "dependencies"
+    ],
+    "knowledge-c92fea8f60cbaaf7bfff4daaf327ea4f1d7e3f5e14018a8a9d0742540902215f": [
+      "dependencies"
+    ],
+    "knowledge-e9f53cc38e7a121bc8953a9271ecfe9cfc7ed5f488d0d2cbef148cf644f56349": [
+      "dependencies"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-3-phase1-v1": [
+      "long"
+    ],
+    "phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-4-phase1-v1": [
+      "long"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-10-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-4-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-5-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-1-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-10-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-10-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-100-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-103-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-104-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-104a-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-108-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-11-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-111-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-113-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-114-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-116-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117a-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117c-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117e-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117g-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-117h-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-11a-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-11b-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-12-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-121-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-124-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-124a-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-124b-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-125-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-126-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-127-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-131-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-135-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-136-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-137-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-138-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-14-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-140-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-142-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-143-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-146-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-148-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-151-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-153-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-154-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-156-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-159-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-159-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-16-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-160-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-162-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-17-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-18-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-19-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-2-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-2-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-20-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-21-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-23-1-phase1-v1": [
+      "short"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-25-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-25-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-25-3-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-25-4-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-26-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-28-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-29-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-36-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-37-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-38-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-39-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-4-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-45-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-46-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-47-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-48-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-50-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-51-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-52-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-53-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-54-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-55-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-57-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-58-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-59-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-6-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-60-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-61-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-62-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-63-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-64-2-phase1-v1": [
+      "long"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-67-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-68-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-69-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-7-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-70-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-71-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-72-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-73-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-77-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-78-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-79-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-8-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-80-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-84-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-84-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-85-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-86-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-87-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-88-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-9-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-90-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-92-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-92a-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-dccb9293854ca3107c1b-screened-v1-94-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-10-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-11-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-12-1-phase1-v1": [
+      "long"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-13-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-2-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-7-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-8-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-abs-regulations-2025-screened-v1-9-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-amendment-rules-2025-screened-v1-19-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-10-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-11-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-13-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-13-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-15-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-16-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-16-2-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-16-3-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-18-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-2-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-20-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-22-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-23-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-23-2-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-23-3-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-nba-rules-2024-screened-v1-4-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-10-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-12-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-14-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-15-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-16-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-17-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-18-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-19-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-2-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-20-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-21-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-22-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-25-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-28-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-29-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-30-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-31-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-34-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-35-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-36-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-37-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-38-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-39-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-40-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-41-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-43-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-44-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-48-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-50-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-53-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-54-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-57-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-57-2-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-58-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-59-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-61-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-63-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-64-1-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-65-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-7-1-phase1-v1": [
+      "dependencies"
+    ],
+    "phase1-pct-treaty-screened-v1-8-1-phase1-v1": [
+      "dependencies"
+    ],
+    "pct-article-11-phase1-v1": [
+      "dependencies"
+    ],
+    "pct-article-27-phase1-v1": [
+      "long",
+      "dependencies"
+    ],
+    "pct-article-3-phase1-v1": [
+      "dependencies"
+    ],
+    "pct-article-33-phase1-v1": [
+      "dependencies"
+    ],
+    "pct-article-4-phase1-v1": [
+      "dependencies"
+    ]
+  }
+}

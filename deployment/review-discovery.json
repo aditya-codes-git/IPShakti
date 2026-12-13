@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ip-central",
+    "url": "https://www.ipindia.gov.in/resource-links/acts-rules-ipr-links",
+    "terms": [
+      "intellectual property"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "patent-rules-index",
+    "url": "https://www.ipindia.gov.in/resource/patents-resources-rules",
+    "terms": [
+      "2024"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "gi-rules-index",
+    "url": "https://ipindia.gov.in/geographical-indications-resources-rules",
+    "terms": [
+      "2025"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "gi-act-index",
+    "url": "https://ipindia.gov.in/page-content/geographical-indications-act-1999",
+    "terms": [
+      "geographical"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "cosmetics-index",
+    "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Cosmetics-Rules/",
+    "terms": [
+      "cosmetics rules"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "gratk-status-index",
+    "url": "https://www.wipo.int/wipolex/en/treaties/parties/19830",
+    "terms": [
+      "genetic resources"
+    ],
+    "format": "html",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "gi-rules-amendment",
+    "url": "https://ipindia.gov.in/frontend/pdf/mannual/GAZETTE_NOTIFICATION_AMENDED_GI_RULES_2025.pdf",
+    "terms": [
+      "geographical indications"
+    ],
+    "format": "pdf",
+    "package": "discovery",
+    "serving": false
+  },
+  {
+    "id": "api-standards",
+    "url": "https://pcimh.gov.in/WriteReadData/RTF1984/PharmacopoeiaAyushKvathaCurna.pdf",
+    "terms": [
+      "pharmacopoeia"
+    ],
+    "format": "pdf",
+    "package": "discovery",
+    "serving": false
+  }
+]

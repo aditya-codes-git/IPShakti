@@ -1,0 +1,198 @@
+{
+  "checked_at": "2026-12-13T05:05:18.420376+00:00",
+  "sources": [
+    {
+      "id": "ip-central",
+      "url": "https://www.ipindia.gov.in/resource-links/acts-rules-ipr-links",
+      "terms": [
+        "intellectual property"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://www.ipindia.gov.in/resource-links/acts-rules-ipr-links",
+      "sha256": "8142753d05ddd1e7d29cb9eeca9f12a89ec621618e9870287c2177f95b59007f",
+      "bytes": 213881,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "550cd97e61e6f923d68b52a9afd226f7186691e2ef22f46966188b4d8f76f5ee",
+      "sparse_pages": [],
+      "page_leads": {
+        "intellectual property": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "patent-rules-index",
+      "url": "https://www.ipindia.gov.in/resource/patents-resources-rules",
+      "terms": [
+        "2024"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://www.ipindia.gov.in/resource/patents-resources-rules",
+      "sha256": "dc8cab2d4943cbf335e98464bbf37c7918235dd069c02ea57b4223d181965203",
+      "bytes": 276885,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "6e0e1611e58842c849d058d2b006b16c23ca4d2828a79599b070ec49a9701441",
+      "sparse_pages": [],
+      "page_leads": {
+        "2024": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gi-rules-index",
+      "url": "https://ipindia.gov.in/geographical-indications-resources-rules",
+      "terms": [
+        "2025"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/geographical-indications-resources-rules",
+      "sha256": "2fbee08b4dad77866871c6b65ad0ddd9f1377368e82f3cefece16170880db3f1",
+      "bytes": 203295,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "5fee442387da24bd970095b53669a0980ad45e44a1caba4aa8eba2ea5add7b6e",
+      "sparse_pages": [],
+      "page_leads": {
+        "2025": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gi-act-index",
+      "url": "https://ipindia.gov.in/page-content/geographical-indications-act-1999",
+      "terms": [
+        "geographical"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/page-content/geographical-indications-act-1999",
+      "sha256": "d4f5dfeb1757218ade6347d9b08deed49e7022680103e60076f6d1ca1bc3a139",
+      "bytes": 302140,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "c3a371a3e13b2a74f0583117b49a5e6db501f513b416864b2ea2d2e1882bc34a",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "cosmetics-index",
+      "url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Cosmetics-Rules/",
+      "terms": [
+        "cosmetics rules"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://cdsco.gov.in/opencms/opencms/en/Acts-and-rules/Cosmetics-Rules/",
+      "sha256": "665b5153d992289a9e9982effc71c7c6d3bc6f4c4985b7f70699d8d30cc71f74",
+      "bytes": 61686,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "e38ffbfb28526318dabfdc2637b67813cb50ee02a27503ce08930ed056e6fc17",
+      "sparse_pages": [],
+      "page_leads": {
+        "cosmetics rules": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gratk-status-index",
+      "url": "https://www.wipo.int/wipolex/en/treaties/parties/19830",
+      "terms": [
+        "genetic resources"
+      ],
+      "format": "html",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/wipolex/en/treaties/parties/19830",
+      "sha256": "963c1d876256a1171e0f3326f54492c3be45fbd7d5021e6f767f33495bb2e1e6",
+      "bytes": 42092,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "ea7c6fca18284ce790bc2bdfde79d3bea97a2a530376647518f65a0a0c3bd21a",
+      "sparse_pages": [],
+      "page_leads": {
+        "genetic resources": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gi-rules-amendment",
+      "url": "https://ipindia.gov.in/frontend/pdf/mannual/GAZETTE_NOTIFICATION_AMENDED_GI_RULES_2025.pdf",
+      "terms": [
+        "geographical indications"
+      ],
+      "format": "pdf",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/frontend/pdf/mannual/GAZETTE_NOTIFICATION_AMENDED_GI_RULES_2025.pdf",
+      "sha256": "2ae4225d806162e3a4303d02e9187f55e11af3a579813319e398fc1009a0889e",
+      "bytes": 765588,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 8,
+      "page_text_digest": "90134cc69aa2c96f4bcc8d7d38bc7a9f9c01ff2e2617a1828836d1c0e00499d0",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical indications": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "api-standards",
+      "url": "https://pcimh.gov.in/WriteReadData/RTF1984/PharmacopoeiaAyushKvathaCurna.pdf",
+      "terms": [
+        "pharmacopoeia"
+      ],
+      "format": "pdf",
+      "package": "discovery",
+      "serving": false,
+      "review": "pending",
+      "status": "capture_failed",
+      "error": "ConnectError"
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

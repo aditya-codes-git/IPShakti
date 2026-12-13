@@ -179,7 +179,8 @@ def history_notices(turns, current_release):
         snapshot = answer.get('context') or {}
         product = snapshot.get('product_id')
         later = latest.get(product) if product else None
-        if later and later.get('facts') != snapshot.get('facts'):
+        if later and (later.get('facts') != snapshot.get('facts') or
+                      later.get('assessment_v2',{}).get('facts') != snapshot.get('assessment_v2',{}).get('facts')):
             turn['context_notice'] = 'Product facts changed later in this chat. This answer reflects the earlier facts; ask again before relying on it.'
         elif current_release and answer.get('corpus_release') != current_release:
             turn['context_notice'] = 'The source release has changed. This saved answer has not been rechecked against the new release.'

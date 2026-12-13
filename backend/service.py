@@ -116,7 +116,6 @@ class ChatService:
         from .dialogue import respond
         return respond(self, request, rows)
 
-    @observed('answer_pipeline')
     def _recheck_package(self, result, request):
         if self.settings.knowledge_channel and result.evidence:
             manifest = result.retrieval.get('manifest')
@@ -132,6 +131,7 @@ class ChatService:
                     corpus_release=self.settings.corpus_release, message='The reviewed package changed. Please retry.')
         return result
 
+    @observed('answer_pipeline')
     @bounded_answer
     def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
@@ -252,7 +252,8 @@ class ChatService:
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:
                 from .question_planning import REFERENCE
-                exact_only = planned and bool(queries) and all(REFERENCE.fullmatch(q) for q in queries)
+                exact_only = (self.settings.exact_lookup_without_embedding and planned
+                              and bool(queries) and all(REFERENCE.fullmatch(q) for q in queries))
                 vectors = [None] * len(queries) if exact_only else self.embedder.encode(semantic_queries)
                 if len(vectors) != len(semantic_queries):
                     raise ValueError('Embedding batch did not match planned queries.')
@@ -306,7 +307,7 @@ class ChatService:
                                  'legal_as_of':request.legal_as_of.isoformat() if request.legal_as_of else None}
             if planned:
                 base['retrieval'].update(policy='issues_v1', scope_policy='single_layer_v1',
-                                         exact_lookups=sum(issue.requested for issue in issues),
+                                         exact_lookups=sum(issue.requested for issue in issues), embedding_skipped_for_exact=exact_only,
                                          issues=issue_metadata, context_characters=context_characters,
                                          context_limit=18000, passage_limit=8, deferred_issues=len(deferred))
             if self.settings.knowledge_channel and evidence:

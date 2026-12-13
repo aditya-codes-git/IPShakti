@@ -65,3 +65,62 @@ def assessment_brief(question, facts: ProductFacts):
             'Do not infer a category from the product name, botanical ingredients or a similar recipe.',
         ], 'unknown_facts':[field for field,value in facts.model_dump().items() if value=='unknown'],
         'decision_boundary':'No approval, eligibility, licence or patentability determination.'}
+
+
+# These are intake discriminators. Only sealed clauses can supply legal evidence.
+ROUTES = {
+    'classical': ('text_edition','method_changed','ingredient_substitution','new_indication'),
+    'proprietary': ('listed_ingredients','method_changed','ingredient_substitution','new_indication'),
+    'new_drug': ('innovation','new_indication','administration','safety_evidence'),
+    'phytopharmaceutical': ('standardised','constituents','administration','safety_evidence'),
+    'food': ('food_type','recipe_source','listed_ingredients','method_changed'),
+    'cosmetic': ('function','presentation','ingredient_review'),
+    'research': ('research_purpose',),
+    'unresolved': (),
+}
+ABS = ('actor','control','resource','origin','source','community_knowledge','access_date',
+       'use','commercial_use','transfer','ip_stage')
+IP = ('asset','prior_disclosure','collaborators','traditional_basis')
+MARKETING = ('presentation','proposed_wording','confirmed_label')
+
+
+def assess(legacy, supplied, focus='product'):
+    """Build a fresh checklist. No previous claims or regulatory decisions are inputs."""
+    facts = {k:v for k,v in legacy.model_dump().items() if v!='unknown'}
+    facts.update(supplied)
+    use = facts.get('intended_use','unknown')
+    basis = facts.get('formulation_basis','unknown')
+    claims = facts.get('therapeutic_claims','unknown')
+    route = 'unresolved'
+    next_fields = []
+    if use=='unknown':
+        next_fields = ['intended_use']
+    elif use=='research':
+        route = 'research'
+    elif use in ('food','cosmetic'):
+        if claims=='no':
+            route = use
+        elif claims=='unknown':
+            next_fields = ['therapeutic_claims']
+    elif use=='medicine':
+        route = {'authoritative_unchanged':'classical','authoritative_modified':'proprietary',
+                 'purified_fraction':'phytopharmaceutical','new':'new_drug'}.get(basis,'unresolved')
+        if basis=='unknown':
+            next_fields = ['formulation_basis']
+        if route=='classical' and any(facts.get(k)=='yes' for k in ROUTES[route][1:]):
+            route = 'unresolved'
+        if route=='phytopharmaceutical' and facts.get('standardised')=='no':
+            route = 'unresolved'
+        if route=='proprietary' and facts.get('listed_ingredients')=='no':
+            route = 'unresolved'
+    abs_fields = list(ABS)
+    if facts.get('transfer')=='yes':
+        abs_fields.append('recipient')
+    if facts.get('source')=='cultivated':
+        abs_fields.append('origin_certificate')
+    groups = {'product':next_fields or ROUTES[route], 'abs':abs_fields, 'ip':IP,
+              'marketing':MARKETING if use!='research' else ('commercial_use',)}
+    checks = {key:dict(status='coverage_gap',missing=[f for f in fields
+              if facts.get(f,'unknown')=='unknown']) for key,fields in groups.items()}
+    questions = [f for f in groups[focus] if f not in facts][:4]
+    return dict(version=2,route=route,facts=facts,checks=checks,questions=questions,claims=[],focus=focus)

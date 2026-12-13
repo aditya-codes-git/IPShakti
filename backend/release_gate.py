@@ -11,6 +11,24 @@ from .knowledge import KnowledgeStore, role_ids
 from .knowledge_models import digest, official_url
 
 
+class ReviewedClause(BaseModel):
+    """Routing conditions for an exact excerpt, never a grant or clearance."""
+    model_config = ConfigDict(extra='forbid')
+    route: str
+    domain: Literal['product','ip','abs','marketing']
+    when: dict[str,str] = Field(min_length=1, max_length=20)
+    offset: int = Field(ge=0)
+    quote: str = Field(min_length=15,max_length=1200)
+
+    def validate_source(self, row):
+        from .assessment import ROUTES
+        from .intake import OPTIONS
+        if (self.route not in ROUTES or self.route=='unresolved' or row['jurisdiction']!='India'
+                or not self.quote.strip() or not row['original_text'].startswith(self.quote,self.offset)
+                or any(v not in OPTIONS.get(k,()) for k,v in self.when.items())):
+            raise ValueError('Invalid assessment condition, scope or source span.')
+
+
 class Attestation(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     id: str
@@ -22,6 +40,7 @@ class Attestation(BaseModel):
     dependencies: list[str]
     references_complete: Literal[True]
     tables_verified: Literal[True]
+    clauses: list[ReviewedClause] = Field(default_factory=list,max_length=20)
 
 
 class Relation(BaseModel):
@@ -108,6 +127,8 @@ def seal(conn, settings, actor, attestations, links):
         if not row or row['embedding_revision'] != settings.embedding_revision:
             raise ValueError('Missing eligible indexed version.')
         check_unit(row)
+        for clause in item.clauses:
+            clause.validate_source(row)
         authorize(settings,row['reviewed_by'])
         if len({actor,item.preparer,row['reviewed_by']}) != 3:
             raise ValueError('Preparation and both reviews must be independent.')

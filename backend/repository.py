@@ -159,6 +159,24 @@ class Repository:
                 where c.id=any(%(ids)s) and {predicate}''',dict(params,ids=list(ids))).fetchall()
         return bool(ids) and {r['id'] for r in rows}==set(ids)
 
+    def reviewed_clauses(self, as_of, route):
+        if not self.settings.knowledge_channel:
+            return []
+        predicate, params = evidence_scope(self,as_of)
+        with self.pool.connection() as conn:
+            return conn.execute(f'''select c.id,s.title,c.locator,c.content as text,s.url,s.jurisdiction,
+                s.version,s.checked_on::text,s.review_status,rule,
+                jsonb_build_object('manifest',m.digest,'version_id',v.id,'snapshot_id',v.snapshot_id,
+                  'page_start',v.page_start,'page_end',v.page_end,'effective_from',v.effective_from,
+                  'effective_until',v.effective_until,'authority_role',member->>'authority_role') as provenance
+                from ipshakti.review_channels h join ipshakti.review_manifests m on m.digest=h.digest
+                cross join lateral jsonb_array_elements(m.payload->'members') member
+                cross join lateral jsonb_array_elements(member->'clauses') rule
+                join ipshakti.knowledge_versions v on v.id=member->>'id'
+                join ipshakti.chunks c on c.id=v.chunk_id join ipshakti.sources s on s.id=c.source_id
+                where h.name=%(channel)s and s.jurisdiction='India' and rule->>'route'=%(route)s
+                and {predicate} order by v.id,rule::text''',dict(params,route=route)).fetchall()
+
     def search_parts(self, as_of):
         predicate, params = evidence_scope(self, as_of)
         manifest = ('(select digest from ipshakti.review_channels where name=%(channel)s)'

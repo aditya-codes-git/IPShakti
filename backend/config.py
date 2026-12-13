@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     feature_tts: bool = True
     feature_label_review: bool = True
     feature_fact_suggestions: bool = True
+    exact_lookup_without_embedding: bool = True
     knowledge_enabled: bool = False
     knowledge_channel: str = Field(default='',pattern=r'^(?:[a-z][a-z0-9_-]{0,47})?$')
     retrieval_policy: Literal['baseline', 'issues_v1'] = 'baseline'

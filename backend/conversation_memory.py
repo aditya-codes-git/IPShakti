@@ -45,6 +45,8 @@ def latest_for(reference, rows):
 
 def question_field(question):
     key = question.id.casefold()
+    if key.startswith('review_'):
+        return key.removeprefix('review_')
     text = question.question.casefold()
     if key in ('basis', 'formulation_basis') or re.search(r'recipe|formulation|authoritative.*(?:book|text)|रेसिपी|कृती|किताब|फॉर्मुलेशन', text):
         return 'formulation_basis'

@@ -288,6 +288,14 @@ def respond(service, request, rows):
         if answer.status=='clarification' and 'subject_question' not in snapshot:
             root=next((row for row in rows if str(row['id'])==snapshot.get('root_turn_id')),None)
             snapshot['subject_question']=(root['question']+'\nUser follow-up: ' if root and contextual_turn(request.question) else '')+request.question
+        if ('assessment_v2' not in snapshot and request.jurisdiction=='India' and
+                answer.routing.get('assessment') and answer.status in ('answered','abstained')):
+            from .assessment import assess
+            from .intake import display_checks
+            plan=assess(ProductFacts(**snapshot['facts']),{})
+            snapshot['assessment_v2']=plan
+            if answer.language=='en':
+                display_checks(answer,plan)
         save_memory(snapshot,request,compatible_rows(request,rows),reference,clarification_parent)
         finalize_snapshot(snapshot,answer,payload.question)
         answer.context=snapshot
@@ -309,6 +317,31 @@ def respond(service, request, rows):
             _,snapshot,_ = resolve_context(request, [], service.settings.corpus_release)
             language = normalized_language or match_hindi_script(request.question,'en',request.language)
             return result(scope.switch(service.settings.corpus_release, language), request, snapshot)
+        from .intake import guided, display_checks
+        flow=guided(request,rows,clarification_parent,service.settings.corpus_release)
+        if flow:
+            answer,plan,reference=flow
+            payload=request.model_copy(update={'facts':answer.facts_used})
+            decision=DialogueDecision(kind='legal',related_turn=None,standalone_question=request.question[:900],
+                                      response='',language='en')
+            _,snapshot,_=resolve_context(payload,rows,service.settings.corpus_release,decision,reference)
+            snapshot['facts']=answer.facts_used.model_dump()
+            snapshot['assessment_v2']=plan
+            for key in plan['invalidated']:
+                snapshot['fact_provenance'].pop(key,None)
+            for key in plan['updated']:
+                snapshot['fact_provenance'][key]=dict(turn_id=str(getattr(request,'id',None) or snapshot['product_id']),
+                    source='guided_intake',uncertainty='explicitly_unknown' if plan['facts'][key]=='unknown' else 'user_supplied')
+            snapshot['subject_question']=subject_of(reference) if reference else request.question
+            if clarification_parent:
+                snapshot['clarification']=request.clarification_reply.model_dump(mode='json')
+            if not answer.clarification_questions:
+                display_checks(answer,plan)
+                if service.settings.knowledge_channel:
+                    from .intake import attach_reviewed
+                    attach_reviewed(service.repository,request,answer,plan)
+                    answer=service._recheck_package(answer,request)
+            return result(answer,payload,snapshot)
         if clarification_parent is None:
             from .research_status import status_reference, status_message
             status = status_reference(request,rows,normalized_user_text)

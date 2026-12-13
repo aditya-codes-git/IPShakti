@@ -11,6 +11,8 @@ from .languages import match_hindi_script
 def reply_facts(request,parent,questions,supplied):
     """Map explicit answers conservatively; a book reference never proves eligibility."""
     from .models import ProductFacts
+    if all(q.id.startswith('review_') for q in questions):
+        return ProductFacts.model_validate(parent['answer']['context']['facts'])
     from .question_planning import stated_facts
     answer = parent.get('answer') or {}
     previous=(answer.get('context') or {}).get('facts') or answer.get('facts_used') or parent.get('facts') or {}

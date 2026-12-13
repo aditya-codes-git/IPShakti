@@ -189,6 +189,9 @@ class IssueCoverage(BaseModel):
 
 
 class SupportCheck(BaseModel):
+    # Separate vetoes supplement the mandatory exhaustive support partition.
+    irrelevant_indices: list[int] = Field(default_factory=list)
+    scope_error_indices: list[int] = Field(default_factory=list)
     supported_claim_indices: list[int]
     unsupported_claim_indices: list[int]
 

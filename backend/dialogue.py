@@ -125,12 +125,20 @@ list both in domains even when the user asks one question. If the user requests 
 for know-how without naming a right, evaluate confidential know-how and technical advances separately.
 For each domain include useful search terms in search. Do not supply a legal conclusion.
 For follow-ups keep the same domain unless the user changes it. Use unclassified for unrelated conversation or unresolved topics.
-Use trademark for names, copyright for original expression, design for appearance, gi for place-linked goods,
+Match the requested operation to the governing subject. A qualifying adjective, raw material,
+or product type is not an independent legal question. Use other as objective for procedure,
+timelines, duties and formalities. Use eligibility only for criteria to obtain protection.
+Use trademark for trading names, copyright for original expression and art, design for industrial appearance, gi for place-linked goods,
 plant_variety for breeders, trade_secret for confidential knowledge and patent for inventions.
 Treaty scope: budapest covers recognition of microorganism deposits, madrid covers international marks,
 hague covers international designs, pct covers international patent filing, nagoya covers access and benefit sharing.
 Use drug_advertising for drug promotion and Magic Remedies law, cosmetics for cosmetic regulation,
-ayush for drug definitions, food for food regulation, biodiversity for biological access and sharing.
+ayush for traditional medicine categories and drug definitions (including proprietary medicines),
+food for food rules and dietary labelling, nutraceutical for regulated supplements,
+biodiversity for biological access, provenance, cultivation records and sharing.
+Distinguish disclosure at patent offices under gratk from benefit sharing under nagoya.
+Use cbd for the parent convention, trips for WTO standards, eu_herbal for EU herbal products
+and us_botanical for US botanical drugs. Only classify an actual confidentiality issue as trade_secret.
 For international research select the treaty or export regime rather than an Indian domain.
 research covers all requests about rules, rights, forms, obligations, definitions, comparisons and follow-ups.
 classify_product applies ONLY to deciding a specific formulation's regulatory category.

@@ -420,8 +420,14 @@ The supplied source passages and exact quotes remain unchanged context; they mus
 Every translated claim is in translation_pairs beginning at position 3, in the same order as claims.
 Mark unsupported any claim that fails fidelity to its original. All prose pairs, including limitations,
 still require faithful meaning and the requested language.'''
+        system += '''\nBefore deciding overall support, record independent vetoes by claim index.
+When auditing translation only, assess these errors relative to the original wording.
+In irrelevant_indices include claims that do not answer the requested subject, action or latest
+follow-up, even if true in isolation. In scope_error_indices include any claim that drops a
+material qualification, combines separate alternatives, changes the actor or generalizes an example.
+Use [] for no errors. Also place every failed claim in unsupported_claim_indices.'''
         wire_schema = schema.model_json_schema()
-        for field in ('supported_claim_indices', 'unsupported_claim_indices'):
+        for field in ('supported_claim_indices', 'unsupported_claim_indices','irrelevant_indices','scope_error_indices'):
             wire_schema['properties'][field]['items']['enum'] = list(range(len(claims)))
         # Multilingual fidelity checks compare all prose pairs as well as sources.
         # The English-only audit allowance can truncate a reasoning model before
@@ -432,8 +438,15 @@ still require faithful meaning and the requested language.'''
         text = ''.join(p.get('text', '') for p in candidate.get('content', {}).get('parts', []) if not p.get('thought'))
         check = schema.model_validate_json(text, strict=True)
         partition_valid = sorted(check.supported_claim_indices + check.unsupported_claim_indices) == list(range(len(claims)))
+        veto=set(check.irrelevant_indices+check.scope_error_indices)
+        if not veto.issubset(range(len(claims))):
+            raise ValueError('Unknown claim in semantic review')
+        if partition_valid and veto:
+            check.supported_claim_indices=sorted(set(check.supported_claim_indices)-veto)
+            check.unsupported_claim_indices=sorted(set(check.unsupported_claim_indices)|veto)
         if report is not None and partition_valid:
-            report.update(supported=check.supported_claim_indices, unsupported=check.unsupported_claim_indices)
+            report.update(supported=check.supported_claim_indices, unsupported=check.unsupported_claim_indices,
+                          relevance_errors=len(check.irrelevant_indices),scope_errors=len(check.scope_error_indices))
             if translation_pairs is not None:
                 report.update(translations_faithful=check.translations_faithful,language_correct=check.language_correct)
         if feedback is not None and check.unsupported_claim_indices:

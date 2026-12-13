@@ -81,6 +81,9 @@ class ChatService:
                 if report is not None:
                     report.update(local_report)
                 diagnostic['outcome'] = 'accepted' if supported else 'verification_failed'
+                for field in ('relevance_errors','scope_errors'):
+                    if local_report.get(field):
+                        diagnostic[field]=local_report[field]
                 routing['verification_provider'] = provider.provider
                 return supported
             except (ProviderRefusal, GenerationBudgetExceeded) as error:
@@ -258,6 +261,13 @@ class ChatService:
             started = time.monotonic()
             fallback_reason = None
             queries = [issue_query(issue, intent_question) for issue in issues] if planned else [query]
+            if planned and user_query and user_query!=intent_question:
+                # Preserve user vocabulary alongside planner expansions. Never
+                # append to exact provision lookups or introduce new locators.
+                from .question_planning import requested_references
+                if not requested_references(user_query):
+                    queries=[q if issue.requested else q+'\n'+user_query
+                             for q,issue in zip(queries,issues)]
             semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
             try:

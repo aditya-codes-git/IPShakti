@@ -59,8 +59,8 @@ def match_hindi_script(question, language, requested_language):
         return 'en'
     # Shared Devanagari script alone cannot identify Hindi versus Marathi.
     # Only override a model guess with at least two distinct grammatical markers.
-    marathi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:काय|आहेत|आहे|म्हणजे|सांगा|सांगते|शकतो|शकते|करावे)(?![\u0900-\u097f])',question))
-    hindi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:क्या|हैं|है|क्यों|कैसे|बताइए|बताओ|चाहिए)(?![\u0900-\u097f])',question))
+    marathi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:काय|आहेत|आहे|म्हणजे|सांगा|सांगते|शकतो|शकते|करावे|कुठे|कधी|कसे|कशी|कोण|नाही|आणि|असते|येते|होते)(?![\u0900-\u097f])',question))
+    hindi_markers=set(re.findall(r'(?<![\u0900-\u097f])(?:क्या|हैं|है|क्यों|कैसे|बताइए|बताओ|चाहिए|कहाँ|कहां|कब|कौन|नहीं|और|में|पर|के|की|का|को|से)(?![\u0900-\u097f])',question))
     if len(marathi_markers)>=2 and len(hindi_markers)<2:
         return 'mr'
     if len(hindi_markers)>=2 and len(marathi_markers)<2:
@@ -131,9 +131,17 @@ def read_translation(generator, system, packet, schema, tokens, validate):
             tokens = min(6000, tokens + 1500)
 
 
+PARTIAL_NOTICE = 'Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.'
+PARTIAL_TRANSLATIONS = {
+    'hi':'आंशिक उत्तर। केवल जाँच में सफल बिंदु दिखाए गए हैं। कुछ सवाल अभी अनसुलझे हैं।',
+    'mr':'अंशतः उत्तर. फक्त पडताळणी झालेल्या मुद्द्यांचा समावेश आहे. काही प्रश्न अजूनही अनुत्तरित आहेत.',
+    'hi-Latn':'Adhoora jawab. Sirf jaanch mein sahi paaye gaye points dikhaye hain. Kuch sawaalon ka jawab abhi baaki hai.',
+}
+
+
 def protect_pinpoints(texts):
     """Shield literal citations from inflection, digit rewriting and transliteration."""
-    pattern = re.compile(r'\b(?:section|article|rule|regulation|guideline)\s*\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', re.I)
+    pattern = re.compile(r'\b(?:section|article|rule|regulation|guideline)\s*\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*|\b(?:schedule|annexure|appendix)\s+(?:[a-z]|\d+)(?:[-–][a-z0-9]+)?\b', re.I)
     protected, keys = [], []
     for text in texts:
         mapping = {}
@@ -170,6 +178,8 @@ def checked_translation(data, answer, texts, language):
         raise TranslationOutputError('text_count')
     if any(not text.strip() or len(text) > 6000 for text in translated):
         raise TranslationOutputError('empty_text')
+    if texts[0] == PARTIAL_NOTICE:
+        translated[0] = PARTIAL_TRANSLATIONS[language]
     claims = []
     for original, text in zip(answer.claims, translated[3:3 + len(answer.claims)]):
         if language in ('hi','mr'):
@@ -207,7 +217,8 @@ def statutory_references(value):
     for original, english in sorted(aliases, key=lambda pair: len(pair[0]), reverse=True):
         value = value.replace(original, english)
     pattern = r'\b(?:section|article|rule|regulation|guideline)\s*\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*'
-    return Counter(re.sub(r'\s+', '', match) for match in re.findall(pattern, value))
+    schedules = r'\b(?:schedule|annexure|appendix)\s+(?:[a-z]|\d+)(?:[-–][a-z0-9]+)?\b'
+    return Counter(re.sub(r'\s+', '', match) for match in re.findall(pattern+'|'+schedules, value))
 
 
 def static_message(status, language):
@@ -227,19 +238,11 @@ def static_message(status, language):
 
 def language_style(language):
     if language == 'mr':
-        return ('Use idiomatic Marathi in Devanagari throughout, including headings. '
-                'Use natural Marathi grammar, for example आवश्यक आहे, करता येते, लागू नाही. '
-                'Use everyday Marathi terms such as औषध, घटक and परवानगी. '
-                'Preserve English citation placeholders. For parenteral administration, ')
+        return 'प्रत्येक मजकूर सोप्या, नैसर्गिक मराठीत लिहा. हिंदी वापरू नका. कालावधी आणि अटी तंतोतंत जपा. '
     if language == 'hi-Latn':
-        return ('Write every translated string in Latin letters only, using natural conversational Hindi mixed with English. '
-            'Example: Iska matlab ye nahi hai ki dava ko patent mila hai. '
-            'Use common words like dava, banane ka tareeka and sarkari manyata wali kitabein. '
-            'Explain technical terms briefly; parenteral means injection jaise tareeqon se di jane wali dava. '
-            'Keep statutory references such as Section 3(p) in English exactly. No Devanagari characters. ')
-    return ('For Hindi, use everyday words like दवा and सामग्री; avoid heavy legal wording. '
-        'Use short sentences and briefly explain technical terms. '
-        'For example, explain parenteral administration as इंजेक्शन जैसे तरीकों से दी जाने वाली दवा; ')
+        return ('Har field ko rozmarra ki Hindi mein Roman letters mein likhein. '
+                'English legal terms rakh sakte hain. Har sentence ki grammar Hindi honi chahiye. ')
+    return 'हर वाक्य का सरल हिंदी में अनुवाद करें। शर्तों और समय सीमा को सही रखें। '
 
 
 def language_generator(settings):
@@ -327,12 +330,14 @@ class LanguageSupport:
                         'Translate every supplied prose string naturally, including headings and quoted terminology. '
                         'Use conversational everyday language that a first-time small-business owner can understand. ' +
                         language_style(language) +
-                        'do not reduce it to injections alone. Keep legal category names and statutory references accurate. '
+                        'Never narrow a clinical term to one example. Keep legal category names and statutory references accurate. '
                         'Simplify wording only: never omit or broaden a condition, exclusion or uncertainty. '
                         'Original source excerpts and URLs are not supplied for translation; never invent them. '
                         'Terminology aids (preserve the context and never turn uncertainty into approval): ' + glossary_instruction(language) +
                         '. Copy every [[REF0]] style placeholder exactly once in its original string and order. '
-                        'Output only JSON matching the schema.' + repair_note, {'texts': protected}, schema, 3000,
+                        'Do not copy English sentences. Output only JSON matching the schema.' + repair_note
+                        + ' Target for every field: ' + NAMES[language] + '. ' + language_style(language),
+                        {'texts': protected}, schema, 3000,
                         lambda data: checked_translation(restore_pinpoints(data, keys), answer, texts, language))
                     stage = 'translation_audit'
                     audit = {}

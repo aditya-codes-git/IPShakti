@@ -6,7 +6,7 @@ import pytest
 from backend.generation import audit_partition, question_fields
 from backend.languages import protect_pinpoints, restore_pinpoints, TranslationOutputError
 from backend.question_planning import merge_rankings
-from backend.verification import unsupported_entitlement, misplaced_exception
+from backend.verification import unsupported_entitlement, misplaced_exception, weakened_duty
 from scripts.publish_knowledge_release import publication_batches
 from scripts.unverified_corpus import ExperimentalCorpus
 
@@ -51,7 +51,19 @@ def test_exception_stays_with_its_antecedent():
     assert not misplaced_exception('no transfer of a permit',quote)
 
 
+def test_same_actor_duty_does_not_become_discretion():
+    source='the applicant may submit a request and the board shall record it'
+    assert weakened_duty('the board may record the request',source)
+    assert not weakened_duty('the applicant may submit a request',source)
+
+
 def test_pinpoints_are_bound_to_source_positions():
+    from backend.languages import PARTIAL_NOTICE, PARTIAL_TRANSLATIONS, checked_translation
+    assert checked_translation({'texts':['पूर्ण उत्तर']},SimpleNamespace(claims=[]),
+                               [PARTIAL_NOTICE],'hi')[0][0]==PARTIAL_TRANSLATIONS['hi']
+    masked,keys=protect_pinpoints(['See Schedule D'])
+    with pytest.raises(TranslationOutputError):
+        restore_pinpoints(dict(texts=['See Schedule J']),keys)
     masked,keys=protect_pinpoints(['Article 8(2) applies','Rule 4 applies'])
     assert restore_pinpoints(dict(texts=masked),keys)['texts'][0]=='Article 8(2) applies'
     with pytest.raises(TranslationOutputError):

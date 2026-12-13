@@ -29,6 +29,16 @@ def unsupported_entitlement(claim, quote):
                 and not re.search(acquisition,quote))
 
 
+def weakened_duty(claim, quote):
+    """Check the same named actor, not an applicant's option versus an official's duty."""
+    for actor in re.findall(r'\b(?:the|an?) ([a-z]+(?: [a-z]+){0,2}?) may\b(?! not)',claim):
+        explicit = r'\b(?:the|an?) ' + re.escape(actor)
+        if (re.search(explicit + r' (?:must|shall)\b',quote)
+                and not re.search(explicit + r' may\b',quote)):
+            return True
+    return False
+
+
 def misplaced_exception(claim, quote):
     """An exception referring back to a specific branch cannot qualify a different one."""
     premise, delimiter, _ = claim.partition(' unless ')
@@ -234,7 +244,8 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             errors.append(f'Claim {claim_index} removed the intended-use condition without cited support. Preserve that condition.'); continue
         discretionary=[verb for verb in re.findall(r'\bmay\s+([a-z]+)\b',quote_normalized)
                        if verb not in ('not','be','have','need')]
-        if (any(re.search(r'\b(?:must|shall|is required to)\s+'+re.escape(verb)+r'\b',claim_normalized) for verb in discretionary)
+        if (weakened_duty(claim_normalized,quote_normalized)
+                or any(re.search(r'\b(?:must|shall|is required to)\s+'+re.escape(verb)+r'\b',claim_normalized) for verb in discretionary)
                 or ('optional' in claim_normalized and 'optional' not in quote_normalized
                     and re.search(r'\bshall\s+(?:request|apply|submit)\b',quote_normalized))):
             errors.append('The explanation changed permission into an obligation, or a required request into an option. Preserve the source modal and conditions.'); continue

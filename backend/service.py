@@ -550,7 +550,8 @@ class ChatService:
                 partial = partial or any(issue.status != 'supported_points' for issue in base['coverage'])
             self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
             base['routing']['answer_completeness'] = 'partial_verified' if partial else 'not_independently_assessed'
-            return ChatResponse(**base, status='answered', message=('Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.' if partial else 'Source-backed orientation for your selected jurisdiction.'),
+            from .languages import PARTIAL_NOTICE
+            return ChatResponse(**base, status='answered', message=(PARTIAL_NOTICE if partial else 'Source-backed orientation for your selected jurisdiction.'),
                                 claims=claims, evidence=[e for e in evidence if e.id in used],
                                 limitations=(['Unverified portions were omitted after bounded recovery. This response does not answer every part of the question.'] if support_partial else ['Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.'] if partial else []) + generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
                                 next_steps=list({step.url: step for topic in topics for step in PORTALS.get(topic,())}.values()),

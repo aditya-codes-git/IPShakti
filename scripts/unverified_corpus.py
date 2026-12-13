@@ -25,12 +25,23 @@ class LocalExperiment(Generator):
 
     def _send(self, system, packet, schema, output_tokens):
         import httpx
-        with httpx.Client(trust_env=False,timeout=request_timeout(self.provider)) as client:
+        import time
+        from backend.generation_recovery import current_budget
+        timeout = request_timeout(self.provider)
+        messages=[{'role':'system','content':system+' Return JSON matching '+json.dumps(schema)},
+                  {'role':'user','content':json.dumps(packet,ensure_ascii=False)}]
+        if 'text_0' in packet:
+            # Devanagari needs more tokens than English on the local model.
+            # Retain the overall request deadline and all translation checks.
+            budget = current_budget.get()
+            if budget:
+                timeout = max(.1,min(55,budget.deadline-time.monotonic()))
+            messages[-1]['content'] += '\nTranslate all values. '+system.split('Target for every field: ')[-1]
+        with httpx.Client(trust_env=False,timeout=timeout) as client:
             response = client.post('http://127.0.0.1:11434/api/chat',json={
                 'model':self.model,'think':False,'stream':False,'format':schema,
                 'options':{'temperature':0,'num_ctx':12288,'num_predict':output_tokens},
-                'messages':[{'role':'system','content':system+' Return JSON matching '+json.dumps(schema)},
-                            {'role':'user','content':json.dumps(packet,ensure_ascii=False)}]})
+                'messages':messages})
         result = response.raise_for_status().json()
         if result.get('done_reason')!='stop' or result.get('prompt_eval_count',12288)>=12288:
             raise ValueError('Incomplete local response')

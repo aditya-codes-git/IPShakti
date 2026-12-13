@@ -17,7 +17,8 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   const reducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [sourceChoice, setSourcesOpen] = useState<boolean | null>(null);
+  const sourcesOpen = sourceChoice ?? (turn.answer?.status === 'unavailable');
   const sourcePanelId = useId();
   const answer = turn.answer;
   const replies = turn.clarification_reply?.answers;

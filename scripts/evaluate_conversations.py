@@ -46,12 +46,26 @@ UNSEEN = [
 ]
 
 
+MANUAL = [
+    ('comparison','India','What is the difference between a patent and a geographical indication?'),
+    ('formulation','India','Can I patent an Ayurvedic formulation?'),
+    ('tkdl','India','What is TKDL?', 'How does it work?'),
+    ('cream','India','I want to start a herbal face cream business. What do I need to do before launching?'),
+    ('family','India',"How can I protect my grandmother's formulation?", 'Would putting a brand on it change anything?'),
+    ('regional','India','Our cooperative makes a unique local turmeric paste. Can we protect the district name and patent our new drying technique?'),
+    ('workshop','India','Our workshop uses a formula passed down orally. How do we stop others copying it while working with a manufacturer?'),
+    ('labels','India','For a packaged Ayurveda Aahara snack, what belongs on the label and can we claim it prevents illness?'),
+    ('registry','India','Could someone use the Traditional Knowledge Digital Library to check an old remedy before filing?'),
+]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--cases',nargs='+')
     parser.add_argument('--unseen',action='store_true')
     parser.add_argument('--workers',type=int,choices=(1,2,3),default=1)
+    parser.add_argument('--manual',action='store_true')
     args=parser.parse_args()
     settings=Settings(_env_file='.env.staging')
     if settings.app_env!='staging':
@@ -76,6 +90,10 @@ def main():
                     claims=[c.text for c in answer.claims],sources=[e.locator for e in answer.evidence],
                     topics=answer.retrieval.get('topics'),domains=answer.routing.get('domains'),
                     attempts=answer.routing.get('dialogue',{}).get('attempts'),
+                    checks=answer.routing.get('attempts'),issues=answer.retrieval.get('issues'),
+                    coverage=[i.model_dump() for i in answer.coverage],
+                    citations=[c.model_dump() for c in answer.claims],
+                    links=[step.url for step in answer.next_steps],
                     facts=payload.facts.model_dump(),
                     focus=context.get('resolved_focus'),language=answer.language,
                     questions=[q.question for q in answer.clarification_questions])
@@ -89,7 +107,7 @@ def main():
     from threading import Lock
     lock=Lock()
     with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(args.workers) as pool:
-        cases = UNSEEN if args.unseen else CASES
+        cases = MANUAL if args.manual else UNSEEN if args.unseen else CASES
         list(pool.map(run,[c for c in cases if not args.cases or c[0] in args.cases]))
     repo.close()
 

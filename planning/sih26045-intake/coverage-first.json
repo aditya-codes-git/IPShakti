@@ -1,0 +1,751 @@
+{
+  "eligible": {
+    "ayush": 2,
+    "biodiversity": 43,
+    "food": 109,
+    "patent": 207,
+    "pct": 75
+  },
+  "channels": 0,
+  "review_only": [
+    {
+      "topic": "ayush",
+      "n": 142,
+      "docs": 2,
+      "changed": 0,
+      "tables": 10
+    },
+    {
+      "topic": "biodiversity",
+      "n": 58,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "budapest",
+      "n": 19,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "cbd",
+      "n": 34,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "copyright",
+      "n": 74,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "cosmetics",
+      "n": 71,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "design",
+      "n": 46,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "drug_advertising",
+      "n": 14,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "eu_herbal",
+      "n": 8,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "food",
+      "n": 11,
+      "docs": 1,
+      "changed": 0,
+      "tables": 1
+    },
+    {
+      "topic": "gi",
+      "n": 186,
+      "docs": 2,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "gratk",
+      "n": 21,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "hague",
+      "n": 33,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "madrid",
+      "n": 25,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "nagoya",
+      "n": 35,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "nutraceutical",
+      "n": 12,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "patent",
+      "n": 14,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "pct",
+      "n": 113,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "plant_variety",
+      "n": 92,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "trade_secret",
+      "n": 7,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "trademark",
+      "n": 82,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "trips",
+      "n": 72,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    },
+    {
+      "topic": "us_botanical",
+      "n": 24,
+      "docs": 1,
+      "changed": 0,
+      "tables": 0
+    }
+  ],
+  "review_search": {
+    "patent": [
+      {
+        "locator": "Rule 3",
+        "id": "3af5db0b9adbaa35492c47ca06d522b5266da634348ecd1b9e1958437cde5bfb",
+        "title": "Patents Amendment Rules March 2024"
+      }
+    ],
+    "food": [
+      {
+        "locator": "Regulation 2",
+        "id": "6a74a8933c621aaa750cb02dbe2212ca42328e3cc4b485fcfa3ccb408bb8eca9",
+        "title": "Labelling and Display Regulations 2020"
+      },
+      {
+        "locator": "Regulation 4",
+        "id": "6f3c7dbf60940fc4af3c260f8377c8796bf292abc3e929c00c42960d060f54a5",
+        "title": "Labelling and Display Regulations 2020"
+      }
+    ],
+    "biodiversity": [
+      {
+        "locator": "Section 6",
+        "id": "4282e6eac8ae18ad86e020b43c5c3931b2c39afff00aba7630753df3bb283f27",
+        "title": "Biological Diversity Act 2002"
+      },
+      {
+        "locator": "Section 41",
+        "id": "be4e4824fcaae3a96ae1bfb5bacea790493b02180411eccc58def80c0fd9b04e",
+        "title": "Biological Diversity Act 2002"
+      },
+      {
+        "locator": "Section 4",
+        "id": "2af63c9da7fdd420917e414c54f1923e8dfbfd90a5e219e7311a2e18f142afdb",
+        "title": "Biological Diversity Act 2002"
+      },
+      {
+        "locator": "Section 39",
+        "id": "a0a9a5921827208d688d2f80c3601badb839499304a6852bbfd03427d2ae2179",
+        "title": "Biological Diversity Act 2002"
+      },
+      {
+        "locator": "Section 59",
+        "id": "59a1643ede519244ec988bbfa44ea5f03ce624f6b383cd9f8553aa7d68131ab6",
+        "title": "Biological Diversity Act 2002"
+      }
+    ],
+    "ayush": [
+      {
+        "locator": "Section 33C",
+        "id": "2faf1c97abf63dcdea2ba2e0cb7ad1c726847d7c05c6d3c4c92eb54cb93af2a3",
+        "title": "Drugs and Cosmetics Act 1940"
+      },
+      {
+        "locator": "Rule 2",
+        "id": "2dc932aa6d11a1a9c428b5a3f9c988dfc061058938529bc431e9f3eb06428399",
+        "title": "New Drugs and Clinical Trials Rules 2019"
+      },
+      {
+        "locator": "Section 33",
+        "id": "9d2251298bd32c9ef1c20c1f883751726f2f9674061a1150f542358852bf7aad",
+        "title": "Drugs and Cosmetics Act 1940"
+      },
+      {
+        "locator": "Section 12",
+        "id": "b65b74b60e7b2f0b9147751fd9bd6dacecea1c32460eeb628aa145ebd3e85764",
+        "title": "Drugs and Cosmetics Act 1940"
+      },
+      {
+        "locator": "Section 19",
+        "id": "ef474a9a2cf0a3b4cebda109b2b90616a268281acdba908bdf9246f17747d495",
+        "title": "Drugs and Cosmetics Act 1940"
+      }
+    ],
+    "gi": [
+      {
+        "locator": "Rule 69",
+        "id": "70989dcebf9ca4918d699868ba0af640fce784a9ebf1dff21624757a27d81787",
+        "title": "Geographical Indications Rules 2002"
+      },
+      {
+        "locator": "Section 2",
+        "id": "700e1dee379cdc22bf380e7d6f4bf5bdb3c203bc593878c679f3a94e6716f43f",
+        "title": "Geographical Indications of Goods Act 1999"
+      },
+      {
+        "locator": "Rule 73",
+        "id": "fdee962217e6bc5d0917b3cd849fc07b42af4b0c92b985d12f4ea512d1cc88ca",
+        "title": "Geographical Indications Rules 2002"
+      },
+      {
+        "locator": "Rule 31",
+        "id": "2a2579c7c90df3097645ac9b934d5fe277773c048159709e2246f3f4deb2f3b1",
+        "title": "Geographical Indications Rules 2002"
+      },
+      {
+        "locator": "Rule 111",
+        "id": "8ccceba395a6cd8b58f958832e04e97f3404f0d83c4aac061ba0250fc2cd6025",
+        "title": "Geographical Indications Rules 2002"
+      }
+    ],
+    "design": [
+      {
+        "locator": "Section 30",
+        "id": "305c3e7f9eb456df3b5d1319ba68e9dd1df69a7223dff43ab9d7f4a474b29bd9",
+        "title": "Designs Act 2000"
+      },
+      {
+        "locator": "Section 10",
+        "id": "27eb5c71fe8b1bf07a69fd81d57194823315e1583b89225a5b11b5e55b5eced1",
+        "title": "Designs Act 2000"
+      },
+      {
+        "locator": "Section 6",
+        "id": "b3a4337416876fcc28f808df64359a9a64da198351403943c268793c5762d620",
+        "title": "Designs Act 2000"
+      },
+      {
+        "locator": "Section 22",
+        "id": "6a8c510447230376077f6f56fec358a211ca87c548e4b4a52056e97f99d6d2b1",
+        "title": "Designs Act 2000"
+      },
+      {
+        "locator": "Section 42",
+        "id": "eb4fec0a41c3375aa34023ed64fdc59a32c6503478fa4015a0ad4469091d3103",
+        "title": "Designs Act 2000"
+      }
+    ],
+    "trademark": [
+      {
+        "locator": "Section 29",
+        "id": "84369b76b54411cb9736e6fd76736ad0b5d1cda09bbcf52bbaf4aca73067b8f9",
+        "title": "Trade Marks Act 1999"
+      },
+      {
+        "locator": "Section 49",
+        "id": "732033840444ebddbf64438b1e49ee23417611c75ce2e87239ad39e1d33b3f6f",
+        "title": "Trade Marks Act 1999"
+      },
+      {
+        "locator": "Section 16",
+        "id": "9beb387de98efdb0b799115df4e5233150c290d30ab4a122755eac07f18ea458",
+        "title": "Trade Marks Act 1999"
+      },
+      {
+        "locator": "Section 47",
+        "id": "36caca9ce3d27c3327f53d07c8cd2e1c79493fc1fc11b67c5623a245dcd4e9ce",
+        "title": "Trade Marks Act 1999"
+      },
+      {
+        "locator": "Section 30",
+        "id": "30aeb5521acccd27617438b952a660d9a7a2e897aa326773d2c199d515b0d625",
+        "title": "Trade Marks Act 1999"
+      }
+    ],
+    "copyright": [
+      {
+        "locator": "Section 31",
+        "id": "56d09794515cc89a0eb511107fd3a6dcdaca0f5abfa90504a1664e94f04b78f1",
+        "title": "Copyright Act 1957"
+      },
+      {
+        "locator": "Section 78",
+        "id": "fc03a127cc3bc44be270326256dbf8deff3fb9d59497fe84ff06b64105a5bc21",
+        "title": "Copyright Act 1957"
+      },
+      {
+        "locator": "Section 33",
+        "id": "6447ae3fb9687fa4b2becf869f4e98d95c3144ccd95bc3db2421acca54478120",
+        "title": "Copyright Act 1957"
+      },
+      {
+        "locator": "Section 40",
+        "id": "cf01ed36742653d91f31ab1cce388395bd67506cfdd718b06fa2302c9b2b692c",
+        "title": "Copyright Act 1957"
+      },
+      {
+        "locator": "Section 63",
+        "id": "c0e243ab4b47c4e5c6f9f68f26610bf07b22d1a872d0a68f025f273e3a759c89",
+        "title": "Copyright Act 1957"
+      }
+    ],
+    "plant_variety": [
+      {
+        "locator": "Section 2",
+        "id": "d0b2fca4669901d7d38fc00b5c9513a09a2a8f66c3e68a7843472102dc9d176c",
+        "title": "Protection of Plant Varieties and Farmers Rights Act 2001"
+      },
+      {
+        "locator": "Section 39",
+        "id": "b0c2f51c85bc2e5390abe4a85153d31c2a243bfa7de7d42977b20923de32bde1",
+        "title": "Protection of Plant Varieties and Farmers Rights Act 2001"
+      },
+      {
+        "locator": "Section 28",
+        "id": "2dcd160b79d9be4f36bde5c501c50b0f484aaa740d415cb8c106ccb704d22211",
+        "title": "Protection of Plant Varieties and Farmers Rights Act 2001"
+      },
+      {
+        "locator": "Section 15",
+        "id": "94cdbf013dc35009c63e8a8797dbd1e69f15afc053a19ac30a0ceab92bf83ab7",
+        "title": "Protection of Plant Varieties and Farmers Rights Act 2001"
+      },
+      {
+        "locator": "Section 23",
+        "id": "2567072d1324adb1ff622a11f27a7cc70137d4374315c353505d216c33470b70",
+        "title": "Protection of Plant Varieties and Farmers Rights Act 2001"
+      }
+    ],
+    "trade_secret": [
+      {
+        "locator": "Heading 2",
+        "id": "8c97f0eb0fee72f79d8041c4e26645cde87528f72c8048cabe3ba3e173f66fef",
+        "title": "India trade secret systems overview"
+      },
+      {
+        "locator": "Heading 7",
+        "id": "6947239f2534a75c7658eb918243b918723bdbbdfbec9b53d31f79e8e762ef7b",
+        "title": "India trade secret systems overview"
+      },
+      {
+        "locator": "Heading 3",
+        "id": "038170e7884b79971c0e0d3e2aa85abb8917cd80c66b99c21ecea46820be269d",
+        "title": "India trade secret systems overview"
+      },
+      {
+        "locator": "Heading 1",
+        "id": "e791e5542e687a59c4c33c9eb6cdad04874a1b06ba5d0e1a6ea5d413131dddbb",
+        "title": "India trade secret systems overview"
+      },
+      {
+        "locator": "Heading 5",
+        "id": "4c22e8659b545972dc0310ffc71c753e960d44f18670116bc0528bf4f7874959",
+        "title": "India trade secret systems overview"
+      }
+    ],
+    "cosmetics": [
+      {
+        "locator": "Rule 34",
+        "id": "d86d85487dfd4fb30db5afcae82b731df233784c5d370d86a9442283633ab1ec",
+        "title": "Cosmetics Rules 2020"
+      },
+      {
+        "locator": "Rule 20",
+        "id": "1d943239c7ffe2521ee01784594ac2df5e4f7fc56ad1471878fb69b13b686d65",
+        "title": "Cosmetics Rules 2020"
+      },
+      {
+        "locator": "Rule 17",
+        "id": "f75aa79a10ccd848f06783ea02a2cceb063253676fbc7e55b16532d9a74fb8a1",
+        "title": "Cosmetics Rules 2020"
+      },
+      {
+        "locator": "Rule 12",
+        "id": "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+        "title": "Cosmetics Rules 2020"
+      },
+      {
+        "locator": "Rule 14",
+        "id": "152723db92829a5b5df53574a20a2a662f6ac02156a32337d30f2c2a0edf238b",
+        "title": "Cosmetics Rules 2020"
+      }
+    ],
+    "drug_advertising": [
+      {
+        "locator": "Section 14",
+        "id": "769dd9a94e1c7cb7fe9bcabaf8e0c4484e08c17120eadd0e7da38b2776e9643b",
+        "title": "Drugs and Magic Remedies Act 1954"
+      },
+      {
+        "locator": "Section 2",
+        "id": "d694dbff8c175d9de3e8e49fa26db01fa3fb172d406d2761135771fb844a18bd",
+        "title": "Drugs and Magic Remedies Act 1954"
+      },
+      {
+        "locator": "Section 3",
+        "id": "d98140adc1860c0e70e25b6174153708b2620e1b2c06be5124b982d2899f0081",
+        "title": "Drugs and Magic Remedies Act 1954"
+      }
+    ],
+    "nutraceutical": [
+      {
+        "locator": "Regulation 7",
+        "id": "8c47e0dd09037f241f51957d0dc4cab35a1ee673909c3ae938ed566b28f2b51b",
+        "title": "Health Supplements and Nutraceuticals Regulations 2016"
+      },
+      {
+        "locator": "Regulation 3",
+        "id": "d7353d3de58ea6ea95d303c8112dd27db1e33bfd219c8818e0f4ae07e220c625",
+        "title": "Health Supplements and Nutraceuticals Regulations 2016"
+      },
+      {
+        "locator": "Regulation 8",
+        "id": "a4de8f459369a82d0128ba98532cba0a6f2856c47a7be9242a0d5310d0ecd00a",
+        "title": "Health Supplements and Nutraceuticals Regulations 2016"
+      },
+      {
+        "locator": "Regulation 6",
+        "id": "09ed2fd3427ec4e7cc1838cf806763e1079cf5347434db750add6a262d980398",
+        "title": "Health Supplements and Nutraceuticals Regulations 2016"
+      },
+      {
+        "locator": "Regulation 2",
+        "id": "e080c7b211686b55efd64bf2e1040d32d86bebae966d6fc90bf4d27d4b45c140",
+        "title": "Health Supplements and Nutraceuticals Regulations 2016"
+      }
+    ],
+    "pct": [
+      {
+        "locator": "Rule 12",
+        "id": "ff2cf43f6df24e3e34fdb48ba270cf0ccf01c81690f7ceac448acee9bda9ac27",
+        "title": "Regulations under the PCT January 2026 edition"
+      },
+      {
+        "locator": "Rule 48",
+        "id": "b65858a1cfd07d0b779ecddab92c46dd517dc51cc7c6c4e6c85895319b3fb999",
+        "title": "Regulations under the PCT January 2026 edition"
+      },
+      {
+        "locator": "Rule 93bis",
+        "id": "340c61c298605f0656aa6bdada4353be27e2f3a8cc919a6c9cd7030b75b97d67",
+        "title": "Regulations under the PCT January 2026 edition"
+      },
+      {
+        "locator": "Rule 90bis",
+        "id": "1c57f1037c12782287b7f9cb7c7dbafe93baa676d2f5dd256457b9db2c411c94",
+        "title": "Regulations under the PCT January 2026 edition"
+      },
+      {
+        "locator": "Rule 55",
+        "id": "258f90be3eb4c967a5f383bcb344d37e556268e95171231d64f77301fc96db4c",
+        "title": "Regulations under the PCT January 2026 edition"
+      }
+    ],
+    "trips": [
+      {
+        "locator": "Article 16",
+        "id": "bfc21f50beda64f8f37308eb2d59f2d720848e58a8a663bd2fc2c724ede0750c",
+        "title": "TRIPS Agreement Annex 1C"
+      },
+      {
+        "locator": "Article 24",
+        "id": "1af8877008943035d8cf2fa92ad6c285671cbe867d1cd59b3c44224ce7c47021",
+        "title": "TRIPS Agreement Annex 1C"
+      },
+      {
+        "locator": "Article 62",
+        "id": "3d0ee27b431bc6ad323f0b0db79ab31a1a02d014c41c9aa76cb224b761f39d33",
+        "title": "TRIPS Agreement Annex 1C"
+      },
+      {
+        "locator": "Article 70",
+        "id": "4deced1be5e55753cbed8cf0bf81956eef4dbc724a38cefea79c90e21e90deca",
+        "title": "TRIPS Agreement Annex 1C"
+      },
+      {
+        "locator": "Article 12",
+        "id": "6d395b5c535f2c00683400ecedcf7dca5025375239ca394b66eaabc260ae6b7b",
+        "title": "TRIPS Agreement Annex 1C"
+      }
+    ],
+    "cbd": [
+      {
+        "locator": "Article 15",
+        "id": "190e2e68d87ce6b3da8bfe7823f43b691679cd923dbb9239c7b2fa478d0c6c16",
+        "title": "Convention on Biological Diversity 1992"
+      },
+      {
+        "locator": "Article 28",
+        "id": "5ead4d21e672c94f7eba6eef21fc60b09ee693a20ff79f97d9335b2daaede95a",
+        "title": "Convention on Biological Diversity 1992"
+      },
+      {
+        "locator": "Article 21",
+        "id": "28f2e41bf37a2000583484a0fd9f3888f32645c71ba0a59ac630604465eb84fe",
+        "title": "Convention on Biological Diversity 1992"
+      },
+      {
+        "locator": "Article 16",
+        "id": "89b735c1a7f0d2818e0cdc41881167d775db534101781b634bc622f31321f714",
+        "title": "Convention on Biological Diversity 1992"
+      },
+      {
+        "locator": "Article 10",
+        "id": "40ce61ea2dcdb2a69b65c971abdbdb0369cfe84e99406623f37e9803c4829665",
+        "title": "Convention on Biological Diversity 1992"
+      }
+    ],
+    "nagoya": [
+      {
+        "locator": "Article 26",
+        "id": "0dfc04732e12ce480008b4c34d1774c0208b23ba0273300a5c0dfe486618e4eb",
+        "title": "Nagoya Protocol"
+      },
+      {
+        "locator": "Article 12",
+        "id": "e6a99551b7b3ac5a88c87be29d8f8dbe898e31b64c19308d1e382f8445daecce",
+        "title": "Nagoya Protocol"
+      },
+      {
+        "locator": "Article 21",
+        "id": "0d2e832de1233a2c31d364f3b4ffc61e6fac2b8090c8cce47f9fe0d72dcd06d2",
+        "title": "Nagoya Protocol"
+      },
+      {
+        "locator": "Article 22",
+        "id": "de7cd8a113c62da131d68c375eddb942dfd1d68c08181f96c4c680217239fb56",
+        "title": "Nagoya Protocol"
+      },
+      {
+        "locator": "Article 4",
+        "id": "ca030f1ff7a20e2a9d953ffe33bbd2f739b539dcec30ce6d2bc325fd4b5108ad",
+        "title": "Nagoya Protocol"
+      }
+    ],
+    "gratk": [
+      {
+        "locator": "Article 2",
+        "id": "ffa7bc3739a4bc631508df32f9374c9ebcd25c3db59079b46e1b53ee4d6c836f",
+        "title": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge"
+      },
+      {
+        "locator": "Article 3",
+        "id": "f6bfb96b334378d1f9fefe44947f4add6965c1eff8047f843c3c8efb29bb0782",
+        "title": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge"
+      },
+      {
+        "locator": "Article 6",
+        "id": "6614749544f2018dd50b0fc6b374b20eeb54575e0d143fd24b6979db56656e25",
+        "title": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge"
+      },
+      {
+        "locator": "Article 10",
+        "id": "8b93c6a041bc092f3d5783a394a899ea1f20a37765f0d6cc7416f834b57dad55",
+        "title": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge"
+      },
+      {
+        "locator": "Article 1",
+        "id": "143e9b069550539b80c0717bbaf6c0fc3c41f1bfca1e6692d3544382d9b6baa9",
+        "title": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge"
+      }
+    ],
+    "madrid": [
+      {
+        "locator": "Article 3",
+        "id": "0eb810de1e9c6a526b9e43b0643b66a2edc6ae4ddd5c60c474f07d04f84a00a4",
+        "title": "Madrid Protocol 2007 text"
+      },
+      {
+        "locator": "Article 8",
+        "id": "9ed1040af5ecaad6f900c440f39792560c454103164ae0cb1a7ca50379f2cde8",
+        "title": "Madrid Protocol 2007 text"
+      },
+      {
+        "locator": "Article 5",
+        "id": "b0d8eaba972d512239fbe2b71738bd786a53de2f603915e73e11b79778c10821",
+        "title": "Madrid Protocol 2007 text"
+      },
+      {
+        "locator": "Article 6",
+        "id": "e24e207fbd786e5327969ef2df9df93114d826e7248f78fbe124add49ee34dab",
+        "title": "Madrid Protocol 2007 text"
+      },
+      {
+        "locator": "Article 2",
+        "id": "9a77bffa8b5c86a57c0c5f01195de1fea134be4b7825ac1f503fad3c03e57faa",
+        "title": "Madrid Protocol 2007 text"
+      }
+    ],
+    "hague": [
+      {
+        "locator": "Article 11",
+        "id": "8520b00d9d657650f6d8b3e5f4674698a585fea97050fc9887e26192c3d6c280",
+        "title": "Geneva Act of the Hague Agreement 1999"
+      },
+      {
+        "locator": "Article 5",
+        "id": "574335e940bf68debdb61415d9b3e0f37a70af727aa96007debae31cc86c6e06",
+        "title": "Geneva Act of the Hague Agreement 1999"
+      },
+      {
+        "locator": "Article 1",
+        "id": "26d69297e554cdeca175183f63ad64d94be64395a8f50086129f65944bfb3766",
+        "title": "Geneva Act of the Hague Agreement 1999"
+      },
+      {
+        "locator": "Article 14",
+        "id": "ab7208c830fa3237cb83187f30f97393d109986f9b4cf66c9e787a8db7629361",
+        "title": "Geneva Act of the Hague Agreement 1999"
+      },
+      {
+        "locator": "Article 7",
+        "id": "41f17222e847641e697831d6d876a887378aa1e7d16eeea66fc9455e87270c70",
+        "title": "Geneva Act of the Hague Agreement 1999"
+      }
+    ],
+    "budapest": [
+      {
+        "locator": "Article 4",
+        "id": "5752e6b2c93a5ae390eac1692f030cf78e6c80eb960566db1cfb1e7a0007771f",
+        "title": "Budapest Treaty 1980 text"
+      },
+      {
+        "locator": "Article 2",
+        "id": "22dbfcc101e9d5b6bbfa58e8df697d70d2e02d1b528806b23e8df77e77ea63ba",
+        "title": "Budapest Treaty 1980 text"
+      },
+      {
+        "locator": "Article 3",
+        "id": "f43839bcc1afbb854fcb1dfe6f9db8a68c39f55a9c91f6d4ac0ed2bfa396a7f4",
+        "title": "Budapest Treaty 1980 text"
+      },
+      {
+        "locator": "Article 19",
+        "id": "6652b28b0429b4775a9ff8a09bc2d63afe1738344dd2f7d725ad556fbd0690fd",
+        "title": "Budapest Treaty 1980 text"
+      },
+      {
+        "locator": "Article 16",
+        "id": "1a067996e7f1c864235b3b7442b755a0398c7d6cc95e506a36f70124f710706b",
+        "title": "Budapest Treaty 1980 text"
+      }
+    ],
+    "eu_herbal": [
+      {
+        "locator": "Article 16h",
+        "id": "c98857602a1075ea8658240dc724dda709e38e1cd95063fbde37bec50e71dc21",
+        "title": "Directive 2004/24/EC on traditional herbal medicinal products"
+      },
+      {
+        "locator": "Article 16c",
+        "id": "de4b67b3c997e863a2efb32f33b9cb080856418b519e3793b0159a9d3c8212ed",
+        "title": "Directive 2004/24/EC on traditional herbal medicinal products"
+      },
+      {
+        "locator": "Article 16a",
+        "id": "b4ca984839b7dc128c7e31c1398926d72685bea3a1318b8d6f656752483d2968",
+        "title": "Directive 2004/24/EC on traditional herbal medicinal products"
+      },
+      {
+        "locator": "Article 16f",
+        "id": "9fffc1b8b6f811f74828ae09c7a49f3588205b5415ef677ae5538dbdfbb17157",
+        "title": "Directive 2004/24/EC on traditional herbal medicinal products"
+      },
+      {
+        "locator": "Article 16g",
+        "id": "adfaecb280a0195678410c84fa52b50c0a34825c8f871b5c0dbdfdf5a6dc4f15",
+        "title": "Directive 2004/24/EC on traditional herbal medicinal products"
+      }
+    ],
+    "us_botanical": [
+      {
+        "locator": "Heading VI.F",
+        "id": "95eed63448b41b3020009ded392f85f408418dfbd1c73eca3354ec93f4135c36",
+        "title": "Botanical Drug Development Guidance for Industry 2016"
+      },
+      {
+        "locator": "Heading III.A",
+        "id": "9550309f09a71d6d3df6502ca5985c89f7ee49c057c6ce742460aee4ec5393f7",
+        "title": "Botanical Drug Development Guidance for Industry 2016"
+      },
+      {
+        "locator": "Heading VI.A",
+        "id": "7e5fe57d6640bb62c40ba06b3a69a180f49e3542c4b983a429c5b851a6806a76",
+        "title": "Botanical Drug Development Guidance for Industry 2016"
+      },
+      {
+        "locator": "Heading I",
+        "id": "05b708e8b37f23a85217e9f183b83a21a18dfa8f04b4283f268e77dfc34d7c6c",
+        "title": "Botanical Drug Development Guidance for Industry 2016"
+      },
+      {
+        "locator": "Heading VI.D",
+        "id": "45455ea9e0059a025d0f708d9dd5f57f3e411b0c01f5f9a3e66c1e71ec607b6c",
+        "title": "Botanical Drug Development Guidance for Industry 2016"
+      }
+    ]
+  }
+}

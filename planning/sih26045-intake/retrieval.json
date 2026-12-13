@@ -1,0 +1,94 @@
+{
+  "targets": {
+    "ayush": [
+      "drug-act",
+      "Section 3"
+    ],
+    "gi": [
+      "gi-wipo",
+      "Section 11"
+    ],
+    "design": [
+      "designs",
+      "Section 2",
+      "Section 4"
+    ],
+    "trademark": [
+      "marks-wipo",
+      "Section 9"
+    ],
+    "copyright": [
+      "copyright-wipo",
+      "Section 14"
+    ],
+    "plant_variety": [
+      "plant-variety-wipo",
+      "Section 39"
+    ],
+    "trade_secret": [
+      "trade-secrets-guidance",
+      "Heading 2"
+    ],
+    "cosmetics": [
+      "cosmetics",
+      "Rule 12",
+      "Rule 13"
+    ],
+    "drug_advertising": [
+      "advertising-hp",
+      "Section 3"
+    ],
+    "nutraceutical": [
+      "nutraceuticals",
+      "Regulation 7"
+    ],
+    "pct": [
+      "pct-regs",
+      "Rule 12"
+    ],
+    "trips": [
+      "trips",
+      "Article 18"
+    ],
+    "cbd": [
+      "cbd-un",
+      "Article 15"
+    ],
+    "nagoya": [
+      "nagoya",
+      "Article 7",
+      "Article 12"
+    ],
+    "gratk": [
+      "gratk-text",
+      "Article 3"
+    ],
+    "madrid": [
+      "madrid",
+      "Article 6",
+      "Article 7"
+    ],
+    "hague": [
+      "hague",
+      "Article 5"
+    ],
+    "budapest": [
+      "budapest",
+      "Article 3"
+    ],
+    "eu_herbal": [
+      "eu-traditional",
+      "Article 16a"
+    ],
+    "us_botanical": [
+      "us-botanical",
+      "Heading VII.F"
+    ]
+  },
+  "missing_in_queue": [
+    "patent",
+    "food",
+    "biodiversity"
+  ],
+  "note": "Retrospective diagnostic locators from issuer text. Any listed target in top five counts, without legal adjudication. Missing headings count as misses. No claim of exhaustive relevance."
+}

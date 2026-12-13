@@ -12,7 +12,21 @@ Use local staging with the latest backend. In PowerShell, run .\scripts\run_stag
 4. Try **Check IP** for confidential know-how, or **Check marketing** with different draft and printed wording. These questions collect information for review. They do not search registries or certify packaging.
 5. In a new chat ask **What is Ayurveda Aahara?**. The definition should go to the existing retrieval flow without a product questionnaire.
 
-These explicit English commands enter guided review. Ordinary questions retain the existing dialogue, clarification and cited retrieval pipeline. English category responses carrying an assessment brief also surface open checks. Structured continuation uses the most recent compatible saved turn. Start another chat to change products. Free-form corrections outside the supported patterns, interrupted threads and translation parity need further evaluation. Unrecognised option answers can remain unknown. Dates and open text are user statements. No access-date calculation, definitive classification or personalised legal clearance is enabled.
+These English commands remain available for detailed intake. The shorter conversation below uses ordinary language. English category responses carrying an assessment brief also surface open checks. Structured continuation uses the most recent compatible saved turn. Dates and open text are user statements. No access-date calculation, definitive classification or personalised legal clearance is enabled.
+
+## Natural conversation follow-up
+
+In India mode, ask “Which category does my herbal oil belong to?” Reply “It's a food.” Then answer “No” to the disease claim question. Expect a food review starting point and an abstention without reviewed authority. Follow up with “What about sharing benefits with growers?” Expect one question about who obtains the resource. Try “Actually, it's a cosmetic” immediately after the food review in a separate run. The old claim answer should clear.
+
+Clear classification requests and short, unambiguous replies use local handling. Other wording goes through the existing interpreter. A first classification plan asking only about use can enter the same flow after the server resolves stated facts. The short path collects decisive product facts or one initial domain detail. The remaining checks stay open. Specific legal questions still need retrieval. No authority was added.
+
+### Verification
+
+* Checkpoint 905eb87 froze 17 tests before implementation. Seven safeguards passed on the original code. Ten conversation cases required an unexpected model call. All 17 passed after implementation, along with four additional regression cases at fb64dc4. This measures local handling of selected examples. It cannot establish broad intent accuracy.
+* The existing normalized-facts test caught a duplicate question during development. Resolving evidence of user statements before semantic routing fixed it. The full offline suite passed 824 tests with 36 skips, up from 803 passes with the same skip count. The database-enabled run of test_m3_flow, test_m3_contract and test_natural_review passed 47 tests including synthetic rollback checks. The question and voice suites passed 7 and 16 tests respectively.
+* Local timing used tests.test_m3_flow.turn with the fixture pipeline and a mock interpreter. Repeat “Can you help me classify my herbal capsules?”, “It is a food.” and “No” 100 times with fresh history. Across 300 turns, median time was 0.37 ms and p95 was 0.53 ms. Interpreter, embedding and generation calls were zero. These timings exclude HTTP, persistence, rendering and live provider latency.
+* Hindi, Romanized Hindi and Marathi prompts and option handling were tested with controlled input. Translation and semantic planner outputs were simulated. Live paraphrase recall, native-speaker quality, full browser interaction and end-to-end latency remain unverified. Some portal labels remain in English. Localized checks summarize domains and omit the detailed English missing-field list. Unrecognized option answers can remain unknown. Interrupted conversations and ambiguous product switches still need evaluation.
+* The earlier legal review gates and live retrieval limitations below remain open. No independent legal accuracy or minimum-question score follows from these tests.
 
 ## Evidence and release constraints
 

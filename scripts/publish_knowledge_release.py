@@ -14,6 +14,17 @@ from backend.knowledge import KnowledgeStore,role_ids
 from backend.knowledge_models import identity,digest
 
 
+def publication_batches(prefix, version_ids):
+    """A reviewed manifest can span immutable indexing batches. Never select a batch."""
+    ids=sorted(set(version_ids))
+    if (not re.fullmatch(r'knowledge-[a-z0-9-]{5,75}',prefix) or not ids
+            or len(ids)!=len(version_ids) or any(not re.fullmatch('[a-f0-9]{64}',v) for v in ids)):
+        raise ValueError('Unique version hashes and a bounded release prefix required.')
+    key=identity(prefix,*ids)[:16]
+    return [(f'{prefix}-{key}-{start//150+1:04d}',ids[start:start+150])
+            for start in range(0,len(ids),150)]
+
+
 def publish(store,settings,release,version_ids,actor,embedder,tokenizer,cache=None):
     from backend.embeddings import CF_MODEL,CF_REVISION
     if (settings.embedding_backend,settings.embedding_model,settings.embedding_revision)!=('cloudflare',CF_MODEL,CF_REVISION):
@@ -74,7 +85,7 @@ def publish(store,settings,release,version_ids,actor,embedder,tokenizer,cache=No
         manifest={'versions':version_ids,'model':settings.embedding_model,'revision':settings.embedding_revision,'dimensions':1024}
         store.event(conn,'publication',release,'sealed',actor,{**manifest,'sha256':identity(manifest)})
     return {'release':release,'status':'published_not_selected','passages':len(rows),
-        'activation':'After review, set KNOWLEDGE_EXTRA_RELEASE to this exact release on staging. Blank rolls back the added index.'}
+        'activation':'Seal and verify a dependency-complete reviewed manifest before channel selection.'}
 
 
 def embed_reviewed(rows,embedder,cache=None):
@@ -108,10 +119,16 @@ def main():
     parser.add_argument('--release',required=True)
     selection=parser.add_mutually_exclusive_group(required=True)
     selection.add_argument('--version',action='append')
+    selection.add_argument('--reviewed-ids',type=Path,
+        help='JSON array of reviewed IDs. Index in resumable batches without selecting a channel.')
     selection.add_argument('--manifest',type=Path,help='Prepared aahara-candidates-v1 manifest; every version still needs review.')
     parser.add_argument('--reviewer-id',type=UUID,required=True)
     args=parser.parse_args()
     versions=args.version
+    if args.reviewed_ids:
+        versions=json.loads(args.reviewed_ids.read_bytes())
+        if not isinstance(versions,list) or not all(isinstance(v,str) for v in versions):
+            parser.error('Expected a JSON array of reviewed version IDs')
     if args.manifest:
         from scripts.prepare_aahara import PDF_SHA
         manifest=json.loads(args.manifest.read_text(encoding='utf-8'))
@@ -126,8 +143,11 @@ def main():
     if (settings.embedding_model,settings.embedding_revision)!=(CF_MODEL,CF_REVISION):raise ValueError('Cloudflare BGE-M3 profile required.')
     tokenizer=Tokenizer.from_file(str(ROOT/'data/models/bge-m3/5617a9f61b028005a4858fdac845db406aefb181/tokenizer.json'))
     repo=Repository(settings)
-    try:print(json.dumps(publish(KnowledgeStore(repo),settings,args.release,versions,args.reviewer_id,CloudflareEmbedder(settings),tokenizer,
-        cache=ROOT/'data/processed/knowledge-embedding-cache')))
+    try:
+        batches=publication_batches(args.release,versions) if args.reviewed_ids else [(args.release,versions)]
+        for name,ids in batches:
+            print(json.dumps(publish(KnowledgeStore(repo),settings,name,ids,args.reviewer_id,
+                CloudflareEmbedder(settings),tokenizer,cache=ROOT/'data/processed/knowledge-embedding-cache')),flush=True)
     finally:repo.close()
 
 

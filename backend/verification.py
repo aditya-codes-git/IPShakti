@@ -12,6 +12,44 @@ LEGAL_CONCEPTS = (
 )
 
 
+def unsupported_entitlement(claim, quote):
+    """A downstream entitlement or silence cannot prove a right to obtain protection."""
+    if re.search(r"\b(?:does not (?:limit|restrict|exclude|prohibit)|no (?:express )?(?:bar|restriction|prohibition)|silent on)\b", claim):
+        if claim in quote:
+            return False
+        if not re.search(r"\b(?:without restriction|unrestricted|no restriction|shall not restrict|does not restrict)\b", quote):
+            return True
+    # A list of necessary tests is not affirmative support for an individual outcome.
+    if re.search(r'\b(?:may|can|could|will|would)\s+(?:be\s+)?(?:patentable|registrable|eligible|qualify|obtain|secure)\b', claim):
+        if not re.search(r'\b(?:patentable|registrable|eligible|qualifies for|obtain|secure|entitled)\b',quote):
+            return True
+    acquisition = r"\b(?:apply for|obtain|secure|qualif\w* for|eligible for|entitled to (?:apply|register)|can be (?:patented|registered))\b"
+    granted = r"\b(?:patentee|registered (?:proprietor|holder|owner)|exclusive right|rights? conferred)\b"
+    return bool(re.search(acquisition,claim) and re.search(granted,quote)
+                and not re.search(acquisition,quote))
+
+
+def misplaced_exception(claim, quote):
+    """An exception referring back to a specific branch cannot qualify a different one."""
+    premise, delimiter, _ = claim.partition(' unless ')
+    if not delimiter:
+        return False
+    source, delimiter, condition = quote.partition(' unless such ')
+    if not delimiter:
+        return False
+    # The exact repeated noun phrase identifies an antecedent. If ambiguous,
+    # leave it to semantic review. Never infer extra exceptions from silence.
+    words = re.findall(r'[a-z]+', condition)
+    for length in range(min(5,len(words)),0,-1):
+        phrase = r'\b' + ' '.join(words[:length]) + r'\b'
+        antecedents = list(re.finditer(phrase,source))
+        if len(antecedents)==1:
+            return not re.search(phrase,premise) and bool(re.search(r'\bor\b',source[:antecedents[0].start()]))
+        if antecedents:
+            break
+    return False
+
+
 def independent_groups(answer, evidence, metadata):
     if answer.abstain:
         return []
@@ -153,6 +191,12 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             matched_quote=matches[0]
             quote_normalized=normalize(matched_quote)
         cited_text = normalize(' '.join(packet[i].text for i in ids))
+        if misplaced_exception(claim_normalized,quote_normalized):
+            errors.append('Keep the exception attached to its own named subject or omit the unrelated branch.')
+            continue
+        if unsupported_entitlement(claim_normalized, quote_normalized):
+            errors.append('The quotation does not establish this entry condition or absence of restrictions. Cite an affirmative rule or omit the inference.')
+            continue
         # Legal concepts in a claim need a basis in its own citation. A different
         # passage elsewhere in the answer cannot supply the missing premise.
         if any(re.search(pattern,claim_normalized) and not re.search(pattern,cited_text)
@@ -197,8 +241,25 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         # Prevent a model from attaching a real quote to an invented statutory locator.
         references = reference_text(claim.text)
         locators = re.findall(r'\b(?:section|article|rule|regulation|guideline|recipe)\s+\d+[a-z]*(?:\.\d+)?(?:\s*\([a-z0-9]+\))*', references, re.I)
+        # A long provision may list multiple sibling tests. If the selected
+        # excerpt names a sibling explicitly, that branch must be cited.
+        branch = r'\b(section|article|rule|regulation)\s+(\d+[a-z]*)\s*\(([a-z0-9]+)\)'
+        cited_branches = re.findall(branch,reference_text(matched_quote))
+        if any(any((kind,num)==(k,n) for k,n,_ in cited_branches)
+               and (kind,num,part) not in cited_branches
+               and not any((kind,num,part) in re.findall(branch,reference_text(packet[i].locator)) for i in ids)
+               for kind,num,part in re.findall(branch,references)):
+            errors.append('The quoted branch differs from the cited sub-provision.')
+            continue
         if any(not any(pinpoint_supported(loc, packet[i]) for i in ids) for loc in locators):
             errors.append('A legal pinpoint did not match the cited passage.'); continue
+        # A numbered paragraph must be attached to the cited text. A nearby
+        # paragraph in a different part of the same instrument is insufficient.
+        paragraphs = re.findall(r'\b(?:paragraph|para\.?)\s+(\d+[a-z]*)\b',references)
+        if any(not re.search(r'(?:\b(?:paragraph|para\.?)\s+|\(|(?:^|\n)\s*)'+re.escape(n)+r'(?:\)|\.|\b(?!\w))',
+                             (packet[ids[0]].locator+'\n'+packet[ids[0]].text).casefold()) for n in paragraphs):
+            errors.append('The cited paragraph number is missing from the evidence.')
+            continue
         children = re.findall(r'\bsub(section|rule|regulation)\s*\(?\s*(\d+[a-z]*)\s*\)?', references)
         def child_supported(kind, number, source):
             body = reference_text(source.text)

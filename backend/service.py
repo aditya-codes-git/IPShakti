@@ -261,20 +261,29 @@ class ChatService:
             started = time.monotonic()
             fallback_reason = None
             queries = [issue_query(issue, intent_question) for issue in issues] if planned else [query]
+            from .question_planning import requested_references
             if planned and user_query and user_query!=intent_question:
                 # Preserve user vocabulary alongside planner expansions. Never
                 # append to exact provision lookups or introduce new locators.
-                from .question_planning import requested_references
                 if not requested_references(user_query):
                     queries=[q if issue.requested else q+'\n'+user_query
                              for q,issue in zip(queries,issues)]
             semantic_queries = [(semantic_question + '\n' + issue.focus) if semantic_question else text
                                 for issue, text in zip(issues, queries)] if planned else [semantic_question or query]
+            # Keep one independent search lane per open topic. A predicted legal
+            # objective must not replace the user's semantic query with a locator.
+            direct = {}
+            if planned and user_query and not requested_references(user_query):
+                for issue in issues:
+                    if not issue.requested and not issue.anchors and issue.focus != user_query:
+                        direct.setdefault(issue.topic, user_query)
             try:
                 from .question_planning import REFERENCE
                 exact_only = (self.settings.exact_lookup_without_embedding and planned
                               and bool(queries) and all(REFERENCE.fullmatch(q) for q in queries))
-                vectors = [None] * len(queries) if exact_only else self.embedder.encode(semantic_queries)
+                vectors = [None] * len(queries) if exact_only else self.embedder.encode(
+                    semantic_queries + ([user_query] if direct else []))
+                raw_vector = vectors.pop() if direct else None
                 if len(vectors) != len(semantic_queries):
                     raise ValueError('Embedding batch did not match planned queries.')
                 vector = vectors[0]
@@ -282,6 +291,7 @@ class ChatService:
                 if self.settings.embedding_backend != 'cloudflare':
                     raise
                 vector = None
+                raw_vector = None
                 vectors = [None] * len(queries)
                 status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
                 fallback_reason = ('rate_limit_or_quota' if status == 429 else
@@ -294,6 +304,13 @@ class ChatService:
                       for issue, text, embedding in zip(issues, queries, vectors)] if planned else [self.repository.search(query, vector,
                       scope.jurisdiction, topic,**date_options)
                       for topic in topics]
+            if direct:
+                from .question_planning import merge_rankings
+                raw = {topic:self.repository.search(text, raw_vector, scope.jurisdiction, topic, **date_options)
+                       for topic,text in direct.items()}
+                groups = [merge_rankings(raw[issue.topic],group)
+                          if issue.topic in raw and not issue.requested and not issue.anchors else group
+                          for issue,group in zip(issues,groups)]
             if any(source.jurisdiction != scope.jurisdiction for group in groups for source in group):
                 return ChatResponse(**base, status='abstained', message='The returned sources did not match the selected jurisdiction.')
             if recipe_catalog:

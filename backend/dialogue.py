@@ -117,6 +117,11 @@ Put the primary legal domain FIRST. Include every independently requested subjec
 comparison or decision. For open protection strategy consider each plausible mechanism for the assets
 described, including secrecy and potential technical innovation. Do not assume novelty or confidentiality.
 Omit incidental, negated and unrelated domains. Never infer rights solely from industry or ingredients.
+Determine the stage of the request before choosing the objective. Obtaining protection, whether
+an asset qualifies and statutory bars are eligibility even when phrased as a request for permission.
+Rights concerns what a holder controls AFTER grant or registration, or comparison of rights.
+Keep each distinct asset and operation in search. A foreign participant does not switch the
+governing jurisdiction. Distinguish a named regulated product class from broader industry labels.
 Set objective to rights for scope or comparison of rights, eligibility for protection criteria or options,
 prior_art for searching previous disclosures and examination databases, otherwise other.
 Preserve the exact name of a requested register or information service. Include it in follow-up search.
@@ -129,12 +134,16 @@ Match the requested operation to the governing subject. A qualifying adjective, 
 or product type is not an independent legal question. Use other as objective for procedure,
 timelines, duties and formalities. Use eligibility only for criteria to obtain protection.
 Use trademark for trading names, copyright for original expression and art, design for industrial appearance, gi for place-linked goods,
-plant_variety for breeders, trade_secret for confidential knowledge and patent for inventions.
+plant_variety for varieties, growers' and breeders' rights and dealings in propagating material,
+trade_secret for confidential knowledge and patent for technical inventions.
+Do not add a route just because the requested protection is described as intellectual property.
+For exercise of existing rights, identify the specific right and holder before considering alternatives.
 Treaty scope: budapest covers recognition of microorganism deposits, madrid covers international marks,
 hague covers international designs, pct covers international patent filing, nagoya covers access and benefit sharing.
 Use drug_advertising for drug promotion and Magic Remedies law, cosmetics for cosmetic regulation,
 ayush for traditional medicine categories and drug definitions (including proprietary medicines),
-food for food rules and dietary labelling, nutraceutical for regulated supplements,
+nutraceutical for health supplements, dietary supplements and their claims or labelling,
+food for ordinary foods and Ayurveda Aahara. Never assume one regulated category is another.
 biodiversity for biological access, provenance, cultivation records and sharing.
 Distinguish disclosure at patent offices under gratk from benefit sharing under nagoya.
 Use cbd for the parent convention, trips for WTO standards, eu_herbal for EU herbal products
@@ -209,6 +218,8 @@ class DialogueInterpreter:
         # answer generation still follows the existing difficulty-based routing.
         dedicated_planning = bool(self.settings.groq_language_api_key)
         order = ('groq','nvidia') if language_work or dedicated_planning else ('nvidia','groq')
+        if set(self.providers)=={'ollama'}:
+            order = ('ollama',)
         errors=[]
         for name,repair in [(name,repair) for name in order for repair in (False,True)]:
             if repair and (not errors or errors[-1]['provider']!=name or errors[-1]['outcome']!='invalid_plan'):
@@ -601,7 +612,8 @@ def respond(service, request, rows):
             return result(Scope(request.jurisdiction).switch(service.settings.corpus_release,decision.language),payload,snapshot)
     gaps = [d for d in domains if d in DIRECTORY]
     indexed = [d for d in domains if d in INDEXED]
-    if gaps and decision.kind=='legal' and service.settings.knowledge_channel:
+    if gaps and decision.kind=='legal' and (service.settings.knowledge_channel or
+            getattr(service.repository, 'additional_topics', False) is True):
         # A reviewed release can activate additional topics without a dialogue code change.
         try:
             available = service.repository.eligible_topics(request.jurisdiction,request.legal_as_of)

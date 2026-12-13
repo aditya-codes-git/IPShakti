@@ -43,6 +43,17 @@ def requested_references(question):
     return list(dict.fromkeys(references))
 
 
+def merge_rankings(original, expanded):
+    """Reserve the first slot for the original question, then alternate distinct results."""
+    from itertools import zip_longest
+    seen = {}
+    for pair in zip_longest(original, expanded):
+        for source in pair:
+            if source is not None:
+                seen.setdefault(source.id, source)
+    return list(seen.values())
+
+
 def issue_query(issue, question):
     return issue.anchors[0] if issue.requested else question + '\nFocus: ' + issue.focus
 

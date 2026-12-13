@@ -12,6 +12,62 @@ from .quote_spans import SelectedSpanAnswer, PlannedSpanAnswer, quote_packet, re
 from .generation_recovery import ProviderRefusal, PresentationError, request_timeout, remember_provider_failure
 
 
+def question_fields(question):
+    """Separate current task from search hints and earlier context in both model calls."""
+    head, separator, tail = question.partition('\nCurrent user message (verbatim): ')
+    if not separator:
+        return {'question':question}
+    current, _, history = tail.partition('\nUser-supplied subject (not legal evidence; current facts supersede older details): ')
+    if not current.strip():
+        return {'question':question}
+    return {'earlier_context_only':history, 'search_hint_only':head, 'question':current}
+
+
+def audit_schema(count, translation):
+    """One required decision per claim prevents missing and overlapping index lists."""
+    fields = {'basis':{'type':'string'}, 'supported':{'type':'boolean'},
+              'relevant':{'type':'boolean'}, 'scope_preserved':{'type':'boolean'}}
+    entry = {'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}
+    props = {f'claim_{i}':entry for i in range(count)}
+    if translation:
+        props.update(translations_faithful={'type':'boolean'},language_correct={'type':'boolean'})
+    return {'type':'object','properties':props,'required':list(props),'additionalProperties':False}
+
+
+def audit_partition(text, count, translation):
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError('Duplicate audit decision')
+        return dict(pairs)
+    values = json.loads(text, object_pairs_hook=unique)
+    # Older structured-output adapters return an exhaustive index partition.
+    # Keep the original strict validator and veto handling for that protocol.
+    legacy = {'supported_claim_indices','unsupported_claim_indices'}
+    optional = {'irrelevant_indices','scope_error_indices'}
+    if translation:
+        legacy.update(('translations_faithful','language_correct'))
+    if isinstance(values,dict) and legacy <= values.keys() <= legacy | optional:
+        return text
+    expected = audit_schema(count,translation)['properties']
+    if not isinstance(values,dict) or values.keys()!=expected.keys():
+        raise ValueError('Incomplete audit')
+    result = dict(supported_claim_indices=[], unsupported_claim_indices=[],
+                  irrelevant_indices=[], scope_error_indices=[])
+    for i in range(count):
+        key = f'claim_{i}'
+        item = values.pop(key)
+        if (not isinstance(item,dict) or item.keys()!=expected[key]['properties'].keys()
+                or not isinstance(item['basis'],str) or not item['basis'].strip()
+                or any(type(item[k]) is not bool for k in ('supported','relevant','scope_preserved'))):
+            raise ValueError('Invalid claim judgment')
+        if not item['relevant']:
+            result['irrelevant_indices'].append(i)
+        if not item['scope_preserved']:
+            result['scope_error_indices'].append(i)
+        result['supported_claim_indices' if all(item.values()) else 'unsupported_claim_indices'].append(i)
+    return json.dumps({**result,**values})
+
+
 def answer_json(text, model):
     """Reject empty/default-filled and contradictory wire answers before verification."""
     def unique(pairs):
@@ -141,6 +197,35 @@ class Generator:
 
     @observed('provider_request')
     def _request(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
+        if schema.get('title') == 'TranslatedTexts':
+            # Array length alone cannot protect claim alignment on long packets.
+            fields = {f'text_{i}':v for i,v in enumerate(packet['texts'])}
+            wire = {'type':'object','properties':{k:{'type':'string'} for k in fields},
+                    'required':list(fields),'additionalProperties':False}
+            response = self._send(system+' Translate each field independently and retain its key.',
+                                  fields,wire,output_tokens)
+            candidate = response['candidates'][0]
+            if candidate.get('finishReason') == 'STOP':
+                parts = candidate['content']['parts']
+                data = json.loads(''.join(p.get('text','') for p in parts if not p.get('thought')))
+                if not isinstance(data,dict) or data.keys()!=fields.keys():
+                    raise ValueError('Translation fields do not match')
+                candidate['content']['parts'] = [{'text':json.dumps({'texts':[data[k] for k in fields]})}]
+            return response
+        if schema.get('title') in ('SupportCheck','TranslationSupportCheck'):
+            count = len(packet['claims'])
+            translation = 'translation_pairs' in packet
+            envelope = self._send(system, packet, audit_schema(count,translation),
+                                  max(output_tokens, 320 + count*130))
+            candidate = envelope['candidates'][0]
+            if candidate.get('finishReason') == 'STOP':
+                parts = candidate['content']['parts']
+                text = ''.join(p.get('text','') for p in parts if not p.get('thought'))
+                candidate['content']['parts'] = [{'text':audit_partition(text,count,translation)}]
+            return envelope
+        return self._send(system,packet,schema,output_tokens)
+
+    def _send(self, system, packet, schema, output_tokens):
         # A complete provider attempt is owned by ChatService: generation,
         # quote/citation validation and the separate support check all use the
         # same provider. ChatService owns difficulty routing and bounded fallback.
@@ -250,8 +335,10 @@ class Generator:
         from .assessment import assessment_brief
         if self.settings.corpus_release == PHASE1_RELEASE:
             passages, spans = quote_packet(evidence)
-            packet = {'question': question, 'user_reported_facts': facts.model_dump(),
+            packet = {**question_fields(question), 'user_reported_facts': facts.model_dump(),
                       'jurisdiction': jurisdiction, 'evidence': passages}
+            if '\nCurrent user follow-up: ' in question:
+                packet['latest_request'] = question.rsplit('\nCurrent user follow-up: ',1)[1].split('\nRetrieve fresh',1)[0]
             brief = assessment_brief(question, facts)
             if brief is not None:
                 packet['assessment_task'] = brief
@@ -271,6 +358,12 @@ Do not substitute a related rule for an explanation of the requested subject. Pr
 more are needed for separate issues. Avoid textbook lists. On follow-ups explain what changed
 or directly answer the new question. Do not repeat the whole earlier explanation.
 A product description cannot prove that a particular legal category or listing applies.
+Treat search issues as fallible retrieval hints. Start with the specific action and legal
+stage in the question. Prefer applicable exceptions or exclusions to generic criteria.
+Do not infer entry conditions from powers after registration. Keep distinct regimes
+separate even if they cover similar products. If a requested condition is missing,
+state the narrower supported rule and leave the condition unresolved. Avoid padding
+the answer with procedures or generic background that cannot affect this question.
 ''' + SYSTEM[end:]
             if question_plan and question_plan[0].get('unavailable_domains'):
                 system += '''\nThis is a partial research task. Answer ONLY the requested issues with evidence.
@@ -326,7 +419,7 @@ For a proposed disease-related label statement, discuss it against the cited cla
 State source-backed prerequisites before any labelling checklist; botanical ingredients alone do not establish eligibility.
 For a category issue, prioritize the definition and category/recipe prerequisites in at most two claims. Do not introduce separate age or manufacturing topics merely because they appear in the same general provision.
 For food_recipe, address the specifically named recipe before generic requirements. Cite the recipe entry itself for its name, reference, ingredients or precautions; an order announcing the list does not prove a particular entry. Explain that matching a name does not establish the user's formulation matches it.
-For pre-printing label checks, prioritize the mandatory product designation, logo and dietary warning before secondary details. Preserve any applicability conditions. The application separately lists unresolved or omitted checks.
+For a specific label question answer only the requested element. Keep each condition attached to its own item. For an open checklist prioritize mandatory declarations. The application separately lists unresolved or omitted checks.
 Use concise practical check wording only for requirements explicitly present in the passages. Never invent a licence, approval, schedule entry or individual eligibility decision.
 Do not fill gaps with generic neighbouring rules. Unsupported issues may have no claims; the application will identify those gaps.
 Return at most eight narrow claims across the issues, not eight claims per issue.'''
@@ -396,14 +489,33 @@ Reject any transfer of an action, amount or exception from one branch of a rule 
 Check the actor, activity, object and territory separately. Reject an answer about a different
 actor's powers when asked about the user's own permission. Silence cannot establish a restriction.'''
         if question is not None:
-            packet['current_question'] = question
+            task = question_fields(question)
+            packet['current_question'] = task.pop('question')
+            packet.update(task)
+            if '\nCurrent user follow-up: ' in question:
+                packet['latest_request'] = question.rsplit('\nCurrent user follow-up: ',1)[1].split('\nRetrieve fresh',1)[0]
+            # Review the draft against potential exceptions the writer did not cite.
+            # These are veto context only and cannot supply missing support.
+            context = []
+            remaining = 3200
+            for item in evidence:
+                if item.id not in used and len(item.text) <= remaining:
+                    context.append(dict(title=item.title,locator=item.locator,text=item.text))
+                    remaining -= len(item.text)
+            if context:
+                packet['uncited_context_for_conflicts_only'] = context
+                system += '\nCheck uncited context for contrary rules, exclusions or qualifications. Never use it to support a claim. Do not reject an applicable exclusion simply because the source lists it without repeating the chapter heading.'
             system += '''\nAlso check relevance to current_question. Its latest user request is the task; earlier subject text only resolves context.
 A search rewrite cannot add a requested issue. Reject claims about separate activities the user
 never mentioned, even if common in the same industry. A general question about starting a business
 does not establish that the user is applying for IP rights.
 Mark a claim unsupported if it is a tangential legal definition or rule that does not address any requested point,
 even when its quotation is genuine. Do not require every claim to answer the entire question or decide product eligibility.
-A narrow general rule relevant to the requested explanation can pass. Never treat the question itself as evidence.'''
+A narrow general rule relevant to the requested explanation can pass. Never treat the question itself as evidence.
+For each claim compare the requested regime, legal stage and action against the quote.
+Reject a post-grant entitlement offered as entry criteria, a different regulated class,
+or any conclusion inferred from what the source does not say. A topic match alone is
+insufficient. A partial point must materially help resolve the user's specific decision.'''
         schema = SupportCheck
         if translation_pairs is not None:
             from .models import TranslationSupportCheck
@@ -420,12 +532,13 @@ The supplied source passages and exact quotes remain unchanged context; they mus
 Every translated claim is in translation_pairs beginning at position 3, in the same order as claims.
 Mark unsupported any claim that fails fidelity to its original. All prose pairs, including limitations,
 still require faithful meaning and the requested language.'''
-        system += '''\nBefore deciding overall support, record independent vetoes by claim index.
-When auditing translation only, assess these errors relative to the original wording.
-In irrelevant_indices include claims that do not answer the requested subject, action or latest
-follow-up, even if true in isolation. In scope_error_indices include any claim that drops a
-material qualification, combines separate alternatives, changes the actor or generalizes an example.
-Use [] for no errors. Also place every failed claim in unsupported_claim_indices.'''
+        system += '''\nFor each claim independently record a short basis identifying the controlling
+words or missing premise (under 25 words). Then decide supported, relevant and scope_preserved.
+Supported requires affirmative evidence for every assertion. If a duty becomes optional or
+silence becomes permission, mark false. Relevant requires addressing the requested action
+or latest follow-up, even if true in isolation. Scope requires preserving actor, conditions,
+exceptions, alternatives and category. For translation, judge these flags against the original.
+Use the claim_N fields with zero-based claim indices. Never use source indices.'''
         wire_schema = schema.model_json_schema()
         for field in ('supported_claim_indices', 'unsupported_claim_indices','irrelevant_indices','scope_error_indices'):
             wire_schema['properties'][field]['items']['enum'] = list(range(len(claims)))

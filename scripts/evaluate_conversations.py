@@ -1,5 +1,6 @@
 """Read-only staging probes. Use synthetic prompts only. No account history."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
@@ -14,6 +15,19 @@ from backend.repository import Repository
 from backend.service import ChatService
 from backend.answer_policy import valid_packet
 from psycopg.conninfo import make_conninfo
+
+
+class ProbeRepository(Repository):
+    @property
+    def pool(self):
+        return self
+
+    @contextmanager
+    def connection(self):
+        with super().pool.connection() as conn:
+            # Transaction poolers may discard startup parameters.
+            conn.execute('set transaction read only')
+            yield conn
 
 CASES = [
     ('food','India','Where would my spiced sesame oil fit as a product?', 'We eat it with rice. No health claims.','Does using a family recipe change that?'),
@@ -68,7 +82,12 @@ def main():
     parser.add_argument('--manual',action='store_true')
     parser.add_argument('--transfer',action='store_true')
     parser.add_argument('--validation',type=Path)
+    parser.add_argument('--local-model',help='Unverified development only. Use an installed Ollama model for text generation.')
+    parser.add_argument('--unverified-development',action='store_true',
+        help='Synthetic prompts only. Send pinned public intake excerpts to configured model providers.')
     args=parser.parse_args()
+    if args.local_model and (not args.unverified_development or args.workers!=1):
+        parser.error('Local model requires --unverified-development and one worker')
     if args.validation and (args.manual or args.transfer or args.unseen or args.cases):
         parser.error('Run a new validation set separately')
     if args.transfer and (args.manual or args.unseen or args.cases):
@@ -77,11 +96,25 @@ def main():
     if settings.app_env!='staging':
         raise SystemExit('Staging only')
     settings.database_url=make_conninfo(settings.database_url,options='-c default_transaction_read_only=on -c statement_timeout=20000')
-    repo=Repository(settings)
+    repo=ProbeRepository(settings)
+    if args.unverified_development:
+        if not args.validation or not args.output.name.endswith('.unverified.jsonl'):
+            parser.error('Supply synthetic --validation prompts and a new *.unverified.jsonl file')
+        from scripts.unverified_corpus import ExperimentalCorpus, WARNING
+        repo=ExperimentalCorpus(repo,offline=bool(args.local_model))
     def run(case):
         name,scope,*messages=case
         engine=ChatService(settings,repo,create_embedder(settings),Generator(settings),
             Generator(settings,'nvidia') if settings.nvidia_api_key else None, fallback_only_capacity=True)
+        if args.local_model:
+            from backend.dialogue import DialogueInterpreter
+            from scripts.unverified_corpus import LocalExperiment
+            local = LocalExperiment(settings,args.local_model)
+            from backend.embeddings import LexicalRetriever
+            engine=ChatService(settings,repo,LexicalRetriever(),local)
+            engine.dialogue_interpreter=DialogueInterpreter(settings)
+            engine.dialogue_interpreter.providers={'ollama':local}
+            engine.languages.providers=lambda:[local]
         rows=[]
         for question in messages:
             req=SavedTurnRequest(id=uuid4(),question=question,jurisdiction=scope)
@@ -108,6 +141,12 @@ def main():
             except Exception as exc:
                 record.update(status='error',error=type(exc).__name__)
             record['seconds']=round(perf_counter()-start,2)
+            if args.unverified_development:
+                record.update(unverified=True,warning=WARNING,local_model=args.local_model,
+                    message=WARNING+' '+record.get('message',''),
+                    experimental_sources=[dict(id=e.id,url=e.url,locator=e.locator)
+                        for e in answer.evidence if e.review_status=='unverified']
+                        if record['status']!='error' else [])
             with lock:
                 out.write(json.dumps(record,ensure_ascii=False)+'\n')
                 out.flush()

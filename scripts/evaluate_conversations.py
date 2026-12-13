@@ -66,7 +66,10 @@ def main():
     parser.add_argument('--unseen',action='store_true')
     parser.add_argument('--workers',type=int,choices=(1,2,3),default=1)
     parser.add_argument('--manual',action='store_true')
+    parser.add_argument('--transfer',action='store_true')
     args=parser.parse_args()
+    if args.transfer and (args.manual or args.unseen or args.cases):
+        parser.error('Run the entire transfer set separately')
     settings=Settings(_env_file='.env.staging')
     if settings.app_env!='staging':
         raise SystemExit('Staging only')
@@ -108,6 +111,8 @@ def main():
     lock=Lock()
     with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(args.workers) as pool:
         cases = MANUAL if args.manual else UNSEEN if args.unseen else CASES
+        if args.transfer:
+            cases=json.loads((Path(__file__).resolve().parents[1]/'planning/sih26045-m3/transfer.json').read_text(encoding='utf8'))
         list(pool.map(run,[c for c in cases if not args.cases or c[0] in args.cases]))
     repo.close()
 

@@ -9,7 +9,7 @@ from .config import Settings
 from .models import Evidence, GeneratedAnswer, ProductFacts, SupportCheck, VerifiedClaim
 from .corpus_profiles import PHASE1_RELEASE
 from .quote_spans import SelectedSpanAnswer, PlannedSpanAnswer, quote_packet, resolve_selected_answer, resolve_planned_answer, prompt_source
-from .generation_recovery import ProviderRefusal, PresentationError, request_timeout, remember_provider_failure
+from .generation_recovery import ProviderRefusal, PresentationError, request_timeout, remember_provider_failure, bounded_answer
 
 
 def question_fields(question):
@@ -314,7 +314,7 @@ class Generator:
         if not self.settings.nvidia_api_key:
             raise ValueError('NVIDIA is not configured.')
         payload = {'model': self.settings.nvidia_model,
-                   'messages': [{'role': 'system', 'content': system + '\nReturn only JSON matching this schema: ' + json.dumps(schema)},
+                   'messages': [{'role': 'system', 'content': system + '\nReturn only JSON matching the response schema.'},
                                 {'role': 'user', 'content': json.dumps(packet, ensure_ascii=False, separators=(',',':'))}],
                    'temperature': 0, 'max_tokens': output_tokens, 'stream': False,
                    'chat_template_kwargs': {'enable_thinking': False},
@@ -335,21 +335,28 @@ class Generator:
         self.last_model_version = data.get('model')
         return {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': content}]}}]}
 
+    @bounded_answer
     def _request_gemini(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = {'system_instruction': {'parts': [{'text': system}]},
                    'contents': [{'role': 'user', 'parts': [{'text': json.dumps(packet, ensure_ascii=False, separators=(',',':'))}]}],
                    'generationConfig': {'temperature': 0, 'maxOutputTokens': output_tokens,
                                         'thinkingConfig': {'thinkingLevel': 'low'},
                                         'responseMimeType': 'application/json', 'responseJsonSchema': schema}}
-        with httpx.Client(timeout=httpx.Timeout(25, connect=10)) as client:
+        from .generation_recovery import pause_for_retry
+        with httpx.Client() as client:
             for attempt in range(2):
                 response = client.post(
                     f'https://generativelanguage.googleapis.com/v1beta/models/{self.settings.gemini_model}:generateContent',
-                    headers={'x-goog-api-key': self.settings.gemini_api_key}, json=payload)
-                if response.status_code in (502, 503, 504) and attempt == 0:
-                    time.sleep(0.75)
-                    continue
-                response.raise_for_status()
+                    headers={'x-goog-api-key': self.settings.gemini_api_key}, json=payload,
+                    timeout=httpx.Timeout(request_timeout(self.quota_scope), connect=5))
+                provider_response(self.quota_scope,response)
+                try:
+                    validate_provider_response(response)
+                except httpx.HTTPStatusError as error:
+                    if not attempt and response.status_code in (502,503,504) and pause_for_retry(error):
+                        continue
+                    self._remember(error)
+                    raise
                 data = response.json()
                 self.last_model_version = data.get('modelVersion')
                 self.last_provider = 'gemini'
@@ -403,6 +410,11 @@ Do not describe a medicine using its recipe requirement alone while omitting its
             if plain_requested:
                 schema['properties']['claims']['maxItems']=3
                 schema['$defs'][claim_type]['properties']['text']['maxLength']=340
+            if repair_feedback and question_plan and len(question_plan)==1:
+                # Force a fresh, bounded claim rather than reproducing a failed
+                # catalogue. The complete passage and both verification gates remain.
+                schema['properties']['claims']['maxItems']=1
+                system += '\nOn correction return a single directly responsive point with all its qualifications. Omit ancillary details. Abstain if one span cannot support a safe point.'
             if question_plan:
                 aliases = {source.id: f'e{i}' for i, source in enumerate(evidence, 1)}
                 packet['requested_issues'] = [{**issue, 'evidence_ids':[aliases[eid] for eid in issue['evidence_ids'] if eid in aliases]} for issue in question_plan]

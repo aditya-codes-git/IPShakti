@@ -63,6 +63,7 @@ def test_ambiguous_shared_script_and_explicit_user_override():
 def test_deadline_must_match_quoted_branch():
     quote='submit within three months after filing.'
     assert not unsupported_period('submit within 3 months after filing.',quote)
+    assert unsupported_period('two weeks to apply and two weeks for review.', 'apply in two weeks.')
     assert unsupported_period('submit three months before filing.',quote)
     assert unsupported_period('submit within three weeks.',quote)
     assert unsupported_period('submit within three months.', 'submit earlier than three months.')
@@ -84,3 +85,36 @@ def test_development_locator_handles_page_metadata_without_prefix_collision():
         assert hit.locator=='Rule 8 · PDF pages 4–5'
     finally:
         index.db.close()
+
+
+def test_planner_outage_does_not_turn_named_instrument_into_patent():
+    from unittest.mock import Mock
+    from uuid import uuid4
+    from backend.conversations import SavedTurnRequest
+    from backend.dialogue import respond
+    service=SimpleNamespace(settings=Settings(_env_file=None),dialogue_interpreter=Mock(),
+                            chat=Mock(),repository=Mock())
+    service.dialogue_interpreter.decide.side_effect=httpx.ConnectError('offline')
+    request=SavedTurnRequest(id=uuid4(),question='How can our association protect a work under the Copyright Act?',jurisdiction='India')
+    answer,_,_=respond(service,request,[])
+    assert answer.status=='abstained'
+    assert answer.routing['domains']==['copyright']
+    service.chat.assert_not_called()
+
+
+def test_ip_only_plan_cannot_require_product_purpose():
+    from backend.dialogue import TurnIntent
+    plan=TurnIntent(search='What do industrial designs cover?',action='classify_product',
+        use_is_decisive_and_missing=True,domains=['design'],reference='none',language='en',
+        fact_updates=[],clarification='')
+    decision=plan.decision('What do industrial designs cover?')
+    assert (decision.kind,decision.task)==('legal','explanation')
+
+
+def test_entitlement_to_take_action_is_not_an_obligation():
+    from backend.verification import weakened_duty
+    quote='the supplier shall, after notice, be entitled to one opportunity to inspect the record.'
+    assert not weakened_duty('the supplier may inspect the record once after notice.',quote)
+    assert weakened_duty('the supplier may disclose the record.',quote)
+    assert weakened_duty('the supplier may inspect the record.', 'the supplier shall inspect the record.')
+    assert weakened_duty('the supplier may inspect the record.', 'the supplier shall not inspect the record.')

@@ -27,10 +27,16 @@ def unsupported_period(claim, quote):
         for bound,count,unit,relation in _DURATION.findall(text):
             value = str(_NUMBER_WORDS.index(count)) if count in _NUMBER_WORDS else count
             yield bound, value, unit, {'prior to':'before','following':'after'}.get(relation,relation)
-    available = set(periods(quote))
-    for bound,value,unit,relation in periods(claim):
-        if not any(value == n and unit == u and (not relation or relation == r)
-                   and (not bound or bound == b) for b,n,u,r in available):
+    available = list(periods(quote))
+    # Each duration needs its own basis. Order the most constrained matches
+    # first so a general term cannot consume the only matching qualified one.
+    for bound,value,unit,relation in sorted(periods(claim),
+            key=lambda item: bool(item[0])+bool(item[3]),reverse=True):
+        for i,(b,n,u,r) in enumerate(available):
+            if value == n and unit == u and (not relation or relation == r) and (not bound or bound == b):
+                available.pop(i)
+                break
+        else:
             return True
     return False
 
@@ -54,9 +60,14 @@ def unsupported_entitlement(claim, quote):
 
 def weakened_duty(claim, quote):
     """Check the same named actor, not an applicant's option versus an official's duty."""
-    for actor in re.findall(r'\b(?:the|an?) ([a-z]+(?: [a-z]+){0,2}?) may\b(?! not)',claim):
+    for actor,verb in re.findall(r'\b(?:the|an?) ([a-z]+(?: [a-z]+){0,2}?) may\b(?! not)(?: ([a-z]+))?',claim):
         explicit = r'\b(?:the|an?) ' + re.escape(actor)
-        if (re.search(explicit + r' (?:must|shall)\b',quote)
+        # A mandatory grant of an entitlement is not a duty to exercise it.
+        # Only remove an affirmative grant to this actor for this exact verb.
+        grant = (explicit + r' shall(?:, [^,.;]{1,160},)? be entitled to '
+                 r'(?:(?:one|an?) opportunity to )?' + re.escape(verb) + r'\b')
+        duties = re.sub(grant, '', quote) if verb else quote
+        if (re.search(explicit + r' (?:must|shall)\b',duties)
                 and not re.search(explicit + r' may\b',quote)):
             return True
     return False
@@ -224,6 +235,10 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             matched_quote=matches[0]
             quote_normalized=normalize(matched_quote)
         cited_text = normalize(' '.join(packet[i].text for i in ids))
+        if (re.search(r'\b(?:fees?|surcharges?|fines?|penalties|penalty)\b',claim_normalized)
+                and not re.search(r'\b(?:fees?|surcharges?|fines?|penalties|penalty)\b',quote_normalized)):
+            errors.append('The selected quote does not establish a fee or financial sanction. Select its operative clause or omit the assertion.')
+            continue
         if unsupported_period(claim_normalized,quote_normalized):
             errors.append('The duration or its timing relative to an event is not stated in the selected quote. Preserve the source wording and omit inferred deadlines.')
             continue

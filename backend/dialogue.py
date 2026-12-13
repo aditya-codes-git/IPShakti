@@ -85,6 +85,14 @@ class TurnIntent(BaseModel):
         product=self.action in ('classify_product','supply_facts') or (
             self.use_is_decisive_and_missing and self.action!='research')
         kind={'ambiguous':'clarify','verification':'verification','general':'general'}.get(self.action,'legal')
+        from .research_scope import IP_DOMAINS
+        if product and self.domains and set(self.domains) <= IP_DOMAINS and not updates:
+            # IP-only research does not depend on product intake. An explicit
+            # category question still passes through the independent facts gate.
+            from .assessment import category_request
+            if not category_request(question):
+                product=False
+                kind='legal'
         if product and (self.action=='classify_product' or self.use_is_decisive_and_missing) and not any(item.field=='intended_use' for item in updates):
             kind='clarify'
         multiple=self.scope!='single' or ('scope' not in self.model_fields_set and self.separate_questions)
@@ -443,10 +451,23 @@ def respond(service, request, rows):
             reference=None
             diagnostic={'provider':'server','policy':'explicit_definition_v1'}
         else:
-            if normalized_user_text and isinstance(interpreter,DialogueInterpreter):
-                decision,reference,diagnostic=interpreter.decide(request,rows,normalized=normalized_user_text)
-            else:
-                decision,reference,diagnostic=interpreter.decide(request,rows)
+            try:
+                if normalized_user_text and isinstance(interpreter,DialogueInterpreter):
+                    decision,reference,diagnostic=interpreter.decide(request,rows,normalized=normalized_user_text)
+                else:
+                    decision,reference,diagnostic=interpreter.decide(request,rows)
+            except ProviderRefusal:
+                raise
+            except (httpx.HTTPError,ValueError):
+                # Never let a broad legacy topic guess override a named statute.
+                text=normalized_user_text or request.question
+                named=named_domains(text)
+                if rows or not named or len(text)>900 or is_followup(text):
+                    raise
+                decision=DialogueDecision(kind='legal',related_turn=None,standalone_question=text,
+                    response='',domains=named,multi_subject=len(named)>1,
+                    language=normalized_language or match_hindi_script(text,'en',request.language))
+                diagnostic={'provider':'server','policy':'named_instrument_fallback'}
         if normalized_language is not None:
             decision=decision.model_copy(update={'language':normalized_language})
     except GenerationBudgetExceeded:
@@ -495,7 +516,9 @@ def respond(service, request, rows):
             return result(answer,payload,snapshot)
         # An explicit standalone domain question can still use checked retrieval
         # during a planner outage. Ambiguous references must not be guessed.
-        if explicit_definition(request.question) or (not is_followup(request.question) and route_topics(request.question,request.jurisdiction,service.settings.corpus_release==PHASE1_RELEASE)):
+        if not named_domains(normalized_user_text or request.question) and (explicit_definition(request.question) or (
+                not is_followup(request.question) and route_topics(request.question,request.jurisdiction,
+                service.settings.corpus_release==PHASE1_RELEASE))):
             payload,snapshot,_=resolve_context(request,[],service.settings.corpus_release)
             answer=service.chat(ChatRequest(**payload.model_dump(exclude={'id'})))
             answer.routing['dialogue_fallback']='standalone_verified_retrieval'

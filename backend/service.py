@@ -485,17 +485,13 @@ class ChatService:
                         if expanded and attempt == 0:
                             logger.info('answer_citation_repair request_id=%s reason=quote_or_pinpoint_or_empty', base['request_id'])
                     if not claims and not has_fallback and partial_candidate:
-                        diagnostic = {'provider': base['routing']['used_provider'], 'stage': 'partial_support_check', 'attempt': 1}
-                        base['routing']['attempts'].append(diagnostic)
                         if self._audit(generator, providers, partial_candidate, evidence, base['routing'], stage='partial_support_check', question=audit_question):
                             claims = partial_candidate
                             partial = True
                             # Do not re-display rejected legal assertions through
                             # model-written limitations attached to the full draft.
                             generated.limitations = []
-                            diagnostic['outcome'] = 'accepted_partial'
-                        else:
-                            diagnostic['outcome'] = 'verification_failed'
+                            base['routing']['attempts'][-1]['outcome'] = 'accepted_partial'
                     limits = PHASE1_LIMITS if expanded else TOPIC_LIMITS
                     # Model-written "limitations" can themselves invent law or
                     # misstate what was retrieved. Only checked claims and fixed

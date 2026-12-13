@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-13T13:21:19.944291+00:00",
+  "sources": [
+    {
+      "id": "pct-regs",
+      "package": "intake",
+      "url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct-regs2026.pdf",
+      "format": "pdf",
+      "terms": [
+        "rule",
+        "patent cooperation treaty"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.wipo.int/documents/d/pct-system/docs-en-texts-pct-regs2026.pdf",
+      "sha256": "5ce9f54dc31a550dd2acaef8f090da50259031b7c3178ca352a86e8c9a4191d1",
+      "bytes": 1068874,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 188,
+      "page_text_digest": "d2405131dfcb40c9b28a6f35967213272e7e23e23825a96806120f50bffae866",
+      "sparse_pages": [],
+      "page_leads": {
+        "patent cooperation treaty": [
+          1,
+          2,
+          3,
+          21,
+          23,
+          93,
+          122,
+          149
+        ],
+        "rule": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

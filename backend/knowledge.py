@@ -61,6 +61,31 @@ class KnowledgeStore:
               from ipshakti.knowledge_snapshots s join ipshakti.knowledge_documents d on d.id=s.document_id
               order by d.authority,d.title,s.acquired_at desc limit 250''').fetchall()
 
+    def search_extractions(self,query,topic=None):
+        """Private review queue. Never use this query for serving or generation."""
+        if not 2<=len(query.strip())<=300:
+            raise ValueError('Search needs 2 to 300 characters')
+        with self.repository.pool.connection() as conn:
+            return conn.execute("""with terms as (
+                  select to_tsquery('english',string_agg(quote_literal(term),' | ')) q
+                  from unnest(tsvector_to_array(to_tsvector('english',%(query)s))) term)
+                select v.id,v.snapshot_id,p.locator,d.topic,d.title,d.authority,d.jurisdiction,
+                  s.official_url,s.body_sha256,v.text_sha256,v.page_start,v.page_end,
+                  v.table_based,v.state,ts_headline('english',v.original_text,terms.q,
+                    'StartSel=[,StopSel=],MaxWords=40,MinWords=16') excerpt
+                from ipshakti.knowledge_versions v
+                join ipshakti.knowledge_snapshots s on s.id=v.snapshot_id
+                join ipshakti.knowledge_provisions p on p.id=v.provision_id and p.document_id=s.document_id
+                join ipshakti.knowledge_documents d on d.id=s.document_id cross join terms
+                where v.state='extracted' and s.state in ('extracted','technical_checked')
+                  and v.chunk_id is null and s.body_sha256 is not null
+                  and (%(topic)s::text is null or d.topic=%(topic)s)
+                  and (to_tsvector('english',v.original_text) @@ terms.q
+                       or lower(p.locator)=lower(%(query)s))
+                order by (lower(p.locator)=lower(%(query)s)) desc,
+                  ts_rank_cd(to_tsvector('english',v.original_text),terms.q,32) desc,
+                  v.id limit 10""",dict(query=query.strip(),topic=topic)).fetchall()
+
     def detail(self,ident):
         with self.repository.pool.connection() as conn:
             snapshot=conn.execute('''select s.id,s.state,s.document_id,s.source_id,s.official_url,s.declared_hash,
@@ -221,6 +246,13 @@ def knowledge_router(store,settings):
         response.headers['Cache-Control']='private, no-store'
         return {'enabled':settings.knowledge_enabled,'admin':settings.knowledge_enabled and user.id in admins,
                 'legal_reviewer':settings.knowledge_enabled and user.id in reviewers}
+
+    @router.get('/extractions')
+    def search_extractions(response:Response,q:str,topic:str|None=None,user=Depends(allowed)):
+        response.headers['Cache-Control']='private, no-store'
+        if not 2<=len(q.strip())<=300:
+            raise HTTPException(422,'Search needs 2 to 300 characters.')
+        return {'review_only':True,'serving':False,'results':store.search_extractions(q,topic)}
 
     @router.get('/snapshots')
     def snapshots(response:Response,user=Depends(allowed)):

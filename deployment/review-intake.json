@@ -1,0 +1,57 @@
+[
+  {
+    "id": "marks-wipo",
+    "url": "https://www.wipo.int/wipolex/en/legislation/details/22958",
+    "document_path": "/edocs/lexdocs/laws/en/in/in154en_1.pdf",
+    "package": "intake",
+    "format": "pdf",
+    "terms": [
+      "trade marks"
+    ]
+  },
+  {
+    "id": "eu-traditional",
+    "url": "https://eur-lex.europa.eu/eli/dir/2004/24/oj/eng",
+    "package": "intake",
+    "format": "html",
+    "terms": [
+      "herbal"
+    ]
+  },
+  {
+    "id": "cbd-un",
+    "url": "https://bch.cbd.int/synbio/text%20of%20cbd-en.pdf",
+    "package": "intake",
+    "format": "pdf",
+    "terms": [
+      "biological diversity"
+    ]
+  },
+  {
+    "id": "gi-rules",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/c22590d2-e1ad-41c6-af6c-f29253810b2c.pdf",
+    "package": "intake",
+    "format": "pdf",
+    "terms": [
+      "geographical indications"
+    ]
+  },
+  {
+    "id": "patent-rules",
+    "url": "https://www.ipindia.gov.in/acts/patent-rules-2003",
+    "package": "intake",
+    "format": "html",
+    "terms": [
+      "patent"
+    ]
+  },
+  {
+    "id": "gi-update",
+    "url": "https://ipindia.gov.in/storage/uploads/docs-operator/2bb1fbd8-327e-4ed1-9d7c-94fbaeb846ed.pdf",
+    "package": "intake",
+    "format": "pdf",
+    "terms": [
+      "geographical indications"
+    ]
+  }
+]

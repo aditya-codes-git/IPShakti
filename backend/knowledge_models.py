@@ -9,7 +9,7 @@ from typing import Literal
 
 OFFICIAL_HOSTS = ('ipindia.gov.in','wipo.int','nbaindia.nic.in','fssai.gov.in',
     'ayush.gov.in','cdsco.gov.in','indiacode.nic.in','egazette.gov.in','wto.org',
-    'cbd.int','ema.europa.eu','fda.gov','pcimh.gov.in','sci.gov.in','drugscontrol.py.gov.in',
+    'cbd.int','ema.europa.eu','eur-lex.europa.eu','fda.gov','pcimh.gov.in','sci.gov.in','drugscontrol.py.gov.in',
     'dhsr.hp.gov.in','cari.gov.in','csir.res.in')
 
 
@@ -46,7 +46,7 @@ class SourceCandidate(BaseModel):
     authority:str=Field(min_length=2,max_length=120)
     url:str=Field(max_length=1500)
     document_type:Literal['act','rules','regulations','guidance','treaty','faq','notification','other']='other'
-    topic:Literal['patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access']
+    topic:Literal['patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access','eu_herbal','us_botanical','nutraceutical','drug_advertising']
     jurisdiction:Literal['India','International']='India'
     language:Literal['en','hi','mr']='en'
     notification_date:date|None=None

@@ -1,0 +1,194 @@
+{
+  "checked_at": "2026-12-13T13:20:42.336250+00:00",
+  "sources": [
+    {
+      "id": "marks-wipo",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/22958",
+      "document_path": "/edocs/lexdocs/laws/en/in/in154en_1.pdf",
+      "package": "intake",
+      "format": "pdf",
+      "terms": [
+        "trade marks"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in154en_1.pdf",
+      "sha256": "e12835963e0aa1091202a459009cd90160e4504abb398bdcc54671541cd4071f",
+      "bytes": 494939,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 53,
+      "page_text_digest": "0daa89ece21416e41db032062619cb474f01e1072586e22f176997b898909ede",
+      "sparse_pages": [],
+      "page_leads": {
+        "trade marks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "eu-traditional",
+      "url": "https://eur-lex.europa.eu/eli/dir/2004/24/oj/eng",
+      "package": "intake",
+      "format": "html",
+      "terms": [
+        "herbal"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://eur-lex.europa.eu/eli/dir/2004/24/oj/eng",
+      "sha256": "6a1d20d473dc3a6171def4800d9580f92685586a615af58b49af613eea275ab0",
+      "bytes": 277118,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "0ee749f0e67421f1a12aba7cfc1c7362a13e857b5df54ab097dae37cf2407966",
+      "sparse_pages": [],
+      "page_leads": {
+        "herbal": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "cbd-un",
+      "url": "https://bch.cbd.int/synbio/text%20of%20cbd-en.pdf",
+      "package": "intake",
+      "format": "pdf",
+      "terms": [
+        "biological diversity"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://bch.cbd.int/synbio/text%20of%20cbd-en.pdf",
+      "sha256": "4ed1711d00be6cd3dd0bb291c054965a8ca40d8683985510d0ee2b0f3fa6c6a5",
+      "bytes": 1817778,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 30,
+      "page_text_digest": "bcf69d5987509a747e6c0f94fc29573716614224c0bc9e9829db3e54938ef238",
+      "sparse_pages": [
+        2
+      ],
+      "page_leads": {
+        "biological diversity": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": "gi-rules",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/c22590d2-e1ad-41c6-af6c-f29253810b2c.pdf",
+      "package": "intake",
+      "format": "pdf",
+      "terms": [
+        "geographical indications"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/storage/uploads/docs-operator/c22590d2-e1ad-41c6-af6c-f29253810b2c.pdf",
+      "sha256": "61f79666a010ec619de7b1317607143ef570505ba36210d5f87b3236d9fe3450",
+      "bytes": 229668,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 71,
+      "page_text_digest": "75fda0744b102dc369d0edc192cb67a2546e89dd0ebe23908d22aa9721a3cf9b",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical indications": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          10,
+          11,
+          14,
+          15,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "id": "patent-rules",
+      "url": "https://www.ipindia.gov.in/acts/patent-rules-2003",
+      "package": "intake",
+      "format": "html",
+      "terms": [
+        "patent"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://www.ipindia.gov.in/acts/patent-rules-2003",
+      "sha256": "41931fbcd33f343874d707561cbeb1e9211c65ed7d15996d5316d2baf163848f",
+      "bytes": 453132,
+      "media_type": "text/html",
+      "status": "archived",
+      "pages": 1,
+      "page_text_digest": "da383f7ea76954d149ba33d8b1ac283e66745a8dd61ae85018adfdd1d9c720b1",
+      "sparse_pages": [],
+      "page_leads": {
+        "patent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "gi-update",
+      "url": "https://ipindia.gov.in/storage/uploads/docs-operator/2bb1fbd8-327e-4ed1-9d7c-94fbaeb846ed.pdf",
+      "package": "intake",
+      "format": "pdf",
+      "terms": [
+        "geographical indications"
+      ],
+      "review": "pending",
+      "serving": false,
+      "origin": "official_fetch",
+      "final_url": "https://ipindia.gov.in/storage/uploads/docs-operator/2bb1fbd8-327e-4ed1-9d7c-94fbaeb846ed.pdf",
+      "sha256": "b7918cf2110899cb5ff1612c08bdb39d37b0d45babbfc2aac9c66a63c3a30d15",
+      "bytes": 1314933,
+      "media_type": "application/pdf",
+      "status": "archived",
+      "pages": 7,
+      "page_text_digest": "6cd2d6c8160591735d4e6d2d45bb3fd5c08de4ca9f83734eab7f70dc4a4bcc76",
+      "sparse_pages": [],
+      "page_leads": {
+        "geographical indications": [
+          4,
+          6
+        ]
+      }
+    }
+  ],
+  "approved": 0,
+  "published": 0
+}

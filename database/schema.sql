@@ -9,7 +9,7 @@ create table if not exists ipshakti.sources (
   title text not null,
   url text not null check (url like 'https://%'),
   jurisdiction text not null check (jurisdiction in ('India','International')),
-  topic text not null check (topic in ('patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access')),
+  topic text not null check (topic in ('patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access','eu_herbal','us_botanical','nutraceutical','drug_advertising')),
   version text not null,
   checked_on date not null,
   review_status text not null default 'pending',
@@ -19,7 +19,7 @@ create table if not exists ipshakti.sources (
 -- Extend the existing private POC table without changing its access boundary.
 alter table ipshakti.sources drop constraint if exists sources_topic_check;
 alter table ipshakti.sources add constraint sources_topic_check
-  check (topic in ('patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access'));
+  check (topic in ('patent','pct','ayush','food','biodiversity','gi','trademark','copyright','design','trade_secret','plant_variety','cosmetics','advertising','pharmacopoeia','trips','cbd','nagoya','gratk','madrid','hague','budapest','market_access','eu_herbal','us_botanical','nutraceutical','drug_advertising'));
 create table if not exists ipshakti.chunks (
   id text primary key,
   source_id text not null references ipshakti.sources(id),

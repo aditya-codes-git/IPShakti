@@ -1,0 +1,111 @@
+{
+  "coverage-first": {
+    "ranks": {
+      "ayush": null,
+      "gi": null,
+      "design": null,
+      "trademark": null,
+      "copyright": null,
+      "plant_variety": 2,
+      "trade_secret": 1,
+      "cosmetics": 4,
+      "drug_advertising": 3,
+      "nutraceutical": 1,
+      "pct": 1,
+      "trips": null,
+      "cbd": 1,
+      "nagoya": 2,
+      "gratk": 2,
+      "madrid": 4,
+      "hague": 2,
+      "budapest": 3,
+      "eu_herbal": 3,
+      "us_botanical": null
+    },
+    "hit1": 4,
+    "hit5": 13,
+    "denominator": 20
+  },
+  "coverage": {
+    "ranks": {
+      "ayush": 1,
+      "gi": 1,
+      "design": 4,
+      "trademark": null,
+      "copyright": null,
+      "plant_variety": 1,
+      "trade_secret": 1,
+      "cosmetics": 2,
+      "drug_advertising": 1,
+      "nutraceutical": 1,
+      "pct": null,
+      "trips": null,
+      "cbd": 1,
+      "nagoya": 1,
+      "gratk": 1,
+      "madrid": 1,
+      "hague": 2,
+      "budapest": 1,
+      "eu_herbal": 2,
+      "us_botanical": 2
+    },
+    "hit1": 11,
+    "hit5": 16,
+    "denominator": 20
+  },
+  "before": {
+    "outcomes": {
+      "answered": 4,
+      "abstained": 21,
+      "unavailable": 2
+    },
+    "packet_valid": 27,
+    "topics_attempted": 23,
+    "topic_hits": 18,
+    "claims": 8,
+    "median": 3.17,
+    "median_answer": 13.925,
+    "slowest": 29.14
+  },
+  "after": {
+    "outcomes": {
+      "answered": 7,
+      "abstained": 20
+    },
+    "packet_valid": 27,
+    "topics_attempted": 23,
+    "topic_hits": 19,
+    "claims": 20,
+    "median": 3.66,
+    "median_answer": 12.48,
+    "slowest": 23.09
+  },
+  "final": {
+    "outcomes": {
+      "answered": 4,
+      "unavailable": 3,
+      "abstained": 20
+    },
+    "packet_valid": 27,
+    "topics_attempted": 23,
+    "topic_hits": 20,
+    "claims": 8,
+    "median": 2.01,
+    "median_answer": 10.07,
+    "slowest": 13.95
+  },
+  "holdout-results": {
+    "outcomes": {
+      "answered": 6,
+      "abstained": 1,
+      "unavailable": 1
+    },
+    "packet_valid": 8,
+    "topics_attempted": 0,
+    "topic_hits": 0,
+    "claims": 15,
+    "median": 16.955,
+    "median_answer": 18.43,
+    "slowest": 25.03
+  }
+}

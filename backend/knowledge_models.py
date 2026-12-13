@@ -54,6 +54,13 @@ class SourceCandidate(BaseModel):
     _url=field_validator('url')(official_url)
 
 
+class ReferenceDecision(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    source_version:str=Field(pattern='^[a-f0-9]{64}$')
+    target_version:str=Field(pattern='^[a-f0-9]{64}$')
+    notes:str=Field(min_length=12,max_length=2000)
+
+
 class ReviewDecision(BaseModel):
     model_config=ConfigDict(extra='forbid')
     action:Literal['technical_approve','legal_approve','activate','quarantine','supersede']

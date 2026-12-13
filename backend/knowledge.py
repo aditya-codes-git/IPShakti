@@ -101,6 +101,34 @@ class KnowledgeStore:
                 order by exact desc, score desc nulls last,ts_rank_cd(body,terms.q,32) desc,id limit 10""",
                 dict(query=query.strip(),topic=topic)).fetchall()
 
+    def bind_reference(self,ident,decision,actor,legal=False):
+        if not legal:
+            raise HTTPException(403,'Legal reviewer required.')
+        with self.repository.pool.connection() as conn:
+            row=conn.execute("""select t.provision_id
+                from ipshakti.knowledge_links l
+                join ipshakti.knowledge_versions v on v.id=l.from_version
+                join ipshakti.knowledge_snapshots s on s.id=v.snapshot_id
+                join ipshakti.knowledge_documents d on d.id=s.document_id
+                join ipshakti.knowledge_versions t on t.id=%s
+                join ipshakti.knowledge_snapshots ts on ts.id=t.snapshot_id
+                join ipshakti.knowledge_documents td on td.id=ts.document_id
+                where l.id=%s and l.kind='cross_reference' and not l.reviewed
+                  and l.target_provision is null and v.id=%s
+                  and s.state='technical_checked' and ts.state='technical_checked'
+                  and v.state='technical_checked' and v.chunk_id is null and v.legacy_release is null
+                  and t.state in ('technical_checked','legal_reviewed','active')
+                  and v.provision_id<>t.provision_id and d.jurisdiction=td.jurisdiction
+                  and length(trim(l.source_text))>0 and strpos(v.original_text,l.source_text)>0
+                for update of l,v,t,s,ts""",(decision.target_version,ident,decision.source_version)).fetchone()
+            if not row:
+                raise HTTPException(409,'Check link, versions, jurisdiction and technical review state.')
+            conn.execute("""update ipshakti.knowledge_links set target_provision=%s,reviewed=true
+                where id=%s""",(row['provision_id'],ident))
+            self.event(conn,'version',decision.source_version,'reference_bound',actor,
+                       dict(link=ident,**decision.model_dump()))
+        return {'link':ident,'target_provision':row['provision_id']}
+
     def detail(self,ident):
         with self.repository.pool.connection() as conn:
             snapshot=conn.execute('''select s.id,s.state,s.document_id,s.source_id,s.official_url,s.declared_hash,
@@ -325,6 +353,13 @@ def knowledge_router(store,settings):
         response.headers['Cache-Control']='private, no-store'
         return {**store.export_candidate(),'serving_release':settings.corpus_release,
                 'embedding_profile':{'model':settings.embedding_model,'revision':settings.embedding_revision,'dimensions':1024}}
+
+    if settings.app_env == 'staging':
+        from .knowledge_models import ReferenceDecision
+
+        @router.post('/references/{ident}/bind')
+        def bind(ident:str,decision:ReferenceDecision,user=Depends(allowed)):
+            return store.bind_reference(ident,decision,user.id,user.id in reviewers)
 
     if settings.app_env == 'staging' and settings.knowledge_channel:
         from .review_routes import register as register_review_routes

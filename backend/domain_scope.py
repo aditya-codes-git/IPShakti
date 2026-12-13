@@ -1,0 +1,62 @@
+"""Legal topic coverage and navigation. Links never authorize generated claims."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .models import NextStep, IssueCoverage
+
+INDEXED = {'food','patent','ayush','biodiversity','pct'}
+INTERNATIONAL = {'pct','trips','cbd','nagoya','gratk','madrid','hague','budapest','eu_herbal','us_botanical'}
+DIRECTORY = {
+    'trademark':('Trade marks','marks'), 'design':('Industrial designs','designs'),
+    'copyright':('Copyright','copyright'), 'gi':('Geographical indications','gi'),
+    'plant_variety':('Plant variety protection','plant-variety'),
+    'trade_secret':('Trade secrets (WIPO guidance)','trade-secrets-guidance'),
+    'cosmetics':('Cosmetics','cosmetics'), 'drug_advertising':('Drug advertising','magic-remedies'),
+    'nutraceutical':('Nutraceuticals','nutraceuticals'), 'trips':('TRIPS','trips'),
+    'cbd':('Convention on Biological Diversity','cbd'), 'nagoya':('Nagoya Protocol','nagoya'),
+    'gratk':('WIPO GRATK Treaty','gratk'), 'madrid':('Madrid System','madrid'),
+    'hague':('Hague System','hague'), 'budapest':('Budapest Treaty','budapest'),
+    'eu_herbal':('EU herbal products','eu-herbal'), 'us_botanical':('US botanical drugs','us-botanical'),
+}
+
+
+def named_domains(text):
+    # Instrument names are scope constraints, independent of how the user asks.
+    instruments = {
+        'food':r'fssai|ayurveda aaha?ra',
+        'drug_advertising':r'(?:drugs and )?magic remedies',
+        'patent':r'patents act',
+        'biodiversity':r'biological diversity act',
+        'pct':r'pct|patent cooperation treaty',
+        'madrid':r'madrid (?:system|protocol|agreement)',
+        'budapest':r'budapest treaty',
+        'hague':r'hague (?:system|agreement)',
+        'nagoya':r'nagoya protocol',
+        'cbd':r'convention on biological diversity',
+        'trips':r'trips',
+    }
+    return [key for key,pattern in instruments.items()
+            if re.search(r'\b(?:'+pattern+r')\b',text,re.I)]
+
+
+@lru_cache(maxsize=1)
+def directory():
+    path = Path(__file__).resolve().parents[1] / 'deployment' / 'review-sources.json'
+    if not path.is_file():
+        return {}
+    return {item['id']:item['url'] for item in json.loads(path.read_text(encoding='utf8'))
+            if urlsplit(item['url']).scheme == 'https'}
+
+
+def explain_gaps(answer, domains):
+    links = directory()
+    for domain in domains:
+        title, key = DIRECTORY[domain]
+        if answer.status=='answered':
+            answer.coverage.append(IssueCoverage(id='missing_'+domain,title=title,status='coverage_gap',
+                note='The active collection has no verified passages for this topic.'))
+        if key in links:
+            answer.next_steps.append(NextStep(label=title+' · '+urlsplit(links[key]).hostname,url=links[key]))

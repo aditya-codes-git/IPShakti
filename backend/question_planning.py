@@ -137,7 +137,12 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
             issues.append(Issue('food_recipe', 'Official recipe listing and formulation comparison', 'food',
                 'FSSAI order 25 July 2025 Category A Ayurveda Aahara recipe name ingredients preparation authoritative reference listing inclusion unlisted products',
                 source_kinds=(r'Recipe\s+\d',r'Order paragraph\s+\d'),source_query=question))
+    from .domain_scope import DIRECTORY
     for topic in topics:
+        if topic in DIRECTORY:
+            if not refs or len(topics)>1:
+                issues.append(Issue(topic,DIRECTORY[topic][0],topic,question))
+            continue
         if topic == 'food' and any(i.topic == topic for i in issues):
             continue
         if topic == 'ayush':
@@ -193,7 +198,7 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None):
         candidates = [t for t in topics if ref.split()[0] in {
             'food':('Regulation',), 'biodiversity':('Rule','Regulation','Section'),
             'patent':('Section','Rule','Guideline'), 'ayush':('Section','Rule'), 'pct':('Article',)
-        }.get(t,())]
+        }.get(t,('Section','Rule','Regulation','Article') if t in DIRECTORY else ())]
         if ref == 'Section 3(a)' and not re.search(r'\b(?:patents?|ayush|drugs?|medicines?)\b',q):
             candidates = []
         if len(candidates) != 1:

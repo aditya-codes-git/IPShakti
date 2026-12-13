@@ -135,6 +135,15 @@ class Repository:
             return conn.execute(f'''select count(*) as n from ipshakti.chunks c
                 join ipshakti.sources s on s.id=c.source_id where {predicate}''', params).fetchone()['n']
 
+    def eligible_topics(self, jurisdiction, as_of):
+        predicate, params = evidence_scope(self,as_of)
+        with self.pool.connection() as conn:
+            rows = conn.execute(f'''select distinct s.topic from ipshakti.chunks c
+                join ipshakti.sources s on s.id=c.source_id
+                where {predicate} and s.jurisdiction=%(jurisdiction)s''',
+                dict(params,jurisdiction=jurisdiction)).fetchall()
+        return {row['topic'] for row in rows}
+
     def source_inventory(self):
         predicate, params = evidence_scope(self)
         # Snapshot mode retains indexed counts for disabled rows. Reviewed mode only reports its own selection.

@@ -5,36 +5,25 @@ import re
 
 from .corpus_profiles import PHASE1_RELEASE
 from .models import VerifiedClaim
+from .verification import verify
+from .generation_recovery import ProviderRefusal, GenerationBudgetExceeded
 
 FSSAI = 'https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf'
 AYUSH = 'https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf'
 
-# Plain-language explanations are bound to the full passage, including exclusions.
-# A source revision requires rechecking its explanation. Only a live eligible
-# repository result supplies the quote, citation and version.
+# Pin full source passages and excerpt boundaries for the extractive fallback.
+# These references never supply a generated answer or determine eligibility.
 READINGS = {
     'Regulation 2': (FSSAI, '4abdb41ceccdd40457c37ee013a268fc1ff6bca600ae5ad31a2285cdf09772da',
-        '(b)', ' Explanation 1.',
-        'Under the 2022 FSSAI definition, herbs alone do not establish Ayurveda Aahara status. '
-        'The recipe, ingredients or preparation process must follow a method in an Ayurvedic book listed in Schedule A. '
-        'The definition also excludes certain products, including Ayurvedic medicines and cosmetics.'),
+        '(b)', ' Explanation 1.'),
     'Regulation 3': (FSSAI, 'd298a534925066f990d50ced9a21501ac8007d1a06f4b37b489b2345a55d7cff',
-        '(1)', ' (2)',
-        'The next check is which Schedule B category and requirements fit the formulation. '
-        'I cannot confirm that match from the details so far.'),
+        '(1)', ' (2)'),
     'Regulation 8': (FSSAI, '79dc40b04f45847df24b9d9ac4c16b94aa48bd970715c87c7ec2230272258976',
-        '', None,
-        'For Ayurveda Aahara, Regulation 8 of the 2022 rules bars labels, advertising and presentation '
-        'from claiming or suggesting that the food prevents, treats or cures a human disease.'),
+        '', None),
     'Section 3(a)': (AYUSH, '364dd0a4ff47e89fb32064c324a43cb74be43b165b597a288572f7680811dd21',
-        '', None,
-        'The drug definition in the 2016 compilation covers medicines for specified disease-related uses '
-        'made exclusively according to formulas in authoritative First Schedule books.'),
+        '', None),
     'Section 3(h)(i)': (AYUSH, 'f1187673707df789cd8536639f982044324475a4b2febda385d7aa259b720901',
-        '', None,
-        'Under the 2016 compilation, the proprietary medicine definition requires every ingredient to appear '
-        'in formulas in the listed books. It excludes the book formulas covered by Section 3(a) and medicines '
-        'given by a parenteral route, such as injection.'),
+        '', None),
 }
 
 
@@ -81,7 +70,7 @@ def overview(plan):
     return ('I need more detail to narrow the category. How would someone use the product in daily life?', [])
 
 
-def explain(service, request, answer, plan):
+def explain(service, request, answer, plan, subject):
     """Snapshot orientation only. Strict channels use sealed clauses exclusively."""
     if service.settings.knowledge_channel or request.jurisdiction != 'India':
         return
@@ -98,11 +87,11 @@ def explain(service, request, answer, plan):
             key = row.locator.split(' · ')[0]
             if key not in refs or row.jurisdiction != 'India':
                 continue
-            url, digest, start, stop, wording = READINGS[key]
+            url, digest, start, stop = READINGS[key]
             if row.url != url or sha256(row.text.encode()).hexdigest() != digest:
                 continue
             quote = row.text[row.text.index(start):row.text.index(stop) if stop else None]
-            matches[key] = (row, VerifiedClaim(text=wording, evidence_ids=[row.id], supporting_quote=quote))
+            matches[key] = (row, VerifiedClaim(text=quote, evidence_ids=[row.id], supporting_quote=quote))
         if not matches or not service.repository.evidence_still_eligible(
                 {e.id for e, _ in matches.values()}, request.legal_as_of):
             return
@@ -110,11 +99,38 @@ def explain(service, request, answer, plan):
         logging.getLogger(__name__).warning('Product reference lookup unavailable')
         answer.retrieval['failure_stage'] = 'product_reference'
         return
-    for ref in refs:
-        if ref in matches:
-            evidence, claim = matches[ref]
-            answer.evidence.append(evidence)
-            answer.claims.append(claim)
+    evidence = [matches[k][0] for k in refs if k in matches]
+    question = (subject[:1100] + '\nUser-reported details: ' + str(answer.facts_used.model_dump())
+                + '\nPresentation: ' + str(plan['facts'].get('food_type','unknown'))
+                + '\nExplain the relevant distinction in plain language. Address only the supplied evidence. '
+                  'Do not decide eligibility. Preserve exclusions, dates and uncertainty.')
+    answer.routing['attempts'] = []
+    generator = service.generator
+    try:
+        draft = generator.generate(question, answer.facts_used, request.jurisdiction, evidence)
+        claims, _ = verify(draft, evidence)
+        if claims and service._audit(generator, [generator, service.fallback_generator], claims, evidence,
+                                     answer.routing, question=question):
+            answer.claims = claims
+    except (ProviderRefusal, GenerationBudgetExceeded):
+        return
+    except Exception as exc:
+        logging.getLogger(__name__).warning('Product synthesis unavailable: %s', type(exc).__name__)
+    if not answer.claims:
+        # The source text stays verbatim if no verified explanation is available.
+        answer.claims = [matches[k][1] for k in refs if k in matches]
+        answer.routing['extractive'] = True
+        message += ' I could only verify the following original excerpts.'
+    used = {key for claim in answer.claims for key in claim.evidence_ids}
+    try:
+        if not service.repository.evidence_still_eligible(used,request.legal_as_of):
+            answer.claims.clear()
+            return
+    except Exception:
+        answer.claims.clear()
+        answer.retrieval['failure_stage'] = 'eligibility_recheck'
+        return
+    answer.evidence = [item for item in evidence if item.id in used]
     answer.status = 'answered'
     answer.message = message
     answer.evidence_status = 'Dated source excerpts. Product eligibility remains unconfirmed.'

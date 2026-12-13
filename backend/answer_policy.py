@@ -13,7 +13,8 @@ class Scope:
     jurisdiction: Jurisdiction
 
     def permits(self, topic):
-        return (topic == 'pct') == (self.jurisdiction == 'International')
+        from .domain_scope import INTERNATIONAL, INDEXED, DIRECTORY
+        return (topic in INDEXED or topic in DIRECTORY) and ((topic in INTERNATIONAL) == (self.jurisdiction == 'International'))
 
     def conflict(self, text):
         international = re.search(

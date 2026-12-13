@@ -194,7 +194,7 @@ def navigation(text, state):
         return 'product', {'intended_use':match[1]} if match[1] else {}
 
 
-def guided(request, rows, parent, release, normalized=None, language=None, *, semantic=False):
+def guided(request, rows, parent, release, normalized=None, language=None, *, semantic=False, statements=None):
     if request.jurisdiction!='India':
         return
     text = normalized or request.question
@@ -223,6 +223,10 @@ def guided(request, rows, parent, release, normalized=None, language=None, *, se
             key=item.question_id.removeprefix('review_')
             value=short_reply(key,item.answer,parent['answer'].get('language','en'))
             updates[key]=value if value is not None else decode(key,item.answer)
+    elif statements and state.get('guided'):
+        focus=state['focus']
+        updates=statements
+        compact=True
     elif reply:
         focus=state['focus']
         updates=reply

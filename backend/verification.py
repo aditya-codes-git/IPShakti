@@ -4,6 +4,22 @@ from .models import Evidence, GeneratedAnswer, VerifiedClaim
 from .telemetry import observed
 
 
+LEGAL_CONCEPTS = (
+    r'\b(?:deposits?|deposited|depositary|depository|depositing)\b',
+    r'\b(?:novelty|anticipat\w*|prior art|previously published|new invention)\b',
+    r'\b(?:inventive step|obvious\w*|non-obvious\w*)\b',
+    r'\b(?:inclusion|includ\w* in (?:a |the )?list|request\w* to (?:add|include))\b',
+)
+
+
+def addresses_request(question, claims, evidence):
+    """A nearby provision cannot stand in for the entire subject of a question."""
+    used={ident for claim in claims for ident in claim.evidence_ids}
+    text=normalize(' '.join(item.text for item in evidence if item.id in used))
+    required=[pattern for pattern in LEGAL_CONCEPTS if re.search(pattern,normalize(question))]
+    return not required or any(re.search(pattern,text) for pattern in required)
+
+
 def normalize(text: str) -> str:
     return ' '.join(text.split()).casefold()
 
@@ -91,6 +107,12 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         quote_normalized=normalize(matched_quote)
         claim_normalized=normalize(claim.text)
         cited_text = normalize(' '.join(packet[i].text for i in ids))
+        # Legal concepts in a claim need a basis in its own citation. A different
+        # passage elsewhere in the answer cannot supply the missing premise.
+        if any(re.search(pattern,claim_normalized) and not re.search(pattern,cited_text)
+               for pattern in LEGAL_CONCEPTS):
+            errors.append('A claim introduces a legal concept absent from its own citation. Omit the unsupported conclusion or cite a passage establishing it.')
+            continue
         # An approval pathway for health claims is not a blanket prohibition.
         blanket_health_ban = bool(re.search(r'\bhealth claims?\b[^.;]{0,100}\b(?:prohibited|banned|forbidden|not allowed)\b',claim_normalized))
         if (blanket_health_ban and not re.search(r'\b(?:unless|except|unapproved|certain|specific|not prohibited|not banned|not forbidden)\b',claim_normalized)

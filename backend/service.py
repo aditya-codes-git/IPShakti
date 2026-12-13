@@ -133,7 +133,7 @@ class ChatService:
 
     @observed('answer_pipeline')
     @bounded_answer
-    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
+    def chat(self, request: ChatRequest, *, resolved=False, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=()) -> ChatResponse:
         from .followups import is_followup, acknowledgement, reference_message, dialogue_language
         if not resolved and acknowledgement(request.question):
             return ChatResponse(status='answered', message='You’re welcome. Ask a follow-up whenever you’re ready.',
@@ -174,7 +174,8 @@ class ChatService:
         normalized = request.model_copy(update={'question': question})
         answer = self._chat(normalized, semantic_question=request.question if input_language != 'en' else None,
                             context_topics=context_topics if resolved else (), skip_fact_form=skip_fact_form if resolved else False,
-                            subject_question=normalized_subject if resolved else None)
+                            subject_question=normalized_subject if resolved else None,
+                            planned_topics=planned_topics if resolved else ())
         answer.routing.update({'input_language': input_language, 'requested_language': output_language})
         if answer.routing.get('question_intent') == 'scope_switch':
             return Scope(request.jurisdiction).switch(self.settings.corpus_release,output_language)
@@ -186,7 +187,7 @@ class ChatService:
             result.request_id, result.routing.get('difficulty'), result.routing.get('preferred_provider'), result.routing.get('used_provider'), result.language, result.language_status)
         return enforce_packet(result, request.jurisdiction)
 
-    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None) -> ChatResponse:
+    def _chat(self, request: ChatRequest, semantic_question: str | None = None, context_topics=(), skip_fact_form=False, subject_question=None, planned_topics=()) -> ChatResponse:
         expanded = self.settings.corpus_release == PHASE1_RELEASE
         planned = expanded and self.settings.retrieval_policy == 'issues_v1'
         intent_question=subject_question if subject_question is not None else request.question
@@ -209,6 +210,12 @@ class ChatService:
                     corpus_release=self.settings.corpus_release, request_id=str(uuid.uuid4()),
                     retrieval={'mode': 'not_run'})
         topics = route_topics(intent_question, request.jurisdiction, expanded, context_topics=context_topics, facts=facts)
+        if planned and planned_topics:
+            from .classification import excluded_request
+            allowed = not excluded_request(request.question) and not excluded_request(intent_question)
+            if scope.conflict(request.question):
+                return scope.switch(self.settings.corpus_release)
+            topics = list(dict.fromkeys(planned_topics)) if allowed else []
         if any(not scope.permits(topic) for topic in topics):
             return scope.switch(self.settings.corpus_release)
         recipe_catalog = self.settings.knowledge_enabled and self.settings.knowledge_extra_release.startswith('knowledge-aahara-')
@@ -276,6 +283,9 @@ class ChatService:
                       for topic in topics]
             if any(source.jurisdiction != scope.jurisdiction for group in groups for source in group):
                 return ChatResponse(**base, status='abstained', message='The returned sources did not match the selected jurisdiction.')
+            if recipe_catalog:
+                from .question_planning import recipe_requested
+                groups = [[row for row in group if recipe_requested(row, intent_question)] for group in groups]
             # Reserve evidence space for each requested topic. SQL RRF ranks within each topic.
             evidence = []
             seen = set()
@@ -462,6 +472,10 @@ class ChatService:
                                     evidence=evidence, limitations=errors + generated.limitations)
             if planned:
                 claims=ordered_claims(issues,claims,claim_assignments)
+            from .verification import addresses_request
+            if planned_topics and not addresses_request(intent_question,claims,evidence):
+                return ChatResponse(**base,status='abstained',
+                    message='The passages I found do not address the specific point you asked about.')
             used = {i for c in claims for i in c.evidence_ids}
             # Reviews may change while the model is generating. Never show a
             # successful explanation backed by evidence that was just revoked.
@@ -481,7 +495,7 @@ class ChatService:
             return ChatResponse(**base, status='answered', message=('Partial answer: only the points that passed verification are shown. Some requested points remain unresolved.' if partial else 'Source-backed orientation for your selected jurisdiction.'),
                                 claims=claims, evidence=[e for e in evidence if e.id in used],
                                 limitations=(['Unverified portions were omitted after bounded recovery. This response does not answer every part of the question.'] if support_partial else ['Issue coverage notes identify unresolved product decisions or checks. This is not a complete compliance clearance.'] if partial else []) + generated.limitations + ['Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review.'],
-                                next_steps=list({step.url: step for topic in topics for step in PORTALS[topic]}.values()),
+                                next_steps=list({step.url: step for topic in topics for step in PORTALS.get(topic,())}.values()),
                                 evidence_status='Partial · dated source snapshots' if expanded else 'Partial · limited source snapshot')
         except Exception as exc:
             if isinstance(exc,(OperationalError,PoolTimeout,TooManyRequests)):

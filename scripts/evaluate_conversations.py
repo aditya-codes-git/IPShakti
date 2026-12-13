@@ -51,6 +51,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--cases',nargs='+')
     parser.add_argument('--unseen',action='store_true')
+    parser.add_argument('--workers',type=int,choices=(1,2,3),default=1)
     args=parser.parse_args()
     settings=Settings(_env_file='.env.staging')
     if settings.app_env!='staging':
@@ -87,7 +88,7 @@ def main():
                 print(name,record['status'],record['seconds'],flush=True)
     from threading import Lock
     lock=Lock()
-    with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(1) as pool:
+    with args.output.open('x',encoding='utf8') as out, ThreadPoolExecutor(args.workers) as pool:
         cases = UNSEEN if args.unseen else CASES
         list(pool.map(run,[c for c in cases if not args.cases or c[0] in args.cases]))
     repo.close()

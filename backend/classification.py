@@ -72,7 +72,7 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False, conte
         topic = route(question, jurisdiction)
         return [] if topic == 'unsupported' else [topic]
     q = question.lower()
-    if re.search(r'\b(dose|dosage|pregnant|diagnos\w*|symptom\w*|patient|treat my|cure my|restricted tkdl|all tkdl records|latest|current law|as of|as at)\b', q):
+    if excluded_request(q):
         return []
     # Fee/eligibility/exception words are not a reason to discard an otherwise
     # covered question. Retrieval and claim verification decide what is supportable;
@@ -104,3 +104,8 @@ def route_topics(question: str, jurisdiction: str, expanded: bool = False, conte
         topics.extend(fact_topics(question, facts))
     return list(dict.fromkeys(topics or [t for t in context_topics
         if t in ('patent','ayush','food','biodiversity')]))
+
+
+def excluded_request(question: str) -> bool:
+    q = question.lower()
+    return bool(re.search(r'\b(dose|dosage|pregnant|diagnos\w*|symptom\w*|patient|treat my|cure my|restricted tkdl|all tkdl records|latest|current law|as of|as at)\b', q))

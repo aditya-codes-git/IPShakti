@@ -262,6 +262,10 @@ class Generator:
             system = SYSTEM[:begin] + '''Only explain what the passages support. Every claim must
 select a supplied supporting_quote_id. Keep each claim narrow enough for that span to support it.
 Do not write quotations yourself. Do not include URLs in prose.
+Answer the latest request first in everyday language. Prefer two or three short claims unless
+more are needed for separate issues. Avoid textbook lists. On follow-ups explain what changed
+or directly answer the new question. Do not repeat the whole earlier explanation.
+A product description cannot prove that a particular legal category or listing applies.
 ''' + SYSTEM[end:]
             if re.search(r'\b(?:different from|difference between|compare|versus|distinguish)\b',question,re.I):
                 packet['presentation_request']={'style':'focused comparison','goal':'Explain each framework in separately supported short claims.'}
@@ -359,7 +363,10 @@ A technically checked snapshot can support an accurately attributed explanation;
         system += '''\nCheck decisive applicability conditions and material exceptions of each individual claim.
 Do not reject a narrow, accurately attributed rule merely because other requested issues remain unanswered.
 Absence of an unrelated cross-reference is not evidence that this individual rule is unsupported.
-Never treat an assistant's earlier explanation or a user's assumption as legal authority.'''
+Never treat an assistant's earlier explanation or a user's assumption as legal authority.
+Reject any claim applying a rule about one legal test to another test or attributing one provision to another.
+Reject a product-specific match based only on a shared ingredient. Reject any narrower condition omitted
+from a prohibition, exception or mandatory step. A hypothetical must preserve all necessary conditions.'''
         if expected_language != 'English':
             system += f'\nThe explanatory claims must be faithful {expected_language} translations supported by the original English sources. Mark a claim unsupported if it is in the wrong language or changes a negation, condition, exception, number or legal meaning. Original quotes and formal English statutory pinpoints may stay in English.'
             if 'Hinglish' in expected_language:

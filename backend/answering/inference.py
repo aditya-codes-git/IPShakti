@@ -44,7 +44,7 @@ class Inference:
             record = {"phase": phase, "provider": name, "model": model, "http": None}
             records.append(record)
             payload = {
-                "model": model, "temperature": 0, "max_tokens": {"plan": 1600, "draft": 2400, "audit": 1000}[phase],
+                "model": model, "temperature": 0, "max_tokens": {"plan": 1600, "draft": 2400, "audit": 1800}[phase],
                 "response_format": {"type": "json_schema", "json_schema": {
                     "name": schema.__name__, "schema": schema.model_json_schema(), "strict": False}},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -68,6 +68,11 @@ class Inference:
                 usage = body.get("usage") or {}
                 record["usage"] = {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens")
                                    if type(usage.get(k)) is int}
+                choices_body = body.get("choices")
+                if isinstance(choices_body, list) and choices_body and isinstance(choices_body[0], dict):
+                    reason = choices_body[0].get("finish_reason")
+                    if reason in ("stop", "length", "content_filter", "tool_calls"):
+                        record["finish_reason"] = reason
                 content = completion_content(body)
                 return schema.model_validate_json(content)
             except ProviderRefusal:

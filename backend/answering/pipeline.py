@@ -94,7 +94,7 @@ AUDIT = """Evaluate each proposed claim independently against its cited source a
 user question. Set supported true only when the source establishes the entire material legal
 claim, the quoted passage supports the proposition in context, it applies in the selected
 jurisdiction, and the answer is relevant. Check relevance and applicability independently. Give a
-short rationale for each decision naming what the cited rule actually authorizes or limits.
+brief rationale for each decision naming what the cited rule authorizes or limits.
 Mark applicable false if the source governs a different procedure, actor, registration
 type or factual trigger, even when the document is labeled with the same jurisdiction.
 For a claim that grants a right, authorizes an act, or mandates a procedure, locate the words

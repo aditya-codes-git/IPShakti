@@ -61,7 +61,8 @@ def create_app(service=None):
                 response = None
                 if settings.app_env == 'staging':
                     response = await staging_gate(request, settings.staging_access_token,
-                        local_http=settings.staging_local_http)
+                        local_http=settings.staging_local_http,
+                        require_access_code=settings.staging_require_access_code)
                 if response is None:
                     response = await call_next(request)
                 status = response.status_code

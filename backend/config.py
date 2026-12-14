@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=os.environ.get('IPShakti_ENV_FILE', ROOT / '.env'), extra='ignore', hide_input_in_errors=True)
     app_env: Literal['production', 'development', 'staging'] = 'production'
     staging_project_ref: str = ''
+    staging_require_access_code: bool = True
     staging_access_token: str = ''
     staging_local_http: bool = False
     feature_voice_input: bool = True
@@ -66,10 +67,11 @@ class Settings(BaseSettings):
         if (not ref or ref == 'xommarllszldagpeeija' or
                 db.scheme not in ('postgres', 'postgresql') or
                 self.supabase_url.rstrip('/') != f'https://{ref}.supabase.co' or
-                len(self.staging_access_token) < 32 or
                 not (db.hostname == f'db.{ref}.supabase.co' or
                      (db.hostname or '').endswith('.pooler.supabase.com') and db.username == f'postgres.{ref}')):
-            raise ValueError('Staging requires an isolated Supabase project/database and a team access token of at least 32 characters.')
+            raise ValueError('Staging requires an isolated Supabase project and database.')
+        if self.staging_require_access_code and len(self.staging_access_token) < 32:
+            raise ValueError('The staging access code must contain at least 32 characters when required.')
         return self
 
 

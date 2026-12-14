@@ -62,6 +62,27 @@ def test_staging_gate_does_not_replace_application_auth(monkeypatch):
         assert client.get('/api/auth/me').status_code == 401
 
 
+def test_staging_can_skip_team_code_without_bypassing_account_auth(monkeypatch):
+    settings = staging_settings(staging_require_access_code=False, staging_access_token='')
+    monkeypatch.setattr(main, 'get_settings', lambda: settings)
+    with TestClient(main.create_app(Mock()), base_url='https://staging.test') as client:
+        metadata = client.get('/api/health')
+        assert metadata.status_code == 200
+        assert metadata.json()['environment'] == 'staging'
+        assert metadata.headers['x-robots-tag'].startswith('noindex')
+        assert client.get('/robots.txt').text == 'User-agent: *\nDisallow: /\n'
+        assert client.get('/healthz').text == 'ok'
+        assert client.get('/api/auth/me').status_code == 401
+        assert client.post('/api/chat', json={'question': 'Synthetic probe'}).status_code == 401
+        assert client.post('/staging/access', follow_redirects=False).status_code == 303
+
+
+def test_skipping_team_code_still_requires_an_isolated_database():
+    with pytest.raises(ValidationError):
+        staging_settings(staging_require_access_code=False, staging_access_token='',
+                         database_url='postgresql://postgres:synthetic@db.other.supabase.co/postgres')
+
+
 def test_trace_has_numeric_usage_without_prompt_or_provider_body(caplog):
     @observed('synthetic_stage')
     def operation(secret):

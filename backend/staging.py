@@ -28,16 +28,20 @@ def valid_cookie(value, secret):
         return False
 
 
-async def staging_gate(request, secret, *, local_http=False):
-    # Only this process-level opt-in, a loopback peer and loopback URL may use
-    # HTTP cookies. Deployed staging retains Secure cookies regardless of Host.
-    local = (local_http and request.url.hostname in ('localhost', '127.0.0.1', '::1')
-             and request.client is not None and request.client.host in ('127.0.0.1', '::1'))
+async def staging_gate(request, secret, *, local_http=False, require_access_code=True):
     path = request.scope.get('path', '/')
     if path == '/healthz' and request.method in ('GET', 'HEAD'):
         return PlainTextResponse('ok')
     if path == '/robots.txt':
         return PlainTextResponse('User-agent: *\nDisallow: /\n')
+    if not require_access_code:
+        if path == '/staging/access':
+            return RedirectResponse('/', status_code=303)
+        return None
+    # Only this process-level opt-in, a loopback peer and loopback URL may use
+    # HTTP cookies. Deployed staging retains Secure cookies regardless of Host.
+    local = (local_http and request.url.hostname in ('localhost', '127.0.0.1', '::1')
+             and request.client is not None and request.client.host in ('127.0.0.1', '::1'))
     if path == '/staging/access' and request.method == 'POST':
         body = bytearray()
         async for chunk in request.stream():

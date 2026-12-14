@@ -44,6 +44,15 @@ class DevanagariPlan(Plan):
     language: Literal["hi", "mr"]
 
 
+class ConversationPlan(Plan):
+    continuity: Literal["same_subject", "new_subject", "answers_clarification", "unclear"]
+    user_statements: list[UserStatement] = Field(max_length=5)
+
+
+class DevanagariConversationPlan(ConversationPlan):
+    language: Literal["hi", "mr"]
+
+
 def uses_devanagari(text):
     return len(re.findall(r"[\u0904-\u0939\u0958-\u0961]", text)) >= 4
 
@@ -112,12 +121,15 @@ only when the user explicitly states usage, and 'unspecified_use' otherwise.
 Ask one clarification only for a missing fact about the user's situation that changes the
 answer. Never ask the user to supply a statute, definition, schedule, or rule. Consider
 previous_clarification and facts already supplied. Use null when no clarification is needed.
-When saved_subject is supplied, choose same_subject only for a clear continuation.
+For conversation turns, fill both continuity and user_statements. When saved_subject is
+supplied, choose same_subject only for a clear continuation.
 Choose answers_clarification when the current user actually replies to the pending question.
 Choose new_subject for a different product or unrelated request, and unclear if uncertain.
-Return user_statements only from the current user message. For an explicit product,
-intended use, label wording, manufacturing arrangement or formulation basis, copy the
-whole declaration including any negation. Never infer a fact from the name, prior answers,
+Read the current user message for explicit product, intended use, label wording,
+manufacturing arrangement and formulation basis. Always include explicit declarations in
+user_statements, even when they are incidental to the legal question. For each one copy
+the whole declaration including any negation, excluding the user's subsequent question.
+Return an empty list if there are no explicit declarations. Never infer a fact from the name, prior answers,
 a question, a possibility or an example. Omit speculations and quoted third-party statements.
 State that a clarification is answered even when no listed field fits its reply."""
 
@@ -348,6 +360,8 @@ class AnswerPipeline:
         language = explicit or hint or "en"
         script_plan = request.language == "auto" and uses_devanagari(request.question)
         plan_type = DevanagariPlan if script_plan else Plan
+        if conversation is not None:
+            plan_type = DevanagariConversationPlan if script_plan else ConversationPlan
         args = {"question": request.question, "prior_user_messages_in_order": history,
                 "facts": request.facts.model_dump(exclude_defaults=True), "jurisdiction": request.jurisdiction,
                 "requested_language": explicit or hint or request.language,

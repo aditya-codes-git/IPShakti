@@ -340,6 +340,17 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
         # A long provision may list multiple sibling tests. If the selected
         # excerpt names a sibling explicitly, that branch must be cited.
         branch = r'\b(section|article|rule|regulation)\s+(\d+[a-z]*)\s*\(([a-z0-9]+)\)'
+        # Cross-references elsewhere in the section do not support a new
+        # authority in this claim. Permit the cited parent or an explicit
+        # reference within the exact span and still run the pinpoint checks.
+        def names_parent(loc):
+            parent=re.match(r'[a-z]+\s+\d+[a-z]*(?:\.\d+)?',loc)[0]
+            pattern=r'\b'+re.escape(parent)+r'(?![a-z0-9]|\.\d)'
+            return (any(re.search(pattern,reference_text(packet[i].locator)) for i in ids)
+                    or re.search(pattern,reference_text(matched_quote)))
+        if not all(names_parent(loc) for loc in locators):
+            errors.append('A cross-reference appears outside the selected quotation. Omit it or select its exact supporting span.')
+            continue
         cited_branches = re.findall(branch,reference_text(matched_quote))
         if any(any((kind,num)==(k,n) for k,n,_ in cited_branches)
                and (kind,num,part) not in cited_branches

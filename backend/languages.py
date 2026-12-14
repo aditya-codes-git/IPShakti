@@ -257,6 +257,18 @@ def language_generator(settings):
     return Generator(selected, provider='groq', quota_scope='groq_language' if separate else 'groq')
 
 
+def audit_translation(providers, claims, evidence, language, pairs, report):
+    """A transport failure can change the checker. A semantic verdict is final for this draft."""
+    for index, checker in enumerate(providers):
+        try:
+            return checker.check_support(claims,evidence,expected_language=NAMES[language],
+                                         translation_pairs=pairs,report=report)
+        except httpx.HTTPError:
+            if index+1 == len(providers):
+                raise
+            report.clear()
+
+
 class LanguageSupport:
     def __init__(self, settings):
         self.settings = settings
@@ -288,6 +300,8 @@ class LanguageSupport:
                     'Transliterate formal names instead of translating them into generic descriptions. '
                     'Use these English terms found in the supplied text verbatim, retaining their original context and negations: '
                     + ', '.join(terms) + '. '
+                    'Translate literally before interpreting. Preserve the outer question and any embedded questions. '
+                    'Keep a yes/no request about a duty distinct from a request for the value to report. '
                     'Keep the exact activity governed by each condition or time period. Never substitute a related time period. '
                     'Preserve negations, statutory references, facts, '
                     'conditions, medical requests and every subquestion exactly. Do not answer, simplify, add facts '
@@ -352,8 +366,8 @@ class LanguageSupport:
                         lambda data: checked_translation(restore_pinpoints(data, keys), answer, texts, language))
                     stage = 'translation_audit'
                     audit = {}
-                    if provider.check_support(claims, answer.evidence, expected_language=NAMES[language],
-                        translation_pairs=[{'original': original, 'translated': text} for original, text in zip(texts, translated)],report=audit):
+                    pairs=[{'original': original, 'translated': text} for original, text in zip(texts, translated)]
+                    if audit_translation(providers[index:], claims, answer.evidence, language, pairs, audit):
                         break
                     if fidelity_attempt:
                         raise TranslationOutputError('audit_rejected')
@@ -380,7 +394,8 @@ class LanguageSupport:
             except Exception as error:
                 logger.warning('answer_translation_provider_failed request_id=%s provider=%s language=%s stage=%s reason=%s',
                     answer.request_id, getattr(provider, 'provider', 'unknown'), language, stage, translation_error_code(error))
-                if index + 1 < len(providers) and fallback_allowed(error):
+                if index + 1 < len(providers) and fallback_allowed(error) and not (
+                        stage=='translation_audit' and isinstance(error,httpx.HTTPError)):
                     continue
                 logger.warning('answer_translation_unavailable request_id=%s language=%s stage=%s exception_type=%s http_status=%s',
                     answer.request_id, language, stage, type(error).__name__, error.response.status_code if isinstance(error, httpx.HTTPStatusError) else None)

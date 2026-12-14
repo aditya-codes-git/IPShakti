@@ -445,6 +445,8 @@ Do not describe a medicine using its recipe requirement alone while omitting its
             if plain_requested:
                 schema['properties']['claims']['maxItems']=3
                 schema['$defs'][claim_type]['properties']['text']['maxLength']=340
+            if repair_feedback and question_plan and len(question_plan)>1:
+                system += '\nKeep only independently supported issues. State an exclusion as an exclusion, never as a positive permission. Skip an issue if the evidence only supports a different question.'
             if repair_feedback and question_plan and len(question_plan)==1:
                 # Force a fresh, bounded claim rather than reproducing a failed
                 # catalogue. The complete passage and both verification gates remain.

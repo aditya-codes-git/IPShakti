@@ -63,7 +63,10 @@ def source_spans(text: str) -> list[str]:
     # by the same qualification. Keep compact lists verbatim under the span cap.
     if len(text)<=1400 and re.search(r';\s*(?:\([a-z0-9]+\)|provided\s+that\b)', text, re.I):
         return [text.strip()]
-    boundaries = [0] + [m.end() for m in re.finditer(r'[.;](?=\s)', text)] + [len(text)]
+    # Keep a short enumerated sentence intact even inside a long section.
+    # Only split an oversized enumeration at a semicolon or a word boundary.
+    boundaries = [0] + [m.end() for m in re.finditer(
+        r'(?:\.|;(?!\s*(?:(?:and|or)\s+)?\([a-z0-9]+\)))(?=\s)', text, re.I)] + [len(text)]
     intervals = []
     start = 0
     for end in boundaries[1:]:
@@ -79,7 +82,9 @@ def source_spans(text: str) -> list[str]:
     spans = []
     for start, end in intervals:
         while end - start > 1400:
-            boundary = text.rfind(' ', start + 700, start + 1200)
+            boundary = text.rfind(';', start + 700, start + 1399) + 1
+            if not boundary:
+                boundary = text.rfind(' ', start + 700, start + 1200)
             if boundary < 0:
                 boundary = start + 1200
             spans.append(text[start:boundary].strip())

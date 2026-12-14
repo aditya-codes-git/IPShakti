@@ -135,3 +135,45 @@ def test_retained_reference_is_user_owned_and_unambiguous():
     assert not retained_provision('What does that mean?',{'question':'Explain the Nagoya Protocol.'},
                                   'Article 7 obligations',['nagoya'])
     assert not retained_provision('What about Article 10?',ref,'Article 7 obligations',['nagoya'])
+
+
+def test_translation_transport_failure_reuses_draft_but_never_overrules_rejection():
+    from backend.languages import audit_translation
+    from backend.generation_recovery import ProviderRefusal
+    first,second=Mock(),Mock()
+    pairs=[dict(original='Example',translated='उदाहरण')]
+    first.check_support.side_effect=httpx.ReadTimeout('timeout')
+    second.check_support.return_value=True
+    assert audit_translation([first,second],[],[],'mr',pairs,{})
+    assert second.check_support.call_args.kwargs['translation_pairs'] is pairs
+    second.reset_mock()
+    first.check_support.side_effect=None
+    first.check_support.return_value=False
+    assert not audit_translation([first,second],[],[],'mr',pairs,{})
+    first.check_support.side_effect=ProviderRefusal()
+    with pytest.raises(ProviderRefusal):
+        audit_translation([first,second],[],[],'mr',pairs,{})
+    second.check_support.assert_not_called()
+
+
+def test_embedded_enumeration_remains_one_verbatim_quote():
+    from backend.quote_spans import source_spans
+    sentence='The following forms of evidence may be considered: (a) letters; (b) receipts; and (c) invoices.'
+    text=sentence+' '+('Other records may require additional checks. '*55)
+    spans=source_spans(text)
+    assert any(sentence in s for s in spans)
+    assert all(s in text and len(s)<=1400 for s in spans)
+
+
+def test_cross_reference_must_be_attached_to_selected_clause():
+    from backend.models import GeneratedAnswer, Evidence
+    from backend.verification import verify
+    quote='Applicants may deliver the notice by hand.'
+    source=Evidence(id='a',title='Example',locator='Rule 7',text=quote+' Section 14 covers amendments.',
+                    url='https://example.org',jurisdiction='India',version='1',checked_on='2026-01-01')
+    def check(reference):
+        answer=GeneratedAnswer(claims=[dict(text=reference+' permits delivery by hand.',
+                               supporting_quote=quote,evidence_ids=['a'])])
+        return verify(answer,[source])
+    assert check('Rule 7')[0]
+    assert not check('Section 14')[0]

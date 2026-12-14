@@ -37,6 +37,14 @@ class Budget:
     calls: int = 0
     waited: float = 0
     cooldowns: dict = field(default_factory=dict)
+    draft_capacity: dict = field(default_factory=dict)
+
+    def fits_repeat(self,provider):
+        info=self.draft_capacity.get(provider)
+        if not info:
+            return True
+        prompt,remaining,limit,received=info
+        return prompt <= remaining + max(0,time.monotonic()-received)*limit/60
 
     def reserve(self):
         remaining = self.deadline - time.monotonic()

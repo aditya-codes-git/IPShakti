@@ -398,6 +398,15 @@ class ChatService:
                 try:
                     feedback = None
                     for attempt in range(2 if expanded else 1):
+                        # A repair includes at least the last prompt. Preserve the
+                        # verification contract and try the other configured writer
+                        # when the advertised minute budget cannot fit that prompt.
+                        from .generation_recovery import current_budget
+                        budget=current_budget.get()
+                        if (attempt and has_fallback and budget and provider=='groq'
+                                and diagnostic.get('citation_errors') and not budget.fits_repeat(provider)):
+                            base['routing']['repair_skipped']='insufficient_reported_tokens'
+                            break
                         diagnostic = {'provider': base['routing']['used_provider'], 'attempt': attempt + 1, 'stage': 'generation'}
                         base['routing']['attempts'].append(diagnostic)
                         try:

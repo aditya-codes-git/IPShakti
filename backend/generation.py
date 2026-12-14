@@ -309,6 +309,16 @@ class Generator:
             except (ValueError,AttributeError):
                 pass
         provider_response(self.quota_scope,response,**metrics)
+        if self.provider=='groq' and phase=='draft' and metrics.get('prompt_tokens'):
+            from .generation_recovery import current_budget
+            budget=current_budget.get()
+            try:
+                remaining=int(response.headers.get('x-ratelimit-remaining-tokens',''))
+                limit=int(response.headers.get('x-ratelimit-limit-tokens',''))
+            except ValueError:
+                return
+            if budget and 0<=remaining<=limit and 0<limit<10**12:
+                budget.draft_capacity[self.provider]=(metrics['prompt_tokens'],remaining,limit,time.monotonic())
 
     def _request_groq(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = self._groq_payload(system, packet, schema, output_tokens)

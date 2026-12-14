@@ -236,7 +236,7 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None, objective
     for number, ref in enumerate(refs,1):
         candidates = [t for t in topics if ref.split()[0] in {
             'food':('Regulation',), 'biodiversity':('Rule','Regulation','Section'),
-            'patent':('Section','Rule','Guideline'), 'ayush':('Section','Rule'), 'pct':('Article',)
+            'patent':('Section','Rule','Guideline'), 'ayush':('Section','Rule'), 'pct':('Article','Rule')
         }.get(t,('Section','Rule','Regulation','Article') if t in DIRECTORY else ())]
         if ref == 'Section 3(a)' and not re.search(r'\b(?:patents?|ayush|drugs?|medicines?)\b',q):
             candidates = []

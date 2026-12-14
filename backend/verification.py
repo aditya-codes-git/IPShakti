@@ -54,6 +54,11 @@ def unsupported_entitlement(claim, quote):
     downstream = r'\b(?:infring\w*|remed(?:y|ies)|damages|exclusive rights?|registered proprietor|patentee)\b'
     if re.search(outcome,claim) and re.search(downstream,quote) and not re.search(outcome,quote):
         return True
+    # A negative ground is not a sufficient condition for protection.
+    if (re.search(r'\b(?:can|may|will|could) be (?:protected|registered|granted)\b',claim)
+            and re.search(r'\b(?:refusal|shall not be registered|grounds for rejection)\b',quote)
+            and not re.search(r'\b(?:may|shall|can) be (?:protected|registered|granted)\b',quote)):
+        return True
     # A list of necessary tests is not affirmative support for an individual outcome.
     if re.search(r'\b(?:may|can|could|will|would)\s+(?:be\s+)?(?:patentable|registrable|eligible|qualify|obtain|secure)\b', claim):
         if not re.search(r'\b(?:patentable|registrable|eligible|qualifies for|obtain|secure|entitled)\b',quote):
@@ -76,6 +81,36 @@ def weakened_duty(claim, quote):
         if (re.search(explicit + r' (?:must|shall)\b',duties)
                 and not re.search(explicit + r' may\b',quote)):
             return True
+    return False
+
+
+def conflicting_branches(claim, quote):
+    """Detect explicit alternative conditions whose distinct actions got combined."""
+    # A positive alternative cannot be inserted into a negative-only condition.
+    for verb in re.findall(r'\b(?:has|have|had|is|are|was|were) not (?:been |so |yet )*([a-z]+ed)\b',quote):
+        affirmative = r'\b(?:is|are|was|were|(?:has|have|had) been) '+verb
+        if re.search(affirmative+r'\s+or\b',claim) and not re.search(affirmative+r'\b',quote):
+            return True
+    # Repeated parallel headings establish separate scopes. An action occurring
+    # only under a sibling heading cannot be assigned to the other branch.
+    branches = re.split(r'\([a-z0-9]+\)\s+(?=where\b|if\b|when\b)',quote)
+    if len(branches)<3:
+        return False
+    headings=[]
+    for fragment in branches[1:]:
+        match=re.match(r'((?:where|if|when) [^,;]{1,90}?\bis (?:a|an) )([a-z]+),',fragment)
+        if not match:
+            return False
+        headings.append((match[1],match[2],fragment[match.end():]))
+    if len({h[0] for h in headings})!=1:
+        return False
+    def actions(text):
+        return set(re.findall(r'\b[a-z]{2,}ing\b',text))
+    for _,subject,body in headings:
+        if re.search(r'\b'+subject+r'\b',claim):
+            other=set().union(*(actions(b) for _,s,b in headings if s!=subject))
+            if (actions(claim) & other) - actions(body) - actions(branches[0]):
+                return True
     return False
 
 
@@ -247,6 +282,9 @@ def verify(answer: GeneratedAnswer, evidence: list[Evidence]) -> tuple[list[Veri
             continue
         if unsupported_period(claim_normalized,quote_normalized):
             errors.append('The duration or its timing relative to an event is not stated in the selected quote. Preserve the source wording and omit inferred deadlines.')
+            continue
+        if conflicting_branches(claim_normalized,quote_normalized):
+            errors.append('Separate alternatives. Preserve each negative condition and only the actions in its own branch. Use a single narrow point.')
             continue
         if misplaced_exception(claim_normalized,quote_normalized):
             errors.append('Keep the exception attached to its own named subject or omit the unrelated branch.')

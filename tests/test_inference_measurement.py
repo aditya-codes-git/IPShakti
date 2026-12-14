@@ -82,3 +82,45 @@ def test_usage_malformed_never_leaks():
         generator._record(response,{'claims':[]},900,0)
     assert 'private' not in json.dumps(trace.providers)
     assert trace.providers[0]['phase']=='audit'
+
+
+def test_sibling_actions_and_negative_preconditions_do_not_transfer():
+    from backend.verification import conflicting_branches
+    text='(a) if the applicant is a seller, advertising and selling; (b) if the applicant is a buyer, importing.'
+    assert conflicting_branches('the buyer can start selling.',text)
+    assert not conflicting_branches('the buyer can start importing.',text)
+    assert conflicting_branches('if it is renewed or pending','where it has not been renewed')
+    assert not conflicting_branches('if it has not been renewed','where it has not been renewed')
+
+
+def test_repair_budget_uses_observed_prompt_and_recovers(monkeypatch):
+    from backend.generation_recovery import Budget,current_budget
+    gen=Generator(Settings(_env_file=None))
+    budget=Budget(200)
+    token=current_budget.set(budget)
+    clock=[10.]
+    monkeypatch.setattr('backend.generation.time.monotonic',lambda:clock[0])
+    try:
+        response=httpx.Response(200,json={'usage':{'prompt_tokens':4000}},headers={
+            'x-ratelimit-remaining-tokens':'2000','x-ratelimit-limit-tokens':'6000'})
+        gen._record(response,{'evidence':[]},1000,9.)
+        assert not budget.fits_repeat('groq')
+        assert budget.fits_repeat('nvidia')
+        clock[0]+=21
+        assert budget.fits_repeat('groq')
+    finally:
+        current_budget.reset(token)
+
+
+def test_named_treaty_rules_route_to_their_own_regulations():
+    from backend.question_planning import plan_issues
+    issues,deferred=plan_issues('Explain PCT Rule 34',['pct'])
+    assert not deferred and issues[0].anchors==('Rule 34',)
+    assert issues[0].topic=='pct' and issues[0].requested
+
+
+def test_negative_grounds_do_not_prove_eligibility():
+    from backend.verification import unsupported_entitlement
+    quote='grounds for refusal. applications without sufficient detail shall not be registered.'
+    assert unsupported_entitlement('a detailed application can be registered.',quote)
+    assert not unsupported_entitlement('lack of detail is a ground for refusal.',quote)

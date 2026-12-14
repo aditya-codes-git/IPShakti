@@ -1,5 +1,6 @@
 """Plan, retrieve, draft and audit. No dependency on the old answering orchestrator."""
 import re
+from decimal import Decimal
 from time import monotonic
 from typing import Literal
 from uuid import uuid4
@@ -206,10 +207,18 @@ CARDINALS = {
     ))
     for word in words.split()
 }
-for value, tens in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2):
-    CARDINALS[tens] = str(value * 10)
-    for units, word in enumerate("one two three four five six seven eight nine".split(), 1):
-        CARDINALS[f"{tens}-{word}"] = CARDINALS[f"{tens} {word}"] = str(value * 10 + units)
+CARDINALS.update({word: str(number) for number, word in enumerate(
+    "thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 13)})
+ONES = "one two three four five six seven eight nine"
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety"
+for value, word in enumerate(TENS.split(), 2):
+    CARDINALS[word] = str(value * 10)
+SCALES = {"thousand": 1000, "lakh": 100000, "million": 1000000, "crore": 10000000, "billion": 1000000000}
+SMALL_AMOUNT = (rf"(?:{'|'.join(TENS.split())})(?:[\s-]+(?:{'|'.join(ONES.split())}))?|"
+                + "|".join(sorted(CARDINALS, key=len, reverse=True)))
+NUMBER_GROUP = rf"(?:(?:{'|'.join(ONES.split())})\s+hundred(?:\s+(?:and\s+)?(?:{SMALL_AMOUNT}))?|{SMALL_AMOUNT})"
+WORD_AMOUNT = NUMBER_GROUP + rf"(?:\s+(?:{'|'.join(SCALES)})(?:\s+(?:and\s+)?{NUMBER_GROUP})?)*"
+DIGIT_AMOUNT = r"(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?:,\d{2})*,\d{3}|\d+)(?:\.\d+)?"
 QUANTITY_UNITS = {
     "year": r"years?\b|वर्ष|साल",
     "month": r"months?\b|महिन|महीन",
@@ -219,8 +228,8 @@ QUANTITY_UNITS = {
     "percent": r"per\s*cent\b|%|प्रतिशत|टक्क",
 }
 QUANTITY = re.compile(
-    r"(?<!\w)(?P<amount>\d+(?:[.,]\d+)*|" + "|".join(sorted(CARDINALS, key=len, reverse=True))
-    + r")\s*(?:" + "|".join(f"(?P<{name}>{pattern})" for name, pattern in QUANTITY_UNITS.items()) + ")",
+    rf"(?<![\w.,])(?P<amount>{DIGIT_AMOUNT}|{WORD_AMOUNT})\s*(?:"
+    + "|".join(f"(?P<{name}>{pattern})" for name, pattern in QUANTITY_UNITS.items()) + ")",
     re.I,
 )
 PINPOINT = re.compile(
@@ -232,10 +241,25 @@ def numeric_support(claim, quote, evidence):
     return references_support_numbers(claim, [(evidence, quote)])
 
 
+def quantity_value(amount):
+    if amount[0].isdigit():
+        return Decimal(amount.replace(",", ""))
+    total = group = 0
+    for word in re.split(r"[\s-]+", amount):
+        if word in SCALES:
+            total += group * SCALES[word]
+            group = 0
+        elif word == "hundred":
+            group *= 100
+        elif word != "and":
+            group += int(CARDINALS[word])
+    return Decimal(total + group)
+
+
 def references_support_numbers(claim, citations):
     """Check quantities against selected spans and pinpoints against their sources."""
     def quantities(text):
-        return {(CARDINALS.get(m["amount"], m["amount"].replace(",", "")), m.lastgroup)
+        return {(quantity_value(m["amount"]), m.lastgroup)
                 for m in QUANTITY.finditer(text.casefold().translate(DIGITS))}
 
     if not quantities(claim) <= set().union(*(quantities(quote) for _, quote in citations)):

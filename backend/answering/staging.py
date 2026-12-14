@@ -22,6 +22,11 @@ PIPELINE_REVISION = "0fd2928c71f729f639a052bfee02fcb2ec2285b9"
 PIPELINE = "answer_rebuild"
 
 
+def source_document_id(passage):
+    e = passage.evidence
+    return identity(e.url, e.version, e.jurisdiction, passage.topic)
+
+
 class StagingAnswerService:
     answer_version = "answer_rebuild_0fd2928"
 
@@ -67,7 +72,7 @@ class StagingAnswerService:
         items = {}
         for p in self.engine.index.passages:
             e = p.evidence
-            key = identity(e.url, e.version, e.jurisdiction, p.topic)
+            key = source_document_id(p)
             item = items.setdefault(key, {"id": key, "title": e.title, "url": e.url, "version": e.version,
                                           "authority": e.provenance["publisher"], "topic": p.topic,
                                           "jurisdiction": e.jurisdiction, "review_status": "unverified",
@@ -75,6 +80,10 @@ class StagingAnswerService:
             item["indexed_passages"] += 1
         return {**self.metadata, "release": STAGING_DEVELOPMENT_RELEASE,
                 "coverage": WARNING, "sources": list(items.values())}
+
+    def source_passages(self, source_id):
+        passages = [p.evidence for p in self.engine.index.passages if source_document_id(p) == source_id]
+        return sorted(passages, key=lambda evidence: evidence.locator)[:200]
 
     def chat(self, request):
         return self.respond(request, [])[0]

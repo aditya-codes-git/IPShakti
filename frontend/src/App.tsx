@@ -568,7 +568,10 @@ export default function App() {
 }
 
 function SourcePassage({source,turns}:{source:Evidence;turns:Turn[]}) {
-  const quote=turns.flatMap(turn=>turn.answer?.claims??[]).find(claim=>claim.evidence_ids.includes(source.id)&&claim.supporting_quote&&source.text.includes(claim.supporting_quote))?.supporting_quote;
+  const quote = turns.flatMap(turn => turn.answer?.claims ?? [])
+    .filter(claim => claim.evidence_ids.includes(source.id))
+    .flatMap(claim => claim.citation_spans?.[source.id] ?? [claim.supporting_quote])
+    .find(span => span && source.text.includes(span));
   if(!quote)return <>{source.text}</>;
   const index=source.text.indexOf(quote);
   return <>{source.text.slice(0,index)}<mark>{quote}</mark>{source.text.slice(index+quote.length)}</>;

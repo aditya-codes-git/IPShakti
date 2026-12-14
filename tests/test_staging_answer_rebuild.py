@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+from uuid import uuid4
 import pytest
 from pydantic import ValidationError
 
@@ -25,7 +26,8 @@ def test_staging_serves_frozen_development_index_without_inference(monkeypatch):
     )
     monkeypatch.setattr(main, "get_settings", lambda: settings)
     monkeypatch.setattr(main.Repository, "pool", property(lambda self: None))
-    with TestClient(main.create_app()) as client:
+    app = main.create_app()
+    with TestClient(app) as client:
         metadata = client.get("/api/health").json()
         assert metadata["answer_pipeline"] == "answer_rebuild"
         assert metadata["pipeline_revision"] == PIPELINE_REVISION
@@ -36,6 +38,15 @@ def test_staging_serves_frozen_development_index_without_inference(monkeypatch):
         assert source_data["evidence_scope"] == "unverified_development"
         assert sum(s["indexed_passages"] for s in source_data["sources"]) == 1524
         assert {s["review_status"] for s in source_data["sources"]} == {"unverified"}
+        doc = next(s for s in source_data["sources"] if s["topic"] == "trademark")
+        url = "/api/research/sources/" + doc["id"]
+        assert client.get(url).status_code == 401
+        app.dependency_overrides[main.require_user] = lambda: main.AuthUser(id=uuid4())
+        passages = client.get(url).json()["passages"]
+        assert len(passages) == min(200, doc["indexed_passages"])
+        assert all(p["review_status"] == "unverified" and p["url"] == doc["url"] for p in passages)
+        assert client.get("/api/research/sources/unknown").json() == {"passages": []}
+        app.dependency_overrides.clear()
         readiness = client.get("/api/readiness").json()
         assert readiness["indexed_chunks"] == 1524
         assert not readiness["generation_live_tested"]

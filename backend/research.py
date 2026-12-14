@@ -236,7 +236,7 @@ def report_markdown(data):
     return '\n\n'.join(lines)
 
 
-def research_router(store):
+def research_router(store, *, source_lookup=None):
     def private(response: Response):
         response.headers['Cache-Control'] = 'private, no-store'
     router = APIRouter(prefix='/api/research',dependencies=[Depends(private)])
@@ -297,7 +297,7 @@ def research_router(store):
     def source(source_id: str,user: AuthUser = Depends(require_user)):
         if len(source_id) > 200:
             raise HTTPException(422,'Invalid source identifier.')
-        return {'passages':store.source(source_id)}
+        return {'passages':source_lookup(source_id) if source_lookup is not None else store.source(source_id)}
 
     @router.get('/workspaces/{workspace}/report')
     def report(workspace: UUID,format: Literal['markdown','html']='markdown',user: AuthUser = Depends(require_user)):

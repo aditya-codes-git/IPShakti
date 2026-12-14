@@ -26,7 +26,7 @@ export type Answer = {
   message: string;
   jurisdiction: string;
   classification: { category: string; rationale: string; missing_fields: string[] };
-  claims: { text: string; evidence_ids: string[]; supporting_quote: string }[];
+  claims: { text: string; evidence_ids: string[]; supporting_quote: string; citation_spans?: Record<string, string[]> }[];
   evidence: Evidence[];
   limitations: string[];
   next_steps: { label: string; url: string }[];

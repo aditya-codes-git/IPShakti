@@ -91,7 +91,8 @@ def create_app(service=None):
                         http_status=status, elapsed_ms=(perf_counter()-started)*1000)
 
     from .research import ResearchStore, research_router
-    app.include_router(research_router(ResearchStore(repository)))
+    app.include_router(research_router(ResearchStore(repository),
+        source_lookup=development_service.source_passages if development_service is not None else None))
     chat_store=ChatStore(repository)
     app.include_router(conversation_router(chat_store, app.state.chat_service, settings))
     app.include_router(media_router(settings))

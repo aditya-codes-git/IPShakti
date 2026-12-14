@@ -7,7 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from backend.followups import new_product
 from backend.models import ProductFacts
 
-FactField = Literal["product", "intended_use", "label_claims", "manufacturing", "formulation_basis"]
+FactField = Literal["product", "brand", "intended_use", "application_method", "label_claims",
+                    "manufacturing", "formulation_basis", "market", "date", "ownership",
+                    "disclosure", "registration_status", "activity"]
 UNCERTAIN = re.compile(
     r"\b(?:if|unless|suppose|hypothetical\w*|imagine|assum\w*|could|might|may|would|maybe|"
     r"perhaps|probably|possibly|considering|thinking about|unsure|uncertain|not sure|don't know|"
@@ -21,10 +23,17 @@ DECLARATION = re.compile(
     r"the (?:product|label|packaging|formulation|manufacturer|oil|cream|drink)\s|"
     r"मी\s|आम्ही\s|माझ[ेाी]\s|आमच[ेाी]\s|मैं\s|हम\s|मेर[ेाी]\s|हमार[ेाी]\s)", re.I)
 SENTENCE = re.compile(r"[^.!?।\n]+(?:[.!?।]|$)")
+CLAUSE_BOUNDARY = re.compile(
+    r"(?:;\s*|(?:,\s*(?:and\s+|but\s+)?|\s+(?:and|but)\s+)(?="
+    r"(?:i|we|it|my|our|the|customers|a third party)\b))", re.I)
+SCENARIO = re.compile(r"^\s*(?:suppose|imagine|assume|hypothetically|what if|if)\b", re.I)
+CONDITIONAL = re.compile(r"\b(?:if|unless|provided that|as long as)\b", re.I)
 EXPLICIT_FIELDS = {
-    "intended_use": r"\b(?:i|we)\s+(?:use|apply|take|consume|sell|make|market)\b.+\b(?:for|on)\s+\w+|\b(?:intended use|intended purpose)\s+is\b",
+    "intended_use": r"\b(?:i|we)\s+(?:use|apply|take|consume|sell|make|market)\b.+\b(?:for|on)\s+\w+|\b(?:intended use|intended purpose)\s+is\b|\b(?:is|are|will be)\s+(?:intended|meant|designed)\s+(?:to|for|as)\s+\w+",
+    "brand": r"\b(?:under (?:the |our |my )?brand(?: name)?|brand name is)\s+\w+",
+    "application_method": r"\b(?:i|we|customers)\s+(?:apply|rub|swallow|drink|consume)\b|\b(?:for|intended for) (?:external|topical|oral) use\b",
     "label_claims": r"\b(?:my|our|the)\s+(?:label|packaging)\s+(?:(?:now|currently)\s+)?(?:says?|states?|claims?|reads?|will say|will state|will claim)\b",
-    "manufacturing": r"\b(?:i|we)\s+(?:manufacture|outsource|will manufacture|will outsource)\b|\b(?:a third party|our manufacturer|our contractor)\s+(?:makes?|manufactures?|will make|will manufacture)\b",
+    "manufacturing": r"\b(?:i|we)\s+(?:manufacture|outsource|will manufacture|will outsource)\b|\b(?:i|we)\b.+\band\s+(?:will\s+)?(?:manufacture|outsource)\b|\b(?:a third party|our manufacturer|our contractor)\s+(?:makes?|manufactures?|will make|will manufacture)\b",
 }
 
 
@@ -35,15 +44,30 @@ class UserStatement(BaseModel):
     kind: Literal["explicit", "hypothetical", "ambiguous", "inferred"]
 
 
+def declarations(message):
+    """Yield verbatim clauses without accepting fragments of conditional statements."""
+    if SCENARIO.search(message):
+        return
+    for match in SENTENCE.finditer(message):
+        sentence = match.group().strip()
+        if SCENARIO.search(sentence) and not sentence.endswith(("?", "？")):
+            break
+        if sentence.endswith(("?", "？")) or CONDITIONAL.search(sentence):
+            continue
+        for clause in CLAUSE_BOUNDARY.split(sentence):
+            yield clause.strip()
+
+
 def explicit_statement(message, proposal, *, direct_reply=False):
     """Store the literal declaration, including qualifiers and negation."""
-    if proposal.kind != "explicit" or proposal.quote not in message or UNCERTAIN.search(message):
+    if proposal.kind != "explicit" or proposal.quote not in message:
         return None
-    for match in SENTENCE.finditer(message):
-        statement = match.group().strip()
+    for statement in declarations(message):
         if proposal.quote not in statement:
             continue
-        if statement.endswith("?") or len(statement) > 300 or any(c in statement for c in '“”"`'):
+        quoted_label = proposal.field == "label_claims" and re.match(EXPLICIT_FIELDS["label_claims"], statement, re.I)
+        if (UNCERTAIN.search(statement) or len(statement) > 300
+                or (any(c in statement for c in '“”"`') and not quoted_label)):
             continue
         if not direct_reply and not DECLARATION.match(statement) and not (
                 proposal.field == "manufacturing" and re.match(EXPLICIT_FIELDS["manufacturing"], statement, re.I)):
@@ -60,8 +84,7 @@ def explicit_statement(message, proposal, *, direct_reply=False):
 
 def stated_proposals(message):
     """Recognize explicit field declarations and keep their original wording."""
-    for match in SENTENCE.finditer(message):
-        sentence = match.group().strip()
+    for sentence in declarations(message):
         if not 2 <= len(sentence) <= 300:
             continue
         for field, pattern in EXPLICIT_FIELDS.items():
@@ -106,21 +129,34 @@ class ConversationContext:
             self.facts[key] = value
         direct = bool(self.pending and (self.reply or (plan.continuity == "answers_clarification" and not self.new_subject)))
         proposals = {}
-        for proposal in [*stated_proposals(self.request.question), *plan.user_statements]:
+        literal = list(stated_proposals(self.request.question))
+        if getattr(plan, "product_route", None) == "use_supplied" and plan.use_quote:
+            literal.append(UserStatement(field="intended_use", quote=plan.use_quote, kind="explicit"))
+        for proposal in [*literal, *plan.user_statements]:
             quote = explicit_statement(self.request.question, proposal, direct_reply=direct)
             if quote:
-                proposals.setdefault(proposal.field, set()).add(quote)
+                proposals.setdefault(proposal.field, {})[quote] = None
         for field, statements in proposals.items():
-            if len(statements) == 1:
-                self.statements[field] = {"quote": next(iter(statements)),
-                                          "turn_id": str(getattr(self.request, "id", ""))}
-                if field in ("intended_use", "label_claims", "formulation_basis"):
-                    key = "therapeutic_claims" if field == "label_claims" else field
-                    # A newer literal declaration supersedes an inherited form value.
-                    if self.same and current.get(key) == previous_facts.get(key):
-                        self.facts[key] = "unknown"
-                        self.fact_provenance.pop(key, None)
+            spans = sorted(statements, key=self.request.question.index)
+            self.statements[field] = {"quote": " ".join(spans), "quotes": spans,
+                                      "turn_id": str(getattr(self.request, "id", ""))}
+            if field in ("intended_use", "label_claims", "formulation_basis"):
+                key = "therapeutic_claims" if field == "label_claims" else field
+                # A newer literal declaration supersedes an inherited form value.
+                if self.same and current.get(key) == previous_facts.get(key):
+                    self.facts[key] = "unknown"
+                    self.fact_provenance.pop(key, None)
         return ProductFacts.model_validate(self.facts)
+
+    def knows(self, field):
+        return field in self.statements or self.facts.get(field, "unknown") != "unknown"
+
+    def explicit_input(self):
+        fields = {}
+        for proposal in stated_proposals(self.request.question):
+            if quote := explicit_statement(self.request.question, proposal):
+                fields.setdefault(proposal.field, []).append(quote)
+        return fields
 
     def snapshot(self):
         return {"product_id": self.product_id, "facts": self.facts,

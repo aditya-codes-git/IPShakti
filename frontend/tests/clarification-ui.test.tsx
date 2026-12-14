@@ -38,3 +38,13 @@ test('last question shows final submission and text is escaped',()=>{
   assert.doesNotMatch(html,/<script>/);
   assert.match(html,/&lt;script&gt;/);
 });
+
+for (const options of [[], ['Not sure'], [' ','Not sure']]) {
+  test('free-text questions omit radios when options are empty or only uncertainty',()=>{
+    const html=renderToStaticMarkup(<AdaptiveQuestions questions={[{id:'claim',question:'What wording appears on the label?',options}]}
+      busy={false} onSubmit={noop}/>);
+    assert.match(html,/<textarea/);
+    assert.match(html,/>Type your answer</);
+    assert.doesNotMatch(html,/type="radio"|Not sure|Or type your answer/);
+  });
+}

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from backend.models import ChatResponse, Classification, ClarificationQuestion, IssueCoverage, VerifiedClaim
 from backend.answer_policy import intake_only
 
-from .context import UserStatement
+from .context import FactField, UserStatement
 from .inference import InferenceUnavailable
 
 
@@ -47,6 +47,7 @@ class DevanagariPlan(Plan):
 class ConversationPlan(Plan):
     continuity: Literal["same_subject", "new_subject", "answers_clarification", "unclear"]
     user_statements: list[UserStatement] = Field(max_length=5)
+    clarification_target: FactField | None
 
 
 class DevanagariConversationPlan(ConversationPlan):
@@ -121,7 +122,14 @@ only when the user explicitly states usage, and 'unspecified_use' otherwise.
 Ask one clarification only for a missing fact about the user's situation that changes the
 answer. Never ask the user to supply a statute, definition, schedule, or rule. Consider
 previous_clarification and facts already supplied. Use null when no clarification is needed.
-For conversation turns, fill both continuity and user_statements. When saved_subject is
+For conversation turns, fill continuity, user_statements and clarification_target.
+The explicit_current_statements are literal user declarations, not legal conclusions.
+A stated purpose can be known while the legal category remains uncertain. Never ask
+the user to supply the legal category. Set clarification_target only for a missing
+user fact whose answer would change the requested guidance. Ask for that single fact.
+Use null for both clarification fields if the fact is already supplied or conditional
+guidance is sufficient. For multi-clause messages capture each stated field separately.
+When saved_subject is
 supplied, choose same_subject only for a clear continuation.
 Choose answers_clarification when the current user actually replies to the pending question.
 Choose new_subject for a different product or unrelated request, and unclear if uncertain.
@@ -370,6 +378,7 @@ class AnswerPipeline:
                                  if script_plan else None}
         if conversation is not None:
             args["saved_subject"] = conversation.planner_context()
+            args["explicit_current_statements"] = conversation.explicit_input()
 
         def packet(status, message, **extra):
             return ChatResponse(status=status, message=message, language=language,
@@ -389,6 +398,7 @@ class AnswerPipeline:
                 facts = conversation.apply(plan)
                 request = request.model_copy(update={"facts": facts})
                 args.pop("saved_subject", None)
+                args.pop("explicit_current_statements", None)
                 args["facts"] = facts.model_dump(exclude_defaults=True)
                 args["confirmed_user_statements"] = {key: item["quote"] for key, item in conversation.statements.items()}
                 if conversation.same:
@@ -407,9 +417,13 @@ class AnswerPipeline:
                 and len(plan.use_quote.split()) >= 3
                 and any(plan.use_quote.casefold() in turn.casefold() for turn in [request.question, *history]))
             if conversation is not None:
-                use_confirmed = (request.facts.intended_use != "unknown"
-                                 or "intended_use" in conversation.statements)
-            if plan.kind == "legal" and plan.product_route != "not_requested":
+                use_confirmed = conversation.knows("intended_use")
+                if not plan.clarification_target or conversation.knows(plan.clarification_target):
+                    follow_up = None
+                # A missing purpose can justify intake; an uncertain legal category cannot.
+                if plan.clarification_target == "intended_use" and not use_confirmed:
+                    missing_intended_use = bool(follow_up)
+            if conversation is None and plan.kind == "legal" and plan.product_route != "not_requested":
                 has_product_issue = not plan.issues or any(
                     PRODUCT_TOPICS.intersection(issue.topics) for issue in issues)
                 if not has_product_issue:

@@ -85,6 +85,7 @@ def test_saved_context_survives_reload_and_preserves_grounding():
                     statements = [{"field": "manufacturing", "quote": "I make it myself", "kind": "explicit"}]
                 return schema.model_validate({"kind": "legal", "language": "en", "product_route": "not_requested",
                     "use_quote": None, "clarification": "Who will make the oil?" if question.startswith("I sell") else None,
+                    "clarification_target": "manufacturing" if question.startswith("I sell") else None,
                     "continuity": "new_subject" if different else "answers_clarification" if reply else "same_subject",
                     "user_statements": statements,
                     "issues": [{"anchor": question, "title": "Manufacture", "query": "cosmetic manufacturer", "topics": []}]})
@@ -172,3 +173,68 @@ def test_explicit_fields_survive_a_planner_that_omits_fact_proposals():
     session = ConversationContext(scenario, {}, None, False)
     session.apply(SimpleNamespace(kind="legal", continuity="new_subject", user_statements=[]))
     assert session.statements == {}
+
+def test_multiclause_product_declarations_keep_each_field_and_multiple_spans():
+    from types import SimpleNamespace
+    from backend.answering.context import ConversationContext
+    from backend.models import ChatRequest
+
+    text = ("We market a plant-based bar under the brand name Pebble. "
+            "It is designed to clean hands, and we will manufacture it ourselves. "
+            "Our label says it cleans skin and our label says it rinses easily. "
+            "Could you explain the licensing route?")
+    context = ConversationContext(ChatRequest(question=text), {}, None, False)
+    facts = context.apply(SimpleNamespace(kind="legal", continuity="new_subject", user_statements=[]))
+    assert context.statements["brand"]["quote"] == "We market a plant-based bar under the brand name Pebble."
+    assert context.statements["intended_use"]["quote"] == "It is designed to clean hands"
+    assert context.statements["manufacturing"]["quote"] == "we will manufacture it ourselves."
+    assert context.statements["label_claims"]["quotes"] == [
+        "Our label says it cleans skin", "our label says it rinses easily."]
+    assert context.knows("intended_use") and facts.intended_use == "unknown"
+
+
+@pytest.mark.parametrize(("target", "prompt", "expected"), [
+    ("intended_use", "How do customers plan to use it?", None),
+    ("manufacturing", "Who will make it?", None),
+    ("label_claims", "What exact wording will appear on the label?", "What exact wording will appear on the label?"),
+    (None, "Which legal category is it?", None),
+])
+def test_clarification_requires_a_missing_target_even_when_category_is_unknown(target, prompt, expected):
+    from types import SimpleNamespace
+    from backend.answering.pipeline import AnswerPipeline
+    from backend.answering.staging import StagingAnswerService
+    from backend.models import ChatRequest
+
+    text = "The cream is meant to moisturise hands, and I will outsource manufacture. What licensing route should I check?"
+
+    class Planner:
+        def call(self, phase, instruction, data, schema, deadline, calls):
+            assert phase == "plan"
+            assert {"intended_use", "manufacturing"} <= data["explicit_current_statements"].keys()
+            return schema.model_validate({"kind": "legal", "language": "en", "product_route": "unspecified_use",
+                "use_quote": None, "clarification": prompt, "clarification_target": target, "issues": [],
+                "continuity": "new_subject", "user_statements": []})
+
+    index = SimpleNamespace(embedder=None, passages=[], topics=lambda _: ["cosmetics"])
+    answer = StagingAnswerService(AnswerPipeline(index, Planner()), "fixture").chat(ChatRequest(question=text))
+    assert answer.facts_used.intended_use == "unknown"
+    assert [q.question for q in answer.clarification_questions] == ([expected] if expected else [])
+    assert answer.status == ("clarification" if expected else "abstained")
+
+
+def test_uncertainty_in_question_does_not_discard_preceding_declarations():
+    from backend.answering.context import explicit_statement, stated_proposals
+
+    message = "It is meant to clean glass, and I will manufacture it myself. Could it be a regulated product?"
+    facts = {p.field: explicit_statement(message, p) for p in stated_proposals(message)}
+    assert facts == {"intended_use": "It is meant to clean glass", "manufacturing": "I will manufacture it myself."}
+    conditional = "If it were intended to clean glass, I will manufacture it myself."
+    assert not list(stated_proposals(conditional))
+
+def test_shared_manufacturing_subject_and_quoted_label_are_preserved():
+    from backend.answering.context import explicit_statement, stated_proposals
+
+    text = 'We make this balm for external use and will manufacture it ourselves. Our label says "Unscented".'
+    fields = {p.field: explicit_statement(text, p) for p in stated_proposals(text)}
+    assert fields["manufacturing"] == "We make this balm for external use and will manufacture it ourselves."
+    assert fields["label_claims"] == 'Our label says "Unscented".'

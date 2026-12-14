@@ -124,3 +124,14 @@ def test_negative_grounds_do_not_prove_eligibility():
     quote='grounds for refusal. applications without sufficient detail shall not be registered.'
     assert unsupported_entitlement('a detailed application can be registered.',quote)
     assert not unsupported_entitlement('lack of detail is a ground for refusal.',quote)
+
+
+def test_retained_reference_is_user_owned_and_unambiguous():
+    from backend.dialogue import retained_provision
+    ref={'question':'Explain Article 7 of the Nagoya Protocol.'}
+    assert retained_provision('What does that mean?',ref,'Article 7 obligations',['nagoya'])
+    assert not retained_provision('What does that mean?',ref,'Article 8 obligations',['nagoya'])
+    assert not retained_provision('What does that mean?',ref,'Article 7 obligations',['pct'])
+    assert not retained_provision('What does that mean?',{'question':'Explain the Nagoya Protocol.'},
+                                  'Article 7 obligations',['nagoya'])
+    assert not retained_provision('What about Article 10?',ref,'Article 7 obligations',['nagoya'])

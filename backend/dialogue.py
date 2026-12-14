@@ -289,6 +289,18 @@ class DialogueInterpreter:
         raise ValueError('Dialogue interpretation unavailable')
 
 
+def retained_provision(text, reference, search, domains):
+    """A pronoun may refer to a single legal address explicitly supplied by the user."""
+    from .question_planning import requested_references
+    if not reference or len(domains)!=1 or not is_followup(text) or requested_references(text):
+        return False
+    original = reference['question']
+    prior = requested_references(original)
+    return (len(prior)==1 and requested_references(search)==prior and
+            named_domains(original)==domains and named_domains(search) in ([],domains)
+            and named_domains(text) in ([],domains))
+
+
 def direct_lookup(text, scope):
     """Skip the interpreter only when the user supplied a unique legal address."""
     from .classification import excluded_request
@@ -594,7 +606,9 @@ def respond(service, request, rows):
     # mention into an exclusive lookup unless the user requested the provision.
     if domains and decision.kind=='legal':
         from .question_planning import REFERENCE, requested_references
-        if not requested_references(normalized_user_text or request.question):
+        current_text=normalized_user_text or request.question
+        if (not requested_references(current_text) and not retained_provision(
+                current_text,reference,decision.standalone_question,domains)):
             focus=REFERENCE.sub('',decision.standalone_question).strip()
             if focus and focus!=decision.standalone_question:
                 decision=decision.model_copy(update={'standalone_question':focus})

@@ -393,7 +393,7 @@ class AnswerPipeline:
             trace["audit"] = [j.model_dump() for j in audit.judgments]
             trace["audit_language_correct"] = audit.language_correct
             if len(judgments) != len(audit.judgments) or judgments.keys() != valid.keys() or not audit.language_correct:
-                return packet("abstained", MESSAGES[language][2])
+                return unresolved()
             accepted = []
             seen_text = set()
             for i, c in valid.items():
@@ -420,6 +420,8 @@ class AnswerPipeline:
                     if follow_up else [],
                 evidence=[sources[i] for i in sorted({c.source for c in accepted})],
                 limitations=[MESSAGES[language][1]] if partial else [], evidence_status="Development evidence")
-        except InferenceUnavailable:
+        except InferenceUnavailable as error:
+            if str(error) in ("draft", "audit") and follow_up:
+                return unresolved()
             return packet("unavailable", MESSAGES[language][3])
 

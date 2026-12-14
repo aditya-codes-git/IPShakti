@@ -99,8 +99,7 @@ Mark applicable false if the source governs a different procedure, actor, regist
 type or factual trigger, even when the document is labeled with the same jurisdiction.
 For a claim that grants a right, authorizes an act, or mandates a procedure, locate the words
 in the cited source that create that right or obligation. If those words do not exist, mark
-supported false even if the claim might be plausible. Citing a right to relief or naming a
-registered proprietor cannot establish a power to transfer, license, or amend a registration.
+supported false even if the claim might be plausible. Evidence of one legal power cannot establish a different power.
 Mark supported false when the quoted provision discusses a different mechanism or merely
 mentions a term, or where the claim asserts no rule exists from incomplete evidence.
 Reject unsupported inferences, missing material
@@ -276,3 +275,4 @@ class AnswerPipeline:
                 limitations=[MESSAGES[language][1]] if partial else [], evidence_status="Development evidence")
         except InferenceUnavailable:
             return packet("unavailable", MESSAGES[language][3])
+

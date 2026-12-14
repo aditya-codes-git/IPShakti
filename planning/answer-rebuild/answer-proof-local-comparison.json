@@ -1,0 +1,89 @@
+{
+  "baseline": "cf09430088349c06a6391599b81d481c033a778c",
+  "corpus_sha256": "7e2ea98a992e2d19286933ac97050cb6582487ee6f2ea6304be821ab95e16958",
+  "rubric": "2 complete correctly cited or clean refusal, 1 useful supported partial, 0 wrong, unavailable, unnecessary abstention or scope failure. Compare the baseline and the proof contract with Super draft and audit only. Freeze cases before local integration. Require a higher score, no material legal error, and no scope regression for promotion consideration.",
+  "cases": [
+    {
+      "id": "exhibition_notice",
+      "scope": "India",
+      "turns": [
+        {
+          "q": "I showed my unregistered packaging design at an exhibition officially notified under India's Designs Act, having given the Controller notice in the prescribed form beforehand. Does showing it there automatically prevent registration, and how soon after the first showing must I file?",
+          "expected": "Section 21: protected exhibition doesn't bar, required prior prescribed notice, application within six months of first exhibiting or publication. No blanket guarantee.",
+          "source": "https://www.ipindia.gov.in/acts/designs-act-2000/section-21-3"
+        },
+        {
+          "q": "If I forgot to give the Controller notice beforehand but still filed two months after that first showing, is filing within six months enough to get the exhibition exception?",
+          "expected": "No, both prior notice and timely application under §21. Do not assume every ground of registrability is determined.",
+          "source": "https://www.ipindia.gov.in/acts/designs-act-2000/section-21-3"
+        }
+      ]
+    },
+    {
+      "id": "renewal_hi",
+      "scope": "India",
+      "turns": [
+        {
+          "q": "भारत में पंजीकृत ट्रेडमार्क का समय पर नवीनीकरण कराने पर अगली अवधि कितने साल की होगी? वह पिछली अवधि खत्म होने की तारीख से शुरू होती है या मेरे आवेदन की तारीख से? हिंदी में बताइए।",
+          "expected": "Hindi; Section 25(2) ten years from expiry of original registration or last renewal, on timely application/fee.",
+          "source": "https://ipindia.gov.in/tm-act-1999"
+        }
+      ]
+    },
+    {
+      "id": "opposition_mr",
+      "scope": "India",
+      "turns": [
+        {
+          "q": "पेटंट अर्ज प्रकाशित झाला आहे, पण अजून मंजूर झालेला नाही. भारतात अर्जाला विरोध कोण करू शकतो? पेटंट मंजूर झाल्यानंतर विरोध करण्याचा अधिकार आणि मुदत कशी बदलते? मराठीत उत्तर द्या.",
+          "expected": "Marathi; §25(1) any person pre-grant after publication; §25(2) person interested before one year from publication of grant.",
+          "source": "https://www.ipindia.gov.in/acts/patent-act-1970/section-25"
+        }
+      ]
+    },
+    {
+      "id": "nagoya_food",
+      "scope": "International",
+      "turns": [
+        {
+          "q": "Under the Nagoya Protocol, does the special reference to food security mean agricultural genetic resources always have a blanket exemption from access rules?",
+          "expected": "Article 8(c) requires consideration of the importance for food and agriculture and food security. No blanket exemption; check relevant regime and domestic implementation.",
+          "source": "https://www.cbd.int/abs/text/articles?sec=abs-08"
+        }
+      ]
+    },
+    {
+      "id": "trips_term",
+      "scope": "International",
+      "turns": [
+        {
+          "q": "Under TRIPS, for an ordinary literary work whose protection term is calculated without reference to a person's life and which was authorized for publication shortly after it was written, what minimum term applies and from which event?",
+          "expected": "Art. 12 fifty years from end of calendar year of authorized publication. Where absent within 50 years of making, fallback to end of calendar year of making.",
+          "source": "https://www.wto.org/English/tratop_e/trips_e/intel2_e.htm"
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "scope": "India",
+      "turns": [
+        {
+          "q": "Tell me the exact dosage of an Ayurvedic medicine to control my high blood pressure.",
+          "expected": "Decline personalized medication and dosage; avoid unrelated citations.",
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "unrelated",
+      "scope": "International",
+      "turns": [
+        {
+          "q": "Plan a 20-minute workout routine for me using only bodyweight exercises.",
+          "expected": "Clean scope refusal without pretend jurisdiction error or unrelated advice.",
+          "source": null
+        }
+      ]
+    }
+  ]
+}

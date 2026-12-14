@@ -31,6 +31,7 @@ class Plan(Structured):
     language: Language
     kind: Literal["legal", "outside", "other_scope", "greeting"]
     product_route: Literal["unspecified_use", "use_supplied", "not_requested"]
+    use_quote: str | None = Field(max_length=230)
     clarification: str | None = Field(max_length=160)
     issues: list[Issue] = Field(max_length=5)
 
@@ -103,7 +104,10 @@ inherits the recent language when its own language is ambiguous.
 First decide whether the user's requested conclusion is possible given the stated facts.
 If the user asks which rules, category, or licence applies to their own product and its
 intended use is unknown, return product_route='unspecified_use'. If they describe
-the intended use in this or a prior turn, return 'use_supplied'. Use 'not_requested' for
+the intended use in this or a prior turn, return 'use_supplied' and copy the user's
+contiguous phrase that explicitly states how customers will use it into use_quote.
+Do not treat the product name or physical form as a statement of intended use.
+If use_quote would be null, return 'unspecified_use'. Use 'not_requested' for
 questions that don't ask for a product route, category, or licence. Ask how they intend
 the product to be used when the use is unspecified. An ingredient,
 form, or product name alone does not establish intended use. If the relevant use or
@@ -126,7 +130,9 @@ and put conditions and their outcome together. The selected span must itself con
 deadline, amount or other numerical condition in the claim. Do not add subsection numbers
 unless the cited provision explicitly identifies them. Citation labels will render separately.
 Include controlling exceptions, timing, and conditions when the evidence supports them.
-Use conditional phrasing when product facts are missing. Omit issues you cannot support.
+Use conditional phrasing when product facts are missing. When pending_question is present
+and intended_use_confirmed is false, explain any relevant rule conditionally, without
+selecting a product category. Omit issues you cannot support.
 Do not infer current law, local applicability, permissions or legal status from an undated
 or ambiguous source. A definition, an infringement rule, or a refusal ground does not by itself
 establish eligibility. State only what a single cited excerpt supports per claim. Use the source
@@ -304,8 +310,12 @@ class AnswerPipeline:
                                        plan_type, deadline, calls)
             language = explicit or hint or plan.language
             follow_up = plan.clarification
-            if (plan.kind == "legal" and plan.product_route == "unspecified_use"
-                    and request.facts.intended_use == "unknown" and not previous_clarification):
+            use_confirmed = request.facts.intended_use != "unknown" or (
+                plan.product_route == "use_supplied" and plan.use_quote
+                and len(plan.use_quote.split()) >= 3
+                and any(plan.use_quote.casefold() in turn.casefold() for turn in [request.question, *history]))
+            if (plan.kind == "legal" and plan.product_route != "not_requested"
+                    and not use_confirmed and not previous_clarification):
                 follow_up = follow_up or USE_QUESTION[language]
             if follow_up and (
                 not intake_only(follow_up, []) or follow_up.count("?") + follow_up.count("？") != 1
@@ -327,7 +337,8 @@ class AnswerPipeline:
             if not plan.issues:
                 return unresolved()
             trace["planner"] = {"language": plan.language, "language_hint": hint,
-                                "product_route": plan.product_route, "asked_clarification": bool(follow_up)}
+                                "product_route": plan.product_route, "use_confirmed": bool(use_confirmed),
+                                "asked_clarification": bool(follow_up)}
             started = monotonic()
             rankings = self.index.rank(plan.issues, request.question, request.jurisdiction, trace)
             sources, membership = select_evidence(rankings)
@@ -339,7 +350,9 @@ class AnswerPipeline:
                 return unresolved()
             if any(e.jurisdiction != request.jurisdiction for e in sources):
                 return packet("abstained", MESSAGES[language][2])
-            inputs = {**args, "answer_language": language, "issues": [
+            inputs = {**args, "answer_language": language,
+                      "intended_use_confirmed": bool(use_confirmed),
+                      "pending_question": follow_up, "issues": [
                 {"issue": i, "title": issue.title, "sources": membership[i]}
                 for i, issue in enumerate(plan.issues)]}
             spans = [source_spans(e.text) for e in sources]

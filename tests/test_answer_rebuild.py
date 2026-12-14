@@ -29,7 +29,7 @@ class Model:
     def call(self, phase, instruction, data, schema, deadline, records):
         self.calls.append((phase, data))
         if phase == "plan":
-            return schema.model_validate({"kind": "legal", "language": "en", "product_route": "not_requested", "clarification": None, "issues": [
+            return schema.model_validate({"kind": "legal", "language": "en", "product_route": "not_requested", "use_quote": None, "clarification": None, "issues": [
                 {"title": "Declaration", "query": "signed declaration application", "topics": ["test"]}]})
         if phase == "draft":
             return schema.model_validate({"claims": self.draft})
@@ -140,7 +140,7 @@ def test_clarification_can_continue_without_repeating_the_same_question():
         def call(self, phase, instruction, data, schema, deadline, records):
             assert phase == "plan"
             assert data["question"]
-            return schema.model_validate({"kind": "legal", "language": "en", "product_route": "unspecified_use",
+            return schema.model_validate({"kind": "legal", "language": "en", "product_route": "unspecified_use", "use_quote": None,
                                           "clarification": missing, "issues": []})
 
     engine = AnswerPipeline(SimpleNamespace(topics=lambda scope: ["test"]), Planner())

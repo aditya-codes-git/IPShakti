@@ -78,3 +78,18 @@ def test_fails_closed_on_audit_problems(audit, status):
     answer, _ = run([CLAIM], audit)
     assert answer.status == status
     assert not answer.claims
+
+def test_audit_rejects_correct_quote_from_inapplicable_procedure():
+    answer, _ = run([CLAIM], {"language_correct": True, "judgments": [
+        {"claim": 0, "supported": True, "applicable": False, "relevant": True,
+         "rationale": "This procedure concerns a different applicant."}]})
+    assert answer.status == "abstained"
+
+
+def test_span_split_preserves_original_text():
+    from backend.answering.pipeline import source_spans
+
+    law = "A declaration must be signed. " + " ".join(["The original conditions apply."] * 100)
+    spans = source_spans(law)
+    assert all(span and span in law for span in spans)
+    assert " ".join(spans).split() == law.split()

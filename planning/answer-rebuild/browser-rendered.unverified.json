@@ -1,0 +1,676 @@
+{
+  "turns": [
+    {
+      "request": {
+        "id": "5747b3ce-363a-4854-a564-caca05b4c002",
+        "question": "I am making a botanical balm in my workshop. Which product category and licensing authority should I start with?",
+        "jurisdiction": "India",
+        "facts": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "language": "auto",
+        "input_type": "text",
+        "legal_as_of": null
+      },
+      "answer": {
+        "clarification_questions": [
+          {
+            "id": "review_missing_fact",
+            "question": "How do you intend customers to use the product?",
+            "options": []
+          }
+        ],
+        "context": {},
+        "coverage": [
+          {
+            "id": "0",
+            "title": "Product classification under AYUSH/Cosmetics",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              0
+            ],
+            "evidence_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05"
+            ]
+          },
+          {
+            "id": "1",
+            "title": "Licensing authority for AYUSH products",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              1
+            ],
+            "evidence_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05"
+            ]
+          },
+          {
+            "id": "2",
+            "title": "Licensing authority for cosmetics",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              2
+            ],
+            "evidence_ids": [
+              "archive-ayush-3-a-phase1-v1"
+            ]
+          }
+        ],
+        "facts_used": null,
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {},
+        "status": "answered",
+        "message": "How do you intend customers to use the product?",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Unspecified",
+          "provisional": true,
+          "rationale": "Review the cited product criteria when applicable.",
+          "missing_fields": []
+        },
+        "claims": [
+          {
+            "text": "A botanical balm intended for external use without disease claims falls under the Cosmetics Rules 2020; the State Licensing Authority is the licensing authority for manufacture and sale.",
+            "evidence_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05"
+            ],
+            "supporting_quote": "4.    Licensing Authorities.—(1) The Central Licensing Authority shall be \nthe competent authority for enforcement of these rules in matters relating to,—"
+          },
+          {
+            "text": "Manufacture of cosmetics requires a licence or loan licence from the State Licensing Authority; application is made in Form COS-5 or COS-6 with fee and documents, including a self-declaration in Form COS-7 conforming to Good Manufacturing Practices.",
+            "evidence_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05"
+            ],
+            "supporting_quote": "(i)    import of all categories of cosmetics; \n       (ii)    co-ordination with the State Licensing Authorities."
+          },
+          {
+            "text": "If the balm makes disease-treatment claims or contains ingredients specified as Ayurvedic drugs, it becomes an Ayurvedic drug under the Drugs and Cosmetics Act, 1940 and requires licensing under AYUSH provisions; otherwise it remains a cosmetic.",
+            "evidence_ids": [
+              "archive-ayush-3-a-phase1-v1"
+            ],
+            "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "archive-ayush-3-a-phase1-v1",
+            "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+            "locator": "Section 3(a) · PDF page 6",
+            "text": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;",
+            "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+            "jurisdiction": "India",
+            "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+            "checked_on": "2026-12-03",
+            "review_status": "unverified",
+            "score": 0,
+            "provenance": {
+              "sha256": "364dd0a4ff47e89fb32064c324a43cb74be43b165b597a288572f7680811dd21",
+              "publisher": "Ministry of Ayush",
+              "dates_verified": false
+            }
+          },
+          {
+            "id": "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+            "title": "Cosmetics Rules 2020",
+            "locator": "Rule 4",
+            "text": "4.    Licensing Authorities.—(1) The Central Licensing Authority shall be \nthe competent authority for enforcement of these rules in matters relating to,— \n       (i)    import of all categories of cosmetics; \n       (ii)    co-ordination with the State Licensing Authorities. \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India      Page 5 of 112 \n(2) The state drugs controller, by whatever name called, shall be the State \nLicensing Authority and the competent authority for  enforcement of these rules \nin matters relating to,— \n(i)    manufacture for sale or distribution of all categories of cosmetics; \n(ii)    sale, stock, exhibit or offer for sale or distribution of all categories of \ncosmetics; \n(iii)    grant of approval to the laboratory which applies for carrying out tests on \ncosmetics and their raw materials under Chapter VIII.",
+            "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+            "jurisdiction": "India",
+            "version": "f8e15a98056999e2b153d17d76d391c372d0f6c2f53c40f81141b1a9934f7d1c",
+            "checked_on": "unverified",
+            "review_status": "unverified",
+            "score": 0,
+            "provenance": {
+              "sha256": "be46312ee440e5e56e3fcc4d5932176a02e967ce6c5187c02b31f767773f253b",
+              "original_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+              "publisher": "CDSCO",
+              "dates_verified": false
+            }
+          }
+        ],
+        "limitations": [],
+        "next_steps": [],
+        "evidence_status": "Development evidence",
+        "corpus_release": "archive-development",
+        "request_id": "01577ab5-7737-488c-b5cb-1b2e2e90a984",
+        "retrieval": {
+          "mode": "archive_hybrid"
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "trace": {
+        "calls": [
+          {
+            "phase": "plan",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 1398,
+              "completion_tokens": 307,
+              "total_tokens": 1705
+            },
+            "finish_reason": "stop",
+            "error": "ValidationError",
+            "validation": [
+              {
+                "path": [
+                  "issues",
+                  1,
+                  "legal_terms"
+                ],
+                "type": "string_too_long"
+              }
+            ],
+            "seconds": 1.953
+          },
+          {
+            "phase": "plan",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 291,
+              "total_tokens": 1356
+            },
+            "finish_reason": "stop",
+            "seconds": 3.781
+          },
+          {
+            "phase": "draft",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 3977,
+              "completion_tokens": 203,
+              "total_tokens": 4180
+            },
+            "finish_reason": "stop",
+            "seconds": 2.188
+          },
+          {
+            "phase": "audit",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 2436,
+              "completion_tokens": 183,
+              "total_tokens": 2619
+            },
+            "finish_reason": "stop",
+            "seconds": 1.922
+          }
+        ],
+        "planner": {
+          "language": "en",
+          "language_hint": null,
+          "product_route": "unspecified_use",
+          "use_confirmed": false,
+          "asked_clarification": true
+        },
+        "retrieval_seconds": 1.703,
+        "searches": [
+          {
+            "plan": {
+              "title": "Product classification under AYUSH/Cosmetics",
+              "query": "AYUSH or cosmetics product classification botanical balm India",
+              "legal_terms": "cosmetics, Ayurvedic medicine, drug, formulation",
+              "topics": [
+                "ayush",
+                "cosmetics"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "archive-ayush-3-a-phase1-v1",
+              "archive-ayush-3-h-phase1-v1",
+              "archive-fssai-aahara-b-phase1-v1",
+              "863633a58e3568234ffe43208dcfd523e48841e2b010bde870915c3ae91b5f7f",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "f802eb87122f54e07c72b6eef95dac1467d7393635902b17154ab3dd4dada85d",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "d86d85487dfd4fb30db5afcae82b731df233784c5d370d86a9442283633ab1ec",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "2faf1c97abf63dcdea2ba2e0cb7ad1c726847d7c05c6d3c4c92eb54cb93af2a3",
+              "0e3569be8e3b0556772b64e783d6ad0dac404b8f6c6195ea8089fc0bec4dc91e"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Licensing authority for AYUSH products",
+              "query": "licensing authority AYUSH products India Ministry AYUSH",
+              "legal_terms": "licensing authority, AYUSH, Ministry of AYUSH",
+              "topics": [
+                "ayush"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "68d09ec0052b26032c8234ba71dce158dfd16cebd6eb17ddc7ca7cb1338315fb",
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-14-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+              "54e65016a563e8041bfae06790a7d7eb1732a5e9b562a4f69977ab42d1199aa0",
+              "720148f2a2ce5df04eceede241b1a0ae11078406954d402e4874b5a25041c9e2",
+              "f4b4a977b572ce09942da598d5ee0a803830cf0ba7914cde46d0979e8683ac7a",
+              "baf3eeca6bc06a5d391f9d8aefdfaefe348cf9d048daaa13ff46010ef238112e"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Licensing authority for cosmetics",
+              "query": "licensing authority cosmetics India Drugs and Cosmetics Act",
+              "legal_terms": "cosmetics, Drugs and Cosmetics Act, licensing",
+              "topics": [
+                "cosmetics"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+              "56d00bd7c1e3c50fceae8972526c066376e9c5b2c1dc6fe8c256428b00833f15",
+              "38719f87f1329fd6653d244f87d9d64e8c1d2e41d86da6036291a498bd639347",
+              "32223236ca641d5434c150e6e01a5bc4faf99abc956f377e1d80f23da798e3f6",
+              "9d2251298bd32c9ef1c20c1f883751726f2f9674061a1150f542358852bf7aad",
+              "e42631e123b9c1278e7d974952d10df9ff13ee868d01424c93de1e2f1f88fb93",
+              "5d7a56a066deb41935a920629f2b7debb590a74ccdcb04df909ad112b5c05f3e",
+              "8a73fb3683e8fbbc0046e4d1ed49d5ccbf6673434234da9f40e68042afe1b434",
+              "3ec62da81ce9357ac0f0872bc8ff0940feda7c13a29e517c7439672d594a56f5"
+            ]
+          }
+        ],
+        "presented_ids": [
+          "archive-ayush-3-a-phase1-v1",
+          "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+          "archive-ayush-3-h-phase1-v1",
+          "archive-phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+          "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+          "archive-fssai-aahara-b-phase1-v1",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+          "68d09ec0052b26032c8234ba71dce158dfd16cebd6eb17ddc7ca7cb1338315fb",
+          "56d00bd7c1e3c50fceae8972526c066376e9c5b2c1dc6fe8c256428b00833f15"
+        ],
+        "draft_claims": 3,
+        "exact_claims": 3,
+        "audit": [
+          {
+            "claim": 0,
+            "rationale": "Rule 4(2) identifies the State drugs controller as the State Licensing Authority for manufacture for sale of cosmetics;",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          },
+          {
+            "claim": 1,
+            "rationale": "Rule 4(2)(i) assigns manufacture for sale or distribution of all categories of cosmetics to the State Licensing;  the co",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          },
+          {
+            "claim": 2,
+            "rationale": "Section 3(a) defines Ayurvedic drugs as those intended for diagnosis, treatment, mitigation or prevention of disease; if",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          }
+        ],
+        "audit_language_correct": true,
+        "accepted_claims": 3
+      },
+      "seconds": 11.547,
+      "http": 200
+    },
+    {
+      "request": {
+        "id": "1442b06c-d6bb-423a-8541-03abebcde8dc",
+        "question": "For massage on intact skin only. The label will say it moisturises skin and will make no disease treatment claims.",
+        "jurisdiction": "India",
+        "facts": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "language": "auto",
+        "input_type": "text",
+        "legal_as_of": null
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {},
+        "coverage": [
+          {
+            "id": "0",
+            "title": "Cosmetic classification and licensing requirements",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              0
+            ],
+            "evidence_ids": [
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a"
+            ]
+          },
+          {
+            "id": "1",
+            "title": "Labeling and claim substantiation compliance",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              1
+            ],
+            "evidence_ids": [
+              "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68"
+            ]
+          },
+          {
+            "id": "2",
+            "title": "Intellectual property protection options",
+            "status": "coverage_gap",
+            "note": "I could not establish the remaining points from the available sources.",
+            "claim_indices": [],
+            "evidence_ids": []
+          }
+        ],
+        "facts_used": null,
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {},
+        "status": "answered",
+        "message": "Information from the available sources.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Unspecified",
+          "provisional": true,
+          "rationale": "Review the cited product criteria when applicable.",
+          "missing_fields": []
+        },
+        "claims": [
+          {
+            "text": "A license in Form COS-8 is required for manufacturing botanical balm on intact skin, subject to conditions including supervision by competent technical staff and factory compliance with the Seventh Schedule.",
+            "evidence_ids": [
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a"
+            ],
+            "supporting_quote": "26.    Conditions of license or loan licence for manufacture of \ncosmetics.—A license in Form COS- 8 shall be subject to the conditions stated \ntherein and to the following other conditions, namely:—"
+          },
+          {
+            "text": "The product must not claim to moisturise skin or make any disease treatment claims; labeling must avoid altering manufacturer inscriptions and must state intended purpose without therapeutic implications.",
+            "evidence_ids": [
+              "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68"
+            ],
+            "supporting_quote": "35.    Prohibition against altering inscription on containers, labels or \nwrappers of cosmetic."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+            "title": "Cosmetics Rules 2020",
+            "locator": "Rule 26",
+            "text": "26.    Conditions of license or loan licence for manufacture of \ncosmetics.—A license in Form COS- 8 shall be subject to the conditions stated \ntherein and to the following other conditions, namely:— \n(a)    Manufacture of cosmetics shall be conducted under the dir ection and \npersonal supervision of competent technical staff consisting at least one person \nwho is a whole -time employee and who possesses any one of the following \nqualifications— \n(i)    holds a Diploma in Pharmacy approved by the Pharmacy Council of India  \nunder the Pharmacy Act, 1948 (8 of 1948), or \n(ii)    is registered under the Pharmacy Act, 1948 (8 of 1948), or \n(iii)    has passed the Intermediate Examination with Chemistry as one of the \nsubjects or an examination recognised by the Licensing Authority as equivalent \nto it. \n(iv)    holds a bachelor degree in Cosmetic Technology from recognized \nuniversity. \n(b)    The factory premises shall comply with the requirements and conditions \nspecified in the Seventh Schedule. \n(c)    The manufacturer shall either— \n(i)    provide and maintain adequate staff, premises and laboratory equipment \nfor testing the cosmetics manufactured, and the raw materials used for \nmanufacture in such cosmetics, or \n(ii)    make arrangements with a laboratory approved by the Central Licens ing \nAuthority under Chapter VIII of the rules and accredited by National \nAccreditation Board for Testing &  Calibration Laboratories (NABL) for \ncarrying out such tests. \n(d)    The applicant shall maintain documentary evidence for the following— \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India      Page 18 of 112 \n(i)    documents in respect of the ownership or occupation on rental or other \nbasis of the premises, specified in the application for license or in the license \ngranted, \n(ii)    constitution of the firm, or \n(iii)    any other document that may be required for verifying  the correctness of \nthe statements made by the applicant or the licensee, while applying for or after \nobtaining the license as the case may be. \n(e)    The licensee shall comply with the provisions of the Act and the rules \nmade thereunder and with such further requirements, if any, as may be specified \nin any rules to be made hereafter under Chapter IV of the Act. \n(f)    The licensee shall keep record of the details of each batch of cosmetic \nmanufactured by him and of the raw materials used therein as per par ticulars \nspecified in the Eighth Schedule and such records shall be retained for a period \nof three years after the date of expiry of the batch. \n(g)    A license in Form COS - 9 shall be deemed to have been cancelled or \nsuspended, if the license issued, in F orm COS- 8, in respect of manufacturing \nfacilities is cancelled or suspended. \n(h) The licensee shall test each batch or lot of the raw materials used for \nmanufacturing the cosmetics and also each batch of the final product and shall \nmaintain records or reg isters showing the particulars in respect of such tests. \nThe records or registers shall be retained for a period of three years from the \ndate of manufacture. \n(i) The licensee shall allow an Inspector appointed under the Act to enter with \nor without prior n otice any premises where the manufacture of a substance in \nrespect of which the license is issued, is carried on, to inspect the premises and \nto take samples of the manufactured products for which a receipt shall be issued \nin Form COS- 10. \n(j) The licensee  shall allow an Inspector to inspect all registers and records \nmaintained under these rules and shall supply to the Inspector such information \nas he may have required for the purpose of ascertaining whether the provisions \nof the Act and rules made thereunder have been complied with. \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India      Page 19 of 112 \n(k) The licensee shall maintain an Inspection book in Form COS - 11 to enable \nan Inspector to record his impression and the defects noticed; The manufacturer \nshall inform the Licensing Authority within thirty days, in writing, in  the event \nof change in labelling or composition or testing, or specification or in \ndocumentation of any of the cosmetic pertaining to this license along with an \nundertaking that the products comply with standards laid down by the Bureau of \nIndian Standards as referred in the Ninth Schedule. \n(1) The licensee shall inform the Licensing Authority in writing in the event of \nany change in the constitution of the firm operating under the license. Where \nany change in the constitution of the firm takes place, the current license shall \nbe deemed to be valid for a maximum period of six months from the date on \nwhich the change takes place unless, in the meantime, a fresh license has been \ntaken from the Licensing Authority in the name of the firm with the changed \nconstitution. \n(m) In case of change in name or address of a manufacturer, after grant of \nlicence or loan licence under sub -rule (5) of rule 23, an application for \namendment shall be made to state Government for prior approval from \nLicensing authorities for the said changes in manufacturing license within a \nperiod of sixty days from the date of such change: \nProvided that clauses (c) and (d) shall not apply to the manufacture of soap \nand the procedure for testing of raw materials and the records to be maintained \nby a manufacturer of soap shall be such as are approved by the \"Licensing \nAuthority\":",
+            "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+            "jurisdiction": "India",
+            "version": "f8e15a98056999e2b153d17d76d391c372d0f6c2f53c40f81141b1a9934f7d1c",
+            "checked_on": "unverified",
+            "review_status": "unverified",
+            "score": 0,
+            "provenance": {
+              "sha256": "db6f31ec4e25dcb8cfc68b0b0c6c2d0b375eb5c30a71213d6c5bdac2f6d9a486",
+              "original_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+              "publisher": "CDSCO",
+              "dates_verified": false
+            }
+          },
+          {
+            "id": "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68",
+            "title": "Cosmetics Rules 2020",
+            "locator": "Rule 35",
+            "text": "35.    Prohibition against altering inscription on containers, labels or \nwrappers of cosmetic. —No person shall alter, obliterate or deface any \ninscription or mark made or recorded by the manufacturer on the container, \nlabel or wrapper of any cosmetic: \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India      Page 25 of 112 \n    Provided that nothing in this rule shall apply to any alteration, inscription or \nmark made on the container, label or wrapper of any cosmetic at the instance or \ndirection or with the permission of the Central Licensing Authority.",
+            "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+            "jurisdiction": "India",
+            "version": "f8e15a98056999e2b153d17d76d391c372d0f6c2f53c40f81141b1a9934f7d1c",
+            "checked_on": "unverified",
+            "review_status": "unverified",
+            "score": 0,
+            "provenance": {
+              "sha256": "ac06ada86bfd98570ba7f3834c4aa17e4e2b28edf07008b4d92773b460fe6164",
+              "original_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+              "publisher": "CDSCO",
+              "dates_verified": false
+            }
+          }
+        ],
+        "limitations": [
+          "I could not establish the remaining points from the available sources."
+        ],
+        "next_steps": [],
+        "evidence_status": "Development evidence",
+        "corpus_release": "archive-development",
+        "request_id": "62e82e70-9fe3-465a-8e9a-a8edf2637e33",
+        "retrieval": {
+          "mode": "archive_hybrid"
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "trace": {
+        "calls": [
+          {
+            "phase": "plan",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "http": 429,
+            "quota": {
+              "limit_kind": "TPD",
+              "limit": 200000,
+              "used": 199975,
+              "requested": 1586
+            },
+            "error": "HTTPStatusError",
+            "seconds": 0.531
+          },
+          {
+            "phase": "plan",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 1099,
+              "completion_tokens": 313,
+              "total_tokens": 1412
+            },
+            "finish_reason": "stop",
+            "seconds": 2.672
+          },
+          {
+            "phase": "draft",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 4135,
+              "completion_tokens": 220,
+              "total_tokens": 4355
+            },
+            "finish_reason": "stop",
+            "seconds": 3.141
+          },
+          {
+            "phase": "audit",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 3662,
+              "completion_tokens": 236,
+              "total_tokens": 3898
+            },
+            "finish_reason": "stop",
+            "seconds": 2.718
+          }
+        ],
+        "planner": {
+          "language": "en",
+          "language_hint": null,
+          "product_route": "use_supplied",
+          "use_confirmed": true,
+          "asked_clarification": false
+        },
+        "retrieval_seconds": 1.875,
+        "searches": [
+          {
+            "plan": {
+              "title": "Cosmetic classification and licensing requirements",
+              "query": "Ayurveda cosmetic product classification licensing requirements India",
+              "legal_terms": "cosmetic, Ayurveda, licensing, manufacturing licence, Ayurveda AYUSH",
+              "topics": [
+                "cosmetics",
+                "ayush"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+              "5d7a56a066deb41935a920629f2b7debb590a74ccdcb04df909ad112b5c05f3e",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+              "56d00bd7c1e3c50fceae8972526c066376e9c5b2c1dc6fe8c256428b00833f15",
+              "e42631e123b9c1278e7d974952d10df9ff13ee868d01424c93de1e2f1f88fb93",
+              "38719f87f1329fd6653d244f87d9d64e8c1d2e41d86da6036291a498bd639347",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Labeling and claim substantiation compliance",
+              "query": "Ayurveda cosmetic labeling claim substantiation intact skin massage India",
+              "legal_terms": "labeling, claims, moisturiser, cosmetic claim, Ayurveda",
+              "topics": [
+                "cosmetics",
+                "ayush"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+              "d86d85487dfd4fb30db5afcae82b731df233784c5d370d86a9442283633ab1ec",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+              "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1",
+              "80769c1fbbc7ec1f8aae04599ec24d7c18aa2c46bea028eead6de83bf7772d10",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+              "f802eb87122f54e07c72b6eef95dac1467d7393635902b17154ab3dd4dada85d"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Intellectual property protection options",
+              "query": "Ayurveda botanical balm intellectual property protection India",
+              "legal_terms": "patent, plant variety, trade secret, Ayurveda, intellectual property",
+              "topics": [
+                "copyright",
+                "patent",
+                "plant_variety",
+                "trade_secret"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "4282e6eac8ae18ad86e020b43c5c3931b2c39afff00aba7630753df3bb283f27",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-2.1-1-phase1-v1",
+              "archive-phase1-nba-rules-2024-screened-v1-16-1-phase1-v1",
+              "c04a1385fe9f32eab233e55e2b07d0d4fef3543322d30a5576770540ef30be46",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "archive-phase1-nba-rules-2024-screened-v1-16-2-phase1-v1",
+              "0e3569be8e3b0556772b64e783d6ad0dac404b8f6c6195ea8089fc0bec4dc91e",
+              "archive-phase1-nba-rules-2024-screened-v1-18-1-phase1-v1"
+            ]
+          }
+        ],
+        "presented_ids": [
+          "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+          "archive-phase1-5f5de99bea8321a5f45a-screened-v1-8-1-phase1-v1",
+          "4282e6eac8ae18ad86e020b43c5c3931b2c39afff00aba7630753df3bb283f27",
+          "archive-phase1-5f5de99bea8321a5f45a-screened-v1-13-1-phase1-v1",
+          "archive-phase1-5f5de99bea8321a5f45a-screened-v1-12-1-phase1-v1",
+          "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68"
+        ],
+        "draft_claims": 4,
+        "exact_claims": 4,
+        "audit": [
+          {
+            "claim": 0,
+            "rationale": "License form COS-8 applies to cosmetics manufacturing; balm on intact skin falls under cosmetics.",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          },
+          {
+            "claim": 1,
+            "rationale": "Label warning 'ONLY FOR DIETARY USE' is specific to Ayurveda Aahara, not botanical balm on intact skin.",
+            "supported": false,
+            "relevant": false,
+            "applicable": false,
+            "contradiction": false
+          },
+          {
+            "claim": 2,
+            "rationale": "Label requirements for 'AYURVEDA AAHARA' logo and dietary warning apply only to Ayurveda Aahara products, not cosmetic b",
+            "supported": false,
+            "relevant": false,
+            "applicable": false,
+            "contradiction": false
+          },
+          {
+            "claim": 3,
+            "rationale": "Rule 35 prohibits altering manufacturer inscriptions; product may state it moisturises skin if not altering original.",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          }
+        ],
+        "audit_language_correct": true,
+        "accepted_claims": 2
+      },
+      "seconds": 10.953,
+      "http": 200
+    }
+  ],
+  "errors": []
+}

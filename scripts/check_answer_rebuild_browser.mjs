@@ -84,6 +84,3 @@ try {
   await writeFile('tmp/answer-rebuild-browser.json',JSON.stringify({turns,errors},null,2));
   await browser.close();
 }
-
-
-

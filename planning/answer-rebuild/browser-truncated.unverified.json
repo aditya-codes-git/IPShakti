@@ -1,0 +1,447 @@
+{
+  "turns": [
+    {
+      "request": {
+        "id": "82f7bb74-d76e-4b3a-92df-132b6f268109",
+        "question": "I am making a botanical balm in my workshop. Which product category and licensing authority should I start with?",
+        "jurisdiction": "India",
+        "facts": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "language": "auto",
+        "input_type": "text",
+        "legal_as_of": null
+      },
+      "answer": {
+        "clarification_questions": [
+          {
+            "id": "review_missing_fact",
+            "question": "How do you intend customers to use the product?",
+            "options": []
+          }
+        ],
+        "context": {},
+        "coverage": [
+          {
+            "id": "0",
+            "title": "Product classification under AYUSH/Cosmetics",
+            "status": "coverage_gap",
+            "note": "I could not establish the remaining points from the available sources.",
+            "claim_indices": [],
+            "evidence_ids": []
+          },
+          {
+            "id": "1",
+            "title": "Licensing authority for manufacturing",
+            "status": "supported_points",
+            "note": "",
+            "claim_indices": [
+              0
+            ],
+            "evidence_ids": [
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0"
+            ]
+          }
+        ],
+        "facts_used": null,
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {},
+        "status": "answered",
+        "message": "How do you intend customers to use the product?",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Unspecified",
+          "provisional": true,
+          "rationale": "Review the cited product criteria when applicable.",
+          "missing_fields": []
+        },
+        "claims": [
+          {
+            "text": "The manufacturing licence for cosmetics is granted by the State Licensing Authority within forty-five days of application scrutiny, after verification of premises and Form COS-7 self-declaration.",
+            "evidence_ids": [
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0"
+            ],
+            "supporting_quote": "(5)    On receipt of the application under sub -rule (1) accompanied such fee \nand such documents as provided in sub-rule (2) and (3), for grant of a licence or \nloan licence, the State Licensing Authority shall grant a licence or loan licence \nwithin a period of forty -five days from the date application after scrutiny of \napplication and documents it is of the opinion that requirements of the Act and \nthese rules have been fulfilled: \nProvided where the State Licensing Authority considers that the applicant \nhas not fulfilled the requirement of the Act and these rules, the same shall be \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+            "title": "Cosmetics Rules 2020",
+            "locator": "Rule 23",
+            "text": "23.    Application for grant of license or loan license to manufacture \ncosmetics for sale or for distribution. —(1) Any person who intends to \nmanufacture cosmetics shall make an application for grant of a licence or loan \nlicence to manufacture for sale or for dis tribution to the state Licensing \nAuthority. \n(2)    Application under sub -rule (1) shall be made through an identified \nonline portal in Form COS - 5 for licence or in Form COS - 6 for loan licence \naccompanied with a fee, as specified in the Third Schedule alo ng with \nrespective documents as specified in Part II of the Second Schedule: \nProvided further that till such time the online portal is not operational for this \npurpose, offline application in Form COS - 5 for licence or in Form COS - 6 for \nloan licence may be made for manufacturing of co smetic referred to in sub -rule \n(2) \n(3)    In case of a new cosmetic, the applicant shall obtain prior permission in \nForm COS- 3 as provided in Chapter V from the Central Licensing Authority \nand no licence to manufacture any co smetic shall be granted by the State \nLicensing Authority without such permission. \n(4)    In addition to the documents specified in part II of the Second \nSchedule, the applicant shall furnish a self -declaration in Form COS - 7 \nconforming compliance with Good  Manufacturing Practices, requirements of \npremises, plants and equipment for manufacture of cosmetics as specified in the \nSeventh Schedule. \n(5)    On receipt of the application under sub -rule (1) accompanied such fee \nand such documents as provided in sub-rule (2) and (3), for grant of a licence or \nloan licence, the State Licensing Authority shall grant a licence or loan licence \nwithin a period of forty -five days from the date application after scrutiny of \napplication and documents it is of the opinion that requirements of the Act and \nthese rules have been fulfilled: \nProvided where the State Licensing Authority considers that the applicant \nhas not fulfilled the requirement of the Act and these rules, the same shall be \nCentral Drugs Standard Control Organization, Ministry of Health and Family Welfare, Govt. of India      Page 16 of 112 \nconveyed to the applicant within forty -five days from the date the application \nhas been made. \n(6)    On receipt of the licence or loan licence referred in sub -rule (5), the \napplicant may manufacture cosmetics for sale or distribution, after uploading a \ncopy of such licence on the website of the C entral Drugs Standard Control \nOrganisation. \n(7)    The State Licensing Authority within thirty days from the date of grant \nof licence or loan licence, shall inspect or authorise any other officer \nsubordinate to such authority to inspect the site and verify the information given \nin self certificate in Form COS- 7 referred in sub-rule (4). \n(8)    Where the State Licensing Authority or any other officer authorised to \ndo so fails to inspect and verify the site of the licence or loan licence within the \nperiod referred in sub-rule (7), the licence or loan licence shall be deemed to be \nvalid for all purposes. \n(9)    In case, it is found at the time of inspection that the self -certificate \ncontained any false information, the Licensing Authority may, after giving the  \nlicensee an opportunity to show cause, the licence or loan licence may be \ncancelled: \nProvided that where the State Licensing Authority is of the view that \ndeficiencies can be removed, the said authority may issue the directions to the \nholder of the licenc e or loan licence to stop the manufacturing till the \nrequirements are complied with, and when it is complied with, it shall be \ninformed to Licensing Authority by the applicant and the Licensing Authority if \nsatisfied may issue the directions to restart the  manufacturing within five \nworking days of receipt of such compliance. \n(10)    In case, the original license or loan licence is defaced, damaged or \nlost; a duplicate copy of the licence or loan licence may be requested for from \nthe State Licensing Authorit y on payment of fee as specified in the Third \nSchedule.",
+            "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+            "jurisdiction": "India",
+            "version": "f8e15a98056999e2b153d17d76d391c372d0f6c2f53c40f81141b1a9934f7d1c",
+            "checked_on": "unverified",
+            "review_status": "unverified",
+            "score": 0,
+            "provenance": {
+              "sha256": "e94e06cbf5eb8aa20356646c6abe9410498cc5c609d34591de589f0b36731e33",
+              "original_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+              "publisher": "CDSCO",
+              "dates_verified": false
+            }
+          }
+        ],
+        "limitations": [
+          "I could not establish the remaining points from the available sources."
+        ],
+        "next_steps": [],
+        "evidence_status": "Development evidence",
+        "corpus_release": "archive-development",
+        "request_id": "f793cd14-4731-474b-8feb-033ab42ba230",
+        "retrieval": {
+          "mode": "archive_hybrid"
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "trace": {
+        "calls": [
+          {
+            "phase": "plan",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "http": 429,
+            "quota": {
+              "limit_kind": "TPD",
+              "limit": 200000,
+              "used": 198660,
+              "requested": 1560
+            },
+            "error": "HTTPStatusError",
+            "seconds": 0.406
+          },
+          {
+            "phase": "plan",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 1065,
+              "completion_tokens": 210,
+              "total_tokens": 1275
+            },
+            "finish_reason": "stop",
+            "seconds": 3.563
+          },
+          {
+            "phase": "draft",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 4093,
+              "completion_tokens": 285,
+              "total_tokens": 4378
+            },
+            "finish_reason": "stop",
+            "seconds": 2.625
+          },
+          {
+            "phase": "audit",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 2714,
+              "completion_tokens": 170,
+              "total_tokens": 2884
+            },
+            "finish_reason": "stop",
+            "seconds": 2.125
+          }
+        ],
+        "planner": {
+          "language": "en",
+          "language_hint": null,
+          "product_route": "use_supplied",
+          "use_confirmed": false,
+          "asked_clarification": true
+        },
+        "retrieval_seconds": 1.75,
+        "searches": [
+          {
+            "plan": {
+              "title": "Product classification under AYUSH/Cosmetics",
+              "query": "botanical balm product classification AYUSH cosmetics India",
+              "legal_terms": "cosmetic, drug, AYUSH formulation, herbal drug",
+              "topics": [
+                "cosmetics",
+                "ayush"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1",
+              "2dd4e378ebcffacff9db690303aef4b70abf8380cd2bd2c5e3656dd98efc4c81",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+              "archive-fssai-aahara-b-phase1-v1",
+              "archive-ayush-3-h-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+              "0e3569be8e3b0556772b64e783d6ad0dac404b8f6c6195ea8089fc0bec4dc91e"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Licensing authority for manufacturing",
+              "query": "licensing authority manufacturing botanical balm India AYUSH cosmetics",
+              "legal_terms": "licence, manufacturing licence, AYUSH licence, cosmetics licence",
+              "topics": [
+                "ayush",
+                "cosmetics"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+              "e42631e123b9c1278e7d974952d10df9ff13ee868d01424c93de1e2f1f88fb93",
+              "5d7a56a066deb41935a920629f2b7debb590a74ccdcb04df909ad112b5c05f3e",
+              "17f8024a4b6e75c27f4b2cf975e99e86763c60cb20d0b6be94e06e677e04b392",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "56d00bd7c1e3c50fceae8972526c066376e9c5b2c1dc6fe8c256428b00833f15",
+              "c4a5a1b66c74971f68195ecf81a94e1d83e5c4960e4ec8f423f292a1ce0e3b7e",
+              "32223236ca641d5434c150e6e01a5bc4faf99abc956f377e1d80f23da798e3f6",
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "6f146cff8b88453abd5c120d7927a7903bdffdb024c72ea58d627c5de012bfcb"
+            ]
+          }
+        ],
+        "presented_ids": [
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+          "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+          "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+          "e42631e123b9c1278e7d974952d10df9ff13ee868d01424c93de1e2f1f88fb93",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1",
+          "5d7a56a066deb41935a920629f2b7debb590a74ccdcb04df909ad112b5c05f3e",
+          "17f8024a4b6e75c27f4b2cf975e99e86763c60cb20d0b6be94e06e677e04b392"
+        ],
+        "draft_claims": 4,
+        "exact_claims": 2,
+        "audit": [
+          {
+            "claim": 0,
+            "rationale": "Rule 23 text only states the application process; it does not classify botanical balm as a cosmetic or mandate registration with the Central Licensing Authority before manufacture. Classification and pre-manufacture registration obligations",
+            "supported": false,
+            "relevant": true,
+            "applicable": false,
+            "contradiction": false
+          },
+          {
+            "claim": 1,
+            "rationale": "Rule 23(5) specifies the State Licensing Authority grants the licence within 45 days, but sub-rule (3) requires prior permission from the Central Licensing Authority in Form COS-3 for new cosmetics before any State licence can be granted.",
+            "supported": true,
+            "relevant": true,
+            "applicable": true,
+            "contradiction": false
+          }
+        ],
+        "audit_language_correct": true,
+        "accepted_claims": 1
+      },
+      "seconds": 10.469,
+      "http": 200
+    },
+    {
+      "request": {
+        "id": "bb6d6bc7-29dc-43ef-893a-e2606016bf3a",
+        "question": "For massage on intact skin only. The label will say it moisturises skin and will make no disease treatment claims.",
+        "jurisdiction": "India",
+        "facts": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "language": "auto",
+        "input_type": "text",
+        "legal_as_of": null
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {},
+        "coverage": [],
+        "facts_used": null,
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {},
+        "status": "unavailable",
+        "message": "The answer service is temporarily unavailable.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Unspecified",
+          "provisional": true,
+          "rationale": "Review the cited product criteria when applicable.",
+          "missing_fields": []
+        },
+        "claims": [],
+        "evidence": [],
+        "limitations": [],
+        "next_steps": [],
+        "evidence_status": "Insufficient",
+        "corpus_release": "archive-development",
+        "request_id": "5d37c690-4467-4d41-b4e5-b4fb68b47d27",
+        "retrieval": {
+          "mode": "archive_hybrid"
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "trace": {
+        "calls": [
+          {
+            "phase": "plan",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 1099,
+              "completion_tokens": 318,
+              "total_tokens": 1417
+            },
+            "finish_reason": "stop",
+            "seconds": 2.828
+          },
+          {
+            "phase": "draft",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 4211,
+              "completion_tokens": 84,
+              "total_tokens": 4295
+            },
+            "finish_reason": "stop",
+            "seconds": 2.844
+          },
+          {
+            "phase": "audit",
+            "provider": "nvidia",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "http": 200,
+            "usage": {
+              "prompt_tokens": 4482,
+              "completion_tokens": 1800,
+              "total_tokens": 6282
+            },
+            "finish_reason": "length",
+            "error": "ValueError",
+            "seconds": 12.797
+          }
+        ],
+        "planner": {
+          "language": "en",
+          "language_hint": null,
+          "product_route": "use_supplied",
+          "use_confirmed": true,
+          "asked_clarification": false
+        },
+        "retrieval_seconds": 1.531,
+        "searches": [
+          {
+            "plan": {
+              "title": "Cosmetic product definition and licensing under Drugs and Cosmetics Rules",
+              "query": "cosmetic product definition moisturiser massage intact skin India Drugs Cosmetics Rules",
+              "legal_terms": "cosmetic, drug, massage oil, moisturiser, topical application, intact skin, licensing authority",
+              "topics": [
+                "cosmetics"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "5bc0b3f4f151343244679906d2607b3a603ee6429f5518e352090d3eb20817e5",
+              "01d123f910fc70639deabc6931ddc51fdd0f610421a6aa6b9dabfa78eb4f79d7",
+              "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+              "d86d85487dfd4fb30db5afcae82b731df233784c5d370d86a9442283633ab1ec",
+              "833a0a656cc76449dd1f88427a54e1be9be2e97dadbfbd4c6919f662f1877f68",
+              "e645c701f92e7566441b438ac2728afc591505ccb5bf60ef717996c8ceb3640a",
+              "32223236ca641d5434c150e6e01a5bc4faf99abc956f377e1d80f23da798e3f6",
+              "e42631e123b9c1278e7d974952d10df9ff13ee868d01424c93de1e2f1f88fb93",
+              "8a73fb3683e8fbbc0046e4d1ed49d5ccbf6673434234da9f40e68042afe1b434",
+              "55e373af680be71434ced379b846455456c272991702cea66bf593f6e67d13f0",
+              "2dd4e378ebcffacff9db690303aef4b70abf8380cd2bd2c5e3656dd98efc4c81",
+              "8be93e802b4c081bb043d545d520852bddc922151cb4c93501d9ebc6b642bb17"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Ayush Ministry classification for botanical massage preparations",
+              "query": "Ayush classification botanical balm massage intact skin India",
+              "legal_terms": "Ayush, botanical, balm, massage preparation, Ayush licensing, Ayush Ministry",
+              "topics": [
+                "ayush"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1",
+              "archive-phase1-5f5de99bea8321a5f45a-screened-v1-11-1-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-1-phase1-v1",
+              "archive-fssai-aahara-b-phase1-v1",
+              "0e3569be8e3b0556772b64e783d6ad0dac404b8f6c6195ea8089fc0bec4dc91e",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-2-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.4-5-phase1-v1",
+              "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.3-1-phase1-v1",
+              "archive-ayush-3-a-phase1-v1",
+              "archive-ayush-3-h-phase1-v1"
+            ]
+          },
+          {
+            "plan": {
+              "title": "Biodiversity Act compliance for botanical ingredients",
+              "query": "Biodiversity Act access benefit sharing botanical ingredients India",
+              "legal_terms": "Biological Diversity Act, access to biological resources, benefit sharing, traditional knowledge, Ayush",
+              "topics": [
+                "biodiversity"
+              ],
+              "locator": null
+            },
+            "ranked_ids": [
+              "74132483ddb2b4f337f2dceb36f2a97d52a65d45cc823d0944a282f5cd51425a",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-12-1-phase1-v1",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-8-1-phase1-v1",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-9-1-phase1-v1",
+              "4282e6eac8ae18ad86e020b43c5c3931b2c39afff00aba7630753df3bb283f27",
+              "e2b94e558a729a7731f2d18f0bc24c75cfaeb27be7386bb8af647dfa5c690954",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-7-1-phase1-v1",
+              "2af63c9da7fdd420917e414c54f1923e8dfbfd90a5e219e7311a2e18f142afdb",
+              "archive-phase1-nba-rules-2024-screened-v1-18-1-phase1-v1",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-1-1-phase1-v1",
+              "archive-phase1-nba-abs-regulations-2025-screened-v1-11-1-phase1-v1",
+              "archive-phase1-nba-rules-2024-screened-v1-13-1-phase1-v1"
+            ]
+          }
+        ],
+        "presented_ids": [
+          "5bc0b3f4f151343244679906d2607b3a603ee6429f5518e352090d3eb20817e5",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-1-1-phase1-v1",
+          "74132483ddb2b4f337f2dceb36f2a97d52a65d45cc823d0944a282f5cd51425a",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3.2-1-phase1-v1",
+          "c975a51b02df27d81753871ff8c164064fb34f63375693f7fa65cb544e163e05",
+          "archive-phase1-4f5b80e3d87f9abd4cfc-screened-v1-3-1-phase1-v1"
+        ],
+        "draft_claims": 3,
+        "exact_claims": 3
+      },
+      "seconds": 20.016,
+      "http": 200
+    }
+  ],
+  "errors": []
+}

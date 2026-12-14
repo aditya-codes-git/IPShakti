@@ -156,3 +156,19 @@ def test_only_literal_unqualified_user_statements_are_persisted(text, quote, kin
     from backend.answering.context import UserStatement, explicit_statement
     assert explicit_statement(text, UserStatement(field="intended_use", quote=quote, kind=kind),
                               direct_reply=direct) is None
+
+def test_explicit_fields_survive_a_planner_that_omits_fact_proposals():
+    from types import SimpleNamespace
+    from uuid import uuid4
+    from backend.answering.context import ConversationContext
+    from backend.conversations import SavedTurnRequest
+
+    request = SavedTurnRequest(id=uuid4(), question="We sell pear extract for culinary use. Our label says it flavours desserts.")
+    session = ConversationContext(request, {}, None, False)
+    session.apply(SimpleNamespace(kind="legal", continuity="new_subject", user_statements=[]))
+    assert session.statements["intended_use"]["quote"] == "We sell pear extract for culinary use."
+    assert session.statements["label_claims"]["quote"] == "Our label says it flavours desserts."
+    scenario = request.model_copy(update={"question": "Suppose we sell pear extract for culinary use."})
+    session = ConversationContext(scenario, {}, None, False)
+    session.apply(SimpleNamespace(kind="legal", continuity="new_subject", user_statements=[]))
+    assert session.statements == {}

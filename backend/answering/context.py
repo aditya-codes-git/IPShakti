@@ -20,6 +20,12 @@ DECLARATION = re.compile(
     r"(?:i(?:['’]m|['’]ll|\s)|we(?:['’]re|['’]ll|\s)|my\s|our\s|it\s|"
     r"the (?:product|label|packaging|formulation|manufacturer|oil|cream|drink)\s|"
     r"मी\s|आम्ही\s|माझ[ेाी]\s|आमच[ेाी]\s|मैं\s|हम\s|मेर[ेाी]\s|हमार[ेाी]\s)", re.I)
+SENTENCE = re.compile(r"[^.!?।\n]+(?:[.!?।]|$)")
+EXPLICIT_FIELDS = {
+    "intended_use": r"\b(?:i|we)\s+(?:use|apply|take|consume|sell|make|market)\b.+\b(?:for|on)\s+\w+|\b(?:intended use|intended purpose)\s+is\b",
+    "label_claims": r"\b(?:my|our|the)\s+(?:label|packaging)\s+(?:(?:now|currently)\s+)?(?:says?|states?|claims?|reads?|will say|will state|will claim)\b",
+    "manufacturing": r"\b(?:i|we)\s+(?:manufacture|outsource|will manufacture|will outsource)\b|\b(?:a third party|our manufacturer|our contractor)\s+(?:makes?|manufactures?|will make|will manufacture)\b",
+}
 
 
 class UserStatement(BaseModel):
@@ -33,13 +39,14 @@ def explicit_statement(message, proposal, *, direct_reply=False):
     """Store the literal declaration, including qualifiers and negation."""
     if proposal.kind != "explicit" or proposal.quote not in message or UNCERTAIN.search(message):
         return None
-    for match in re.finditer(r"[^.!?।\n]+(?:[.!?।]|$)", message):
+    for match in SENTENCE.finditer(message):
         statement = match.group().strip()
         if proposal.quote not in statement:
             continue
         if statement.endswith("?") or len(statement) > 300 or any(c in statement for c in '“”"`'):
             continue
-        if not direct_reply and not DECLARATION.match(statement):
+        if not direct_reply and not DECLARATION.match(statement) and not (
+                proposal.field == "manufacturing" and re.match(EXPLICIT_FIELDS["manufacturing"], statement, re.I)):
             continue
         if not any(ch.isalpha() for ch in statement):
             continue
@@ -49,6 +56,17 @@ def explicit_statement(message, proposal, *, direct_reply=False):
             continue
         return statement
     return None
+
+
+def stated_proposals(message):
+    """Recognize explicit field declarations and keep their original wording."""
+    for match in SENTENCE.finditer(message):
+        sentence = match.group().strip()
+        if not 2 <= len(sentence) <= 300:
+            continue
+        for field, pattern in EXPLICIT_FIELDS.items():
+            if re.search(pattern, sentence, re.I):
+                yield UserStatement(field=field, quote=sentence, kind="explicit")
 
 
 class ConversationContext:
@@ -88,7 +106,7 @@ class ConversationContext:
             self.facts[key] = value
         direct = bool(self.pending and (self.reply or (plan.continuity == "answers_clarification" and not self.new_subject)))
         proposals = {}
-        for proposal in plan.user_statements:
+        for proposal in [*stated_proposals(self.request.question), *plan.user_statements]:
             quote = explicit_statement(self.request.question, proposal, direct_reply=direct)
             if quote:
                 proposals.setdefault(proposal.field, set()).add(quote)

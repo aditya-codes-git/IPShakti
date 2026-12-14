@@ -54,16 +54,17 @@ def run(draft, audit):
     return answer, model.calls
 
 
-CLAIM = {"issue": 0, "source": 0, "text": "Include a signed declaration with the application.", "quote": QUOTE}
+CLAIM = {"issue": 0, "source": 0, "text": "Include a signed declaration with the application.", "span": 0}
 
 
-def test_drops_invalid_quotes_and_retains_supported_partial():
-    answer, calls = run([CLAIM, {**CLAIM, "quote": "The declaration can be omitted."}],
+def test_drops_invalid_spans_and_retains_supported_partial():
+    answer, calls = run([CLAIM, {**CLAIM, "span": 123}],
                         {"language_correct": True, "judgments": [{"claim": 0, "supported": True}]})
     assert len(calls) == 3
     assert answer.status == "answered"
     assert [e.id for e in answer.evidence] == ["domestic"]
     assert len(answer.claims) == 1
+    assert answer.claims[0].supporting_quote == QUOTE
     assert answer.limitations
 
 

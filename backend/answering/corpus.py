@@ -108,7 +108,8 @@ class ArchiveIndex:
         return sorted({self.passages[i].topic for i in self.scopes[scope]})
 
     def rank(self, issues, question, scope, timings):
-        queries = list(dict.fromkeys([question, *(i.query for i in issues)]))
+        queries = list(dict.fromkeys([question, *(i.query for i in issues),
+                                      *(i.legal_terms for i in issues if i.legal_terms)]))
         try:
             vectors = dict(zip(queries, self.embedder.encode(queries), strict=True))
         except (ValueError, RuntimeError, httpx.HTTPError) as exc:
@@ -136,7 +137,10 @@ class ArchiveIndex:
         rankings = []
         for issue in issues:
             scores = defaultdict(float)
-            for weight, lane in [(1.0, dense(issue.query)), (1.0, lexical(issue.query)), (0.35, original)]:
+            lanes = [(1.0, dense(issue.query)), (0.7, lexical(issue.query)), (0.35, original)]
+            if issue.legal_terms:
+                lanes.extend([(0.85, dense(issue.legal_terms)), (1.0, lexical(issue.legal_terms))])
+            for weight, lane in lanes:
                 for rank, i in enumerate(lane, 1):
                     scores[i] += weight / (40 + rank)
             if issue.locator:
@@ -146,7 +150,7 @@ class ArchiveIndex:
                         scores[i] += 0.08
             for i in scores:
                 if self.passages[i].topic in issue.topics:
-                    scores[i] += 0.012
+                    scores[i] += 0.018 if self.passages[i].topic == issue.topics[0] else 0.006
             rankings.append([self.passages[i].evidence for i in sorted(scores, key=scores.get, reverse=True)[:12]])
         return rankings
 

@@ -4,6 +4,8 @@ from time import monotonic
 
 import httpx
 
+from pydantic import ValidationError
+
 from backend.generation import completion_content, ProviderRefusal
 from backend.telemetry import quota_details
 
@@ -40,7 +42,8 @@ class Inference:
             records.append(record)
             payload = {
                 "model": model, "temperature": 0, "max_tokens": {"plan": 1600, "draft": 2400, "audit": 1000}[phase],
-                "response_format": {"type": "json_object"},
+                "response_format": {"type": "json_schema", "json_schema": {
+                    "name": schema.__name__, "schema": schema.model_json_schema(), "strict": False}},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             }
             if name == "nvidia":
@@ -70,6 +73,10 @@ class Inference:
                 record["error"] = type(exc).__name__
                 if exc.response.status_code not in (408, 429, 500, 502, 503, 504):
                     break
+            except ValidationError as exc:
+                record["error"] = "ValidationError"
+                record["validation"] = [{"path": list(e["loc"]), "type": e["type"]}
+                                        for e in exc.errors(include_input=False)[:6]]
             except (httpx.RequestError, ValueError) as exc:
                 record["error"] = type(exc).__name__
                 if isinstance(exc, ValueError):

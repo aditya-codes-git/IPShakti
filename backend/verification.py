@@ -48,6 +48,12 @@ def unsupported_entitlement(claim, quote):
             return False
         if not re.search(r"\b(?:without restriction|unrestricted|no restriction|shall not restrict|does not restrict)\b", quote):
             return True
+    # A remedy or a holder's power presupposes a right. Neither establishes
+    # that an individual asset qualifies for protection.
+    outcome = r'\b(?:is|are|will be|automatically (?:is|are)) (?:automatically )?(?:protected|eligible|registrable|patentable|covered by|entitled to protection)\b'
+    downstream = r'\b(?:infring\w*|remed(?:y|ies)|damages|exclusive rights?|registered proprietor|patentee)\b'
+    if re.search(outcome,claim) and re.search(downstream,quote) and not re.search(outcome,quote):
+        return True
     # A list of necessary tests is not affirmative support for an individual outcome.
     if re.search(r'\b(?:may|can|could|will|would)\s+(?:be\s+)?(?:patentable|registrable|eligible|qualify|obtain|secure)\b', claim):
         if not re.search(r'\b(?:patentable|registrable|eligible|qualifies for|obtain|secure|entitled)\b',quote):

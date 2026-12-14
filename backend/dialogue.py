@@ -102,6 +102,10 @@ class TurnIntent(BaseModel):
         domains=self.domains if multiple else protection_domains(self.domains,self.objective)
         multiple=multiple or len(domains)>1
         objective={'comparison':'rights','options':'eligibility'}.get(self.scope,self.objective) if self.objective=='other' else self.objective
+        # A single inferred search objective cannot describe several assets.
+        # Let each domain search the full request without a global locator hint.
+        if len(set(domains))>1 and objective=='prior_art':
+            objective={'comparison':'rights','options':'eligibility'}.get(self.scope,'other')
         return DialogueDecision(kind=kind,task='product_assessment' if product else 'explanation',
             related_turn=None if self.reference=='none' else self.reference,
             standalone_question=self.search or question[:900],language=self.language,
@@ -224,7 +228,7 @@ class DialogueInterpreter:
                 items['enum']=[d for d in items['enum'] if (d in INTERNATIONAL)==(request.jurisdiction=='International')]
                 items['enum'].append('unclassified')
                 data=read_object(generator,system,{'current_message':normalized or semantic_text(request.question),
-                    'original_message':request.question,
+                    'original_message':normalized or request.question,
                     'clarification_completed':clarification_parent is not None,
                     'original_question':clarification_parent['question'] if clarification_parent else None,
                     'confirmed_facts':request.facts.model_dump(),
@@ -470,6 +474,10 @@ def respond(service, request, rows):
                 diagnostic={'provider':'server','policy':'named_instrument_fallback'}
         if normalized_language is not None:
             decision=decision.model_copy(update={'language':normalized_language})
+            # Keep the normalized user meaning on standalone turns. A second
+            # model translation can change the subject or reintroduce mixed scripts.
+            if not rows and decision.kind=='legal' and normalized_user_text:
+                decision=decision.model_copy(update={'standalone_question':normalized_user_text})
     except GenerationBudgetExceeded:
         payload,snapshot,_=resolve_context(request,[],service.settings.corpus_release)
         return result(ChatResponse(status='unavailable',message='Conversation processing reached this request’s recovery deadline. Please retry.',

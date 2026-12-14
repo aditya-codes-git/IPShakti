@@ -308,7 +308,8 @@ class ChatService:
                 from .question_planning import merge_rankings
                 raw = {topic:self.repository.search(text, raw_vector, scope.jurisdiction, topic, **date_options)
                        for topic,text in direct.items()}
-                groups = [merge_rankings(raw[issue.topic],group)
+                groups = [(merge_rankings(group,raw[issue.topic]) if len(set(topics))>1
+                           else merge_rankings(raw[issue.topic],group))
                           if issue.topic in raw and not issue.requested and not issue.anchors else group
                           for issue,group in zip(issues,groups)]
             if any(source.jurisdiction != scope.jurisdiction for group in groups for source in group):
@@ -332,8 +333,11 @@ class ChatService:
             if planned:
                 # Retain complete passages. Never prune requested provisions or
                 # cross-topic comparisons to fit the ordinary one-issue budget.
-                if len(issues)==1 and not issues[0].anchors and not issues[0].source_terms and not issues[0].source_kinds and not issues[0].definition_term:
-                    groups = [groups[0][:3]]
+                if len(issues)==1 or len(set(topics))>1:
+                    # Reserve each subject and keep the top distinct complete
+                    # provisions. Do not truncate explicit or constrained lookups.
+                    groups=[group if issue.anchors or issue.source_terms or issue.source_kinds
+                            or issue.definition_term else group[:3] for issue,group in zip(issues,groups)]
                 evidence, issue_metadata, context_characters = select_issue_evidence(issues, groups)
                 base['coverage'] = issue_coverage(issues, issue_metadata, [], {}, deferred)
                 primary = [i for i, issue in enumerate(issues) if issue.primary]

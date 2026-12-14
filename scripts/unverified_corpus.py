@@ -23,10 +23,25 @@ class LocalExperiment(Generator):
         self.settings = settings
         self.model = model
 
+    def warm(self):
+        """Load weights once before per-turn deadlines. Do not send any user data."""
+        import httpx
+        from time import perf_counter
+        start=perf_counter()
+        with httpx.Client(trust_env=False,timeout=180) as client:
+            response=client.post('http://127.0.0.1:11434/api/chat',json={
+                'model':self.model,'messages':[],'stream':False,'options':{'num_ctx':12288}})
+        response.raise_for_status()
+        return round(perf_counter()-start,2)
+
+    def _model(self):
+        return self.model
+
     def _send(self, system, packet, schema, output_tokens):
         import httpx
         import time
         from backend.generation_recovery import current_budget
+        started = time.monotonic()
         timeout = request_timeout(self.provider)
         messages=[{'role':'system','content':system+' Return JSON matching '+json.dumps(schema)},
                   {'role':'user','content':json.dumps(packet,ensure_ascii=False)}]
@@ -42,6 +57,7 @@ class LocalExperiment(Generator):
                 'model':self.model,'think':False,'stream':False,'format':schema,
                 'options':{'temperature':0,'num_ctx':12288,'num_predict':output_tokens},
                 'messages':messages})
+        self._record(response,packet,output_tokens,started)
         result = response.raise_for_status().json()
         if result.get('done_reason')!='stop' or result.get('prompt_eval_count',12288)>=12288:
             raise ValueError('Incomplete local response')
@@ -144,7 +160,9 @@ class ExperimentalCorpus:
             matches = self.lookup(question,jurisdiction,topic)
         candidates = merge_rankings(serving,matches)
         if self.ranker and len(candidates)>1 and not REFERENCE.fullmatch(question.strip()):
-            candidates = self.ranker(question,candidates)
+            # Keep the native ranking as an independent lane. The lightweight
+            # cross-encoder only sees a prefix and can miss the operative clause.
+            candidates = merge_rankings(candidates,self.ranker(question,candidates))
         return candidates[:8]
 
     def lookup(self, question, scope, topic):

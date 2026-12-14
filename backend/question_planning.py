@@ -55,7 +55,10 @@ def merge_rankings(original, expanded):
 
 
 def issue_query(issue, question):
-    return issue.anchors[0] if issue.requested else question + '\nFocus: ' + issue.focus
+    if issue.requested:
+        return issue.anchors[0]
+    focus=issue.title if issue.focus.strip()==question.strip() else issue.focus
+    return question + '\nFocus: ' + focus
 
 
 def active_request(question):
@@ -152,7 +155,17 @@ def plan_issues(question, topics, *, recipe_catalog=False, facts=None, objective
     for topic in topics:
         if topic in DIRECTORY:
             if not refs or len(topics)>1:
-                issues.append(Issue(topic,DIRECTORY[topic][0],topic,question))
+                title = DIRECTORY[topic][0]
+                # Give each right its own retrieval vocabulary while retaining
+                # the entire user question in the independent search lane.
+                from .research_scope import IP_DOMAINS
+                focus=question
+                if topic in IP_DOMAINS and len(topics)>1:
+                    focus=title + ' ' + {
+                        'rights':'meaning subject matter scope exclusive right',
+                        'eligibility':'requirements for protection registration criteria exclusions',
+                    }.get(objective,'protected subject matter')
+                issues.append(Issue(topic,title,topic,focus))
             continue
         if topic == 'food' and any(i.topic == topic for i in issues):
             continue

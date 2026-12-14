@@ -289,17 +289,19 @@ class Generator:
                        'name': 'ipshakti_response', 'strict': True, 'schema': strict_schema(schema)}}}
         return payload
 
-    def _record(self,response,system,packet,schema,output_tokens,started):
+    def _record(self,response,packet,output_tokens,started):
         phase = ('translation_audit' if 'translation_pairs' in packet else
                  'audit' if 'claims' in packet else
-                 'translation' if 'text_0' in packet or any(k.startswith('text_') for k in packet) else
+                 'translation' if any(k.startswith('text_') for k in packet) else
                  'planning' if 'current_message' in packet else
                  'draft' if 'evidence' in packet else 'normalization')
         metrics=dict(model=self._model(),phase=phase,max_output=output_tokens,
                      ms=round((time.monotonic()-started)*1000))
         if response.is_success:
             try:
-                usage=response.json().get('usage',{})
+                data=response.json()
+                usage=({'prompt_tokens':data.get('prompt_eval_count'),'completion_tokens':data.get('eval_count')}
+                       if self.provider=='ollama' else data.get('usage',{}))
                 for key in ('prompt_tokens','completion_tokens','reasoning_tokens'):
                     n=usage.get(key) if key!='reasoning_tokens' else usage.get('completion_tokens_details',{}).get(key)
                     if type(n) is int and n>=0:
@@ -311,10 +313,11 @@ class Generator:
     def _request_groq(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = self._groq_payload(system, packet, schema, output_tokens)
         started=time.monotonic()
-        with httpx.Client(timeout=httpx.Timeout(request_timeout(self.quota_scope), connect=5)) as client:
+        timeout=request_timeout(self.quota_scope)
+        with httpx.Client(timeout=httpx.Timeout(timeout, connect=min(5,timeout))) as client:
             response = client.post('https://api.groq.com/openai/v1/chat/completions',
                                    headers={'Authorization': f'Bearer {self.settings.groq_api_key}'}, json=payload)
-            self._record(response,system,packet,schema,output_tokens,started)
+            self._record(response,packet,output_tokens,started)
             try:
                 validate_provider_response(response)
             except httpx.HTTPStatusError as error:
@@ -340,10 +343,11 @@ class Generator:
                    'chat_template_kwargs': {'enable_thinking': False},
                    'response_format': self._groq_payload(system, packet, schema, output_tokens)['response_format']}
         started=time.monotonic()
-        with httpx.Client(timeout=httpx.Timeout(request_timeout(self.provider), connect=5)) as client:
+        timeout=request_timeout(self.provider)
+        with httpx.Client(timeout=httpx.Timeout(timeout, connect=min(5,timeout))) as client:
             response = client.post('https://integrate.api.nvidia.com/v1/chat/completions',
                                    headers={'Authorization': f'Bearer {self.settings.nvidia_api_key}'}, json=payload)
-            self._record(response,system,packet,schema,output_tokens,started)
+            self._record(response,packet,output_tokens,started)
             try:
                 validate_provider_response(response)
             except httpx.HTTPStatusError as error:
@@ -399,7 +403,7 @@ class Generator:
             system = SYSTEM[:SYSTEM.index('Only explain what the passages support.')] + '''Answer the actual question first in clear English. The user's current wording controls. History resolves references only. Search hints and issue labels may be wrong.
 Use only evidence from the selected jurisdiction and distinguish dated guidance from legislation. Never infer current validity, missing law, actual searches or approvals. Do not provide medical or individual legal advice. Facts are unverified. Never decide an individual product's eligibility, registration or classification.
 For each directly useful point select one supporting_quote_id from passage_segments. Do not write URLs or quote IDs in prose. Read the whole provision for limits. The selected segment must establish every assertion. Preserve the exact actor, action, territory, timing, conditions and exceptions. Separate alternatives. Never transfer a condition across branches. Check exclusions before general criteria. Silence grants no permission. A definition or post-grant entitlement cannot establish eligibility.
-Start with the general rule for the requested subject. A special case cannot substitute for a general answer. Do not list administrative duties when asked about substantive criteria. For a narrow question give one concise claim plus essential qualifications. Preserve exact timing language and the event that starts a period. Do not add related procedures unless asked. State only what the selected segment proves. Leave statutory numbering and full instrument titles to the citation display unless the user requests them. Include necessary qualifications, not an inventory of subclauses. Cover supported parts separately even if another part is unavailable. No relevant support means abstain=true and claims=[]. Always return limitations=[].'''
+Keep each requested asset separate. State scope and criteria conditionally. Do not infer ownership, automatic protection or a successful outcome for the user. A provision about ownership or infringement does not establish protected subject matter. Describe a holder's rights only as conditional on protection. Cite the source for each right separately. Start with the general rule for the requested subject. A special case cannot substitute for a general answer. Do not list administrative duties when asked about substantive criteria. For a narrow question give one concise claim plus essential qualifications. Preserve exact timing language and the event that starts a period. Do not add related procedures unless asked. State only what the selected segment proves. Leave statutory numbering and full instrument titles to the citation display unless the user requests them. Include necessary qualifications, not an inventory of subclauses. Cover supported parts separately even if another part is unavailable. No relevant support means abstain=true and claims=[]. Always return limitations=[].'''
             if question_plan and question_plan[0].get('unavailable_domains'):
                 system += '''\nThis is a partial research task. Answer ONLY the requested issues with evidence.
 For a comparison, explain the supported side on its own, including what it protects or requires
@@ -511,7 +515,7 @@ actor's powers when asked about the user's own permission. Silence cannot establ
             if context:
                 packet['uncited_context_for_conflicts_only'] = context
                 system += '\nCheck uncited context for contrary rules, exclusions or qualifications. Never use it to support a claim. Do not reject an applicable exclusion simply because the source lists it without repeating the chapter heading.'
-            system += '''\nUse the current question, not inferred tasks or history. Reject a tangential legal definition, different regulated product, activity, authority or legal stage. Reject a special case offered in place of a general rule and procedural duties offered as substantive criteria. Compare the actor in the question to the authorized actor. A topic match, post-grant right, user assumption or silence cannot support an eligibility conclusion.'''
+            system += '''\nUse the current question, not inferred tasks or history. Reject a tangential legal definition, different regulated product, activity, authority or legal stage. Reject automatic protection for a particular asset, or ownership or infringement provisions used to infer coverage. Reject a special case offered in place of a general rule and procedural duties offered as substantive criteria. Compare the actor in the question to the authorized actor. A topic match, post-grant right, user assumption or silence cannot support an eligibility conclusion.'''
         schema = SupportCheck
         if translation_pairs is not None:
             from .models import TranslationSupportCheck

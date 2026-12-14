@@ -83,11 +83,15 @@ def main():
     parser.add_argument('--manual',action='store_true')
     parser.add_argument('--transfer',action='store_true')
     parser.add_argument('--validation',type=Path)
+    parser.add_argument('--answer-provider',choices=('groq','nvidia'),
+        help='Isolate drafting and support checks on one provider for unverified evaluation only')
     parser.add_argument('--rerank',action='store_true',help='Use pinned local passage ranker on development evidence')
     parser.add_argument('--local-model',help='Unverified development only. Use an installed Ollama model for text generation.')
     parser.add_argument('--unverified-development',action='store_true',
         help='Synthetic prompts only. Send pinned public intake excerpts to configured model providers.')
     args=parser.parse_args()
+    if args.answer_provider and (args.local_model or not args.unverified_development):
+        parser.error('Single provider tests require hosted unverified development')
     if args.rerank and not args.unverified_development:
         parser.error('Reranking experiment requires --unverified-development')
     if args.local_model and (not args.unverified_development or args.workers!=1):
@@ -110,13 +114,18 @@ def main():
             from scripts.passage_ranker import PassageRanker
             ranker=PassageRanker()
         repo=ExperimentalCorpus(repo,offline=bool(args.local_model),ranker=ranker)
+    if args.local_model:
+        from scripts.unverified_corpus import LocalExperiment
+        startup=LocalExperiment(settings,args.local_model).warm()
+        print('Local startup seconds',startup,flush=True)
     def run(case):
         name,scope,*messages=case
         engine=ChatService(settings,repo,create_embedder(settings),Generator(settings),
             Generator(settings,'nvidia') if settings.nvidia_api_key else None, fallback_only_capacity=True)
+        if args.answer_provider:
+            engine=ChatService(settings,repo,create_embedder(settings),Generator(settings,args.answer_provider))
         if args.local_model:
             from backend.dialogue import DialogueInterpreter
-            from scripts.unverified_corpus import LocalExperiment
             local = LocalExperiment(settings,args.local_model)
             from backend.embeddings import LexicalRetriever
             engine=ChatService(settings,repo,LexicalRetriever(),local)
@@ -128,10 +137,16 @@ def main():
             req=SavedTurnRequest(id=uuid4(),question=question,jurisdiction=scope)
             start=perf_counter()
             record=dict(case=name,question=question,scope=scope)
+            if args.local_model:
+                record['startup_seconds']=startup
             try:
                 with trace_request() as trace:
                     answer,payload,context=engine.respond(req,rows)
                 record.update(stages=trace.stages,providers=trace.providers,
+                              transport_errors=[{'model':a.get('model'),'error':a.get('exception_type')}
+                                for a in trace.attempts if a.get('outcome')=='error' and
+                                a.get('exception_type') in ('ConnectError','ConnectTimeout','ReadTimeout',
+                                    'WriteTimeout','PoolTimeout','ReadError','RemoteProtocolError')],
                               language_status=answer.language_status)
                 packet=answer.model_dump(mode='json')
                 rows.insert(0,dict(id=req.id,question=question,jurisdiction=scope,input_type='text',
@@ -153,7 +168,7 @@ def main():
                 record.update(status='error',error=type(exc).__name__)
             record['seconds']=round(perf_counter()-start,2)
             if args.unverified_development:
-                record.update(unverified=True,warning=WARNING,local_model=args.local_model,reranked=args.rerank,
+                record.update(unverified=True,warning=WARNING,local_model=args.local_model,reranked=args.rerank,answer_provider=args.answer_provider,
                     message=WARNING+' '+record.get('message',''),
                     experimental_sources=[dict(id=e.id,url=e.url,locator=e.locator)
                         for e in answer.evidence if e.review_status=='unverified']

@@ -289,12 +289,32 @@ class Generator:
                        'name': 'ipshakti_response', 'strict': True, 'schema': strict_schema(schema)}}}
         return payload
 
+    def _record(self,response,system,packet,schema,output_tokens,started):
+        phase = ('translation_audit' if 'translation_pairs' in packet else
+                 'audit' if 'claims' in packet else
+                 'translation' if 'text_0' in packet or any(k.startswith('text_') for k in packet) else
+                 'planning' if 'current_message' in packet else
+                 'draft' if 'evidence' in packet else 'normalization')
+        metrics=dict(model=self._model(),phase=phase,max_output=output_tokens,
+                     ms=round((time.monotonic()-started)*1000))
+        if response.is_success:
+            try:
+                usage=response.json().get('usage',{})
+                for key in ('prompt_tokens','completion_tokens','reasoning_tokens'):
+                    n=usage.get(key) if key!='reasoning_tokens' else usage.get('completion_tokens_details',{}).get(key)
+                    if type(n) is int and n>=0:
+                        metrics[key]=n
+            except (ValueError,AttributeError):
+                pass
+        provider_response(self.quota_scope,response,**metrics)
+
     def _request_groq(self, system: str, packet: dict, schema: dict, output_tokens: int) -> dict:
         payload = self._groq_payload(system, packet, schema, output_tokens)
+        started=time.monotonic()
         with httpx.Client(timeout=httpx.Timeout(request_timeout(self.quota_scope), connect=5)) as client:
             response = client.post('https://api.groq.com/openai/v1/chat/completions',
                                    headers={'Authorization': f'Bearer {self.settings.groq_api_key}'}, json=payload)
-            provider_response(self.quota_scope, response)
+            self._record(response,system,packet,schema,output_tokens,started)
             try:
                 validate_provider_response(response)
             except httpx.HTTPStatusError as error:
@@ -319,10 +339,11 @@ class Generator:
                    'temperature': 0, 'max_tokens': output_tokens, 'stream': False,
                    'chat_template_kwargs': {'enable_thinking': False},
                    'response_format': self._groq_payload(system, packet, schema, output_tokens)['response_format']}
+        started=time.monotonic()
         with httpx.Client(timeout=httpx.Timeout(request_timeout(self.provider), connect=5)) as client:
             response = client.post('https://integrate.api.nvidia.com/v1/chat/completions',
                                    headers={'Authorization': f'Bearer {self.settings.nvidia_api_key}'}, json=payload)
-            provider_response(self.provider, response)
+            self._record(response,system,packet,schema,output_tokens,started)
             try:
                 validate_provider_response(response)
             except httpx.HTTPStatusError as error:

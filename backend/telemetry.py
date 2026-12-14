@@ -6,6 +6,7 @@ from functools import wraps
 import json
 import hashlib
 import math
+import re
 import logging
 from time import perf_counter
 from uuid import uuid4
@@ -112,7 +113,30 @@ def provider_usage(provider, operation, usage=None, *, status=200, characters=No
         'characters': number(characters)})
 
 
-def provider_response(provider, response):
+def quota_details(response):
+    """Keep only standardized dimensions and numeric counts. Never log free text."""
+    if response.status_code not in (400,413,429):
+        return {}
+    try:
+        error=response.json().get('error',{})
+        message=error.get('message','')
+        if not isinstance(message,str):
+            return {}
+    except (ValueError,AttributeError):
+        return {}
+    if response.status_code==400 and error.get('code')=='json_validate_failed':
+        return {'failure':'schema'}
+    match=re.search(r'\b([io]?tpm|tpd|rpm|rpd)\b',message,re.I)
+    if not match:
+        return {}
+    data={'limit_kind':match[1].upper()}
+    for key,value in re.findall(r'\b(limit|used|requested)\s*:?\s*(\d+(?:\.\d+)?)',message,re.I):
+        if len(value)<16:
+            data[key.lower()]=float(value)
+    return data
+
+
+def provider_response(provider, response, **metrics):
     """Record only documented numeric quota headers, never arbitrary headers."""
     trace = current_trace.get()
     if trace is None:
@@ -127,6 +151,10 @@ def provider_response(provider, response):
                 item[name] = number
         except ValueError:
             pass
+    item.update(quota_details(response))
+    for key in ('model','phase','max_output','ms','prompt_tokens','completion_tokens','reasoning_tokens'):
+        if key in metrics:
+            item[key]=metrics[key]
     trace.providers.append(item)
 
 

@@ -15,9 +15,10 @@ class InferenceUnavailable(Exception):
 
 
 class Inference:
-    def __init__(self, settings, *, independent_audit=False):
+    def __init__(self, settings, *, independent_audit=False, audit_reasoning=False):
         self.settings = settings
         self.independent_audit = independent_audit
+        self.audit_reasoning = audit_reasoning
         self.client = httpx.Client()
         self.resume = {}
 
@@ -50,7 +51,11 @@ class Inference:
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             }
             if name == "nvidia":
-                payload["chat_template_kwargs"] = {"enable_thinking": False}
+                reasoning = phase == "audit" and self.audit_reasoning
+                payload["chat_template_kwargs"] = {"enable_thinking": reasoning}
+                if reasoning:
+                    payload["reasoning_budget"] = 384
+                    record["reasoning_budget"] = 384
             else:
                 payload["reasoning_effort"] = "medium" if phase == "audit" else "low"
                 payload["max_completion_tokens"] = payload.pop("max_tokens")

@@ -9,10 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResearchContext } from '@/components/research-workspace';
-import { useResearchPlatform, type Destination } from '@/lib/research-platform';
+import { useResearchPlatform, type Destination, type WorkspaceDetail } from '@/lib/research-platform';
 import { NativeHome, PlatformNavigation, WorkspaceCreate, WorkspaceView, MyResearch, FindingsList, ReportsView, SourceLibrary, Spotlight, PageHeading, NavigationLinks, destinations } from '@/components/research-platform';
+import { useSidebarResize } from '@/lib/use-sidebar-resize';
+import { ResearchDesk, ResearchSessions, ResearchTabs, type ResearchTab } from '@/components/research-desk';
+import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
+import { ChevronDown, Check } from 'lucide-react';
 import { ChatTools } from '@/components/chat-tools';
-import { IntelligenceSymbol } from '@/components/intelligence-symbol';
+import { IntelligenceSymbol, IntelligenceSymbolProvider } from '@/components/intelligence-symbol';
 import { ChatAnswer } from '@/components/chat-answer';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { clarificationSummary } from '@/lib/clarifications';
@@ -70,6 +74,8 @@ export default function App() {
   const [legalAsOf, setLegalAsOf] = useState('');
   useEffect(() => { void history.api<typeof knowledgeAccess>('/api/knowledge/access').then(setKnowledgeAccess).catch(() => {}); }, [history.api]);
   const [activeChat, setActiveChat] = useState<string | null>(null);
+  const [deletedChatViews,setDeletedChatViews]=useState<string[]>([]);
+  const [clearedChatViews,setClearedChatViews]=useState(0);
   const activeChatRef = useRef<string | null>(null);
   const chatLoadVersion = useRef(0);
   const createdChats = useRef(new Set<string>());
@@ -110,7 +116,11 @@ export default function App() {
   const [sourceNotes, setSourceNotes] = useState<string[]>([]);
   const [coverageOpen, setCoverageOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [startingResearch,setStartingResearch]=useState(false);
+  const preparedResearch=useRef<{question:string;facts:Facts;jurisdiction:Jurisdiction;language:AnswerLanguage}|null>(null);
+  useEffect(()=>{if(platform.destination!=='home'){preparedResearch.current=null;setStartingResearch(false);}},[platform.destination]);
+  const sidebar=useSidebarResize();
+  const sidebarOpen=sidebar.open;
   const [evidenceOpen, setEvidenceOpen] = useState(true);
   const [mobileEvidenceOpen, setMobileEvidenceOpen] = useState(false);
   const [revealedTurn, setRevealedTurn] = useState<string | null>(null);
@@ -157,6 +167,7 @@ export default function App() {
     setBusy(true);
     try {
       await history.api('/api/conversations', { method: 'DELETE', body: JSON.stringify({ confirmation: 'DELETE ALL CHATS' }) });
+      setClearedChatViews(value=>value+1);
       history.clear(); firstMessages.current.clear(); createdChats.current.clear(); reset();
     } finally { setBusy(false); }
   }
@@ -179,20 +190,23 @@ export default function App() {
     setPendingQuestion(last?.answer?.status === 'clarification' ? last.question : null);
     setResumePending(detail.turns.some(turn => turn.status === 'generating' && turn.recent));
   }
-  async function openChat(id: string) {
+  async function openChat(id: string, workspace?: WorkspaceDetail, workspaceId?: string) {
     if (busy) return;
-    platform.setDestination('conversation');
-    if(!platform.detail?.conversations.some(chat=>chat.id===id))platform.setDetail(null);
     cancelSuggestions(); speech.stop(); recorder.cancel(); setMediaNote(''); draftKind.current = 'text';
     const version = ++chatLoadVersion.current;
     setBusy(true); setHistoryNotice(''); setMobileMenuOpen(false); setQuestionsOpen(false);
     try {
-      const detail = await history.api<SavedChatDetail>(`/api/conversations/${encodeURIComponent(id)}`);
+      const [detail,context] = await Promise.all([
+        history.api<SavedChatDetail>(`/api/conversations/${encodeURIComponent(id)}`),
+        workspaceId?history.api<WorkspaceDetail>(`/api/research/workspaces/${encodeURIComponent(workspaceId)}`):Promise.resolve(workspace??platform.detail),
+      ]);
       if (version !== chatLoadVersion.current) return;
+      platform.setDetail(context?.conversations.some(chat=>chat.id===id)?context:null);
+      platform.setDestination('conversation');setSourceOpen(false);
       pauseFollowing(); selectChat(id); createdChats.current.add(id); setInput(''); restoreChat(detail);
       setShowJump(false); followLatest.current = false;
       requestAnimationFrame(() => viewport.current?.scrollTo({ top: 0 }));
-    } catch (error) { setHistoryNotice(error instanceof Error ? error.message : 'Could not open this chat.'); }
+    } catch (error) { platform.setNotice(error instanceof Error ? error.message : 'Could not open this chat.'); }
     finally { if (version === chatLoadVersion.current) setBusy(false); }
   }
   useEffect(() => {
@@ -220,6 +234,7 @@ export default function App() {
     setBusy(true); setDeleting(true); setDeleteError('');
     try {
       await history.api(`/api/conversations/${chat.id}`, { method: 'DELETE' });
+      setDeletedChatViews(previous=>[...previous,chat.id]);
       history.remove(chat.id); if (activeChatRef.current === chat.id) reset();
       setPendingDelete(null);
     } catch (error) { setDeleteError(error instanceof Error ? error.message : 'Could not delete this chat. Please retry.'); }
@@ -276,7 +291,7 @@ export default function App() {
       followFrame.current = null;
       programmaticScroll.current = false;
     };
-  }, [compact, reducedMotion]);
+  }, [compact, reducedMotion, platform.destination]);
   useLayoutEffect(() => {
     const element = inputRef.current;
     if (element) {
@@ -327,7 +342,7 @@ export default function App() {
     if (followFrame.current !== null) cancelAnimationFrame(followFrame.current);
     followFrame.current = null;
     const element = viewport.current;
-    if (element) setShowJump(element.scrollHeight - element.scrollTop - element.clientHeight > 4);
+    if (element) setShowJump(platform.destination==='conversation' && turns.length>0 && element.scrollHeight - element.scrollTop - element.clientHeight > 4);
   }
 
   function reset(next: Jurisdiction = session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India', keepWorkspace = false) {
@@ -350,6 +365,7 @@ export default function App() {
   }
 
   function handleScroll() {
+    if(platform.destination!=='conversation'||!turns.length){setShowJump(false);return;}
     const element = viewport.current;
     if (!element) return;
     const nearBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 80;
@@ -380,7 +396,7 @@ export default function App() {
     setTurns(previous => existingTurnId === undefined
       ? [...previous, { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage, ...context }]
       : previous.map(turn => turn.id === id ? { id, question: trimmed, facts: selectedFacts, jurisdiction: selectedJurisdiction, language: selectedLanguage, ...context } : turn));
-    setInput(''); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
+    setInput(''); setResearchComplete(false); setBusy(true); setPendingQuestion(null); setQuestionsOpen(false);
     const started = performance.now();
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 120000);
     requestController.current = controller;
@@ -423,11 +439,11 @@ export default function App() {
   }
 
   function expandSidebar() {
-    setSidebarOpen(true);
+    sidebar.expand();
     requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.desktop-sidebar-toggle')?.focus({preventScroll:true}));
   }
   function collapseSidebar() {
-    setSidebarOpen(false);
+    sidebar.collapse();
     requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.sidebar-rail [aria-label="Expand sidebar"]')?.focus({preventScroll:true}));
   }
   function openChatSearch() { setSpotlightOpen(true); }
@@ -439,7 +455,7 @@ export default function App() {
   const showEvidenceRail = compact && evidenceOpen && (!pendingTurn?.answer || pendingTurn.answer.evidence.length > 0);
   const activeTitle = history.chats.find(chat => chat.id === activeChat)?.title || turns[0]?.question || 'Research workspace';
   function navigate(destination:Destination){
-    setMobileMenuOpen(false);setSpotlightOpen(false);
+    setMobileMenuOpen(false);setSpotlightOpen(false);setSourceOpen(false);
     if(destination==='home'){reset();return;}
     platform.setDestination(destination);
   }
@@ -455,7 +471,40 @@ export default function App() {
     const brief=[profile.name&&`Product: ${profile.name}`,profile.description,profile.ingredients&&`Ingredients/materials: ${profile.ingredients}`].filter(Boolean).join('\n');
     setInput((brief+'\n\n'+input).slice(0,3000));setMediaNote('Product brief added. Review or edit it before sending.');inputRef.current?.focus();
   }
-  const navigation = <PlatformNavigation platform={platform} onNavigate={navigate} onSettings={()=>{setSettingsOpen(true);setMobileMenuOpen(false);}} onSearch={()=>setSpotlightOpen(true)} onCollapse={collapseSidebar} account={<AccountMenu user={session.user} onSettings={()=>setSettingsOpen(true)} onSignOut={signOut}/>} admin={(knowledgeAccess.admin||knowledgeAccess.legal_reviewer)?<button onClick={()=>{setMobileMenuOpen(false);setKnowledgeOpen(true);}}><ShieldCheck size={18}/>Source review</button>:undefined}/>;
+  const viewChanges={deletedChats:deletedChatViews,clearedChats:clearedChatViews,deletedWorkspaces:platform.deletedWorkspaceViews};
+  const navigation = <PlatformNavigation chats={history.chats} onOpenChat={id=>openChat(id)} sessions={<ResearchSessions changes={viewChanges} platform={platform} chats={history.chats} activeChat={activeChat} onChat={(id,workspace)=>void openChat(id,workspace)}/>} platform={platform} onNavigate={navigate} onSettings={()=>{setSettingsOpen(true);setMobileMenuOpen(false);}} onSearch={()=>setSpotlightOpen(true)} onCollapse={collapseSidebar} account={<AccountMenu user={session.user} onSettings={()=>setSettingsOpen(true)} onSignOut={signOut}/>} admin={(knowledgeAccess.admin||knowledgeAccess.legal_reviewer)?<button onClick={()=>{setMobileMenuOpen(false);setKnowledgeOpen(true);}}><ShieldCheck size={18}/>Source review</button>:undefined}/>;
+
+  const researchTab: ResearchTab = platform.destination==='conversation'&&activeChat
+    ? {key:`chat/${activeChat}`,title:activeTitle,destination:'conversation',chatId:activeChat,workspaceId:platform.detail?.id}
+    : platform.destination==='workspace'&&platform.detail
+    ? {key:`workspace/${platform.detail.id}`,title:platform.detail.title,destination:'workspace',workspaceId:platform.detail.id}
+    : platform.destination==='conversation'||platform.destination==='workspace'
+    ? {key:'home',title:'Home',destination:'home'}
+    : {key:platform.destination,title:destinations.find(item=>item.id===platform.destination)?.label||'Research',destination:platform.destination};
+  function openResearchTab(tab:ResearchTab) {
+    if(busy)return;
+    if(tab.chatId)void openChat(tab.chatId,undefined,tab.workspaceId);
+    else if(tab.workspaceId)void platform.openWorkspace(tab.workspaceId);
+    else navigate(tab.destination);
+  }
+
+  function prepareResearch(){
+    if(preparedResearch.current||busy||!input.trim())return;
+    preparedResearch.current={question:input,facts:{...facts},jurisdiction,language:answerLanguage};setStartingResearch(true);
+  }
+  function finishResearchAnimation(){
+    const prepared=preparedResearch.current;preparedResearch.current=null;setStartingResearch(false);
+    if(prepared)void ask(prepared.question,prepared.facts,prepared.jurisdiction,undefined,prepared.language);
+  }
+  function submitComposer(){
+    if(startingResearch)return;
+    if(!compact)inputRef.current?.form?.querySelector<HTMLButtonElement>('.native-start-research')?.click();
+    else void ask(input);
+  }
+  const researchControls = (<div className="topbar-actions">{legalAsOf && <Badge variant="outline">As of {legalAsOf}</Badge>}<div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy||startingResearch} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue>{answerLanguage === 'auto' ? 'Auto' : languageOptions.find(option => option.value === answerLanguage)?.label}</SelectValue></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy||startingResearch} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>);
+
+  const homeComposer=platform.destination==='home';
+  const composerTools=(<><IconButton label="Review a product label" disabled={busy || mediaBusy || resumePending} onClick={() => { if(health?.features?.label_review===false){setMediaNote('Packaging review is disabled on this deployment. You can still ask a text question.');return;}recorder.cancel(); speech.stop(); setQuestionsOpen(false); setLabelOpen(true); }}><ImagePlus size={19}/></IconButton><IconButton label={recorder.state === 'recording' ? 'Stop recording' : mediaBusy ? 'Cancel voice input' : recorder.supported ? 'Record a voice question' : 'Voice recording is unavailable in this browser'} disabled={busy || resumePending} onClick={() => { setMediaNote(''); if (recorder.state === 'recording') recorder.stop(); else if (mediaBusy) recorder.cancel(); else if (!recorder.supported) setMediaNote('Recording is unavailable in this browser. Use a recent browser over HTTPS, or type your question.'); else if(health?.features?.voice_input===false)setMediaNote('Voice input is disabled on this deployment. Text chat is available.');else void recorder.start(voice.input_language); }}>{recorder.state === 'recording' ? <Square size={17}/> : mediaBusy ? <LoaderCircle size={18} className="spin"/> : <Mic size={19}/>}</IconButton></>);
 
   const composerArea = (
       <footer className="composer-area">
@@ -468,36 +517,43 @@ export default function App() {
         {recorder.state === 'recording' && <p className="media-notice">Audio goes to Groq for transcription. Only text you send is saved to your chat.</p>}
         {(recorder.error || speech.error || mediaNote) && <div className="media-notice" role={recorder.error || speech.error ? 'alert' : 'status'}><span>{recorder.error || speech.error || mediaNote}</span><button aria-label="Dismiss voice message" onClick={() => { recorder.clearError(); speech.clearError(); setMediaNote(''); }}><X size={14}/></button></div>}
         <AnimatePresence initial={false}>{questionsOpen && !busy && pendingTurn?.answer?.status === 'clarification' && pendingQuestion === pendingTurn.question && <ClarificationPanel key={pendingTurn.id} draft={questionDrafts.current[pendingTurn.id]} onDraft={draft => { questionDrafts.current[pendingTurn.id]=draft; }} questions={pendingTurn.answer.clarification_questions} onAnswers={answers => { const summary=clarificationSummary(pendingTurn.answer!.clarification_questions!,answers); delete questionDrafts.current[pendingTurn.id]; setQuestionsOpen(false); void ask(summary,facts,jurisdiction,undefined,answerLanguage,{input_type:"text",clarification_reply:{turn_id:pendingTurn.id,answers}}); }} fields={pendingTurn.answer.retrieval?.policy === 'issues_v1' ? pendingTurn.answer.classification.missing_fields : undefined} language={pendingTurn.answer.language} facts={facts} onChange={setFacts} onSuggest={() => void suggestFacts()} suggesting={suggesting} suggestionNote={suggestionNote} busy={busy} onDismiss={() => { setQuestionsOpen(false); inputRef.current?.focus({ preventScroll: true }); }} onSubmit={() => { setQuestionsOpen(false); void ask(pendingTurn.question, facts, jurisdiction, pendingTurn.id, answerLanguage, {input_type:pendingTurn.input_type,label:pendingTurn.label}); }}/>}</AnimatePresence>
-        <AnimatePresence>{showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
-        <motion.form className="composer" onFocusCapture={()=>setComposerFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node))setComposerFocused(false);}} initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 58 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); void ask(input); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Describe your product or ask a question…"} value={input} disabled={busy || resumePending || mediaBusy} onChange={event => { setInput(event.target.value); if (!event.target.value.trim()) draftKind.current='text'; }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void ask(input); } }}/><div className="composer-bottom"><span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span><div className="composer-actions"><IconButton label="Review a product label" disabled={busy || mediaBusy || resumePending} onClick={() => { if(health?.features?.label_review===false){setMediaNote('Packaging review is disabled on this deployment. You can still ask a text question.');return;}recorder.cancel(); speech.stop(); setQuestionsOpen(false); setLabelOpen(true); }}><ImagePlus size={19}/></IconButton><IconButton label={recorder.state === 'recording' ? 'Stop recording' : mediaBusy ? 'Cancel voice input' : recorder.supported ? 'Record a voice question' : 'Voice recording is unavailable in this browser'} disabled={busy || resumePending} onClick={() => { setMediaNote(''); if (recorder.state === 'recording') recorder.stop(); else if (mediaBusy) recorder.cancel(); else if (!recorder.supported) setMediaNote('Recording is unavailable in this browser. Use a recent browser over HTTPS, or type your question.'); else if(health?.features?.voice_input===false)setMediaNote('Voice input is disabled on this deployment. Text chat is available.');else void recorder.start(voice.input_language); }}>{recorder.state === 'recording' ? <Square size={17}/> : mediaBusy ? <LoaderCircle size={18} className="spin"/> : <Mic size={19}/>}</IconButton><IconButton label={`Automatic spoken voice replies: ${voice.auto_speak ? 'on' : 'off'}`} onClick={() => { if(health?.features?.tts===false){setMediaNote('English voice playback is disabled on this deployment.');return;}if (voice.auto_speak) speech.stop(); setVoice({...voice,auto_speak:!voice.auto_speak}); }}><Volume2 size={18} className={voice.auto_speak ? 'voice-auto-on' : ''}/></IconButton><span className="keyboard-hint">Shift + Enter for a new line</span><Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || mediaBusy || suggesting || input.trim().length < 1}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button></div></div></motion.form>
-        <p className="disclaimer">Information, not legal advice. Answers depend on the available sources; independent legal review may still be needed.</p>
+        <AnimatePresence>{platform.destination==='conversation' && turns.length>0 && showJump && <motion.div className="jump-wrapper" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><Button variant="outline" className="jump-button" onClick={scrollLatest}><ArrowDown size={16}/>Latest message</Button></motion.div>}</AnimatePresence>
+        <motion.form className={`composer ${homeComposer?'home-composer':''}`} onFocusCapture={()=>setComposerFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node))setComposerFocused(false);}} initial={false} animate={{ height: compact ? Math.max(composerTextHeight, 38) + 58 : composerTextHeight + 79, paddingTop: compact ? 10 : 17, paddingBottom: compact ? 8 : 12 }} transition={chromeTransition} onAnimationComplete={settleChrome} onSubmit={event => { event.preventDefault(); submitComposer(); }}><label className="sr-only" htmlFor="question">Ask an intellectual property question</label><Textarea ref={inputRef} id="question" maxLength={3000} rows={1} placeholder={compact ? "Ask a follow-up…" : "Describe your product or ask a question…"} value={input} disabled={busy || resumePending || mediaBusy || startingResearch} onChange={event => { setInput(event.target.value); if (!event.target.value.trim()) draftKind.current='text'; }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); inputRef.current?.form?.requestSubmit(); } }}/><div className="composer-bottom">{!homeComposer&&<span className="privacy-hint"><LockKeyhole size={14}/>Keep confidential formulas private</span>}<div className="composer-actions">{homeComposer?<span className="home-composer-tools">{composerTools}</span>:composerTools}{!homeComposer&&<IconButton label={`Automatic spoken voice replies: ${voice.auto_speak ? 'on' : 'off'}`} onClick={() => { if(health?.features?.tts===false){setMediaNote('English voice playback is disabled on this deployment.');return;}if (voice.auto_speak) speech.stop(); setVoice({...voice,auto_speak:!voice.auto_speak}); }}><Volume2 size={18} className={voice.auto_speak ? 'voice-auto-on' : ''}/></IconButton>}{!homeComposer&&<span className="keyboard-hint">Shift + Enter for a new line</span>}{!compact?<GlassActionButton material="tinted" size="md" className="native-start-research" resetKey={input} onAction={prepareResearch} sweep={{from:'center',colors:['#123d85','#1671e8','#65a4fa','#c7ddff'],change:finishResearchAnimation}} successLabel="Starting research" disabled={busy||resumePending||mediaBusy||suggesting||!input.trim()} pendingLabel="Researching…">Start Research</GlassActionButton>:<Button type="submit" size="icon" className="send-button" aria-label="Send question" disabled={busy || resumePending || mediaBusy || suggesting || input.trim().length < 1}>{busy ? <LoaderCircle size={19} className="spin"/> : <ArrowUp size={21}/>}</Button>}</div></div></motion.form>
+        <div className={homeComposer?'home-composer-notes':undefined}>{homeComposer&&<p className="privacy-hint"><LockKeyhole size={12}/>Keep confidential formulas private</p>}<p className="disclaimer">Information, not legal advice. Answers depend on the available sources; independent legal review may still be needed.</p></div>
       </footer>
   );
 
-  return <div className={`app-shell native-app ${sourceOpen&&wide ? 'native-inspector-open' : ''} ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
-    <motion.aside className="sidebar" aria-label="Workspace navigation" initial={false} animate={{ width: sidebarOpen ? "var(--sidebar-width)" : "64px" }} transition={chromeTransition}>
-      <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={chromeTransition}>{navigation}</motion.div>
-      <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={chromeTransition}>
-        <IconButton className="rail-brand" tooltip={false} label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
+  return <IntelligenceSymbolProvider><div className={`app-shell native-app ${sourceOpen&&wide ? 'native-inspector-open' : ''} ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
+    <aside ref={sidebar.element} id="research-sidebar" className="sidebar" aria-label="Workspace navigation" style={sidebar.style} data-dragging={sidebar.dragging} data-snapping={sidebar.snapping}>
+      <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={sidebar.dragging?{duration:0}:chromeTransition}>{navigation}</motion.div>
+      <motion.div className="sidebar-rail" aria-hidden={sidebarOpen} inert={sidebarOpen} initial={false} animate={{opacity:sidebarOpen?0:1}} transition={sidebar.dragging?{duration:0}:chromeTransition}>
+        <IconButton className="rail-brand" label="Expand sidebar" onClick={expandSidebar}><BrandMark/><PanelLeftOpen size={21}/></IconButton>
         <IconButton label="New research" onClick={() => platform.setCreateOpen(true)}><Plus size={20}/></IconButton>
         <IconButton label="Search" onClick={() => setSpotlightOpen(true)}><Search size={20}/></IconButton>
         <NavigationLinks compact current={platform.destination} onNavigate={navigate} onSettings={()=>setSettingsOpen(true)} admin={(knowledgeAccess.admin||knowledgeAccess.legal_reviewer)?<IconButton label="Source review" onClick={()=>setKnowledgeOpen(true)}><ShieldCheck size={19}/></IconButton>:undefined}/>
         <div className="rail-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
       </motion.div>
-    </motion.aside>
+      <span id="sidebar-resize-help" className="sr-only">Drag to resize. Use Left and Right arrows to resize, Shift for larger steps, Home for minimum width, End for maximum width, and Enter to collapse or expand.</span>
+      <div className="sidebar-resize-handle" {...sidebar.handle}/>
+    </aside>
     <main className={`main-panel ${platform.destination==='conversation'?'conversation-view':''}`} style={{marginRight:sourceOpen&&wide?inspectorWidth:0}}>
+      <div className="desk-toolbar"><ResearchTabs changes={viewChanges} current={researchTab} onOpen={openResearchTab} busy={busy}/>{researchControls}</div>
+      <div className="desk-surface">
       <motion.header className="chat-header" initial={false} animate={{ height: 'var(--native-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
       <div className="topbar">
-        <div className="topbar-title">{platform.destination==='conversation'&&<IntelligenceSymbol small state={busy?'researching':researchComplete?'complete':'idle'}/>}<IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton><div><h1 title={compact ? activeTitle : undefined}><span className="workspace-mobile-brand"><BrandMark/></span><span className="workspace-title-text">{platform.destination==='conversation'?activeTitle:platform.destination==='workspace'?platform.detail?.title:destinations.find(item=>item.id===platform.destination)?.label||'IPShakti'}</span></h1></div></div><div className="workspace-mobile-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
-        <div className="topbar-actions">{legalAsOf && <Badge variant="outline">As of {legalAsOf}</Badge>}<div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue>{answerLanguage === 'auto' ? 'Auto' : languageOptions.find(option => option.value === answerLanguage)?.label}</SelectValue></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>
+        <div className="topbar-title">{platform.destination==='conversation'&&<IntelligenceSymbol small activityKey={input} state={busy||resumePending?'researching':pendingTurn?.error||['service_unavailable','service_failure','unavailable','error'].includes(pendingTurn?.answer?.status??'')?'unavailable':researchComplete?'complete':composerFocused?'focused':'idle'}/>}<IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton><div><h1 title={compact ? activeTitle : undefined}><span className="workspace-mobile-brand"><BrandMark/></span><span className="workspace-title-text">{platform.destination==='conversation'?activeTitle:platform.destination==='workspace'?platform.detail?.title:destinations.find(item=>item.id===platform.destination)?.label||'IPShakti'}</span></h1></div></div><div className="workspace-mobile-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
+
       </div>
 
       </motion.header>
       {(platform.error||platform.notice)&&<div className="native-platform-notice" role={platform.error?'alert':'status'}><span>{platform.error||platform.notice}</span>{platform.error?<button onClick={()=>void platform.refresh()}>Retry</button>:<button aria-label="Dismiss research notice" onClick={()=>platform.setNotice('')}><X size={14}/></button>}</div>}
+      <div className="desk-layout"><div className="desk-thread">
       <div ref={viewport} className="conversation-scroll" data-testid="conversation-scroll" role="region" aria-label="Conversation" onScroll={handleScroll} onWheel={event => { if (event.deltaY < 0) pauseFollowing(); }} onTouchMove={pauseFollowing} onPointerDown={event => { if (event.target === event.currentTarget) pauseFollowing(); }} onKeyDown={event => { if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) pauseFollowing(); }} tabIndex={0}>
-        {platform.destination==='home' ? <NativeHome platform={platform} composer={composerArea} state={busy?'researching':composerFocused?'focused':researchComplete?'complete':'idle'} onAsk={(question,next)=>{reset(next);void ask(question,emptyFacts,next);}}/> : platform.destination==='research' ? <MyResearch platform={platform} chats={history.chats} onOpenChat={id=>void openChat(id)} chatTools={chat=><ChatTools chat={chat} disabled={busy} onUpdate={change=>history.update(chat.id,change)} onDelete={element=>{deleteFocus.current=element;setPendingDelete(chat);}}/>}/> : platform.destination==='workspace' ? <WorkspaceView platform={platform} onStart={startWorkspaceQuestion} onOpenChat={id=>void openChat(id)} onSource={openSource}/> : platform.destination==='library' ? <SourceLibrary platform={platform} onSource={openSource}/> : platform.destination==='findings' ? <section className="native-page"><PageHeading title="Saved Findings" description="The excerpts you saved, with their original sources and limitations."/><FindingsList platform={platform} findings={platform.findings} onSource={openSource}/></section> : platform.destination==='reports' ? <ReportsView platform={platform}/> : <div ref={conversationContent} className="turn-list"><ResearchContext facts={facts}/>{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onSaveFinding={index=>void platform.saveFinding(turn.id,index)} savedIndices={platform.findings.filter(item=>item.turn_id===turn.id).map(item=>item.claim_index)} onRevealComplete={index === turns.length - 1 ? onRevealComplete : undefined} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage, {clarification_reply:turn.clarification_reply,input_type:turn.input_type,label:turn.label,legal_as_of:turn.legal_as_of ?? null})} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending} speaking={speech.activeId === turn.id} onSpeak={index => { if(health?.features?.tts===false){setMediaNote('English voice playback is disabled on this deployment.');return;}if (speech.activeId === turn.id&&(index===undefined||index===speech.paragraph)) speech.stop(); else if (turn.answer) speech.speak(turn.answer,turn.id,index); }}/>)}</div>}
+        {platform.destination==='home' ? <NativeHome platform={platform} composer={composerArea} activityKey={input} state={busy?'researching':composerFocused?'focused':researchComplete?'complete':'idle'} onAsk={(question,next)=>{reset(next);void ask(question,emptyFacts,next);}}/> : platform.destination==='research' ? <MyResearch platform={platform} chats={history.chats} onOpenChat={id=>void openChat(id)} chatTools={chat=><ChatTools chat={chat} disabled={busy} onUpdate={change=>history.update(chat.id,change)} onDelete={element=>{deleteFocus.current=element;setPendingDelete(chat);}}/>}/> : platform.destination==='workspace' ? <WorkspaceView platform={platform} onStart={startWorkspaceQuestion} onOpenChat={id=>void openChat(id)} onSource={openSource}/> : platform.destination==='library' ? <SourceLibrary platform={platform} onSource={openSource}/> : platform.destination==='findings' ? <section className="native-page"><PageHeading title="Saved Findings" description="The excerpts you saved, with their original sources and limitations."/><FindingsList platform={platform} findings={platform.findings} onSource={openSource}/></section> : platform.destination==='reports' ? <ReportsView platform={platform}/> : <div ref={conversationContent} className="turn-list"><ResearchContext facts={facts}/>{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onSaveFinding={index=>void platform.saveFinding(turn.id,index)} savedIndices={platform.findings.filter(item=>item.turn_id===turn.id).map(item=>item.claim_index)} onRevealComplete={index === turns.length - 1 ? onRevealComplete : undefined} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage, {clarification_reply:turn.clarification_reply,input_type:turn.input_type,label:turn.label,legal_as_of:turn.legal_as_of ?? null})} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending} speaking={speech.activeId === turn.id} onSpeak={index => { if(health?.features?.tts===false){setMediaNote('English voice playback is disabled on this deployment.');return;}if (speech.activeId === turn.id&&(index===undefined||index===speech.paragraph)) speech.stop(); else if (turn.answer) speech.speak(turn.answer,turn.id,index); }}/>)}</div>}
       </div>
       {platform.destination==='conversation' && composerArea}
+      </div>{platform.destination==='conversation'&&<ResearchDesk turns={turns} platform={platform} onSource={openSource}/>}</div>
+      </div>
     </main>
     <WorkspaceCreate platform={platform}/>
     <Spotlight open={spotlightOpen} onOpenChange={setSpotlightOpen} platform={platform} chats={history.chats} onNavigate={navigate} onOpenChat={id=>void openChat(id)} onSettings={()=>setSettingsOpen(true)} onQuery={history.setQuery}/>
@@ -508,7 +564,7 @@ export default function App() {
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>IPShakti explains provisions from its indexed official sources. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body">{knowledgeAccess.enabled && <section className="knowledge-date"><label>Evidence reviewed as of<input type="date" value={legalAsOf} disabled={busy} onChange={event => setLegalAsOf(event.target.value)}/></label><Button variant="outline" disabled={busy} onClick={() => setLegalAsOf('')}>Use dated snapshots</Button><p>Blank uses the limited dated corpus. Choosing a date requires independently reviewed effective dates; an answer may be withheld where these are missing.</p></section>}<SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>
     <Sheet modal={!wide} open={sourceOpen} onOpenChange={setSourceOpen}><SheetContent className="information-sheet source-sheet native-inspector" style={wide?{width:inspectorWidth}:undefined} onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}><div className="native-inspector-resize" role="separator" aria-label="Resize evidence inspector" aria-orientation="vertical" tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();setInspectorWidth(value=>Math.min(620,value+20));}if(event.key==='ArrowRight'){event.preventDefault();setInspectorWidth(value=>Math.max(320,value-20));}}} onPointerDown={event=>event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setInspectorWidth(Math.max(320,Math.min(620,window.innerWidth-event.clientX)));}} onPointerUp={event=>event.currentTarget.releasePointerCapture(event.pointerId)}/><SheetHeader><SheetTitle>{drawer?.title ?? 'Supporting source'}</SheetTitle><SheetDescription>Review the original passage and its source before relying on the interpretation.</SheetDescription></SheetHeader>{drawer && <div className="sheet-body"><div className="source-badges"><Badge variant="secondary">{drawer.jurisdiction}</Badge><Badge variant="outline">{drawer.locator}</Badge></div><dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div>{drawer.provenance?.snapshot_id && <><div><dt>Effective-date review</dt><dd>{drawer.provenance.dates_verified ? `${drawer.provenance.effective_from} to ${drawer.provenance.effective_until || 'open-ended in this reviewed record'}` : 'Unreviewed dates · dated snapshot only'}</dd></div><div><dt>Archived snapshot</dt><dd>{drawer.provenance.snapshot_id.slice(0, 16)}…</dd></div></>}</dl>{sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}<h3>Retrieved passage</h3><blockquote><SourcePassage source={drawer} turns={turns}/></blockquote><div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div><Button asChild className="official-source-button"><a href={drawer.url} target="_blank" rel="noopener noreferrer">Open official source<ExternalLink size={16}/></a></Button><p className="source-id">Evidence ID: {drawer.id}</p></div>}</SheetContent></Sheet>
-  </div>;
+  </div></IntelligenceSymbolProvider>;
 }
 
 function SourcePassage({source,turns}:{source:Evidence;turns:Turn[]}) {

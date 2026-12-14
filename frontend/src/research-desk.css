@@ -1,0 +1,163 @@
+/* Local layout study: a compact research desk, using the established theme. */
+.native-app { background: var(--sidebar); }
+.native-app .sidebar { --sidebar-width: 250px; border-right: 0; transition: none; }
+.native-app .sidebar[data-snapping=true]:not([data-dragging=true]) { transition: width .18s cubic-bezier(.22,1,.36,1); }
+.native-app .sidebar[data-dragging=true] { transition: none!important; }
+.sidebar-resize-handle { position: absolute; inset: 0 0 0 auto; z-index: 40; width: 6px; cursor: ew-resize; touch-action: none; outline-offset: -2px; }
+.sidebar-resize-handle::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 1px; background: var(--primary); opacity: 0; transition: opacity .12s ease; }
+.sidebar-resize-handle:hover::after,.sidebar-resize-handle:focus-visible::after,.sidebar[data-dragging=true] .sidebar-resize-handle::after { opacity: .65; }
+.sidebar[data-dragging=true] .sidebar-inner,.sidebar[data-dragging=true] .sidebar-rail { transition: none; }
+@media(prefers-reduced-motion:reduce) { .native-app .sidebar[data-snapping=true] { transition: none; }.sidebar-resize-handle::after { transition: none; } }
+.native-app .sidebar-inner { padding: 20px 14px 12px; }
+.native-brand { padding-bottom: 18px; }
+.native-brand .brand { font-size: 22px; }
+.native-brand .brand-symbol { width: 27px; height: 27px; }
+.native-new-research { min-height: 40px; font-size: 14px; font-weight: 600; box-shadow: none; }
+.native-start-research>span.relative[aria-hidden] { box-sizing: content-box; flex-shrink: 0; }
+.native-app .composer-actions>.native-start-research { width: auto; height: 40px; min-width: 190px; background: var(--action-solid); color: var(--action-solid-foreground); border: 0; }
+.native-app .composer-actions>.native-start-research:disabled { opacity: .45; }
+.native-app .composer-actions:has(.native-start-research) { flex-wrap: wrap; justify-content: flex-end; }
+/* Home keeps its composer geometry; only the toolbar and supporting notes change. */
+.native-home .home-composer { display: flex; flex-direction: column; }
+.native-home .home-composer .composer-bottom { margin-top: auto; }
+.native-home .home-composer .composer-actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+.home-composer-tools { display: flex; align-items: center; gap: 4px; margin-right: auto; }
+.home-composer-tools>button { width: 32px; height: 36px; border-radius: 9px; color: var(--muted-foreground); }
+.home-composer-tools>button:hover:not(:disabled) { background: var(--hover); color: var(--foreground); }
+.home-composer-tools svg { width: 18px; height: 18px; }
+.home-composer .native-start-research[data-state=idle] [data-glass-drop] { z-index: 1; border-radius: 50%; background: var(--action-solid); color: var(--action-solid-foreground); box-shadow: 0 0 0 3px var(--background); }
+.home-composer-notes { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; padding: 11px 7px 0; }
+.home-composer-notes .privacy-hint { flex-shrink: 0; font-size: 11px; line-height: 1.7; }
+.home-composer-notes .disclaimer { padding: 0; }
+@media(max-width:600px) { .native-home .home-composer { min-height: 194px; } }
+.native-search-trigger { margin: 10px 0 12px; min-height: 40px; padding: 9px 12px; font-size: 14px; }
+.native-navigation { gap: 3px; }
+.native-navigation>button { min-height: 40px; padding: 9px 12px; gap: 12px; font-size: 14px; line-height: 1.5; font-weight: 450; }
+.native-navigation>button>svg { width: 18px; height: 18px; }
+.native-app .sidebar-inner .native-navigation-scroll { margin-right: -6px; padding-right: 6px; }
+:is(.native-navigation-scroll,.native-rail-navigation) { scrollbar-width: thin; scrollbar-color: color-mix(in srgb,var(--muted-foreground) 80%,transparent) transparent; }
+/* Chromium's standard scrollbar properties override its custom scrollbar parts. */
+@supports selector(::-webkit-scrollbar) {
+  :is(.native-navigation-scroll,.native-rail-navigation) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar { width: 6px; height: 6px; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-track { background: transparent; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-thumb { border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb,var(--muted-foreground) 80%,transparent); background-clip: content-box; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-thumb:hover { background-color: var(--muted-foreground); }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-button:single-button:vertical { display: block; box-sizing: border-box; width: 6px; height: 8px; border: 4px solid transparent; border-left-width: 3px; border-right-width: 3px; background: transparent; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-button:single-button:vertical:decrement { border-bottom-color: var(--muted-foreground); }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-button:single-button:vertical:increment { border-top-color: var(--muted-foreground); }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-corner { background: transparent; }
+}
+@media(forced-colors:active) {
+  :is(.native-navigation-scroll,.native-rail-navigation) { scrollbar-color: auto; }
+  :is(.native-navigation-scroll,.native-rail-navigation)::-webkit-scrollbar-thumb { background-color: CanvasText; }
+}
+.native-app .main-panel { margin: 8px 8px 8px 0; height: calc(100% - 16px); border-radius: 14px; }
+.native-app .main-panel,.native-app .main-panel.conversation-view { background: var(--sidebar); }
+.desk-surface { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; overflow: hidden; border-radius: 14px; background: var(--native-canvas); }
+.conversation-view>.desk-surface { background: var(--native-conversation); }
+.desk-toolbar { --toolbar-control-border: var(--control-border); display: flex; align-items: center; flex: 0 0 44px; min-width: 0; gap: 12px; background: var(--sidebar); }
+.desk-toolbar .desk-tabs { flex: 1; min-width: 0; align-self: stretch; }
+.native-app .desk-toolbar .topbar-actions { flex-shrink: 0; gap: 8px; padding-right: 12px; }
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.native-app .desk-toolbar .topbar-actions>button { border: 1px solid var(--toolbar-control-border); background: var(--surface-elevated); color: var(--foreground); border-radius: 10px; height: 32px; min-height: 32px; }
+.native-app .desk-toolbar .topbar-actions>button { width: 34px; }
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger]:hover,.native-app .desk-toolbar .topbar-actions>button:hover { background: var(--hover); }
+.dark .desk-toolbar { --toolbar-control-border: color-mix(in srgb,var(--muted-foreground) 65%,var(--border)); }
+.dark .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.dark .native-app .desk-toolbar .topbar-actions>button { background: var(--muted); }
+.desk-tabs { display: flex; align-items: end; flex: 0 0 38px; gap: 4px; overflow-x: auto; padding: 5px 14px 0; background: var(--sidebar); scrollbar-width: none; }
+.desk-tabs::-webkit-scrollbar { display: none; }
+.desk-tab { display: flex; flex: 0 0 auto; align-items: center; border-radius: 8px 8px 0 0; color: var(--muted-foreground); max-width: 210px; min-height: 33px; }
+.desk-tab[data-active=true] { background: var(--native-canvas); color: var(--native-blue); }
+.desk-tab>button:first-child { display: flex; align-items: center; gap: 7px; padding: 8px 10px; min-width: 0; text-align: left; font-size: 11px; }
+.desk-tab>button:first-child span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-tab>button svg { flex-shrink: 0; }
+.desk-tab-close { display: grid; place-items: center; width: 26px; height: 28px; flex-shrink: 0; border-radius: 6px; margin-right: 3px; }
+.desk-tab-close:hover { background: var(--hover); }
+.desk-tab[data-active=true]>button:first-child { font-weight: 600; }
+.native-app .topbar,.native-app.chat-started .topbar { height: 52px; min-height: 52px; padding: 8px 24px; }
+.native-app .topbar-title h1 { font-size: 12px; }
+.native-app .topbar-actions [data-slot=select-trigger] { height: 30px; min-height: 30px; }
+.desk-layout { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.desk-thread { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.native-app .turn-list { max-width: 780px; width: 100%; padding: 24px 36px 32px; }
+.native-app .user-message { margin-bottom: 28px; }
+.native-app .user-bubble { border-radius: 16px; }
+.native-app .composer-area { max-width: 780px; padding: 12px 32px 16px; }
+.native-app .composer { border-radius: 20px; }
+:root:not(.dark) .native-app .composer { border-color: var(--border); }
+:root:not(.dark) .native-app .composer:focus-within { border-color: var(--ring); }
+.native-app .composer [data-slot=textarea] { font-size: 15px; }
+.native-home { width: min(100%,880px); padding-top: clamp(24px,5vh,60px); }
+.native-home-composer .composer-area { max-width: none; }
+.native-hero h1 { font-size: clamp(30px,3vw,40px); }
+.native-home .native-entry-points { gap: 8px; }
+.native-home .native-entry-points>button { min-height: 90px; border-radius: 12px; padding: 14px; }
+.desk-sessions { margin: 28px 0 16px; padding-inline: 0; }
+.desk-sessions h2 { margin: 0 12px 10px; font-size: 12px; line-height: 1.5; font-weight: 600; }
+.desk-session-heading { display: flex; align-items: center; min-width: 0; }
+.desk-session-heading>button { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 38px; font-size: 13px; line-height: 1.5; border-radius: 7px; text-align: left; }
+.desk-session-heading>button:first-child { justify-content: center; width: 23px; flex-shrink: 0; color: var(--subtle); }
+.desk-session-heading>button:last-child { flex: 1; padding: 6px 5px; }
+.desk-session-heading span,.desk-session-children button span,.desk-recent-chat span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-session-heading svg,.desk-session-children svg,.desk-recent-chat svg { flex-shrink: 0; }
+.desk-session-heading button:hover,.desk-session-children button:hover,.desk-recent-chat:hover { background: var(--hover); }
+.desk-session-children { padding-left: 20px; }
+.desk-session-children>button,.desk-sessions .desk-recent-chat { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 12px; min-height: 38px; font-size: 13px; line-height: 1.5; border-radius: 7px; }
+.desk-sessions [aria-current=page] { background: var(--native-selected); color: var(--native-blue); font-weight: 600; }
+.desk-sessions .desk-recent-heading { margin-top: 28px; }
+.desk-sessions p { padding: 5px 12px; font-size: 12px; line-height: 1.6; }
+.native-account { padding-top: 14px; }
+.native-account .account-identity strong { font-size: 14px; line-height: 1.5; font-weight: 600; }
+.native-account .account-identity small { font-size: 12px; line-height: 1.5; }
+.mobile-sidebar { padding: 0 12px max(12px,env(safe-area-inset-bottom)); }
+.desk-materials { flex: 0 0 320px; width: 320px; overflow-y: auto; scrollbar-width: thin; padding: 24px 24px 24px 0; }
+.desk-material { margin-bottom: 16px; background: var(--surface-elevated); border-radius: 14px; box-shadow: var(--native-shadow); overflow-wrap: anywhere; }
+.desk-material>header { display: flex; align-items: center; gap: 8px; padding: 14px 16px; color: var(--muted-foreground); }
+.desk-material h2 { flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; color: var(--foreground); font-weight: 600; }
+.desk-material>header>span { font-size: 11px; font-variant-numeric: tabular-nums; }
+.desk-source-list>button { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; text-align: left; border-top: 1px solid var(--border); }
+.desk-source-list>button:hover { background: var(--hover); }
+.desk-source-list>button>svg { flex-shrink: 0; margin-top: 2px; color: var(--native-blue); }
+.desk-source-list>button>span { flex: 1; min-width: 0; }
+.desk-source-list strong { display: block; font-size: 12px; line-height: 1.5; font-weight: 550; }
+.desk-source-list small { display: block; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; margin-top: 4px; }
+.desk-material-note,.desk-material-empty { font-size: 11px; color: var(--muted-foreground); line-height: 1.7; padding: 12px 16px 16px; }
+.desk-limitations { padding: 0 16px 16px 30px; font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
+.desk-open-points header>svg { color: var(--native-orange); }
+.desk-open-points details { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.7; }
+.desk-open-points summary { cursor: pointer; font-weight: 500; }
+.desk-open-points details p,.desk-open-points details ul { margin-top: 8px; color: var(--muted-foreground); }
+.desk-open-points details ul { padding-left: 16px; }
+.desk-workspace-note>p { padding: 0 16px 14px; font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
+.desk-workspace-note>.native-text-action { margin: 0 16px 16px; font-size: 12px; }
+.native-inspector-open .desk-materials { display: none; }
+.native-inspector-open .desk-tab[data-active=true] { background: var(--native-conversation); }
+@media(max-width:1100px) { .desk-materials { display: none; } }
+@media(max-width:880px) {
+  .native-app .main-panel { margin: 0; height: 100%; border-radius: 0; }
+  .desk-surface { border-radius: 0; }
+  .desk-tabs { padding-inline: 12px; }
+  .native-app .topbar,.native-app.chat-started .topbar { padding-inline: 18px; }
+}
+@media(max-width:600px) {
+  .desk-toolbar { min-height: 48px; gap: 4px; }
+  .desk-toolbar .desk-tabs { padding-left: 8px; padding-right: 0; }
+  .native-app .desk-toolbar .topbar-actions { gap: 6px; padding-right: 8px; }
+  .native-app .desk-toolbar .answer-language-select { width: 94px; max-width: 94px; }
+  .native-app .desk-toolbar .jurisdiction-select { width: 100px; }
+  .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.native-app .desk-toolbar .topbar-actions>button { height: 40px; min-height: 40px; }
+  .native-app .chat-header { --native-header-height: 56px; }
+  .native-app .topbar,.native-app.chat-started .topbar { display: flex; height: 56px; min-height: 56px; padding-block: 8px; }
+  .desk-tab>button:first-child { min-height: 40px; font-size: 12px; }
+  .desk-tab-close { width: 32px; height: 36px; }
+  .desk-tabs { flex-basis: 44px; }
+  .native-app .turn-list { padding: 18px 20px 28px; }
+  .native-app .composer-area { padding: 10px 14px max(12px,env(safe-area-inset-bottom)); }
+  .native-app .composer [data-slot=textarea] { font-size: 16px; }
+  .native-home { padding: 20px 20px 28px; }
+  .native-home .native-home-composer .composer-area { padding: 0; }
+  .native-home .native-entry-points { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mobile-sidebar .desk-session-heading>button,.mobile-sidebar .desk-session-children>button,.mobile-sidebar .desk-sessions .desk-recent-chat { min-height: 44px; font-size: 13px; }
+  .mobile-sidebar .native-navigation>button { min-height: 44px; font-size: 14px; }
+}

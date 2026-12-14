@@ -1,0 +1,23 @@
+.source-circle { position: relative; flex-shrink: 0; isolation: isolate; }
+.source-interaction { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.source-interaction[data-dragging=true] { cursor: grabbing; }
+.source-interaction:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+.source-circle svg { overflow: visible; transform-origin: center; filter: drop-shadow(0 3px 7px rgb(22 113 232 / var(--source-glow,.16))) drop-shadow(0 0 3px rgb(141 131 218 / .18)); }
+.source-disc { fill: color-mix(in srgb, var(--primary) 7%, var(--native-canvas)); }
+.source-orbit,.source-core,.source-aperture,.source-wave { transform-origin: 60px 60px; }
+.source-arc { fill: none; stroke-width: 9; stroke-linecap: round; }
+.source-arc-a,.source-core { color: var(--primary); }
+.source-arc-a { stroke: currentColor; }
+.source-arc-b { stroke: color-mix(in srgb, var(--primary) 55%, #c2c9f5); }
+.source-arc-c { stroke: color-mix(in srgb, var(--native-purple) 65%, #b8b7f2); }
+.source-core { fill: currentColor; }
+.source-centre { fill: var(--background); }
+.source-aperture,.source-wave { fill: none; stroke: color-mix(in srgb, var(--primary) 35%, var(--native-canvas)); stroke-width: 1.5; }
+.source-wave { opacity: 0; stroke-width: 2; }
+.source-particles { pointer-events: none; }
+.source-particle { opacity: 0; fill: var(--primary); }
+.source-particle:nth-child(3n) { fill: var(--native-purple); }
+.source-particle:nth-child(2n) { fill: color-mix(in srgb, var(--primary) 60%, #becbf6); }
+.native-app .topbar-title .source-circle.intelligence-small { width: 32px; height: 32px; margin: 0; }
+.native-app .chat-header:has(.source-circle) { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .source-circle svg { filter: none; } }

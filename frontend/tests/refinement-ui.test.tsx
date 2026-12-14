@@ -1,8 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderToStaticMarkup} from 'react-dom/server';
+import {TooltipProvider} from '../src/components/ui/tooltip';
 import {NavigationLinks} from '../src/components/research-platform';
-import {UserMessage} from '../src/components/chat-answer';
+import {ChatAnswer,UserMessage} from '../src/components/chat-answer';
+
+test('each assistant response provides a level-two heading before its subsections',()=>{
+ const html=renderToStaticMarkup(<ChatAnswer turn={{id:'heading-check',question:'What should I check?'}} onQuestions={()=>{}} onSource={()=>{}} onRetry={()=>{}} needsFacts={false} busy={true}/>);
+ const article=html.slice(html.indexOf('<article'));
+ assert.match(article,/<h2 class="sr-only">IPShakti response<\/h2>/);
+ assert.ok(article.indexOf('<h2')<article.indexOf('assistant-body'));
+});
 
 test('user prompts remain paragraphs, preserve newlines and escape markup',()=>{
  const html=renderToStaticMarkup(<UserMessage question={'A long product question\n<script>alert(1)</script>'}/>);
@@ -21,7 +29,7 @@ test('unrecognized or incomplete summaries preserve the whole literal user messa
 });
 
 test('collapsed and expanded navigation share labels, icon order, active state and admin visibility',()=>{
- const render=(compact:boolean,current:'home'|'workspace'='workspace',admin=true)=>renderToStaticMarkup(<NavigationLinks compact={compact} current={current} onNavigate={()=>{}} onSettings={()=>{}} admin={admin?<button aria-label="Source review">Source review</button>:undefined}/>);
+ const render=(compact:boolean,current:'home'|'workspace'='workspace',admin=true)=>renderToStaticMarkup(<TooltipProvider><NavigationLinks compact={compact} current={current} onNavigate={()=>{}} onSettings={()=>{}} admin={admin?<button aria-label="Source review">Source review</button>:undefined}/></TooltipProvider>);
  const labels=(html:string)=>[...html.matchAll(/<button[^>]*aria-label="([^"]+)"/g)].map(match=>match[1]);
  assert.deepEqual(labels(render(true)),labels(render(false)));assert.deepEqual(labels(render(true)),['Home','My Research','Source Library','Saved Findings','Reports','Settings','Source review']);
  for(const compact of [true,false]){assert.match(render(compact),/aria-label="My Research" aria-current="page"/);assert.match(render(compact,'home'),/aria-label="Home" aria-current="page"/);assert.ok(!render(compact,'home',false).includes('Source review'));}

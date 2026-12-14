@@ -47,6 +47,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
     <UserMessage question={shortReply ?? turn.question}/>
     {turn.label && <details className="confirmed-label"><summary>Confirmed label details{turn.label.product_name ? ` · ${turn.label.product_name}` : ''}</summary><p>{turn.label.label_text}</p><small>Photos were not retained. These are user-confirmed observations, not official legal sources.</small></details>}
     <article lang={answer?.language ?? 'en'} className="assistant-message" aria-label="IPShakti response" aria-busy={!turn.error && !finished}>
+      <h2 className="sr-only">IPShakti response</h2>
       <div className="assistant-body">
         {!turn.error && <ThoughtLine working={!answer} label={turn.progress||'Preparing your research…'} steps={turn.trace??[]} elapsed={turn.seconds} answer={answer} heavy={turn.trace?.includes('Researching a multi-part question…')||answer?.routing?.difficulty==='complex'}/>}
         {turn.context_notice && !(answer?.status === 'clarification' && turn.context_notice.startsWith('Product facts changed')) && <p className="notice" role="status">{turn.context_notice}</p>}

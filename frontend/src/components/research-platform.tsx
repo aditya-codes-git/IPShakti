@@ -3,6 +3,7 @@ import { Dialog, DropdownMenu } from 'radix-ui';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, BookOpen, Bookmark, Check, ChevronRight, CircleHelp, Download, Ellipsis, ExternalLink, FileText, Folder, Globe2, Home, Library, ListTodo, MessageSquare, Pencil, Pin, PanelLeftClose, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { Button } from './ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { Brand } from './brand';
 import { IntelligenceSymbol, type IntelligenceState } from './intelligence-symbol';
 import { BurstSupernovaCoreLoader } from './ui/burst-supernova-core-loader';
@@ -17,14 +18,18 @@ export const destinations: {id:Destination;label:string;Icon:typeof Home}[] = [
 ];
 /** Both sidebar sizes use the same destinations, order, icons and selection rule. */
 export function NavigationLinks({current,onNavigate,onSettings,compact=false,admin}:{current:Destination;onNavigate:(destination:Destination)=>void;onSettings:()=>void;compact?:boolean;admin?:React.ReactNode}) {
-  return <nav className={compact?'native-rail-navigation':'native-navigation'} aria-label={compact?'Application shortcuts':'Application'}>{destinations.map(({id,label,Icon})=><button key={id} aria-label={label} aria-current={(current===id||(id==='research'&&(current==='workspace'||current==='conversation')))?'page':undefined} onClick={()=>onNavigate(id)}><Icon size={19}/><span className={compact?'sr-only':undefined}>{label}</span></button>)}<button aria-label="Settings" onClick={onSettings}><Settings size={19}/><span className={compact?'sr-only':undefined}>Settings</span></button>{admin}</nav>;
+  function item(label:string,Icon:typeof Home,action:()=>void,selected=false){
+    const button=<button aria-label={label} aria-current={selected?'page':undefined} onClick={action}><Icon size={19}/><span className={compact?'sr-only':undefined}>{label}</span></button>;
+    return compact?<Tooltip key={label} disableHoverableContent><TooltipTrigger asChild>{button}</TooltipTrigger><TooltipContent side="right" sideOffset={8}>{label}</TooltipContent></Tooltip>:<button key={label} aria-label={label} aria-current={selected?'page':undefined} onClick={action}><Icon size={19}/><span>{label}</span></button>;
+  }
+  return <nav className={compact?'native-rail-navigation':'native-navigation'} aria-label={compact?'Application shortcuts':'Application'}>{destinations.map(({id,label,Icon})=>item(label,Icon,()=>onNavigate(id),current===id||(id==='research'&&(current==='workspace'||current==='conversation'))))}{item('Settings',Settings,onSettings)}{admin}</nav>;
 }
-export function PlatformNavigation({platform,onNavigate,onSettings,onSearch,onCollapse,account,admin}: {platform:ResearchPlatform;onNavigate:(destination:Destination)=>void;onSettings:()=>void;onSearch:()=>void;onCollapse:()=>void;account:React.ReactNode;admin?:React.ReactNode}) {
+export function PlatformNavigation({platform,onNavigate,onSettings,onSearch,onCollapse,account,admin,sessions,chats=[],onOpenChat}: {platform:ResearchPlatform;onNavigate:(destination:Destination)=>void;onSettings:()=>void;onSearch:()=>void;onCollapse:()=>void;account:React.ReactNode;admin?:React.ReactNode;sessions?:React.ReactNode;chats?:SavedChat[];onOpenChat?:(id:string)=>unknown}) {
   return <><div className="native-brand"><Brand/><button className="native-icon desktop-sidebar-toggle" aria-label="Collapse sidebar" onClick={onCollapse}><PanelLeftClose size={17}/></button></div>
     <Button className="native-new-research" onClick={()=>platform.setCreateOpen(true)}><Plus size={17}/>New research</Button>
     <button className="native-search-trigger" onClick={onSearch}><Search size={16}/><span>Search</span><kbd>⌘ K</kbd></button>
     <div className="native-navigation-scroll"><NavigationLinks current={platform.destination} onNavigate={onNavigate} onSettings={onSettings} admin={admin}/>
-    <div className="native-pinned"><h2>Pinned research</h2>{platform.workspaces.filter(workspace=>workspace.pinned_at).map(workspace=><button key={workspace.id} aria-current={platform.detail?.id===workspace.id&&platform.destination==='workspace'?'page':undefined} onClick={()=>void platform.openWorkspace(workspace.id)}><Folder size={15}/><span>{workspace.title}</span></button>)}{!platform.workspaces.some(workspace=>workspace.pinned_at)&&<p>Pin a workspace to keep it here.</p>}</div>
+    {sessions??(<div className="native-pinned"><h2>Pinned research</h2>{platform.workspaces.filter(workspace=>workspace.pinned_at).map(workspace=><button key={workspace.id} aria-current={platform.detail?.id===workspace.id&&platform.destination==='workspace'?'page':undefined} onClick={()=>void platform.openWorkspace(workspace.id)}><Folder size={15}/><span>{workspace.title}</span></button>)}{!platform.workspaces.some(workspace=>workspace.pinned_at)&&<p>Pin a workspace to keep it here.</p>}</div>)}
     </div><div className="native-account">{account}</div></>;
 }
 
@@ -34,8 +39,8 @@ const entries=[
   {label:'Traditional knowledge',detail:'Explore existing knowledge',Icon:BookOpen,tone:'indigo',question:'What does Section 3(p) say about traditional knowledge and patents?',jurisdiction:'India'},
   {label:'International IP',detail:'Understand the PCT route',Icon:Globe2,tone:'orange',question:'Does a PCT application give me a worldwide patent?',jurisdiction:'International'},
 ] as const;
-export function NativeHome({platform,composer,onAsk,state}: {platform:ResearchPlatform;composer:React.ReactNode;onAsk:(question:string,jurisdiction:Jurisdiction)=>void;state:IntelligenceState}) {
-  return <div className="native-home"><section className="native-hero"><IntelligenceSymbol state={state}/><h1>Give your ideas<br className="native-mobile-break"/> a clear direction.</h1><p>Research intellectual property and product rules.<br/>Keep the evidence behind every next step.</p></section>
+export function NativeHome({platform,composer,onAsk,state,activityKey}: {platform:ResearchPlatform;composer:React.ReactNode;onAsk:(question:string,jurisdiction:Jurisdiction)=>void;state:IntelligenceState;activityKey?:string}) {
+  return <div className="native-home"><section className="native-hero"><IntelligenceSymbol state={state} activityKey={activityKey}/><h1>Give your ideas<br className="native-mobile-break"/> a clear direction.</h1><p>Research intellectual property and product rules.<br/>Keep the evidence behind every next step.</p></section>
     <div className="native-home-composer">{composer}</div>
     <div className="native-entry-points" aria-label="Research subjects">{entries.map(entry=><button key={entry.label} onClick={()=>onAsk(entry.question,entry.jurisdiction)}><entry.Icon size={22} className={`tone-${entry.tone}`}/><strong>{entry.label}</strong><small>{entry.detail}</small></button>)}</div>
     <section className="native-continue"><div className="native-section-heading"><h2>Continue researching</h2><button onClick={()=>platform.setDestination('research')}>See all<ChevronRight size={14}/></button></div>

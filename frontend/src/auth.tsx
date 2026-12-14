@@ -15,6 +15,13 @@ export function useAuth() {
 let clientPromise: Promise<SupabaseClient> | undefined;
 function getClient() {
   return clientPromise ??= fetch('/api/auth/config', { cache: 'no-store' }).then(async response => {
+    if(response.status===401&&response.headers.get('content-type')?.includes('text/html')){
+      const gate=await response.clone().text();
+      if(gate.includes('action="/staging/access"')){
+        window.location.replace('/staging/access');
+        return new Promise<SupabaseClient>(()=>{});
+      }
+    }
     if (!response.ok) throw new Error('Sign-in is temporarily unavailable. Please reload in a moment.');
     const config = await response.json();
     return createClient(config.url, config.publishable_key, {

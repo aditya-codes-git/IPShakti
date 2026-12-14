@@ -16,6 +16,7 @@ export function useResearchPlatform(api:Api) {
   const [findings,setFindings]=useState<Finding[]>([]),[sources,setSources]=useState<SourceDocument[]>([]);
   const [error,setError]=useState(''),[loading,setLoading]=useState(true),[working,setWorking]=useState(false);
   const [notice,setNotice]=useState(''),[createOpen,setCreateOpen]=useState(false);
+  const [deletedWorkspaceViews,setDeletedWorkspaceViews]=useState<string[]>([]);
   const alive=useRef(true),selection=useRef(0),current=useRef<WorkspaceDetail|null>(null);current.current=detail;
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;selection.current++;};},[]);
   const refresh=useCallback(async()=>{
@@ -39,7 +40,7 @@ export function useResearchPlatform(api:Api) {
   async function run<T>(operation:()=>Promise<T>):Promise<T|undefined>{setWorking(true);setError('');try{return await operation();}catch(reason){setError(reason instanceof Error?reason.message:'The change could not be saved. Retry.');return undefined;}finally{if(alive.current)setWorking(false);}}
   async function create(title:string,objective:string){await run(async()=>{const row=await api<ResearchWorkspace>('/api/research/workspaces',{method:'POST',body:JSON.stringify({title,objective})});await refresh();setCreateOpen(false);await openWorkspace(row.id);});}
   async function update(id:string,change:Partial<Pick<ResearchWorkspace,'title'|'objective'|'profile'>>&{pinned?:boolean}){return await run(async()=>{await api(`/api/research/workspaces/${id}`,{method:'PATCH',body:JSON.stringify(change)});await refresh();if(current.current?.id===id)await reloadDetail();return true;});}
-  async function remove(id:string){return await run(async()=>{await api(`/api/research/workspaces/${id}`,{method:'DELETE'});if(current.current?.id===id){setDetail(null);setDestination('research');}await refresh();return true;});}
+  async function remove(id:string){return await run(async()=>{await api(`/api/research/workspaces/${id}`,{method:'DELETE'});setDeletedWorkspaceViews(previous=>[...previous,id]);if(current.current?.id===id){setDetail(null);setDestination('research');}await refresh();return true;});}
   async function attach(workspace:string,conversation:string){await api(`/api/research/workspaces/${workspace}/conversations/${conversation}`,{method:'PUT'});await refresh();if(current.current?.id===workspace)await reloadDetail();}
   async function saveFinding(turn:string,index:number){await run(async()=>{const result=await api<Finding>('/api/research/findings',{method:'POST',body:JSON.stringify({turn_id:turn,claim_index:index,workspace_id:current.current?.id??null})});setFindings(previous=>[result,...previous.filter(item=>item.id!==result.id)]);setNotice('Finding saved with its sources and limitations.');if(current.current)await reloadDetail();});}
   async function removeFinding(id:string){await run(async()=>{await api(`/api/research/findings/${id}`,{method:'DELETE'});setFindings(previous=>previous.filter(item=>item.id!==id));if(current.current)await reloadDetail();});}
@@ -55,6 +56,6 @@ export function useResearchPlatform(api:Api) {
     const body=format==='html'?`<!doctype html><meta charset="utf-8"><title>IPShakti research report</title><style>body{font:16px/1.7 system-ui;max-width:800px;margin:40px auto;padding:20px}pre{white-space:pre-wrap;font:inherit}</style><pre>${safe}</pre>`:text;
     const url=URL.createObjectURL(new Blob([body],{type:format==='html'?'text/html':'text/markdown'}));const link=document.createElement('a');link.href=url;link.download=`ipshakti-research.${format==='html'?'html':'md'}`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  return {api,destination,setDestination,workspaces,detail,setDetail,findings,sources,error,loading,working,notice,setNotice,createOpen,setCreateOpen,refresh,openWorkspace,reloadDetail,run,create,update,remove,attach,saveFinding,removeFinding,note,task,toggleTask,removeTask,exportReport};
+  return {api,deletedWorkspaceViews,destination,setDestination,workspaces,detail,setDetail,findings,sources,error,loading,working,notice,setNotice,createOpen,setCreateOpen,refresh,openWorkspace,reloadDetail,run,create,update,remove,attach,saveFinding,removeFinding,note,task,toggleTask,removeTask,exportReport};
 }
 export type ResearchPlatform = ReturnType<typeof useResearchPlatform>;

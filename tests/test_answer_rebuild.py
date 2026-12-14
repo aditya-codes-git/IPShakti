@@ -112,3 +112,42 @@ def test_devanagari_markers_distinguish_marathi_and_hindi(text, language):
     from backend.answering.pipeline import devanagari_language
 
     assert devanagari_language(text) == language
+
+def test_legal_headings_rank_the_operative_provision_over_repeated_document_title():
+    from backend.answering.pipeline import Issue
+
+    labels = [
+        "General administrative powers. The authority records appointments in a register.",
+        "Prohibition of transfer by assignment. A recorded entitlement cannot be assigned.",
+        "Fees for inspection. Inspection is available on application and payment.",
+    ]
+    passages = [Passage(evidence(str(i), "India", line), "test") for i, line in enumerate(labels)]
+    embedder = SimpleNamespace(encode=lambda queries: np.zeros((len(queries), 1024)))
+    index = ArchiveIndex(passages, embedder, np.ones((3, 1024)))
+    try:
+        issue = Issue(title="Transfer", query="transfer recorded entitlement",
+                      legal_terms="assignment prohibition", topics=["test"])
+        result = index.rank([issue], "Can we sell our right?", "India", {})
+        assert result[0][0].id == "1"
+    finally:
+        index.db.close()
+
+
+def test_clarification_can_continue_without_repeating_the_same_question():
+    missing = "How will the product be used?"
+
+    class Planner:
+        def call(self, phase, instruction, data, schema, deadline, records):
+            assert phase == "plan"
+            assert data["question"]
+            return schema.model_validate({"kind": "legal", "language": "en",
+                                          "clarification": missing, "issues": []})
+
+    engine = AnswerPipeline(SimpleNamespace(topics=lambda scope: ["test"]), Planner())
+    first = engine.answer(ChatRequest(question="What type of product is my oil?"), [], {})
+    assert first.status == "clarification"
+    assert first.clarification_questions[0].question == missing
+    second = engine.answer(ChatRequest(question="I use it on skin."), ["What type of product is my oil?"], {},
+                           previous_clarification=missing)
+    assert second.status == "abstained"
+    assert not second.clarification_questions

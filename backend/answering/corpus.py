@@ -100,7 +100,7 @@ class ArchiveIndex:
             if not e.text.strip() or digest(e.text) != e.provenance["sha256"]:
                 raise ValueError("Passage integrity check failed")
             self.scopes[e.jurisdiction].append(index)
-            self.db.execute("insert into passages values (?,?,?,?,?)",
+            self.db.execute("insert into passages values (?,?,?,?)",
                             (e.jurisdiction, e.title, e.locator, e.text))
         self.db.commit()
 
@@ -149,4 +149,5 @@ class ArchiveIndex:
                     scores[i] += 0.012
             rankings.append([self.passages[i].evidence for i in sorted(scores, key=scores.get, reverse=True)[:12]])
         return rankings
+
 

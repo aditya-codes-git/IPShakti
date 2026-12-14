@@ -30,6 +30,7 @@ class Issue(Structured):
 class Plan(Structured):
     language: Language
     kind: Literal["legal", "outside", "other_scope", "greeting"]
+    product_route: Literal["unspecified_use", "use_supplied", "not_requested"]
     clarification: str | None = Field(max_length=160)
     issues: list[Issue] = Field(max_length=5)
 
@@ -90,7 +91,9 @@ jurisdiction. Make compact English search queries using legal terminology since 
 are in English. For legal_terms supply the likely statutory vocabulary, including terms
 for limits and exceptions. Use a few terms and synonyms for the legal question. Never
 predict citations, statute names, years, provisions or legal conclusions in those queries.
-Avoid duplicate issues and assumptions of eligibility. Put the
+Every issue must directly answer an explicit request or a necessary premise in the question.
+Treat the product's sector as context. Do not add adjacent areas merely because it is herbal.
+Do not assume facts, legal authority, or eligibility. Put the
 strongest topic first and add other topics only if directly applicable.
 Use locator only for a provision actually identified by the user. Do not answer or invent facts.
 For mixed jurisdictions include in-scope issues and omit other-scope issues. Select other_scope
@@ -99,7 +102,10 @@ Romanized Hindi or English from the user's preference or conversation. A short f
 inherits the recent language when its own language is ambiguous.
 First decide whether the user's requested conclusion is possible given the stated facts.
 If the user asks which rules, category, or licence applies to their own product and its
-intended use is unknown, ask how they intend the product to be used. An ingredient,
+intended use is unknown, return product_route='unspecified_use'. If they describe
+the intended use in this or a prior turn, return 'use_supplied'. Use 'not_requested' for
+questions that don't ask for a product route, category, or licence. Ask how they intend
+the product to be used when the use is unspecified. An ingredient,
 form, or product name alone does not establish intended use. If the relevant use or
 claim has already been given, move on. Set clarification to one short neutral question
 only when a missing fact about the user's
@@ -164,6 +170,13 @@ MESSAGES = {
     "hi-Latn": ("Upalabdh sroton se mili jaankari.", "Upalabdh sroton se baaki baaton ki pushti nahi ho saki.",
                 "Upalabdh sroton se jawaab ki pushti nahi ho saki.", "Jawaab seva abhi upalabdh nahi hai.",
                 "Aap Ayurveda aur bauddhik sampada ke baare mein kya jaanna chahte hain?"),
+}
+
+USE_QUESTION = {
+    "en": "How do you intend customers to use the product?",
+    "hi": "आपके ग्राहक इस उत्पाद का इस्तेमाल किस तरह करेंगे?",
+    "mr": "ग्राहक हे उत्पादन कशासाठी आणि कसे वापरतील?",
+    "hi-Latn": "Aapke grahak is utpaad ka istemal kaise karenge?",
 }
 
 SCOPE = {
@@ -291,6 +304,9 @@ class AnswerPipeline:
                                        plan_type, deadline, calls)
             language = explicit or hint or plan.language
             follow_up = plan.clarification
+            if (plan.kind == "legal" and plan.product_route == "unspecified_use"
+                    and request.facts.intended_use == "unknown" and not previous_clarification):
+                follow_up = follow_up or USE_QUESTION[language]
             if follow_up and (
                 not intake_only(follow_up, []) or follow_up.count("?") + follow_up.count("？") != 1
                 or question_key(follow_up) == question_key(previous_clarification or "")
@@ -310,6 +326,8 @@ class AnswerPipeline:
                 return packet("abstained", SCOPE[language][plan.kind == "outside"])
             if not plan.issues:
                 return unresolved()
+            trace["planner"] = {"language": plan.language, "language_hint": hint,
+                                "product_route": plan.product_route, "asked_clarification": bool(follow_up)}
             started = monotonic()
             rankings = self.index.rank(plan.issues, request.question, request.jurisdiction, trace)
             sources, membership = select_evidence(rankings)
@@ -360,6 +378,7 @@ class AnswerPipeline:
             judgments = {j.claim: j.supported and j.relevant and j.applicable and not j.contradiction
                          for j in audit.judgments}
             trace["audit"] = [j.model_dump() for j in audit.judgments]
+            trace["audit_language_correct"] = audit.language_correct
             if len(judgments) != len(audit.judgments) or judgments.keys() != valid.keys() or not audit.language_correct:
                 return packet("abstained", MESSAGES[language][2])
             accepted = []

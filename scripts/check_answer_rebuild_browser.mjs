@@ -49,7 +49,7 @@ try {
   await page.goto(base);
   const send = async message => {
     await page.locator('#question').fill(message);
-    await page.getByRole('button',{name:'Send question',exact:true}).click();
+    await page.locator('#question').press('Enter');
   };
   const question = 'I am making a botanical balm in my workshop. Which product category and licensing authority should I start with?';
   await send(question);
@@ -84,4 +84,5 @@ try {
   await writeFile('tmp/answer-rebuild-browser.json',JSON.stringify({turns,errors},null,2));
   await browser.close();
 }
+
 

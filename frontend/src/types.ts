@@ -14,14 +14,14 @@ export type InputContext = { input_type?: 'text' | 'voice' | 'label'; label?: Co
 export type Evidence = { id: string; title: string; locator: string; text: string; url: string; version: string; checked_on: string; jurisdiction: string; provenance?: { snapshot_id?: string; version_id?: string; dates_verified?: boolean; effective_from?: string | null; effective_until?: string | null; tables?: unknown[] } };
 export type Answer = {
   clarification_questions?: ClarificationQuestion[];
-  context?: { version?: string; product_id?: string; facts?: Facts; answer_version?: string };
+  context?: { version?: string; product_id?: string; facts?: Facts; answer_version?: string; user_statements?: Record<string, {quote: string; turn_id: string}> };
   coverage?: { id: string; title: string; status: 'supported_points' | 'partial' | 'needs_information' | 'coverage_gap' | 'not_answered' | 'conflicting_authority' | 'service_failure'; note: string; claim_indices: number[]; evidence_ids: string[] }[];
   facts_used?: Facts | null;
   fact_notes?: string[];
   review?: { product_name: string; scope: string; rule_pack_status?:'source_guidance'|'reviewer_approved'; findings: { observation: string; status: string; explanation: string; observed_text?:string; observation_source?:string; rule_locators?:string[]; region_ids?:string[]; missing_evidence?:string[]; evidence_ids: string[] }[] } | null;
   language?: 'en' | 'hi' | 'hi-Latn' | 'mr';
   language_status?: string;
-  routing?: { dialogue?: {kind?: string}; difficulty?: string; preferred_provider?: string; used_provider?: string; model?: string; capacity_fallback?: boolean; quality_escalation?: boolean; source_excerpt_fallback?: boolean; input_language?: string; requested_language?: string; reasons?: string[] };
+  routing?: { pipeline?: string; dialogue?: {kind?: string}; difficulty?: string; preferred_provider?: string; used_provider?: string; model?: string; capacity_fallback?: boolean; quality_escalation?: boolean; source_excerpt_fallback?: boolean; input_language?: string; requested_language?: string; reasons?: string[] };
   status: string;
   message: string;
   jurisdiction: string;

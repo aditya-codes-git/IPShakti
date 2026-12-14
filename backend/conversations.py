@@ -160,7 +160,7 @@ class ChatStore:
     def context_rows(self, user_id, conversation_id, turn):
         with self.repository.pool.connection() as conn:
             self._owned(conn, user_id, conversation_id)
-            rows = conn.execute('''select p.id,p.question,p.jurisdiction,p.legal_as_of,p.input_type,p.facts,p.answer
+            rows = conn.execute('''select p.id,p.question,p.jurisdiction,p.legal_as_of,p.input_type,p.input_context,p.facts,p.answer
               from ipshakti.chat_turns p join ipshakti.chat_turns current_turn
                 on current_turn.conversation_id=p.conversation_id
               where current_turn.id=%s and p.conversation_id=%s

@@ -10,10 +10,11 @@ from backend.config import ROOT, STAGING_DEVELOPMENT_RELEASE
 from backend.conversation_context import CONTEXT_VERSION
 from backend.embeddings import CF_MODEL, CF_REVISION, create_embedder
 from backend.knowledge_models import identity
-from backend.models import Evidence
+from backend.models import Evidence, ProductFacts
 from backend.telemetry import current_trace
 
 from .corpus import ArchiveIndex, Passage, WARNING
+from .context import ConversationContext
 from .inference import Inference
 from .pipeline import AnswerPipeline
 
@@ -28,7 +29,7 @@ def source_document_id(passage):
 
 
 class StagingAnswerService:
-    answer_version = "answer_rebuild_0fd2928"
+    answer_version = "answer_rebuild_context_v1"
 
     def __init__(self, engine, digest):
         self.engine = engine
@@ -106,8 +107,21 @@ class StagingAnswerService:
             root = str(reply.turn_id)
             request = request.model_copy(update={"question": reply.answers[0].answer})
         diagnostics = {}
-        answer = self.engine.answer(request, [r["question"] for r in reversed(recent)], diagnostics,
-                                    previous_clarification=pending["question"] if pending else None)
+        saved = previous.get("context") or {}
+        if recent and pending and not saved.get("product_id"):
+            saved = {"product_id": str(recent[0]["id"])}
+        conversation = ConversationContext(request, saved, pending, root is not None)
+        history = []
+        for row in reversed(recent):
+            context = row.get("input_context") or {}
+            reply = context.get("clarification_reply")
+            history.append(reply["answers"][0]["answer"] if reply and reply.get("answers") else row["question"])
+        answer = self.engine.answer(request, history, diagnostics,
+                                    previous_clarification=pending["question"] if pending else None,
+                                    conversation=conversation)
+        if conversation.same and root is None:
+            root = conversation.product_id
+        answer.facts_used = ProductFacts.model_validate(conversation.facts)
         answer.corpus_release = STAGING_DEVELOPMENT_RELEASE
         answer.routing.update(pipeline=PIPELINE, pipeline_revision=PIPELINE_REVISION)
         answer.retrieval.update(knowledge_scope="unverified_development")
@@ -124,8 +138,8 @@ class StagingAnswerService:
                                         "input_tokens": call.get("usage", {}).get("prompt_tokens"),
                                         "output_tokens": call.get("usage", {}).get("completion_tokens")})
         snapshot = {"version": CONTEXT_VERSION, "answer_version": self.answer_version,
-                    "facts": request.facts.model_dump(), "fact_provenance": {},
-                    "source_turn_ids": [str(row["id"]) for row in recent],
+                    **conversation.snapshot(),
+                    "source_turn_ids": [str(row["id"]) for row in recent] if conversation.same else [],
                     "root_turn_id": root, "source_release": STAGING_DEVELOPMENT_RELEASE,
                     "intent": "followup" if root else "independent_question",
                     "resolution": "resolved" if root else "standalone"}

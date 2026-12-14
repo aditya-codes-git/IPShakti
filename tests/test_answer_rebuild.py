@@ -134,7 +134,7 @@ def test_legal_headings_rank_the_operative_provision_over_repeated_document_titl
 
 
 def test_clarification_can_continue_without_repeating_the_same_question():
-    missing = "How will the product be used?"
+    missing = "How do you intend customers to use the product?"
 
     class Planner:
         def call(self, phase, instruction, data, schema, deadline, records):

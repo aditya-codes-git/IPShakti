@@ -179,6 +179,8 @@ MESSAGES = {
                 "Aap Ayurveda aur bauddhik sampada ke baare mein kya jaanna chahte hain?"),
 }
 
+PRODUCT_TOPICS = {"ayush", "cosmetics", "food", "nutraceutical", "drug_advertising"}
+
 USE_QUESTION = {
     "en": "How do you intend customers to use the product?",
     "hi": "आपके ग्राहक इस उत्पाद का इस्तेमाल किस तरह करेंगे?",
@@ -319,9 +321,13 @@ class AnswerPipeline:
                 plan.product_route == "use_supplied" and plan.use_quote
                 and len(plan.use_quote.split()) >= 3
                 and any(plan.use_quote.casefold() in turn.casefold() for turn in [request.question, *history]))
-            if (plan.kind == "legal" and plan.product_route != "not_requested"
-                    and not use_confirmed and not previous_clarification):
-                follow_up = follow_up or USE_QUESTION[language]
+            if plan.kind == "legal" and plan.product_route != "not_requested":
+                has_product_issue = not plan.issues or any(
+                    PRODUCT_TOPICS.intersection(issue.topics) for issue in plan.issues)
+                if not has_product_issue:
+                    follow_up = None
+                elif not use_confirmed and not previous_clarification:
+                    follow_up = USE_QUESTION[language]
             if follow_up and (
                 not intake_only(follow_up, []) or follow_up.count("?") + follow_up.count("？") != 1
                 or question_key(follow_up) == question_key(previous_clarification or "")

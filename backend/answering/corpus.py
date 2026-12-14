@@ -79,6 +79,16 @@ def cached_vectors(passages, embedder, path: Path):
     return np.stack([np.frombuffer(prior[key], dtype="<f4") for key in keys])
 
 
+def search_terms(query):
+    return list(dict.fromkeys(re.findall(r"[^\W_\d]+", query.casefold())))[:24]
+
+
+def provision_heading(text):
+    # Captured legislation generally starts with the provision caption. Preserve
+    # the source body unchanged and index the lead separately from the document title.
+    return re.split(r"\s+[—–]\s*|\n|(?<=\.)\s+(?=\()", text.lstrip(), maxsplit=1)[0][:210]
+
+
 class ArchiveIndex:
     def __init__(self, passages, embedder, vectors):
         self.passages = list(passages)
@@ -91,7 +101,7 @@ class ArchiveIndex:
         self.scopes = defaultdict(list)
         self.db = sqlite3.connect(":memory:")
         self.db.execute("""create virtual table passages using fts5(
-            scope unindexed, title, locator, body, tokenize='porter unicode61')""")
+            scope unindexed, title, locator, heading, body, tokenize='porter unicode61')""")
         for index, p in enumerate(self.passages):
             e = p.evidence
             url = urlparse(e.url)
@@ -100,8 +110,8 @@ class ArchiveIndex:
             if not e.text.strip() or digest(e.text) != e.provenance["sha256"]:
                 raise ValueError("Passage integrity check failed")
             self.scopes[e.jurisdiction].append(index)
-            self.db.execute("insert into passages values (?,?,?,?)",
-                            (e.jurisdiction, e.title, e.locator, e.text))
+            self.db.execute("insert into passages values (?,?,?,?,?)",
+                            (e.jurisdiction, e.title, e.locator, provision_heading(e.text), e.text))
         self.db.commit()
 
     def topics(self, scope):
@@ -124,26 +134,27 @@ class ArchiveIndex:
             scores = matrix @ np.asarray(vectors[query], dtype=np.float32)
             return indices[np.argsort(-scores, kind="stable")[:20]].tolist()
 
-        def lexical(query):
-            terms = list(dict.fromkeys(re.findall(r"[^\W_]+", query.casefold())))[:24]
+        def lexical(query, columns="heading body"):
+            terms = search_terms(query)
             if not terms:
                 return []
-            match = " OR ".join(f'"{term}"' for term in terms)
+            match = "{" + columns + "} : (" + " OR ".join(f'"{term}"' for term in terms) + ")"
             return [i - 1 for (i,) in self.db.execute(
                 """select rowid from passages where passages match ? and scope=?
-                order by bm25(passages,0,2,5,1),rowid limit 20""", (match, scope))]
+                order by bm25(passages,0,0,0,3,1),rowid limit 20""", (match, scope))]
 
         original = dense(question)
         rankings = []
         for issue in issues:
             scores = defaultdict(float)
-            lanes = [(1.0, dense(issue.query)), (0.7, lexical(issue.query)), (0.35, original)]
+            lanes = [(1.0, dense(issue.query)), (1.0, lexical(issue.query)), (0.35, original)]
             if issue.legal_terms:
-                lanes.extend([(0.85, dense(issue.legal_terms)), (1.0, lexical(issue.legal_terms))])
+                lanes.extend([(0.65, dense(issue.legal_terms)), (0.9, lexical(issue.legal_terms)),
+                              (0.55, lexical(issue.legal_terms, "heading"))])
             for weight, lane in lanes:
                 for rank, i in enumerate(lane, 1):
                     scores[i] += weight / (40 + rank)
-            if issue.locator:
+            if issue.locator and issue.locator.casefold() in question.casefold():
                 for i in indices:
                     e = self.passages[i].evidence
                     if e.locator.casefold() == issue.locator.casefold() and self.passages[i].topic in issue.topics:
@@ -151,7 +162,11 @@ class ArchiveIndex:
             for i in scores:
                 if self.passages[i].topic in issue.topics:
                     scores[i] += 0.018 if self.passages[i].topic == issue.topics[0] else 0.006
-            rankings.append([self.passages[i].evidence for i in sorted(scores, key=scores.get, reverse=True)[:12]])
+            ranked = {}
+            for i in sorted(scores, key=scores.get, reverse=True):
+                e = self.passages[i].evidence
+                ranked.setdefault((e.url, e.locator, e.provenance["sha256"]), e)
+            rankings.append(list(ranked.values())[:12])
         return rankings
 
 

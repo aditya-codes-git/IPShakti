@@ -29,7 +29,7 @@ class Model:
     def call(self, phase, instruction, data, schema, deadline, records):
         self.calls.append((phase, data))
         if phase == "plan":
-            return schema.model_validate({"kind": "legal", "language": "en", "issues": [
+            return schema.model_validate({"kind": "legal", "language": "en", "clarification": None, "issues": [
                 {"title": "Declaration", "query": "signed declaration application", "topics": ["test"]}]})
         if phase == "draft":
             return schema.model_validate({"claims": self.draft})
@@ -93,3 +93,22 @@ def test_span_split_preserves_original_text():
     spans = source_spans(law)
     assert all(span and span in law for span in spans)
     assert " ".join(spans).split() == law.split()
+
+def test_numeric_claim_requires_proof_in_selected_span():
+    from backend.answering.pipeline import numeric_support
+
+    source = evidence("term", "India", "Section 8. The term is five years. Apply three months before expiry.")
+    assert numeric_support("Renew within the five years stated in Section 8.",
+                           "The term is five years.", source)
+    assert not numeric_support("Apply three months before expiry.", "The term is five years.", source)
+    assert not numeric_support("Section 8(19) applies.", source.text, source)
+
+
+@pytest.mark.parametrize(("text", "language"), [
+    ("आमच्या नोंदणीचे शुल्क भरायचे राहून गेले आहे.", "mr"),
+    ("हमारी अनुमति पहले ही खत्म हो चुकी है। क्या करें?", "hi"),
+])
+def test_devanagari_markers_distinguish_marathi_and_hindi(text, language):
+    from backend.answering.pipeline import devanagari_language
+
+    assert devanagari_language(text) == language

@@ -38,11 +38,15 @@ def main():
         with args.output.open("x", encoding="utf-8") as file:
             for case, scope, *questions in cases:
                 history = []
+                previous_clarification = None
                 for question in questions:
                     started = monotonic()
                     trace = {}
-                    response = engine.answer(ChatRequest(question=question, jurisdiction=scope), history, trace)
+                    response = engine.answer(ChatRequest(question=question, jurisdiction=scope), history, trace,
+                                             previous_clarification=previous_clarification)
                     history.append(question)
+                    previous_clarification = (response.clarification_questions[0].question
+                                              if response.clarification_questions else None)
                     packet = response.model_dump(mode="json")
                     packet_valid = valid_packet(packet, scope)
                     if not packet_valid:

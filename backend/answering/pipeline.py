@@ -32,6 +32,14 @@ class Plan(Structured):
     issues: list[Issue] = Field(max_length=5)
 
 
+class DevanagariPlan(Plan):
+    language: Literal["hi", "mr"]
+
+
+def uses_devanagari(text):
+    return len(re.findall(r"[\u0904-\u0939\u0958-\u0961]", text)) >= 4
+
+
 class Claim(Structured):
     issue: int
     text: str = Field(min_length=5, max_length=1100)
@@ -46,6 +54,9 @@ class Draft(Structured):
 class Judgment(Structured):
     claim: int
     supported: bool
+    relevant: bool
+    applicable: bool
+    rationale: str = Field(min_length=5, max_length=300)
 
 
 class Audit(Structured):
@@ -80,7 +91,13 @@ and provision numbers intact. Write plain text without links. Issue and source n
 AUDIT = """Evaluate each proposed claim independently against its cited source and the actual
 user question. Set supported true only when the source establishes the entire material legal
 claim, the quoted passage supports the proposition in context, it applies in the selected
-jurisdiction, and the answer is relevant. Reject unsupported inferences, missing material
+jurisdiction, and the answer is relevant. Check relevance and applicability independently. Give a
+short rationale for each decision naming what the cited rule actually authorizes or limits.
+Mark applicable false if the source governs a different procedure, actor, registration
+type or factual trigger, even when the document is labeled with the same jurisdiction.
+Mark supported false when the quoted provision discusses a different mechanism or merely
+mentions a term, or where the claim asserts no rule exists from incomplete evidence.
+Reject unsupported inferences, missing material
 exceptions, reversed conditions, reliance on superseded material, or changed facts. Do not
 approve a proposition because a different excerpt supports it. Check requested answer language
 and whether wording preserves the user's meaning. Return one judgment per supplied claim index.
@@ -165,9 +182,13 @@ class AnswerPipeline:
         calls = trace.setdefault("calls", [])
         history = [q[:3000] for q in history[-4:]]
         language = request.language if request.language != "auto" else "en"
+        script_plan = request.language == "auto" and uses_devanagari(request.question)
+        plan_type = DevanagariPlan if script_plan else Plan
         args = {"question": request.question, "prior_user_messages_in_order": history,
                 "facts": request.facts.model_dump(exclude_defaults=True), "jurisdiction": request.jurisdiction,
-                "requested_language": request.language}
+                "requested_language": request.language,
+                "language_hint": "Choose Hindi or Marathi based on the original user's wording."
+                                 if script_plan else None}
 
         def packet(status, message, **extra):
             return ChatResponse(status=status, message=message, language=language,
@@ -180,7 +201,7 @@ class AnswerPipeline:
             return packet("abstained", MESSAGES[language][2])
         try:
             plan = self.inference.call("plan", PLAN, {**args, "topics": self.index.topics(request.jurisdiction)},
-                                       Plan, deadline, calls)
+                                       plan_type, deadline, calls)
             language = plan.language if request.language == "auto" else request.language
             if plan.kind == "greeting":
                 return packet("answered", MESSAGES[language][4])
@@ -209,7 +230,8 @@ class AnswerPipeline:
                 if not 0 <= c.issue < len(membership) or not 0 <= c.source < len(sources):
                     continue
                 if (0 <= c.span < len(spans[c.source]) and len(spans[c.source][c.span]) >= 18
-                        and not re.search(r"https?://|<[^>]+>", c.text, re.I)):
+                        and not re.search(r"https?://|<[^>]+>", c.text, re.I)
+                        and (language not in ("hi", "mr") or uses_devanagari(c.text))):
                     valid[i] = c
             trace["draft_claims"] = len(draft.claims)
             trace["exact_claims"] = len(valid)
@@ -219,7 +241,8 @@ class AnswerPipeline:
             audit = self.inference.call("audit", AUDIT, {**inputs,
                 "claims": [{"claim": i, **c.model_dump(), "quote": spans[c.source][c.span]} for i, c in valid.items()],
                 "excerpts": [excerpts[i] for i in cited]}, Audit, deadline, calls)
-            judgments = {j.claim: j.supported for j in audit.judgments}
+            judgments = {j.claim: j.supported and j.relevant and j.applicable for j in audit.judgments}
+            trace["audit"] = [j.model_dump() for j in audit.judgments]
             if len(judgments) != len(audit.judgments) or judgments.keys() != valid.keys() or not audit.language_correct:
                 return packet("abstained", MESSAGES[language][2])
             accepted = [c for i, c in valid.items() if judgments[i]]

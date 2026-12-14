@@ -59,7 +59,7 @@ CLAIM = {"issue": 0, "source": 0, "text": "Include a signed declaration with the
 
 def test_drops_invalid_spans_and_retains_supported_partial():
     answer, calls = run([CLAIM, {**CLAIM, "span": 123}],
-                        {"language_correct": True, "judgments": [{"claim": 0, "supported": True}]})
+                        {"language_correct": True, "judgments": [{"claim": 0, "supported": True, "applicable": True, "relevant": True, "rationale": "The statute expressly requires it."}]})
     assert len(calls) == 3
     assert answer.status == "answered"
     assert [e.id for e in answer.evidence] == ["domestic"]
@@ -71,8 +71,8 @@ def test_drops_invalid_spans_and_retains_supported_partial():
 @pytest.mark.parametrize("audit,status", [
     (None, "unavailable"),
     ({"language_correct": True, "judgments": []}, "abstained"),
-    ({"language_correct": True, "judgments": [{"claim": 0, "supported": False}]}, "abstained"),
-    ({"language_correct": False, "judgments": [{"claim": 0, "supported": True}]}, "abstained"),
+    ({"language_correct": True, "judgments": [{"claim": 0, "supported": False, "applicable": True, "relevant": True, "rationale": "The statute says otherwise."}]}, "abstained"),
+    ({"language_correct": False, "judgments": [{"claim": 0, "supported": True, "applicable": True, "relevant": True, "rationale": "The statute expressly requires it."}]}, "abstained"),
 ])
 def test_fails_closed_on_audit_problems(audit, status):
     answer, _ = run([CLAIM], audit)

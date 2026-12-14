@@ -1,0 +1,3 @@
+# Continuation acceptance gate
+
+Freeze the unfamiliar prompts before implementation. Record response quality by issue and mark unsupported conclusions and misleading omissions. Check primary text directly. No material legal error may pass in the fresh sample. The Marathi responses must preserve the question's meaning and use natural Marathi. The ambiguous product turn may ask one material fact without repeating it after the reply. The ordinary legal path uses at most three inference calls, excluding bounded transport fallback. Record median and P95 against the prior replacement replay of 10.133 and 25.063 seconds. A small probe is directional. Verify the clarify-and-reply cycle through an application before starting the 50-question golden set.

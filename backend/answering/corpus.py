@@ -1,0 +1,150 @@
+"""Development corpus from pinned official-source captures. No database writes."""
+from collections import defaultdict
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+import sqlite3
+from urllib.parse import urlparse
+
+import numpy as np
+
+from backend.config import ROOT
+from backend.embeddings import CF_MODEL, CF_REVISION
+from backend.knowledge_models import digest
+from backend.models import Evidence
+
+PIN = ROOT / "planning/sih26045-intake/intake.json"
+WARNING = "Development corpus. Source currency and legal applicability have not been independently reviewed."
+
+
+@dataclass(frozen=True)
+class Passage:
+    evidence: Evidence
+    topic: str
+
+
+def archived_passages():
+    from scripts.prepare_intake import manifest, prepare
+
+    batch = list(prepare())
+    if manifest(batch) != json.loads(PIN.read_bytes()):
+        raise ValueError("The archived extractions do not reproduce the pinned manifest.")
+    for document in batch:
+        source = document["source"]
+        for unit in document["units"]:
+            if unit["tables"]:
+                continue
+            yield Passage(Evidence(
+                id=unit["id"], title=source["title"], locator=unit["locator"],
+                text=unit["body"], url=source["url"], jurisdiction=source["jurisdiction"],
+                version=document["snapshot"], checked_on="unverified", review_status="unverified",
+                provenance={"sha256": unit["sha"], "original_sha256": document["hash"],
+                            "publisher": source["authority"], "dates_verified": False},
+            ), source["topic"])
+    base = json.loads((ROOT / "deployment/phase1-corpus.json").read_bytes())
+    sources = {source["id"]: source for source in base["sources"] if source["active"]}
+    for chunk in base["chunks"]:
+        if not (source := sources.get(chunk["source_id"])):
+            continue
+        yield Passage(Evidence(
+            id="archive-" + chunk["id"], title=source["title"], locator=chunk["locator"],
+            text=chunk["text"], url=source["url"], jurisdiction=source["jurisdiction"],
+            version=source["version"], checked_on=source["checked_on"], review_status="unverified",
+            provenance={"sha256": digest(chunk["text"]), "publisher": source["authority"],
+                        "dates_verified": False},
+        ), source["topic"])
+
+
+def cached_vectors(passages, embedder, path: Path):
+    """Cache only public passage vectors, keyed by the exact embedding input and profile."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    inputs = [f"{p.evidence.title}\n{p.evidence.locator}\n{p.evidence.text}" for p in passages]
+    inputs = [item[:4500] for item in inputs]
+    keys = [digest(f"{CF_MODEL}/{CF_REVISION}\n{item}") for item in inputs]
+    prior = {}
+    with sqlite3.connect(path) as db:
+        db.execute("create table if not exists vectors (key text primary key, vector blob not null)")
+        prior.update(db.execute("select key, vector from vectors"))
+        missing = list({key: value for key, value in zip(keys, inputs) if key not in prior}.items())
+        for start in range(0, len(missing), 24):
+            batch = missing[start:start + 24]
+            encoded = embedder.encode([value for _, value in batch])
+            rows = [(key, np.asarray(vector, dtype="<f4").tobytes())
+                    for (key, _), vector in zip(batch, encoded, strict=True)]
+            db.executemany("insert or ignore into vectors values (?,?)", rows)
+            db.commit()
+            prior.update(rows)
+    return np.stack([np.frombuffer(prior[key], dtype="<f4") for key in keys])
+
+
+class ArchiveIndex:
+    def __init__(self, passages, embedder, vectors):
+        self.passages = list(passages)
+        self.embedder = embedder
+        self.vectors = vectors
+        if len({p.evidence.id for p in self.passages}) != len(self.passages):
+            raise ValueError("Duplicate passage identifiers")
+        if vectors.shape != (len(self.passages), 1024) or not np.isfinite(vectors).all():
+            raise ValueError("Invalid vector matrix")
+        self.scopes = defaultdict(list)
+        self.db = sqlite3.connect(":memory:")
+        self.db.execute("""create virtual table passages using fts5(
+            scope unindexed, title, locator, body, tokenize='porter unicode61')""")
+        for index, p in enumerate(self.passages):
+            e = p.evidence
+            url = urlparse(e.url)
+            if url.scheme != "https" and url.scheme != "http" or not url.hostname:
+                raise ValueError("Invalid source URL")
+            if not e.text.strip() or digest(e.text) != e.provenance["sha256"]:
+                raise ValueError("Passage integrity check failed")
+            self.scopes[e.jurisdiction].append(index)
+            self.db.execute("insert into passages values (?,?,?,?,?)",
+                            (e.jurisdiction, e.title, e.locator, e.text))
+        self.db.commit()
+
+    def topics(self, scope):
+        return sorted({self.passages[i].topic for i in self.scopes[scope]})
+
+    def rank(self, issues, question, scope, timings):
+        queries = list(dict.fromkeys([question, *(i.query for i in issues)]))
+        try:
+            vectors = dict(zip(queries, self.embedder.encode(queries), strict=True))
+        except (ValueError, RuntimeError, __import__("httpx").HTTPError) as exc:
+            timings["embedding_error"] = type(exc).__name__
+            vectors = {}
+        indices = np.array(self.scopes[scope], dtype=int)
+        matrix = self.vectors[indices]
+
+        def dense(query):
+            if query not in vectors:
+                return []
+            scores = matrix @ np.asarray(vectors[query], dtype=np.float32)
+            return indices[np.argsort(-scores, kind="stable")[:20]].tolist()
+
+        def lexical(query):
+            terms = list(dict.fromkeys(re.findall(r"[^\W_]+", query.casefold())))[:24]
+            if not terms:
+                return []
+            match = " OR ".join(f'"{term}"' for term in terms)
+            return [i - 1 for (i,) in self.db.execute(
+                """select rowid from passages where passages match ? and scope=?
+                order by bm25(passages,0,2,5,1),rowid limit 20""", (match, scope))]
+
+        original = dense(question)
+        rankings = []
+        for issue in issues:
+            scores = defaultdict(float)
+            for weight, lane in [(1.0, dense(issue.query)), (1.0, lexical(issue.query)), (0.35, original)]:
+                for rank, i in enumerate(lane, 1):
+                    scores[i] += weight / (40 + rank)
+            if issue.locator:
+                for i in indices:
+                    e = self.passages[i].evidence
+                    if e.locator.casefold() == issue.locator.casefold() and self.passages[i].topic in issue.topics:
+                        scores[i] += 0.08
+            for i in scores:
+                if self.passages[i].topic in issue.topics:
+                    scores[i] += 0.012
+            rankings.append([self.passages[i].evidence for i in sorted(scores, key=scores.get, reverse=True)[:12]])
+        return rankings

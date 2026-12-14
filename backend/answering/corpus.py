@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from threading import Lock
 from urllib.parse import urlparse
 
 import httpx
@@ -113,7 +114,8 @@ class ArchiveIndex:
             raise ValueError("Invalid vector matrix")
         self.scopes = defaultdict(list)
         self.locations = defaultdict(list)
-        self.db = sqlite3.connect(":memory:")
+        self.db = sqlite3.connect(":memory:", check_same_thread=False)
+        self.db_lock = Lock()
         self.db.execute("""create virtual table passages using fts5(
             scope unindexed, title, locator, heading, body, tokenize='porter unicode61')""")
         for index, p in enumerate(self.passages):
@@ -128,6 +130,7 @@ class ArchiveIndex:
             self.db.execute("insert into passages values (?,?,?,?,?)",
                             (e.jurisdiction, e.title, e.locator, provision_heading(e.text), e.text))
         self.db.commit()
+        self.db.execute("pragma query_only=on")
 
     def topics(self, scope):
         return sorted({self.passages[i].topic for i in self.scopes[scope]})
@@ -180,9 +183,10 @@ class ArchiveIndex:
             if not terms:
                 return []
             match = "{" + columns + "} : (" + " OR ".join(f'"{term}"' for term in terms) + ")"
-            return [i - 1 for (i,) in self.db.execute(
-                """select rowid from passages where passages match ? and scope=?
-                order by bm25(passages,0,0,0,3,1),rowid limit 20""", (match, scope))]
+            with self.db_lock:
+                return [i - 1 for (i,) in self.db.execute(
+                    """select rowid from passages where passages match ? and scope=?
+                    order by bm25(passages,0,0,0,3,1),rowid limit 20""", (match, scope))]
 
         original = dense(question)
         rankings = []

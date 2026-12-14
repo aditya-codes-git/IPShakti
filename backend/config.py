@@ -9,6 +9,7 @@ from pydantic import Field, PrivateAttr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]
+STAGING_DEVELOPMENT_RELEASE = 'archive-development'
 
 
 class Settings(BaseSettings):
@@ -18,6 +19,7 @@ class Settings(BaseSettings):
     app_env: Literal['production', 'development', 'staging'] = 'production'
     staging_project_ref: str = ''
     staging_require_access_code: bool = True
+    staging_answer_rebuild: bool = False
     staging_access_token: str = ''
     staging_local_http: bool = False
     feature_voice_input: bool = True
@@ -61,6 +63,8 @@ class Settings(BaseSettings):
         if self.knowledge_channel and not self.knowledge_enabled:
             raise ValueError('A reviewed channel requires knowledge eligibility checks.')
         if self.app_env != 'staging':
+            if self.staging_answer_rebuild:
+                raise ValueError('The development answer pipeline can only run in isolated staging.')
             return self
         ref = self.staging_project_ref
         db = urlparse(self.database_url)
@@ -73,6 +77,10 @@ class Settings(BaseSettings):
         if self.staging_require_access_code and len(self.staging_access_token) < 32:
             raise ValueError('The staging access code must contain at least 32 characters when required.')
         return self
+
+    @property
+    def answer_corpus_release(self):
+        return STAGING_DEVELOPMENT_RELEASE if self.staging_answer_rebuild else self.corpus_release
 
 
 @lru_cache

@@ -148,7 +148,9 @@ class ChatStore:
               from ipshakti.chat_turns where conversation_id=%s order by sequence''', (conversation_id,)).fetchall()
             for turn in row['turns']:
                 screen_history(turn)
-            history_notices(row['turns'], getattr(getattr(self.repository, 'settings', None), 'corpus_release', None))
+            settings = getattr(self.repository, 'settings', None)
+            history_notices(row['turns'], getattr(settings, 'answer_corpus_release',
+                                                 getattr(settings, 'corpus_release', None)))
             for turn in row['turns']:
                 if turn['input_type'] != 'label' and isinstance(turn.get('label'), dict) and 'clarification_reply' in turn['label']:
                     turn['clarification_reply'] = turn['label']['clarification_reply']
@@ -230,6 +232,7 @@ class ChatStore:
                 current_policy = getattr(getattr(self.repository, 'settings', None), 'retrieval_policy', 'baseline')
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
+                        and not getattr(getattr(self.repository, 'settings', None), 'staging_answer_rebuild', False)
                         and not contextual_turn(request.question)
                         and previous['answer'].get('context', {}).get('intent') != 'followup'
                         and (not hasattr(self.repository, 'settings') or (previous['answer'].get('context', {}).get('version') == CONTEXT_VERSION
@@ -353,7 +356,8 @@ def conversation_router(store, service, settings):
                         snapshot['fact_provenance'][field] = {'turn_id':str(request.id), 'source':'explicit_question', 'uncertainty':'interpreted_not_confirmed'}
             finalize_snapshot(snapshot, answer, payload.question)
             answer.context = snapshot
-            answer.routing.update(context_policy=CONTEXT_VERSION, answer_version=ANSWER_VERSION)
+            version = getattr(type(service), 'answer_version', ANSWER_VERSION)
+            answer.routing.update(context_policy=CONTEXT_VERSION, answer_version=version)
             if snapshot['intent'] == 'followup':
                 # Legacy chat-only adapters use the deterministic follow-up resolver.
                 policy = CONTEXT_VERSION if callable(getattr(type(service), 'respond', None)) else 'conversation_v3'

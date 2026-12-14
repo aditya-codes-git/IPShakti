@@ -31,6 +31,10 @@ def create_app(service=None):
     settings = get_settings()
     repository = Repository(settings)
     operations = Operations(repository)
+    development_service = None
+    if service is None and settings.staging_answer_rebuild:
+        from .answering.staging import StagingAnswerService
+        development_service = StagingAnswerService.load(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -39,8 +43,12 @@ def create_app(service=None):
         logging.getLogger('uvicorn.error').info('retrieval_configuration backend=%s model=%s release=%s cloudflare_configured=%s',
             settings.embedding_backend, settings.embedding_model, settings.corpus_release,
             bool(settings.cloudflare_account_id and settings.cloudflare_api_token))
-        yield
-        repository.close()
+        try:
+            yield
+        finally:
+            if development_service is not None:
+                development_service.close()
+            repository.close()
 
     app = FastAPI(title='IPShakti', version='0.1.0', lifespan=lifespan)
     async def database_unavailable(request, error):
@@ -48,7 +56,7 @@ def create_app(service=None):
         return JSONResponse(status_code=503,content={'detail':'Database temporarily unavailable. Retry shortly; reopen the chat to check saved messages.'},headers={'Retry-After':'5','Cache-Control':'private, no-store'})
     for error_type in (OperationalError,PoolTimeout,TooManyRequests):
         app.add_exception_handler(error_type,database_unavailable)
-    app.state.chat_service = service or ChatService(
+    app.state.chat_service = service or development_service or ChatService(
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
         fallback_only_capacity=True)
@@ -95,7 +103,7 @@ def create_app(service=None):
     @app.get('/api/health')
     def health():
         from .conversation_context import CONTEXT_VERSION, ANSWER_VERSION
-        return {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
+        info = {'status': 'running', 'environment': settings.app_env,'knowledge_enabled':settings.knowledge_enabled,
                 'knowledge_extra_release':settings.knowledge_extra_release or None,
                 'context_policy':CONTEXT_VERSION, 'answer_version':ANSWER_VERSION,
                 'dialogue_routing':'semantic_v1','clarification':'adaptive_v1','clarification_gate':'product_context_v1',
@@ -114,10 +122,21 @@ def create_app(service=None):
                 'embedding_model': settings.embedding_model,
                 'cloudflare_configured': bool(settings.cloudflare_account_id and settings.cloudflare_api_token),
                 'note': 'Configuration flags are not live readiness checks.'}
+        if development_service is not None:
+            info.update(development_service.metadata, answer_version=development_service.answer_version,
+                        corpus_release=settings.answer_corpus_release, knowledge_extra_release=None,
+                        dialogue_routing='answer_rebuild', retrieval_policy='archive_hybrid',
+                        model_routing='answer_rebuild')
+        return info
 
     @app.get('/api/readiness')
     def readiness():
         try:
+            if development_service is not None:
+                count = development_service.metadata['indexed_passages']
+                return {**development_service.metadata, 'ready': count > 0, 'indexed_chunks': count,
+                        'generation_live_tested': bool(development_service.last_successful_answer_at),
+                        'last_successful_answer_at': development_service.last_successful_answer_at}
             snapshot = operations.inventory()
             count = snapshot['eligible_passages']
             service = app.state.chat_service
@@ -155,6 +174,8 @@ def create_app(service=None):
 
     @app.get('/api/sources')
     def sources():
+        if development_service is not None:
+            return development_service.sources()
         corpus_path = ROOT / ('deployment/phase1-corpus.json' if settings.corpus_release == PHASE1_RELEASE else 'data/processed/corpus.json')
         corpus = json.loads(corpus_path.read_text(encoding='utf-8'))
         if corpus['release'] != settings.corpus_release:

@@ -1,1 +1,1 @@
-"""Independent answering pipeline. The serving application does not import it."""
+"""Independent answering pipeline with an isolated staging entry point."""

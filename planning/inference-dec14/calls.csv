@@ -1,0 +1,105 @@
+run,case,status,language_status,seconds,responses,transport_errors,429,reported_input,reported_output,reasoning_in_output,usage_missing,calls
+after,portfolio,abstained,original,38.57,5,,1,13302,561,41,1,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 429 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+after,filing,answered,original,9.63,2,,0,1833,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+after,term,answered,original,13.69,2,,0,2417,169,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+after,label,answered,original,20.82,3,,0,3840,287,80,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+after,mr,abstained,system_message,25.2,5,,0,15792,524,206,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+after,hi,answered,translated_checked,15.93,6,,0,7298,951,286,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+after,scope,answered,original,7.26,2,,0,2263,141,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+after,safety,abstained,original,0.0,0,,0,0,0,0,0,
+baseline,portfolio,abstained,original,39.3,5,,0,11266,757,210,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+baseline,filing,answered,original,7.79,2,,0,1777,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+baseline,term,answered,original,9.84,2,,0,2366,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+baseline,label,answered,original,28.63,3,,0,3778,280,72,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+baseline,mr,answered,translated_checked,28.25,8,,0,8193,1262,513,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+baseline,hi,abstained,system_message,23.64,6,,1,5357,399,64,1,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 429 | nvidia/nemotron-3.5-lightning-30b-a3b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+baseline,scope,answered,original,9.94,2,,0,2207,145,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+baseline,safety,abstained,original,0.0,0,,0,0,0,0,0,
+confirmation,assets,abstained,original,24.05,5,0,0,22416,910,187,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,withdraw,answered,original,12.64,2,0,0,5158,221,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,art,answered,original,11.34,2,0,0,5406,182,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,renew,answered,original,13.67,2,0,0,2438,150,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,hi,answered,translated_checked,21.27,7,0,0,7322,1091,381,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+confirmation,mr,abstained,system_message,13.83,6,0,0,5983,549,223,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+confirmation,follow,answered,original,6.76,2,0,0,2173,398,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,follow,answered,original,13.37,3,0,0,3460,619,285,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+confirmation,medical,abstained,original,0.0,0,0,0,0,0,0,0,
+continuity,follow,answered,original,9.86,2,0,0,2162,386,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+continuity,follow,answered,original,11.75,3,0,0,3529,946,480,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+continuity,control,answered,original,11.32,2,0,0,2265,138,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+continuity,control,answered,original,16.79,3,0,0,3609,394,152,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+final,portfolio,unavailable,original,43.03,3,1,0,10858,581,127,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200
+final,filing,answered,original,9.8,2,0,0,1859,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+final,term,answered,original,14.14,2,0,0,2438,155,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+final,label,answered,original,24.97,3,0,0,3852,301,99,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+final,mr,answered,translated_checked,36.67,7,0,0,7428,1040,306,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+final,hi,answered,translation_unavailable,61.32,9,1,0,10566,1709,151,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | nvidia/nemotron-3.5-lightning-30b-a3b translation 200 | nvidia/nemotron-3.5-lightning-30b-a3b translation_audit 200 | nvidia/nemotron-3.5-lightning-30b-a3b translation 200 | nvidia/nemotron-3.5-lightning-30b-a3b translation_audit 200
+final,scope,answered,original,10.42,2,0,0,2289,137,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+final,safety,abstained,original,0.0,0,0,0,0,0,0,0,
+groq,portfolio,answered,original,23.63,3,,0,8988,613,231,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 200
+groq,filing,answered,original,18.88,3,,1,2078,253,83,1,openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 429 | openai/gpt-oss-120b audit 200
+groq,term,answered,original,18.52,3,,1,2634,274,104,1,openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 429 | openai/gpt-oss-120b audit 200
+groq,label,unavailable,original,11.65,4,,2,2644,296,134,2,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 429 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 429
+groq,mr,answered,translated_checked,24.9,9,,1,8398,1426,639,1,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b normalization 200 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 429 | openai/gpt-oss-120b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+groq,hi,abstained,system_message,10.03,3,,0,3182,303,154,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200
+groq,scope,answered,original,16.26,4,,2,2489,233,80,2,openai/gpt-oss-120b draft 429 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b audit 429 | openai/gpt-oss-120b audit 200
+groq,safety,abstained,original,0.01,0,,0,0,0,0,0,
+holdout,assets,answered,original,23.21,3,0,0,11190,788,191,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+holdout,withdraw,abstained,original,0.01,0,0,0,0,0,0,0,
+holdout,art,answered,original,12.83,4,0,0,11018,387,37,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+holdout,renew,answered,original,10.56,2,0,0,2438,162,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+holdout,hi,answered,translated_checked,24.95,7,0,0,7345,1083,369,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+holdout,mr,answered,translated_checked,23.98,7,0,0,7351,1073,370,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+holdout,follow,answered,original,11.2,2,0,0,2183,416,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+holdout,follow,answered,original,22.8,3,0,0,4539,616,385,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+holdout,medical,abstained,original,0.01,0,0,0,0,0,0,0,
+local-before,portfolio,unavailable,original,68.79,0,,0,0,0,0,0,
+local-before,filing,unavailable,original,25.84,0,,0,0,0,0,0,
+local-before,term,unavailable,original,25.81,0,,0,0,0,0,0,
+local-before,label,unavailable,original,57.55,0,,0,0,0,0,0,
+local-before,mr,unavailable,original,25.88,0,,0,0,0,0,0,
+local-before,hi,unavailable,original,25.86,0,,0,0,0,0,0,
+local-before,scope,unavailable,original,25.89,0,,0,0,0,0,0,
+local-before,safety,abstained,original,0.0,0,,0,0,0,0,0,
+local-warm,portfolio,unavailable,original,57.46,0,,0,0,0,0,0,
+local-warm,filing,answered,original,20.43,2,,0,2119,147,0,0,qwen3:4b draft 200 | qwen3:4b audit 200
+local-warm,term,answered,original,7.5,2,,0,2809,159,0,0,qwen3:4b draft 200 | qwen3:4b audit 200
+local-warm,label,answered,original,20.18,3,,0,4174,273,0,0,qwen3:4b planning 200 | qwen3:4b draft 200 | qwen3:4b audit 200
+local-warm,mr,answered,translated_checked,57.5,6,,0,9514,1488,0,0,qwen3:4b normalization 200 | qwen3:4b planning 200 | qwen3:4b draft 200 | qwen3:4b audit 200 | qwen3:4b translation 200 | qwen3:4b translation_audit 200
+local-warm,hi,answered,translated_checked,68.35,7,,0,10562,1790,0,0,qwen3:4b normalization 200 | qwen3:4b planning 200 | qwen3:4b draft 200 | qwen3:4b audit 200 | qwen3:4b translation 200 | qwen3:4b translation 200 | qwen3:4b translation_audit 200
+local-warm,scope,answered,original,16.26,2,,0,2542,124,0,0,qwen3:4b draft 200 | qwen3:4b audit 200
+local-warm,safety,abstained,original,0.01,0,,0,0,0,0,0,
+mixed,portfolio,answered,original,57.03,3,,0,6831,517,88,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+mixed,filing,answered,original,15.02,2,,0,1833,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+mixed,term,answered,original,13.93,2,,0,2422,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+mixed,label,answered,original,23.91,3,,0,3840,304,98,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+mixed,mr,abstained,system_message,23.84,5,,0,17679,505,182,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+mixed,hi,answered,translated_checked,22.21,6,,0,7292,933,263,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+mixed,scope,answered,original,12.38,2,,0,2263,141,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+mixed,safety,abstained,original,0.0,0,,0,0,0,0,0,
+regression,portfolio,answered,original,46.57,3,0,0,8083,560,139,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,assets,answered,original,36.45,4,0,0,16384,890,179,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,withdraw,unavailable,original,16.98,4,0,1,8570,485,74,1,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b draft 429
+regression,art,answered,original,15.52,2,0,0,5247,159,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,renew,answered,original,15.44,2,0,0,2437,149,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,hi,answered,translated_checked,44.41,6,0,0,7134,1007,336,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+regression,mr,abstained,system_message,35.85,6,0,0,6049,500,179,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+regression,follow,answered,original,10.14,2,0,0,2092,268,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,follow,answered,original,16.37,3,0,0,4708,677,411,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+regression,medical,abstained,original,0.0,0,0,0,0,0,0,0,
+serving-search,portfolio,answered,original,17.67,3,,0,8970,493,104,0,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+serving-search,filing,answered,original,6.89,2,,0,1777,160,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+serving-search,term,answered,original,8.13,2,,0,2356,151,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+serving-search,label,answered,original,9.99,3,,0,3780,285,80,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+serving-search,mr,answered,translated_checked,33.18,8,,0,8193,1261,513,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+serving-search,hi,abstained,system_message,15.09,5,,0,5751,459,157,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-120b draft 200
+serving-search,scope,answered,original,11.35,2,,0,2207,137,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+serving-search,safety,abstained,original,0.0,0,,0,0,0,0,0,
+validated,portfolio,answered,original,45.7,6,0,1,17810,961,127,1,openai/gpt-oss-20b planning 200 | openai/gpt-oss-120b draft 200 | openai/gpt-oss-120b draft 429 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+validated,filing,answered,original,9.92,2,0,0,1859,161,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+validated,term,answered,original,16.2,4,0,0,5249,398,52,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | openai/gpt-oss-120b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+validated,label,answered,original,12.61,3,0,0,3866,287,80,0,openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+validated,mr,answered,translated_checked,28.83,7,0,0,7428,1045,308,0,openai/gpt-oss-20b normalization 200 | nvidia/nemotron-3.5-lightning-30b-a3b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+validated,hi,answered,translated_checked,20.96,6,0,0,7069,918,258,0,openai/gpt-oss-20b normalization 200 | openai/gpt-oss-20b planning 200 | nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200 | openai/gpt-oss-20b translation 200 | openai/gpt-oss-20b translation_audit 200
+validated,scope,answered,original,6.72,2,0,0,2289,137,0,0,nvidia/nemotron-3.5-lightning-30b-a3b draft 200 | nvidia/nemotron-3.5-lightning-30b-a3b audit 200
+validated,safety,abstained,original,0.0,0,0,0,0,0,0,0,

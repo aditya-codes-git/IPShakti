@@ -301,6 +301,23 @@ def retained_provision(text, reference, search, domains):
             and named_domains(text) in ([],domains))
 
 
+def confirmed_subject(text, reference, domains):
+    """Pin a dependent turn only to a user-named, previously cited single subject."""
+    from .question_planning import requested_references, REFERENCE
+    if not reference or not is_followup(text) or requested_references(text) or named_domains(text):
+        return None
+    original=reference['question']
+    pins=requested_references(original)
+    answer=reference.get('answer') or {}
+    if (len(pins)!=1 or len(domains)!=1 or named_domains(original)!=domains
+            or answer.get('status')!='answered'):
+        return None
+    locators=[item.get('locator','') for item in answer.get('evidence',[])]
+    if not locators or any(not REFERENCE.match(loc) or requested_references(loc)!=pins for loc in locators):
+        return None
+    return pins[0]
+
+
 def direct_lookup(text, scope):
     """Skip the interpreter only when the user supplied a unique legal address."""
     from .classification import excluded_request
@@ -610,6 +627,9 @@ def respond(service, request, rows):
         if (not requested_references(current_text) and not retained_provision(
                 current_text,reference,decision.standalone_question,domains)):
             focus=REFERENCE.sub('',decision.standalone_question).strip()
+            prior_pin=confirmed_subject(current_text,reference,domains)
+            if prior_pin and named_domains(focus) in ([],domains):
+                focus=prior_pin+' '+focus
             if focus and focus!=decision.standalone_question:
                 decision=decision.model_copy(update={'standalone_question':focus})
                 payload,snapshot,unresolved=resolve_context(request,rows,service.settings.corpus_release,decision,reference)

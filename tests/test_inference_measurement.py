@@ -177,3 +177,14 @@ def test_cross_reference_must_be_attached_to_selected_clause():
         return verify(answer,[source])
     assert check('Rule 7')[0]
     assert not check('Section 14')[0]
+
+
+def test_dependent_turn_can_recover_user_anchor_without_generated_locator():
+    from backend.dialogue import confirmed_subject
+    ref={'question':'Explain PCT Article 12.', 'answer':{'status':'answered',
+        'evidence':[{'locator':'Article 12 · PDF pages 8–9'}]}}
+    assert confirmed_subject('How does that work?',ref,['pct'])=='Article 12'
+    assert confirmed_subject('What about Article 9?',ref,['pct']) is None
+    assert confirmed_subject('How does that work?',ref,['trips']) is None
+    ref['answer']['evidence'].append({'locator':'Article 2'})
+    assert confirmed_subject('How does that work?',ref,['pct']) is None

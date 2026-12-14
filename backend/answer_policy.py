@@ -75,9 +75,25 @@ def valid_packet(data, jurisdiction):
     if data.get('status') != 'answered' and data.get('claims'):
         return False
     for claim in data.get('claims', []):
-        if not claim.get('evidence_ids') or not claim.get('supporting_quote'):
+        keys = claim.get('evidence_ids')
+        if not isinstance(keys, list) or not keys or not all(isinstance(key, str) for key in keys):
             return False
-        for key in claim['evidence_ids']:
+        if not claim.get('supporting_quote'):
+            return False
+        citations = claim.get('citation_spans')
+        if citations is not None:
+            if not isinstance(citations, dict) or set(citations) != set(keys) or len(keys) != len(citations):
+                return False
+            for key in keys:
+                quotes = citations[key]
+                if (key not in sources or not isinstance(quotes, list) or not quotes
+                        or any(not isinstance(q, str) or not q.strip() or q not in sources[key].get('text', '')
+                               for q in quotes)):
+                    return False
+            if claim['supporting_quote'] != citations[keys[0]][0]:
+                return False
+            continue
+        for key in keys:
             if key not in sources or not source_quote(claim['supporting_quote'], sources[key].get('text','')):
                 return False
     return True

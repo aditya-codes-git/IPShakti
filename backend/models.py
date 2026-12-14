@@ -205,6 +205,8 @@ class VerifiedClaim(BaseModel):
     text: str
     evidence_ids: list[str]
     supporting_quote: str
+    # New candidates cite exact spans per source. Legacy packets retain one quote.
+    citation_spans: dict[str, list[str]] | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class NextStep(BaseModel):

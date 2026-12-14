@@ -12,6 +12,7 @@ from backend.answer_policy import intake_only
 
 from .context import FactField, UserStatement
 from .inference import InferenceUnavailable
+from . import proof as answer_proof
 
 
 Language = Literal["en", "hi", "mr", "hi-Latn"]
@@ -377,9 +378,10 @@ def audit_decisions(audit, claim_ids):
 
 
 class AnswerPipeline:
-    def __init__(self, index, inference):
+    def __init__(self, index, inference, *, proof_contract=False):
         self.index = index
         self.inference = inference
+        self.proof_contract = proof_contract
 
     def answer(self, request, history, trace, *, previous_clarification=None, conversation=None):
         deadline = monotonic() + 45
@@ -501,7 +503,10 @@ class AnswerPipeline:
             spans = [source_spans(e.text) for e in sources]
             excerpts = [{"source": i, "title": e.title, "locator": e.locator,
                          "version": e.version, "spans": dict(enumerate(spans[i]))} for i, e in enumerate(sources)]
-            draft = self.inference.call("draft", DRAFT, {**inputs, "excerpts": excerpts}, Draft, deadline, calls)
+            draft_instruction, draft_schema = (answer_proof.DRAFT_INSTRUCTION, answer_proof.ProofDraft
+                                               ) if self.proof_contract else (DRAFT, Draft)
+            draft = self.inference.call("draft", draft_instruction, {**inputs, "excerpts": excerpts},
+                                        draft_schema, deadline, calls)
             valid = {}
             proof = {}
             for i, claim in enumerate(draft.claims):
@@ -517,6 +522,7 @@ class AnswerPipeline:
                     continue
                 citations = [(sources[source], spans[source][span]) for source, span in pairs]
                 if (references_support_numbers(claim.text, citations)
+                        and (not self.proof_contract or answer_proof.standalone_conclusion(claim.text))
                         and not re.search(r"https?://|<[^>]+>", claim.text, re.I)
                         and (language not in ("hi", "mr") or uses_devanagari(claim.text))):
                     valid[i] = claim
@@ -527,13 +533,34 @@ class AnswerPipeline:
                 return unresolved()
             # Reuse the bounded generation context so the audit can see competing
             # provisions and conditions even when the draft did not cite them.
-            audit = self.inference.call("audit", AUDIT, {**inputs,
+            audit_inputs = {**inputs,
                 "claims": [{"claim": i, **c.model_dump()} for i, c in valid.items()],
-                "excerpts": excerpts}, Audit, deadline, calls)
-            judgments = audit_decisions(audit, valid.keys())
-            trace["audit"] = [j.model_dump() for j in audit.judgments]
-            trace["audit_conflicts"] = [c.model_dump() for c in audit.conflicts]
-            trace["audit_language_correct"] = audit.language_correct
+                "excerpts": excerpts}
+            if self.proof_contract:
+                audit = self.inference.call("audit", answer_proof.AUDIT_INSTRUCTION, audit_inputs,
+                                            answer_proof.ProofAudit, deadline, calls)
+                trace["proof_audit"] = audit.model_dump()
+                accepted_proof = answer_proof.accepted_proof(
+                    audit, {i: claim.references for i, claim in valid.items()},
+                    [excerpt["spans"] for excerpt in excerpts],
+                )
+                missing_facts = {finding.claim for finding in audit.findings if finding.application == "missing_fact"
+                                 and finding.rule == "proved"}
+                judgments = {}
+                for i, claim in valid.items():
+                    refs = accepted_proof.get(i, ())
+                    citations = [(sources[r.source], spans[r.source][r.span]) for r in refs]
+                    if citations and references_support_numbers(claim.text, citations):
+                        proof[i] = citations
+                        judgments[i] = "supported"
+                    else:
+                        judgments[i] = "missing_user_fact" if i in missing_facts else "unsupported"
+            else:
+                audit = self.inference.call("audit", AUDIT, audit_inputs, Audit, deadline, calls)
+                judgments = audit_decisions(audit, valid.keys())
+                trace["audit"] = [j.model_dump() for j in audit.judgments]
+                trace["audit_conflicts"] = [c.model_dump() for c in audit.conflicts]
+                trace["audit_language_correct"] = audit.language_correct
             if judgments is None:
                 return unresolved()
             gaps_by_issue = {}
@@ -561,7 +588,7 @@ class AnswerPipeline:
                 claims.append(VerifiedClaim(text=claim.text, evidence_ids=list(by_source),
                                             supporting_quote=next(iter(by_source.values()))[0],
                                             citation_spans=by_source))
-                used.update(r.source for r in claim.references)
+                used.update(by_source)
                 accepted.append(claim)
             trace["accepted_claims"] = len(accepted)
             if not accepted:
@@ -580,7 +607,7 @@ class AnswerPipeline:
             return packet("answered", follow_up or MESSAGES[language][0], claims=claims, coverage=coverage,
                 clarification_questions=[ClarificationQuestion(id="review_missing_fact", question=follow_up)]
                     if follow_up else [],
-                evidence=[sources[i] for i in sorted(used)],
+                evidence=[evidence for evidence in sources if evidence.id in used],
                 limitations=[MESSAGES[language][1]] if partial else [], evidence_status="Development evidence")
         except InferenceUnavailable as error:
             if str(error) in ("draft", "audit") and follow_up:

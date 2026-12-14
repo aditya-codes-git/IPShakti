@@ -2,8 +2,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from backend.answering.pipeline import numeric_support
+from backend.answering.pipeline import AnswerPipeline, numeric_support
 from backend.answering.proof import ProofAudit, SpanRef, accepted_proof, standalone_conclusion
+from backend.models import ChatRequest, Evidence
 
 
 def finding(claim, span=0, *, rule="proved", application="follows"):
@@ -66,3 +67,42 @@ def test_rejects_detached_polarity_and_question_echoes(text):
 
 def test_accepts_direct_legal_negation():
     assert standalone_conclusion("No separate licence is required for this activity.")
+
+
+@pytest.mark.parametrize("retain_numeric_span", [True, False])
+def test_pipeline_rechecks_only_the_citations_retained_by_audit(retain_numeric_span):
+    law = (
+        "A licence may remain in force provided the prescribed retention payment is paid within one hundred and eighty days. "
+        "The office publishes contact information for questions about a licence and appointments for inspection."
+    )
+    evidence = Evidence(id="rule", title="Synthetic rule", locator="Rule 4", text=law,
+                        url="https://example.org/rule", jurisdiction="India",
+                        version="test", checked_on="test")
+    index = SimpleNamespace(topics=lambda _: ["test"], connected=lambda _: (),
+                            rank=lambda *args: [[evidence]])
+    phases = []
+
+    class Stubs:
+        def call(self, phase, instruction, data, schema, deadline, calls):
+            phases.append(phase)
+            if phase == "plan":
+                return schema.model_validate({"language": "en", "kind": "legal", "product_route": "not_requested",
+                    "use_quote": None, "clarification": None, "issues": [{"anchor": data["question"],
+                    "title": "Payment", "query": "licence payment deadline", "topics": ["test"]}]})
+            if phase == "draft":
+                return schema.model_validate({"claims": [{"issue": 0,
+                    "text": "The licence may remain in force if the fee is paid within 180 days.",
+                    "rule": "Payment is required for licence retention.",
+                    "application": "The licence holder must act within the payment deadline.",
+                    "references": [{"source": 0, "span": 0}, {"source": 0, "span": 1}]}]})
+            span = 0 if retain_numeric_span else 1
+            return audit(finding(0, span))
+
+    engine = AnswerPipeline(index, Stubs(), proof_contract=True)
+    result = engine.answer(ChatRequest(question="How much time do I have to pay the licence fee?"), [], {})
+    assert phases == ["plan", "draft", "audit"]
+    if retain_numeric_span:
+        assert result.status == "answered"
+        assert result.claims[0].citation_spans == {"rule": [law.split(". ", 1)[0] + "."]}
+    else:
+        assert result.status == "abstained"

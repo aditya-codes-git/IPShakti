@@ -73,7 +73,7 @@ class Draft(Structured):
 
 class Judgment(Structured):
     claim: int
-    rationale: str = Field(min_length=5, max_length=240)
+    rationale: str = Field(min_length=5, max_length=120)
     supported: bool
     relevant: bool
     applicable: bool
@@ -148,7 +148,8 @@ Evaluate each proposed claim independently against its cited source and the actu
 user question. Set supported true only when the source establishes the entire material legal
 claim, the quoted passage supports the proposition in context, it applies in the selected
 jurisdiction, and the answer is relevant. Check relevance and applicability independently. Give a
-brief rationale for each decision naming what the cited rule authorizes or limits.
+rationale of at most 12 words naming the decisive evidence or missing condition.
+Return compact JSON with one object per claim. Do not repeat the claims, quotes, or input.
 Mark applicable false if the source governs a different procedure, actor, registration
 type or factual trigger, even when the document is labeled with the same jurisdiction.
 For a claim that grants a right, authorizes an act, or mandates a procedure, locate the words
@@ -203,8 +204,12 @@ CARDINALS = {
     ))
     for word in words.split()
 }
+for value, tens in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2):
+    CARDINALS[tens] = str(value * 10)
+    for units, word in enumerate("one two three four five six seven eight nine".split(), 1):
+        CARDINALS[f"{tens}-{word}"] = CARDINALS[f"{tens} {word}"] = str(value * 10 + units)
 QUANTITY = re.compile(
-    r"(?<!\w)(\d+(?:[.,]\d+)*|" + "|".join(CARDINALS) +
+    r"(?<!\w)(\d+(?:[.,]\d+)*|" + "|".join(sorted(CARDINALS, key=len, reverse=True)) +
     r")\s*(?=(?:years?\b|months?\b|weeks?\b|days?\b|hours?\b|percent\b|%|"
     r"वर्ष|साल|महिन|महीन|आठवड|सप्ताह|दिवस|दिन|तास|घंट|प्रतिशत|टक्क))", re.I)
 PINPOINT = re.compile(

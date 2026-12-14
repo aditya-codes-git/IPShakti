@@ -1,0 +1,79 @@
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from backend.answer_policy import valid_packet
+from backend.answering.corpus import ArchiveIndex, Passage
+from backend.answering.inference import InferenceUnavailable
+from backend.answering.pipeline import AnswerPipeline
+from backend.knowledge_models import digest
+from backend.models import ChatRequest, Evidence
+
+
+def evidence(key, scope, text):
+    return Evidence(id=key, title="Test source", locator="Section 1", text=text, jurisdiction=scope,
+                    url="https://example.org/test", version="test", checked_on="unverified",
+                    provenance={"sha256": digest(text)})
+
+
+QUOTE = "The application must contain a signed declaration."
+
+
+class Model:
+    def __init__(self, draft, audit):
+        self.draft = draft
+        self.audit = audit
+        self.calls = []
+
+    def call(self, phase, instruction, data, schema, deadline, records):
+        self.calls.append((phase, data))
+        if phase == "plan":
+            return schema.model_validate({"kind": "legal", "language": "en", "issues": [
+                {"title": "Declaration", "query": "signed declaration application", "topics": ["test"]}]})
+        if phase == "draft":
+            return schema.model_validate({"claims": self.draft})
+        if self.audit is None:
+            raise InferenceUnavailable("audit")
+        return schema.model_validate(self.audit)
+
+
+def run(draft, audit):
+    embedder = SimpleNamespace(encode=lambda queries: np.ones((len(queries), 1024)))
+    passages = [Passage(evidence("domestic", "India", QUOTE), "test"),
+                Passage(evidence("international", "International", QUOTE), "test")]
+    index = ArchiveIndex(passages, embedder, np.ones((2, 1024)))
+    model = Model(draft, audit)
+    try:
+        answer = AnswerPipeline(index, model).answer(ChatRequest(question="And how is it signed?"),
+                                                      ["I am filing an application."], {})
+    finally:
+        index.db.close()
+    assert valid_packet(answer.model_dump(), "India")
+    assert model.calls[0][1]["prior_user_messages_in_order"] == ["I am filing an application."]
+    return answer, model.calls
+
+
+CLAIM = {"issue": 0, "source": 0, "text": "Include a signed declaration with the application.", "quote": QUOTE}
+
+
+def test_drops_invalid_quotes_and_retains_supported_partial():
+    answer, calls = run([CLAIM, {**CLAIM, "quote": "The declaration can be omitted."}],
+                        {"language_correct": True, "judgments": [{"claim": 0, "supported": True}]})
+    assert len(calls) == 3
+    assert answer.status == "answered"
+    assert [e.id for e in answer.evidence] == ["domestic"]
+    assert len(answer.claims) == 1
+    assert answer.limitations
+
+
+@pytest.mark.parametrize("audit,status", [
+    (None, "unavailable"),
+    ({"language_correct": True, "judgments": []}, "abstained"),
+    ({"language_correct": True, "judgments": [{"claim": 0, "supported": False}]}, "abstained"),
+    ({"language_correct": False, "judgments": [{"claim": 0, "supported": True}]}, "abstained"),
+])
+def test_fails_closed_on_audit_problems(audit, status):
+    answer, _ = run([CLAIM], audit)
+    assert answer.status == status
+    assert not answer.claims

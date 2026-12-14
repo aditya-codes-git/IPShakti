@@ -7,6 +7,7 @@ import re
 import sqlite3
 from urllib.parse import urlparse
 
+import httpx
 import numpy as np
 
 from backend.config import ROOT
@@ -110,7 +111,7 @@ class ArchiveIndex:
         queries = list(dict.fromkeys([question, *(i.query for i in issues)]))
         try:
             vectors = dict(zip(queries, self.embedder.encode(queries), strict=True))
-        except (ValueError, RuntimeError, __import__("httpx").HTTPError) as exc:
+        except (ValueError, RuntimeError, httpx.HTTPError) as exc:
             timings["embedding_error"] = type(exc).__name__
             vectors = {}
         indices = np.array(self.scopes[scope], dtype=int)
@@ -148,3 +149,4 @@ class ArchiveIndex:
                     scores[i] += 0.012
             rankings.append([self.passages[i].evidence for i in sorted(scores, key=scores.get, reverse=True)[:12]])
         return rankings
+

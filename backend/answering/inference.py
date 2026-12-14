@@ -1,0 +1,80 @@
+"""Bounded structured inference for the independent answering pipeline."""
+import json
+from time import monotonic
+
+import httpx
+
+from backend.generation import completion_content, ProviderRefusal
+from backend.telemetry import quota_details
+
+
+class InferenceUnavailable(Exception):
+    pass
+
+
+class Inference:
+    def __init__(self, settings):
+        self.settings = settings
+        self.client = httpx.Client()
+        self.resume = {}
+
+    def close(self):
+        self.client.close()
+
+    def call(self, phase, instruction, data, schema, deadline, records):
+        s = self.settings
+        nvidia = ("nvidia", s.nvidia_api_key, s.nvidia_model,
+                  "https://integrate.api.nvidia.com/v1/chat/completions")
+        groq = ("groq", s.groq_api_key, s.groq_model,
+                "https://api.groq.com/openai/v1/chat/completions")
+        planner = ("groq", s.groq_language_api_key, s.groq_language_model, groq[3])
+        choices = (planner, nvidia) if phase == "plan" else (nvidia, groq)
+        user = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        system = instruction + "\nReturn JSON matching this schema: " + json.dumps(schema.model_json_schema(), separators=(",", ":"))
+        for name, key, model, url in choices:
+            started = monotonic()
+            remaining = deadline - started
+            if not key or remaining <= 0 or self.resume.get((name, model), 0) > started:
+                continue
+            record = {"phase": phase, "provider": name, "model": model, "http": None}
+            records.append(record)
+            payload = {
+                "model": model, "temperature": 0, "max_tokens": {"plan": 1600, "draft": 2400, "audit": 1000}[phase],
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            }
+            if name == "nvidia":
+                payload["chat_template_kwargs"] = {"enable_thinking": False}
+            else:
+                payload["reasoning_effort"] = "low"
+            try:
+                response = self.client.post(url, headers={"Authorization": f"Bearer {key}"}, json=payload,
+                                            timeout=httpx.Timeout(min(remaining, 18), connect=min(remaining, 4)))
+                record["http"] = response.status_code
+                if response.status_code == 429:
+                    record["quota"] = quota_details(response)
+                    retry_after = response.headers.get("Retry-After", "")
+                    self.resume[name, model] = monotonic() + (min(float(retry_after), 120)
+                                                               if retry_after.isdecimal() else 10)
+                response.raise_for_status()
+                body = response.json()
+                usage = body.get("usage") or {}
+                record["usage"] = {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens")
+                                   if type(usage.get(k)) is int}
+                content = completion_content(body)
+                return schema.model_validate_json(content)
+            except ProviderRefusal:
+                record["error"] = "ProviderRefusal"
+                break
+            except httpx.HTTPStatusError as exc:
+                record["error"] = type(exc).__name__
+                if exc.response.status_code not in (408, 429, 500, 502, 503, 504):
+                    break
+            except (httpx.RequestError, ValueError) as exc:
+                record["error"] = type(exc).__name__
+                if isinstance(exc, ValueError):
+                    break
+            finally:
+                record["seconds"] = round(monotonic() - started, 3)
+        raise InferenceUnavailable(phase)
+

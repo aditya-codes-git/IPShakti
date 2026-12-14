@@ -15,8 +15,9 @@ class InferenceUnavailable(Exception):
 
 
 class Inference:
-    def __init__(self, settings):
+    def __init__(self, settings, *, independent_audit=False):
         self.settings = settings
+        self.independent_audit = independent_audit
         self.client = httpx.Client()
         self.resume = {}
 
@@ -31,6 +32,8 @@ class Inference:
                 "https://api.groq.com/openai/v1/chat/completions")
         planner = ("groq", s.groq_language_api_key, s.groq_language_model, groq[3])
         choices = (planner, nvidia) if phase == "plan" else (nvidia, groq)
+        if phase == "audit" and self.independent_audit:
+            choices = (groq, nvidia)
         user = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         system = instruction + "\nReturn JSON matching this schema: " + json.dumps(schema.model_json_schema(), separators=(",", ":"))
         for name, key, model, url in choices:
@@ -49,7 +52,8 @@ class Inference:
             if name == "nvidia":
                 payload["chat_template_kwargs"] = {"enable_thinking": False}
             else:
-                payload["reasoning_effort"] = "low"
+                payload["reasoning_effort"] = "medium" if phase == "audit" else "low"
+                payload["max_completion_tokens"] = payload.pop("max_tokens")
             try:
                 response = self.client.post(url, headers={"Authorization": f"Bearer {key}"}, json=payload,
                                             timeout=httpx.Timeout(min(remaining, 18), connect=min(remaining, 4)))

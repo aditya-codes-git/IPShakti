@@ -19,6 +19,7 @@ def main():
     parser.add_argument("cases", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--public-synthetic-only", action="store_true", required=True)
+    parser.add_argument("--independent-audit", action="store_true")
     parser.add_argument("--cache", type=Path, default=Path("tmp/answer-rebuild-vectors.sqlite"))
     args = parser.parse_args()
     if not args.output.name.endswith(".unverified.jsonl") or args.output.exists():
@@ -31,7 +32,7 @@ def main():
     embedder = create_embedder(settings)
     index = ArchiveIndex(passages, embedder, cached_vectors(passages, embedder, args.cache))
     print(WARNING, dict(Counter(p.topic for p in passages)), flush=True)
-    inference = Inference(settings)
+    inference = Inference(settings, independent_audit=args.independent_audit)
     engine = AnswerPipeline(index, inference)
     try:
         with args.output.open("x", encoding="utf-8") as file:

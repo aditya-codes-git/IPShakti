@@ -1,0 +1,31 @@
+.source-pdf { margin-block: 1rem; }
+.source-pdf-toolbar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-block: .5rem; }
+.source-pdf-page { max-height: 52vh; overflow: auto; scrollbar-gutter: stable; background: var(--muted); border: 1px solid var(--border); }
+.source-pdf-paper { position: relative; background: white; }
+.source-pdf-paper canvas { display: block; width: 100%; height: 100%; }
+.source-pdf-paper .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+}
+.source-pdf-paper .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.source-pdf-paper .textLayer .markedContent { display: contents; }
+.source-pdf-paper .textLayer > :not(.markedContent),
+.source-pdf-paper .textLayer .markedContent span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+.source-pdf-highlights { position: absolute; inset: 0; pointer-events: none; }
+.source-pdf-highlights span { position: absolute; background: #ffcb32; opacity: .46; mix-blend-mode: multiply; }

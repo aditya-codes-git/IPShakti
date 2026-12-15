@@ -25,6 +25,7 @@ from .telemetry import trace_request, log_trace
 from .staging import staging_gate
 from .knowledge import KnowledgeStore, knowledge_router
 from .operations import Operations, operations_router
+from .source_pdfs import router as source_pdf_router
 
 
 def create_app(service=None):
@@ -107,6 +108,7 @@ def create_app(service=None):
         validator=repository.evidence_still_eligible if settings.knowledge_enabled else None)))
     app.include_router(knowledge_router(KnowledgeStore(repository),settings))
     app.include_router(operations_router(settings,operations))
+    app.include_router(source_pdf_router)
 
     @app.get('/api/health')
     def health():

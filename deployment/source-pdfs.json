@@ -1,0 +1,41 @@
+{
+  "files": {
+    "31c1cf128ff573843d55604890af939ae6c196343d52ece7d2fd2e75eeec5a0e": "data/bootstrap/pct-treaty.pdf",
+    "45dc5c0e80906bd38c959cf63ffd92290bf3eb8f4835ece2d0c5bb9c8cba2edd": "data/bootstrap/ayush-drugs-rules.pdf",
+    "2f80cb3525007fb86f47a522eb041fd177c35e0ecb837c23d5c44243d4da88da": "data/bootstrap/fssai-ayurveda-licensing-2025.pdf",
+    "d57084888c69d70b16ed6a52a612363a526994203effa58880a26faaaa6e0678": "deployment/source-pdfs/dccb9293854ca3107c1b.pdf",
+    "2bab3cef1b08c07155976c089e05fc4f3f77009d4172423b145fc49da70ca082": "deployment/source-pdfs/4f5b80e3d87f9abd4cfc.pdf",
+    "1ae8cfc632fad0a775316a84999a48adb6cf4b47d05bd4faa75f5190c511f699": "deployment/source-pdfs/5f5de99bea8321a5f45a.pdf",
+    "33ec189d783e1124cb9c7f027ea9fabcae850bbb3df1a6753cdebc7fe776f4d1": "data/bootstrap/nba-rules-2024.pdf",
+    "a32a3bcac48955f0285e7a5c589880e6bfa00ac9f5d53c3d969616761d4dc63a": "data/bootstrap/nba-amendment-rules-2025.pdf",
+    "15beed19974f0948db417a6a0be39d147f8ff5b1871824888a2062b37a4f20e0": "data/bootstrap/nba-abs-regulations-2025.pdf"
+  },
+  "page_ranges": {
+    "wipo-pct-treaty": {
+      "pct-article-1-phase1-v1": [
+        7,
+        7
+      ],
+      "pct-article-3-phase1-v1": [
+        9,
+        9
+      ],
+      "pct-article-4-phase1-v1": [
+        9,
+        10
+      ],
+      "pct-article-11-phase1-v1": [
+        12,
+        13
+      ],
+      "pct-article-27-phase1-v1": [
+        22,
+        23
+      ],
+      "pct-article-33-phase1-v1": [
+        27,
+        28
+      ]
+    }
+  }
+}

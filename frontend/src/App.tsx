@@ -18,6 +18,7 @@ import { ChevronDown, Check } from 'lucide-react';
 import { ChatTools } from '@/components/chat-tools';
 import { IntelligenceSymbol, IntelligenceSymbolProvider } from '@/components/intelligence-symbol';
 import { ChatAnswer } from '@/components/chat-answer';
+import { SourcePdf } from '@/components/source-pdf';
 import { ClarificationPanel } from '@/components/clarification-panel';
 import { clarificationSummary } from '@/lib/clarifications';
 import { SidebarHistory } from '@/components/sidebar-history';
@@ -118,6 +119,7 @@ export default function App() {
   const [drawer, setDrawer] = useState<Evidence | null>(null);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [sourceNotes, setSourceNotes] = useState<string[]>([]);
+  const [sourceQuotes, setSourceQuotes] = useState<string[]>([]);
   const [coverageOpen, setCoverageOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [startingResearch,setStartingResearch]=useState(false);
@@ -439,10 +441,11 @@ export default function App() {
     } finally { clearTimeout(timer); requestController.current = null; setBusy(false); }
   }
 
-  function openSource(source: Evidence, notes: string[] = []) {
+  function openSource(source: Evidence, notes: string[] = [], quotes: string[] = []) {
     sourceFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setDrawer(source);
     setSourceNotes(notes);
+    setSourceQuotes([...new Set(quotes.filter(span => span && source.text.includes(span)))]);
     setSourceOpen(true);
   }
 
@@ -571,16 +574,25 @@ export default function App() {
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>IPShakti explains provisions from its indexed official sources. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body">{knowledgeAccess.enabled && <section className="knowledge-date"><label>Evidence reviewed as of<input type="date" value={legalAsOf} disabled={busy} onChange={event => setLegalAsOf(event.target.value)}/></label><Button variant="outline" disabled={busy} onClick={() => setLegalAsOf('')}>Use dated snapshots</Button><p>Blank uses the limited dated corpus. Choosing a date requires independently reviewed effective dates; an answer may be withheld where these are missing.</p></section>}<SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>
-    <Sheet modal={!wide} open={sourceOpen} onOpenChange={setSourceOpen}><SheetContent className="information-sheet source-sheet native-inspector" style={wide?{width:inspectorWidth}:undefined} onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}><div className="native-inspector-resize" role="separator" aria-label="Resize evidence inspector" aria-orientation="vertical" tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();setInspectorWidth(value=>Math.min(620,value+20));}if(event.key==='ArrowRight'){event.preventDefault();setInspectorWidth(value=>Math.max(320,value-20));}}} onPointerDown={event=>event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setInspectorWidth(Math.max(320,Math.min(620,window.innerWidth-event.clientX)));}} onPointerUp={event=>event.currentTarget.releasePointerCapture(event.pointerId)}/><SheetHeader><SheetTitle>{drawer?.title ?? 'Supporting source'}</SheetTitle><SheetDescription>Review the original passage and its source before relying on the interpretation.</SheetDescription></SheetHeader>{drawer && <div className="sheet-body"><div className="source-badges"><Badge variant="secondary">{drawer.jurisdiction}</Badge><Badge variant="outline">{drawer.locator}</Badge></div><dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div>{drawer.provenance?.snapshot_id && <><div><dt>Effective-date review</dt><dd>{drawer.provenance.dates_verified ? `${drawer.provenance.effective_from} to ${drawer.provenance.effective_until || 'open-ended in this reviewed record'}` : 'Unreviewed dates · dated snapshot only'}</dd></div><div><dt>Archived snapshot</dt><dd>{drawer.provenance.snapshot_id.slice(0, 16)}…</dd></div></>}</dl>{sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}<h3>Retrieved passage</h3><blockquote><SourcePassage source={drawer} turns={turns}/></blockquote><div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div><Button asChild className="official-source-button"><a href={drawer.url} target="_blank" rel="noopener noreferrer">Open official source<ExternalLink size={16}/></a></Button><p className="source-id">Evidence ID: {drawer.id}</p></div>}</SheetContent></Sheet>
+    <Sheet modal={!wide} open={sourceOpen} onOpenChange={setSourceOpen}><SheetContent className="information-sheet source-sheet native-inspector" style={wide?{width:inspectorWidth}:undefined} onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}><div className="native-inspector-resize" role="separator" aria-label="Resize evidence inspector" aria-orientation="vertical" tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();setInspectorWidth(value=>Math.min(620,value+20));}if(event.key==='ArrowRight'){event.preventDefault();setInspectorWidth(value=>Math.max(320,value-20));}}} onPointerDown={event=>event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setInspectorWidth(Math.max(320,Math.min(620,window.innerWidth-event.clientX)));}} onPointerUp={event=>event.currentTarget.releasePointerCapture(event.pointerId)}/><SheetHeader><SheetTitle>{drawer?.title ?? 'Supporting source'}</SheetTitle><SheetDescription>Review the original passage and its source before relying on the interpretation.</SheetDescription></SheetHeader>{drawer && <div className="sheet-body"><div className="source-badges"><Badge variant="secondary">{drawer.jurisdiction}</Badge><Badge variant="outline">{drawer.locator}</Badge></div><dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div>{drawer.provenance?.snapshot_id && <><div><dt>Effective-date review</dt><dd>{drawer.provenance.dates_verified ? `${drawer.provenance.effective_from} to ${drawer.provenance.effective_until || 'open-ended in this reviewed record'}` : 'Unreviewed dates · dated snapshot only'}</dd></div><div><dt>Archived snapshot</dt><dd>{drawer.provenance.snapshot_id.slice(0, 16)}…</dd></div></>}</dl>{sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}{sourceOpen && /\.pdf(?:[?#]|$)/i.test(drawer.url) && <SourcePdf key={JSON.stringify([drawer.id, drawer.url, drawer.version, drawer.checked_on])} source={drawer} quotes={sourceQuotes}/>}<h3>Retrieved passage</h3><blockquote><SourcePassage text={drawer.text} quotes={sourceQuotes}/></blockquote><div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div><Button asChild className="official-source-button"><a href={drawer.url} target="_blank" rel="noopener noreferrer">Open official source<ExternalLink size={16}/></a></Button><p className="source-id">Evidence ID: {drawer.id}</p></div>}</SheetContent></Sheet>
   </div></IntelligenceSymbolProvider>;
 }
 
-function SourcePassage({source,turns}:{source:Evidence;turns:Turn[]}) {
-  const quote = turns.flatMap(turn => turn.answer?.claims ?? [])
-    .filter(claim => claim.evidence_ids.includes(source.id))
-    .flatMap(claim => claim.citation_spans?.[source.id] ?? [claim.supporting_quote])
-    .find(span => span && source.text.includes(span));
-  if(!quote)return <>{source.text}</>;
-  const index=source.text.indexOf(quote);
-  return <>{source.text.slice(0,index)}<mark>{quote}</mark>{source.text.slice(index+quote.length)}</>;
+function SourcePassage({ text, quotes }: { text: string; quotes: string[] }) {
+  const intervals = quotes.flatMap(quote => {
+    const start = text.indexOf(quote);
+    return start < 0 || text.indexOf(quote, start + 1) >= 0 ? [] : [{ start, end: start + quote.length }];
+  }).sort((a, b) => a.start - b.start);
+  const merged: typeof intervals = [];
+  for (const interval of intervals) {
+    const previous = merged.at(-1);
+    if (previous && interval.start <= previous.end) previous.end = Math.max(previous.end, interval.end);
+    else merged.push(interval);
+  }
+  let cursor = 0;
+  return <>{merged.map(({ start, end }) => {
+    const prefix = text.slice(cursor, start);
+    cursor = end;
+    return <span key={start}>{prefix}<mark>{text.slice(start, end)}</mark></span>;
+  })}{text.slice(cursor)}</>;
 }

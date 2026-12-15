@@ -7,7 +7,15 @@
 **/*.tsbuildinfo
 frontend/node_modules
 frontend/dist
-data
+frontend/public/pdfjs
+data/**
+!data/bootstrap/
+!data/bootstrap/ayush-drugs-rules.pdf
+!data/bootstrap/fssai-ayurveda-licensing-2025.pdf
+!data/bootstrap/nba-abs-regulations-2025.pdf
+!data/bootstrap/nba-amendment-rules-2025.pdf
+!data/bootstrap/nba-rules-2024.pdf
+!data/bootstrap/pct-treaty.pdf
 tmp
 .pytest_cache
 planning

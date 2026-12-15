@@ -64,13 +64,16 @@ def prompt_title(question):
 
 
 class ChatStore:
-    def __init__(self, repository):
+    def __init__(self, repository, source_validator=None):
         self.repository = repository
+        self.source_validator = source_validator
 
     def cache_sources_current(self,answer,legal_as_of,connection):
         if not getattr(getattr(self.repository,'settings',None),'knowledge_enabled',False):return True
         ids={eid for claim in answer.get('claims',[]) for eid in claim.get('evidence_ids',[])}
         manifest = answer.get('retrieval',{}).get('manifest')
+        if self.source_validator and answer.get('evidence_status') == 'Public archive evidence' and not manifest:
+            return self.source_validator(ids,legal_as_of,connection=connection)
         if getattr(self.repository.settings,'knowledge_channel',''):
             # A negative entry cannot establish that a newly selected package also lacks evidence.
             return bool(ids and manifest and self.repository.evidence_still_eligible(

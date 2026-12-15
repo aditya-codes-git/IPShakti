@@ -99,13 +99,19 @@ def create_app(service=None):
                         http_status=status, elapsed_ms=(perf_counter()-started)*1000)
 
     from .research import ResearchStore, research_router
-    app.include_router(research_router(ResearchStore(repository),
-        source_lookup=development_service.source_passages if development_service is not None else None))
-    chat_store=ChatStore(repository)
+    archive_service = production_service if production_service and production_service.archive_ids else None
+    research_store = ResearchStore(repository)
+    source_lookup = development_service.source_passages if development_service is not None else None
+    if archive_service:
+        def source_lookup(source_id):
+            return archive_service.source_passages(source_id) or research_store.source(source_id)
+    app.include_router(research_router(research_store, source_lookup=source_lookup))
+    source_validator = archive_service.evidence_still_available if archive_service else None
+    chat_store=ChatStore(repository, source_validator=source_validator)
     app.include_router(conversation_router(chat_store, app.state.chat_service, settings))
     app.include_router(media_router(settings))
     app.include_router(speech_job_router(settings,SpeechJobs(chat_store,MediaService(settings),
-        validator=repository.evidence_still_eligible if settings.knowledge_enabled else None)))
+        validator=source_validator or (repository.evidence_still_eligible if settings.knowledge_enabled else None))))
     app.include_router(knowledge_router(KnowledgeStore(repository),settings))
     app.include_router(operations_router(settings,operations))
     app.include_router(source_pdf_router)
@@ -152,7 +158,8 @@ def create_app(service=None):
                         'generation_live_tested': bool(development_service.last_successful_answer_at),
                         'last_successful_answer_at': development_service.last_successful_answer_at}
             if production_service is not None:
-                count = operations.inventory()['eligible_passages']
+                count = (production_service.metadata['indexed_passages'] if production_service.archive_ids else
+                         operations.inventory()['eligible_passages'])
                 tested = bool(production_service.last_successful_answer_at)
                 return {**production_service.metadata, 'ready': bool(count and tested), 'indexed_chunks': count,
                         'generation_live_tested': tested,
@@ -196,6 +203,8 @@ def create_app(service=None):
     def sources():
         if development_service is not None:
             return development_service.sources()
+        if production_service and production_service.archive_ids:
+            return production_service.sources()
         corpus_path = ROOT / ('deployment/phase1-corpus.json' if settings.corpus_release == PHASE1_RELEASE else 'data/processed/corpus.json')
         corpus = json.loads(corpus_path.read_text(encoding='utf-8'))
         if corpus['release'] != settings.corpus_release:

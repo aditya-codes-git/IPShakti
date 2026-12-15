@@ -40,4 +40,5 @@ FROM runtime AS staging
 COPY deployment/staging-answer-rebuild.npz deployment/staging-answer-rebuild.npz
 
 FROM runtime AS production
-ENV PRODUCTION_ANSWER_PROOF=true
+COPY deployment/staging-answer-rebuild.npz deployment/staging-answer-rebuild.npz
+ENV PRODUCTION_ANSWER_PROOF=true PRODUCTION_PUBLIC_ARCHIVE=true

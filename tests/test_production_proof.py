@@ -52,3 +52,22 @@ def test_production_never_publishes_evidence_withdrawn_after_indexing(monkeypatc
     packet, _, _ = service.respond(request, [])
     assert packet.status == "abstained"
     assert not packet.evidence
+
+
+def test_public_archive_keeps_database_checks_and_date_boundary():
+    service = ProductionProofService.__new__(ProductionProofService)
+    service.archive_ids = frozenset({'public-pinned'})
+    looked_up = []
+
+    def eligible(ids, date=None, **kwargs):
+        looked_up.append((ids, date))
+        return ids == {'database-current'}
+
+    service.repository = SimpleNamespace(evidence_still_eligible=eligible)
+    assert service.evidence_still_available({'public-pinned'})
+    assert not looked_up
+    assert service.evidence_still_available({'public-pinned', 'database-current'})
+    assert looked_up[-1] == ({'database-current'}, None)
+    assert not service.evidence_still_available({'public-pinned', 'withdrawn'})
+    assert not service.evidence_still_available({'public-pinned'}, '2025-01-01')
+    assert looked_up[-1] == ({'public-pinned'}, '2025-01-01')

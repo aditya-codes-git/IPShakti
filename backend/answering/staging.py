@@ -23,6 +23,20 @@ PIPELINE_REVISION = "0fd2928c71f729f639a052bfee02fcb2ec2285b9"
 PIPELINE = "answer_rebuild"
 
 
+def load_public_archive():
+    with np.load(CORPUS, allow_pickle=False) as data:
+        catalog = json.loads(data["catalog"].tobytes())
+        if (catalog["embedding_model"], catalog["embedding_revision"]) != (CF_MODEL, CF_REVISION):
+            raise ValueError("The snapshot embedding profile does not match the query embedder.")
+        passages = [Passage(Evidence.model_validate(row["evidence"]), row["topic"])
+                    for row in catalog["passages"]]
+        if (len(passages) != 1524 or len({p.topic for p in passages}) != 23
+                or any(p.evidence.review_status != "unverified"
+                       or p.evidence.provenance.get("dates_verified") is not False for p in passages)):
+            raise ValueError("The frozen public archive failed its scope check.")
+        return passages, data["vectors"]
+
+
 def source_document_id(passage):
     e = passage.evidence
     return identity(e.url, e.version, e.jurisdiction, passage.topic)
@@ -56,17 +70,8 @@ class StagingAnswerService:
             raise ValueError("The development snapshot requires the existing Cloudflare embedding profile.")
         if not (settings.nvidia_api_key and settings.cloudflare_account_id and settings.cloudflare_api_token):
             raise ValueError("Staging requires the configured inference and embedding providers.")
-        with np.load(CORPUS, allow_pickle=False) as data:
-            catalog = json.loads(data["catalog"].tobytes())
-            if (catalog["embedding_model"], catalog["embedding_revision"]) != (CF_MODEL, CF_REVISION):
-                raise ValueError("The snapshot embedding profile does not match the query embedder.")
-            passages = [Passage(Evidence.model_validate(row["evidence"]), row["topic"])
-                        for row in catalog["passages"]]
-            if (len(passages) != 1524 or len({p.topic for p in passages}) != 23
-                    or any(p.evidence.review_status != "unverified"
-                           or p.evidence.provenance.get("dates_verified") is not False for p in passages)):
-                raise ValueError("The isolated development snapshot failed its scope check.")
-            index = ArchiveIndex(passages, create_embedder(settings), data["vectors"])
+        passages, vectors = load_public_archive()
+        index = ArchiveIndex(passages, create_embedder(settings), vectors)
         return cls(AnswerPipeline(index, Inference(settings)), digest(CORPUS.read_bytes()))
 
     def close(self):
@@ -79,12 +84,13 @@ class StagingAnswerService:
             e = p.evidence
             key = source_document_id(p)
             item = items.setdefault(key, {"id": key, "title": e.title, "url": e.url, "version": e.version,
-                                          "authority": e.provenance["publisher"], "topic": p.topic,
-                                          "jurisdiction": e.jurisdiction, "review_status": "unverified",
+                                          "authority": e.provenance.get("publisher", e.title.split(" · ")[0]),
+                                          "topic": p.topic, "checked_on": e.checked_on,
+                                          "jurisdiction": e.jurisdiction, "review_status": e.review_status,
                                           "indexed_passages": 0})
             item["indexed_passages"] += 1
-        return {**self.metadata, "release": STAGING_DEVELOPMENT_RELEASE,
-                "coverage": WARNING, "sources": list(items.values())}
+        return {**self.metadata, "release": self.release,
+                "coverage": self.evidence_notice, "sources": list(items.values())}
 
     def source_passages(self, source_id):
         passages = [p.evidence for p in self.engine.index.passages if source_document_id(p) == source_id]

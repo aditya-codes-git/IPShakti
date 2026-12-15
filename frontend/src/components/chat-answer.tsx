@@ -53,6 +53,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
         {turn.context_notice && !(answer?.status === 'clarification' && turn.context_notice.startsWith('Product facts changed')) && <p className="notice" role="status">{turn.context_notice}</p>}
         {turn.error ? <div className="notice" role="alert">{turn.error}</div> : answer ? <>
           {intro && <p className={`answer-message ${count < intro.length ? 'is-writing' : ''}`}>{intro.slice(0, count)}</p>}
+          {answer.evidence_status === 'Public archive evidence' && <p className="notice">{({ hi: 'इस उत्तर में दिनांकित सरकारी स्रोत हैं। कार्रवाई से पहले स्रोत का संस्करण और बाद के बदलाव जाँचें।', mr: 'या उत्तरात दिनांकित अधिकृत स्रोत आहेत. कृती करण्यापूर्वी स्रोताची आवृत्ती व नंतरचे बदल तपासा.', 'hi-Latn': 'Is jawab mein tareekh wale adhikarik srot hain. Karvai se pehle srot ka version aur baad ke badlav jaanchein.' })[answer.language as 'hi' | 'mr' | 'hi-Latn'] ?? 'Includes dated public-source snapshots. Check the cited version and any later changes before acting.'}</p>}
           {answer.claims.map((claim, index) => {
             const issue = answer.coverage?.find(item => item.claim_indices.includes(index));
             const previousIssue = answer.coverage?.find(item => item.claim_indices.includes(index - 1));

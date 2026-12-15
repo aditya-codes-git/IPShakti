@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     staging_require_access_code: bool = True
     staging_answer_rebuild: bool = False
     production_answer_proof: bool = False
+    production_public_archive: bool = False
     staging_access_token: str = ''
     staging_local_http: bool = False
     feature_voice_input: bool = True
@@ -61,6 +62,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode='after')
     def isolated_staging(self):
+        if self.production_public_archive and not self.production_answer_proof:
+            raise ValueError('The public archive requires the production proof pipeline.')
         if self.knowledge_channel and not self.knowledge_enabled:
             raise ValueError('A reviewed channel requires knowledge eligibility checks.')
         if self.production_answer_proof and (

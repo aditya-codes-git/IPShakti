@@ -1,0 +1,495 @@
+[
+  {
+    "key": "cosmetics-manufacturing-dependencies",
+    "source": {
+      "title": "Cosmetics Rules 2020",
+      "authority": "CDSCO",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+      "document_type": "rules",
+      "topic": "cosmetics",
+      "jurisdiction": "India",
+      "language": "en",
+      "notification_date": null,
+      "document_id": null
+    },
+    "document": "74860f3aea314c6130608d6b66aa4cffdaba5443a9632d5ee0fc82e4965cb34e",
+    "snapshot": "530f888bce2efd59f87e00546a32241c2eae6a99dca5a8a2610ca08f6a3d5fb9",
+    "hash": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f",
+    "capture": "2026-12-15",
+    "media": "application/pdf",
+    "units": [
+      {
+        "locator": "Second Schedule Part II(1)",
+        "sha": "5f56c5e941cf6b1451364490d79e08acb0bdc275864ed58c1db583368b6a11bc",
+        "first": 42,
+        "last": 43,
+        "start": 1588,
+        "stop": 1508,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "19fc0ee837160045bea93770c68b0a62ead55b163dc715fc38890fc1250e9f7c",
+        "id": "2d4217ebb96097977ac8b6840a78c2644d1e5f4d125948f3889440f3067e9052"
+      },
+      {
+        "locator": "Second Schedule Part II(2)",
+        "sha": "9816fcc2670963976b0fd8eabf1c0cd4016955b197145dde055ed60853da2d3c",
+        "first": 43,
+        "last": 45,
+        "start": 1510,
+        "stop": 118,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "a1aec6654f081c9697ffefd7f958dc88f102161e669ce1b92cb4fcc396892153",
+        "id": "7841a7019d91d76f303891d86f3ede2fd3148c09010e82afa82a7c671da06e49"
+      },
+      {
+        "locator": "Third Schedule · fee table",
+        "sha": "b32101116bf275911074bec8ecebf5525b6d6dbf1cb449c7193bd96b6c5e99c3",
+        "first": 45,
+        "last": 48,
+        "start": 120,
+        "stop": 118,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": true,
+        "provision": "f5afccaf775ebf50e752dda30155252d7ca05bfd4659269d2eb2880f4e009d97",
+        "id": "eb907a8644a4f2cc008537292a22204b988b03f38b696209678fa9bc0a55e679"
+      },
+      {
+        "locator": "Seventh Schedule I(A)–(D)",
+        "sha": "ebd623e2dc7640201f46142e5385dd2c777972d02db52a82f3c35139b6810694",
+        "first": 55,
+        "last": 56,
+        "start": 1117,
+        "stop": 1379,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "51844de3653b5ebdb2aa71aff263e1487c9aba966402ddaa8ea6e5c1e3637be0",
+        "id": "cd083c3d1bc885b42f957b826d730a754ab0dfe57bd8a9f5b8f9cae4a95fab03"
+      },
+      {
+        "locator": "Seventh Schedule I(E)–(H)",
+        "sha": "bda9ad7b159cd8e87cf05dfce428e74b08578b605f548fb2cddc9fe1e8d0a018",
+        "first": 56,
+        "last": 57,
+        "start": 1381,
+        "stop": 327,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "3a52efa7d6cb144877e4ea033e2593b912f11362c80a86ef1d29e94bdc33080e",
+        "id": "01eb0fa2af8e6ea20d2b4eca0af5aa69c0eda3b77018c38c42f89e49e8d25b1d"
+      },
+      {
+        "locator": "Seventh Schedule I(I)–(K)",
+        "sha": "09c23f35829197d7191e24fdc94e09663e0644888e7ee6ffa0565888d5167535",
+        "first": 57,
+        "last": 58,
+        "start": 329,
+        "stop": 118,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "2f2b49a2cf2d7a66caae00e77601ae4bb590281230f859907a803f2ed9b5aa84",
+        "id": "95d2a3655a68c285f9243b9a17b2ea697983d6a884da0d2369df0aca516bc4bb"
+      },
+      {
+        "locator": "Eighth Schedule · manufacturing records",
+        "sha": "79bb4adfb49abdcbba795fa2af580e9c2b9348d9e2bb5e5635218fa00cfdcf73",
+        "first": 66,
+        "last": 67,
+        "start": 302,
+        "stop": 493,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "49c18589dcb5422c3ef6aede152183571c85f80e510a0408d9c8c803b82b50a4",
+        "id": "b497c41c88aab5295f8484c8fc07738439b91e8ac488ecf7d531a8118fce1bc0"
+      },
+      {
+        "locator": "Ninth Schedule · standards table",
+        "sha": "24f09ebb11ae573e2d3ddba410b20f41f1318eacc1fb5f5b9ef7ba45f8c32459",
+        "first": 67,
+        "last": 68,
+        "start": 495,
+        "stop": 858,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": true,
+        "provision": "113f59bd45f8ac5140c527be353d464423319934f1c292a213c27a4c87569caa",
+        "id": "5b562b6e99cb5fb8856c48945c9669b87d2458ea08bb6ccd22b3ee1d2aef9059"
+      },
+      {
+        "locator": "Form COS-5",
+        "sha": "e29c843be949b90a59695510adea1c492c240550c8a6f04f21b538de6296890c",
+        "first": 93,
+        "last": 94,
+        "start": 557,
+        "stop": 118,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 23(2)"
+        ],
+        "tables": false,
+        "provision": "8d85c97518d5bf04f3e42aa77ef8030a521ba87a647241ea54b087d39a756988",
+        "id": "8ed259e552accffd742ad2b15bb4676161235f2eb759470bfd1218cc4e57a65e"
+      },
+      {
+        "locator": "Form COS-6",
+        "sha": "23a32e931633861cf06817e84c7420cedfc87b6bf3df332414d56c03f5c16308",
+        "first": 94,
+        "last": 95,
+        "start": 122,
+        "stop": 306,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 23(2)"
+        ],
+        "tables": false,
+        "provision": "5bcf812a0c88f0622d3b5fd87a62484f1dae2d1bc8e1bab549ece9f0ecba46cd",
+        "id": "a86f5fb66fdc570cd357927bd1ba59a6305a2ca8cd05b5fc7bd9b117e3d394e6"
+      },
+      {
+        "locator": "Form COS-7",
+        "sha": "56193759519b5125d165c7508b856c2f60d67fadda49658b54840e31193c2776",
+        "first": 95,
+        "last": 96,
+        "start": 308,
+        "stop": 361,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 23(4)"
+        ],
+        "tables": false,
+        "provision": "bd371dd21ae14e5fcfbb4fc267eccceba3df0f6c2375670b7b07c240a1b39c48",
+        "id": "011b317eba8d861b3194650d98dce979e201e86133d5ac5699ebbcae39d0ce65"
+      },
+      {
+        "locator": "Form COS-8",
+        "sha": "68879db303265c36d74802580f8be7f2a131017d9f3493810546abfdb045b18a",
+        "first": 96,
+        "last": 97,
+        "start": 363,
+        "stop": 1323,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule \n23",
+          "rule 25"
+        ],
+        "tables": false,
+        "provision": "78dee2d3c0c527dcfd5de68e492abf9a3ca4137091264706e655a3f084d51c75",
+        "id": "edb3cd29b45830b47bacf4a1f22733ae129c5d98e9565ce10e12e55e6492c1bc"
+      },
+      {
+        "locator": "Form COS-9",
+        "sha": "a974866abdb18f153a80b95198dfc78f0c94ec181888eeaa00d5fbbd05cc76c8",
+        "first": 97,
+        "last": 99,
+        "start": 1325,
+        "stop": 705,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 23",
+          "rule 25"
+        ],
+        "tables": false,
+        "provision": "600e9e37ba1698b5087569224f940dfe3750780c55cd59e2e1f944dddc7f76ad",
+        "id": "8ff5fead2491820a6373cc8baebb5ad830ab5101fb7ac5dbfda9b89f7f772e5f"
+      }
+    ]
+  },
+  {
+    "key": "cosmetics-final-amendment-2025",
+    "source": {
+      "title": "Cosmetics (Amendment) Rules 2025, G.S.R. 513(E)",
+      "authority": "CDSCO",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadGazette_NotificationsFiles/2025.07.29_G.S.R.%20513%28E%29_Certain%20amendments%20in%20Cosmetics%20Rule%202020.pdf",
+      "document_type": "rules",
+      "topic": "cosmetics",
+      "jurisdiction": "India",
+      "language": "en",
+      "notification_date": null,
+      "document_id": null
+    },
+    "document": "3c23da75b9f8830319283e1a444be4521238d63336a626163253496cd83c8ac2",
+    "snapshot": "36651099b6b836a15613bb744ccff04ed95ad1426083e9d5a30afa443dc100dd",
+    "hash": "4f475d3d3290da11e693774e6743e566341f1551eec109cb21276901a86c4295",
+    "capture": "2026-12-15",
+    "media": "application/pdf",
+    "units": [
+      {
+        "locator": "Amendment rule 1",
+        "sha": "f1027ff3338c8b7fb362369f3c29f066265adb3aec6c4877b11b9bf7d99573a2",
+        "first": 4,
+        "last": 4,
+        "start": 1533,
+        "stop": 1725,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "43675bf4819537778c6c5cfa3f0d784f3053a445a26eae8bb4c89f5b29882ffc",
+        "id": "c37e35154f642f5137c3374ff7277c322027cd0fd2ac464a829884d2c29685f1"
+      },
+      {
+        "locator": "Amendment rule 2",
+        "sha": "4ebfd0c715dbd217f32db456de71fc926403e1b7fad39704fffe3a047f467a29",
+        "first": 4,
+        "last": 4,
+        "start": 1728,
+        "stop": 2119,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 3"
+        ],
+        "tables": false,
+        "provision": "fb7eaa6bc1c0676110149c5afe321ae057e2159a3c2e5e67e112cd880bc5e891",
+        "id": "24db9a292a7ab2a34b54a47b7e86c06f575a598e467da5a6cd78c434293b7998"
+      },
+      {
+        "locator": "Amendment rule 3",
+        "sha": "a542beb0ecb6e2ff4cf0378258a6fea50bf8674233a20aa7ebcc7cebb30e7bf5",
+        "first": 4,
+        "last": 4,
+        "start": 2121,
+        "stop": 2283,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 6"
+        ],
+        "tables": false,
+        "provision": "d28369fab13dc8baa8053ad61cfe763ae7d37e7228ff25f85040a125f3573f7c",
+        "id": "8e01e242ec4ac5c4299ba237643da88123d65c82a8d1410a6075c4551bbd1bf1"
+      },
+      {
+        "locator": "Amendment rule 4",
+        "sha": "e804e71d9c1fddf305da5bd8c46fe9321f42452da035696e3e86b6c5d0be71ae",
+        "first": 4,
+        "last": 4,
+        "start": 2285,
+        "stop": 2538,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 7",
+          "section 20"
+        ],
+        "tables": false,
+        "provision": "53708e725f2258eb1598cf791dd376d90569809bed7addd5c4aa68996b189032",
+        "id": "7095d77a03a4db06ed43aa6ff622bce1cbab24ea60ded69e107bde66ff754dd6"
+      },
+      {
+        "locator": "Amendment rule 5",
+        "sha": "66f3b972c8a30bbd5ace7bc3a6aad2118ce24e566533e8ecaae6c74110e50eb5",
+        "first": 4,
+        "last": 4,
+        "start": 2540,
+        "stop": 2689,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 9"
+        ],
+        "tables": false,
+        "provision": "e3cdfbce131a19f00f8d879d9762a5d40bd2d0ac5e566fb93d1bf8bd94c6a90d",
+        "id": "98d7c8dab3010e74c1d46157d1ccc559330d92e93c098a09cfa02cac90d27ea0"
+      },
+      {
+        "locator": "Amendment rule 6",
+        "sha": "4b1ffe3c24a623105ae6007a54bff98198dc018c82d304b04450edb2f49d887f",
+        "first": 4,
+        "last": 4,
+        "start": 2691,
+        "stop": 3345,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 11",
+          "section 11",
+          "section 25"
+        ],
+        "tables": false,
+        "provision": "b1f04d3c08a8b38191934e55ffc21b0fe17b0d78fa17e85b70e7418196fd9c09",
+        "id": "8e8266ceeefcc7a80387e4e65796a6ae36b4e1c5a678fff44b47c73518eb2e75"
+      },
+      {
+        "locator": "Amendment rule 7",
+        "sha": "44d1e224c159316ecdedca005b3bbea6b317de0839cc4b3ce767f38d1e841899",
+        "first": 4,
+        "last": 5,
+        "start": 3348,
+        "stop": 1250,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 26"
+        ],
+        "tables": false,
+        "provision": "ab44619cdf336e3e12f5a6cc5da9909610aad249624827907f38ee0efceb14bb",
+        "id": "cc759ce72d92710cdb89de74537f50270d02d48a96ad7eb59d3603080a73ca7a"
+      },
+      {
+        "locator": "Amendment rule 8",
+        "sha": "0dbfedf3141e1f5942220b7ee4b95149ca11396f1048849f784935d8e1aab998",
+        "first": 5,
+        "last": 5,
+        "start": 1252,
+        "stop": 1396,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 31"
+        ],
+        "tables": false,
+        "provision": "14148a1c5a15b5aeb4f9e14bdb44a469c7e07d17f99494b86c089db3141614f2",
+        "id": "e19be492d444a3f7fd316e074d9ec2df2f433910e2a48fe365e656eebc5fb1e0"
+      },
+      {
+        "locator": "Amendment rule 9",
+        "sha": "9021e46340ab73bc51f7e04652adc115732d8768b8d84258a567f72c447ce291",
+        "first": 5,
+        "last": 5,
+        "start": 1398,
+        "stop": 2453,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 31"
+        ],
+        "tables": false,
+        "provision": "d374b2b89a5e54075e831cd58aa9aa750252f5aa021bb9c9fd3a3acd00f5d662",
+        "id": "c8fdf33619d2d1e7c0f7131cc04d829ac06ad003581b95226e2ee4dae8a9f835"
+      },
+      {
+        "locator": "Amendment rule 10",
+        "sha": "4b2ad2353140775fad82c0ee09cec5b3da64631186b85f625c963b2f3f9fcb4a",
+        "first": 5,
+        "last": 5,
+        "start": 2455,
+        "stop": 2986,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 34"
+        ],
+        "tables": false,
+        "provision": "b48bc1312e09131c0de11e3819c3dcb75a435cf22c7ec5ceeadf62e25e7ac073",
+        "id": "3a3c6a7ec7ceae196a1462987918467c96feb5dffb78b225a8189b392ea73d00"
+      },
+      {
+        "locator": "Amendment rule 11",
+        "sha": "19a57e4af0c2e1601354de7820fbbbcf59c40b7464a4d768711c920abd68a8b3",
+        "first": 5,
+        "last": 5,
+        "start": 2988,
+        "stop": 3155,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 49"
+        ],
+        "tables": false,
+        "provision": "5570442e5df0d2cd9d32cb4f66cb827894ae08f6c5877c37fe00f400fdcded54",
+        "id": "0d20a9c49d1c2b973ec76f743498a2863f85bb29efb1cf270f3571e621d7fc90"
+      },
+      {
+        "locator": "Amendment rule 12",
+        "sha": "d36002e2236a1d8fa7dd7f9ebb4f6601cf73646a46e4f1a5153e04afa960151d",
+        "first": 5,
+        "last": 5,
+        "start": 3157,
+        "stop": 3349,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 53",
+          "section 17D"
+        ],
+        "tables": false,
+        "provision": "a2e62252f484e1c3cc65ff68af4acdfe75ca4bd093c04956be4eb81f707a6368",
+        "id": "3ed08e7340fc99fb4b8b547fab27b9267f44b542588dc7e1d75e65e7118d705d"
+      },
+      {
+        "locator": "Amendment rule 13",
+        "sha": "a60590c22a2ba2a1503a775963bd1b4233697db7341889e5822993303de2b8ca",
+        "first": 5,
+        "last": 6,
+        "start": 3352,
+        "stop": 62,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 60"
+        ],
+        "tables": false,
+        "provision": "7b7600d3107f97174f109e7dff7037d290105aaaf152bf499c834ae74fffc5b0",
+        "id": "cae5a93b62b62fd4ba833cdba6c11dd33d9b0ff8c8545fd4b88405618f4c33fc"
+      },
+      {
+        "locator": "Amendment rule 14",
+        "sha": "7d3a2fae166cfdca52af2a24f327d028e3fc1091a1d7d02f60c6fa35f2377f10",
+        "first": 6,
+        "last": 6,
+        "start": 66,
+        "stop": 265,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 61"
+        ],
+        "tables": false,
+        "provision": "4d87a5dba0d55210cd149e7f3447979cc66dc80d6941b0cb6193436a561dfbd7",
+        "id": "ae4d19b42f33d51f1a130eb4bd92b685509f596d7c71d8bddb50405b57a6fda3"
+      },
+      {
+        "locator": "Amendment rule 15",
+        "sha": "85bc87ac941522f64a7eb2623bf8e61b8ff6b672a247aa751bae87715ad45564",
+        "first": 6,
+        "last": 6,
+        "start": 268,
+        "stop": 424,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 62"
+        ],
+        "tables": false,
+        "provision": "a15b104e8d07f84c4dc74b417f4fa2cccebc19c65b6a3e7123d61e680ac337f3",
+        "id": "04c52210c76bdac2ee385c63cba7373d33082c63ba092836327fc3a4c387dcdf"
+      },
+      {
+        "locator": "Amendment rule 16",
+        "sha": "d21bb0ac3290c2be96ab38b12cc62bdd1dd4fe033313862242e08aaf2880e16c",
+        "first": 6,
+        "last": 6,
+        "start": 426,
+        "stop": 521,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 63"
+        ],
+        "tables": false,
+        "provision": "8988b959aabc3e472ccad2b52da949847287e954992ee1d989093f2764e470ba",
+        "id": "dfdc2ba635e57cc3b4fb031227d676758e77bb91dcc8988cbb5aa7acbe19c649"
+      },
+      {
+        "locator": "Amendment rule 17",
+        "sha": "a7eef4413d984527c9ec29908863ce112bfbaf5ea5e851798a99ffc809d8eaa5",
+        "first": 6,
+        "last": 6,
+        "start": 524,
+        "stop": 676,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [
+          "rule 69"
+        ],
+        "tables": false,
+        "provision": "2863af093fc06d5b8c5348bc56a83f7925f5f3e7a1f02cb334f3e1af9da4ca15",
+        "id": "55d8c28938bf8ad6682240f66332689c57c195518a7f682f1b332ea2bf0dd3d5"
+      },
+      {
+        "locator": "Amendment rule 18",
+        "sha": "456f1e584f4b427838d39a1ee96943c99fd416aec42617618c9674a370b4df5d",
+        "first": 6,
+        "last": 6,
+        "start": 678,
+        "stop": 851,
+        "next_heading": "pinned clause or schedule boundary",
+        "links": [],
+        "tables": false,
+        "provision": "850036b0b1931b01720b9685379ee2e555f20f9fdf69477011ce877b24f44565",
+        "id": "4f697e69633115cbb7228e3829ccfb87a999d56b0137f3c3af90e2a38476c9d2"
+      }
+    ]
+  }
+]

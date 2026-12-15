@@ -107,7 +107,8 @@ def create_app(service=None):
             return archive_service.source_passages(source_id) or research_store.source(source_id)
     app.include_router(research_router(research_store, source_lookup=source_lookup))
     source_validator = archive_service.evidence_still_available if archive_service else None
-    chat_store=ChatStore(repository, source_validator=source_validator)
+    chat_store=ChatStore(repository, source_validator=source_validator,
+                         answer_service=production_service or development_service)
     app.include_router(conversation_router(chat_store, app.state.chat_service, settings))
     app.include_router(media_router(settings))
     app.include_router(speech_job_router(settings,SpeechJobs(chat_store,MediaService(settings),

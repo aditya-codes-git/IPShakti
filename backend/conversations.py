@@ -64,9 +64,10 @@ def prompt_title(question):
 
 
 class ChatStore:
-    def __init__(self, repository, source_validator=None):
+    def __init__(self, repository, source_validator=None, answer_service=None):
         self.repository = repository
         self.source_validator = source_validator
+        self.answer_service = answer_service
 
     def cache_sources_current(self,answer,legal_as_of,connection):
         if not getattr(getattr(self.repository,'settings',None),'knowledge_enabled',False):return True
@@ -152,8 +153,11 @@ class ChatStore:
             for turn in row['turns']:
                 screen_history(turn)
             settings = getattr(self.repository, 'settings', None)
-            history_notices(row['turns'], getattr(settings, 'answer_corpus_release',
-                                                 getattr(settings, 'corpus_release', None)))
+            base_release = getattr(settings, 'corpus_release', None)
+            history_notices(row['turns'], getattr(self.answer_service, 'release', None) or
+                            getattr(settings, 'answer_corpus_release', base_release),
+                            legacy_release=getattr(settings, 'knowledge_channel', None) or base_release,
+                            active_pipeline=getattr(self.answer_service, 'pipeline', None))
             for turn in row['turns']:
                 if turn['input_type'] != 'label' and isinstance(turn.get('label'), dict) and 'clarification_reply' in turn['label']:
                     turn['clarification_reply'] = turn['label']['clarification_reply']

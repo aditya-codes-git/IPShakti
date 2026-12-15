@@ -8,6 +8,23 @@ from backend.answering.staging import StagingAnswerService
 from backend.models import ChatRequest, ChatResponse, Classification, Evidence
 
 
+def test_proof_search_keeps_shared_requests_and_recovers_from_paraphrased_anchors():
+    from backend.answering.pipeline import Issue, proof_search_issues
+
+    current = 'Which steps apply to each?'
+    prior = 'We want to register our collective name and the packaging design.'
+    mark = Issue(anchor=current, title='Collective name', query='collective mark registration',
+                 topics=['trademark', 'trademark', 'design', 'patent', 'copyright', 'food'])
+    design = Issue(anchor='protect packaging appearance', title='Packaging', query='industrial design registration',
+                   locator='Rule 200', topics=['design'])
+    issues = proof_search_issues([mark, design, mark], current, prior, ['trademark', 'design'])
+    assert [issue.anchor for issue in issues] == [current, prior]
+    assert [issue.topics for issue in issues] == [['trademark', 'design'], ['design']]
+    assert issues[1].locator is None
+    fallback = proof_search_issues([], current, prior, ['trademark'])
+    assert fallback[0].anchor == fallback[0].query == prior
+
+
 def test_personal_dose_stops_before_any_inference_or_retrieval():
     pipeline = AnswerPipeline(None, None, proof_contract=True)
     response = pipeline.answer(ChatRequest(question="Please tell me the dose to treat my symptoms."), [], {})

@@ -139,3 +139,14 @@ def test_matched_language_fixtures_preserve_pinpoints_and_are_not_marked_reviewe
     for language in ('hi','mr'):
         assert statutory_references(case[language]) == statutory_references(case['en'])
         assert 'not established' in glossary_instruction(language)
+def test_history_uses_serving_release_and_keeps_legacy_label_release():
+    from backend.conversation_context import history_notices
+
+    turns = [
+        {'answer': {'corpus_release': 'old', 'routing': {'pipeline': 'answer_proof'}}},
+        {'answer': {'corpus_release': 'archive', 'routing': {'pipeline': 'answer_proof'}}},
+        {'input_type': 'label', 'answer': {'corpus_release': 'base'}},
+    ]
+    history_notices(turns, 'archive', legacy_release='base', active_pipeline='answer_proof')
+    assert 'source release has changed' in turns[0]['context_notice']
+    assert all('context_notice' not in turn for turn in turns[1:])

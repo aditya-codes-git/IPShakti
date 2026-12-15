@@ -145,6 +145,8 @@ class StagingAnswerService:
         trace = current_trace.get()
         if trace is not None:
             trace.context.update(answer_pipeline=self.pipeline, knowledge_scope=self.knowledge_scope)
+            if diagnostics.get('answer_stop'):
+                trace.context['answer_stop'] = diagnostics['answer_stop']
             for call in diagnostics.get("calls", []):
                 trace.providers.append({**{key: call[key] for key in ("provider", "model", "phase", "http", "seconds",
                                                                        "error", "quota") if key in call},

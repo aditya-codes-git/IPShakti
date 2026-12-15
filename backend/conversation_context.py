@@ -169,7 +169,7 @@ def finalize_snapshot(snapshot, answer, question):
     snapshot['basis_hash'] = hashlib.sha256(json.dumps(snapshot,sort_keys=True,default=str).encode()).hexdigest()
 
 
-def history_notices(turns, current_release):
+def history_notices(turns, current_release, *, legacy_release=None, active_pipeline=None):
     """Return read-time warnings without rewriting the historical answer or its facts."""
     latest = {}
     for turn in reversed(turns):
@@ -177,6 +177,9 @@ def history_notices(turns, current_release):
         if not answer:
             continue
         snapshot = answer.get('context') or {}
+        pipeline = (answer.get('routing') or {}).get('pipeline')
+        legacy_turn = (turn.get('legal_as_of') or turn.get('input_type') == 'label') and pipeline != active_pipeline
+        expected_release = (legacy_release or current_release) if legacy_turn else current_release
         product = snapshot.get('product_id')
         later = latest.get(product) if product else None
         if later and (later.get('facts') != snapshot.get('facts') or
@@ -184,7 +187,7 @@ def history_notices(turns, current_release):
                       any((later.get('user_statements') or {}).get(key, {}).get('quote') != value.get('quote')
                           for key, value in (snapshot.get('user_statements') or {}).items())):
             turn['context_notice'] = 'Product facts changed later in this chat. This answer reflects the earlier facts; ask again before relying on it.'
-        elif current_release and answer.get('corpus_release') != current_release:
+        elif expected_release and answer.get('corpus_release') != expected_release:
             turn['context_notice'] = 'The source release has changed. This saved answer has not been rechecked against the new release.'
         if product and product not in latest:
             latest[product] = snapshot

@@ -233,6 +233,7 @@ class ChatStore:
                 previous_policy = (previous.get('answer') or {}).get('retrieval', {}).get('policy', 'baseline')
                 if (previous['status'] == 'complete' and previous['answer']['status'] != 'unavailable'
                         and not getattr(getattr(self.repository, 'settings', None), 'staging_answer_rebuild', False)
+                        and not getattr(getattr(self.repository, 'settings', None), 'production_answer_proof', False)
                         and not contextual_turn(request.question)
                         and previous['answer'].get('context', {}).get('intent') != 'followup'
                         and (not hasattr(self.repository, 'settings') or (previous['answer'].get('context', {}).get('version') == CONTEXT_VERSION

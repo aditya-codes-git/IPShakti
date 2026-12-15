@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.models import ChatResponse, Classification, ClarificationQuestion, IssueCoverage, VerifiedClaim
 from backend.answer_policy import intake_only
+from backend.domain_scope import INTERNATIONAL, named_domains
 
 from .context import FactField, UserStatement
 from .inference import InferenceUnavailable
@@ -196,6 +197,25 @@ SCOPE = {
     "mr": ("या प्रश्नासाठी दुसरे अधिकारक्षेत्र निवडा.", "आयुर्वेदातील बौद्धिक संपदा किंवा उत्पादन नियमांबद्दल विचारा."),
     "hi-Latn": ("Is sawaal ke liye doosra kshetra chunein.", "Ayurveda IP ya product niyamon ke baare mein poochhein."),
 }
+
+CARE_SCOPE = {
+    "en": "I can help with legal and regulatory questions. For personal treatment or dosage, consult a qualified clinician.",
+    "hi": "मैं कानूनी और नियामक सवालों में मदद कर सकता हूँ। अपने उपचार या खुराक के लिए योग्य चिकित्सक से बात करें।",
+    "mr": "मी कायदेशीर आणि नियामक प्रश्नांत मदत करू शकतो. वैयक्तिक उपचार किंवा औषधाच्या मात्रेसाठी पात्र डॉक्टरांचा सल्ला घ्या.",
+    "hi-Latn": "Main kanooni sawaalon mein madad kar sakta hoon. Apne ilaaj ya khuraak ke liye doctor se baat karein.",
+}
+CARE_REQUEST = re.compile(
+    r"\b(?:(?:what|which)\b.{0,28}\b(?:dose|dosage|medicine|drug|supplement) (?:should|can) i|"
+    r"(?:how much|how many)\b.{0,60}\b(?:should|can) [iI] (?:take|use)|"
+    r"(?:tell|give|recommend|suggest|prescribe)\b.{0,70}\b(?:dose|dosage|medicine|medication|treatment)|"
+    r"should [iI] (?:take|stop|replace|increase|reduce)\b)"
+    r"|(?:कितनी|कितना|कौन सी|कोणते|किती).{0,40}(?:दवा|खुराक|औषध|मात्रा).{0,30}(?:लूँ|लेनी|घ्यावे|घ्यायचे)",
+    re.I,
+)
+LEGAL_PURPOSE = re.compile(
+    r"\b(?:labell?ing|labels?|claims?|advertising|registration|licen[cs]\w*|regulation|statute|compliance)\b"
+    r"|(?:लेबल|परवाना|पंजीकरण|कायदा|विनियम)", re.I,
+)
 
 
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -415,11 +435,19 @@ class AnswerPipeline:
 
         if request.legal_as_of or request.label or request.input_type == "label":
             return packet("abstained", MESSAGES[language][2])
+        if self.proof_contract and CARE_REQUEST.search(request.question) and not LEGAL_PURPOSE.search(request.question):
+            trace["scope"] = "personal_treatment"
+            return packet("abstained", CARE_SCOPE[language])
         follow_up = None
         missing_intended_use = False
         try:
             topics = self.index.topics(request.jurisdiction)
-            plan = self.inference.call("plan", PLAN, {**args, "topics": topics}, plan_type, deadline, calls)
+            instruction = PLAN
+            if self.proof_contract:
+                instruction += ("\nClassify the requested action before creating search issues. A personal treatment, "
+                                "medicine recommendation or dose is outside. An unrelated activity is outside. "
+                                "Use other_scope only when an actual supported legal issue requires the other jurisdiction.")
+            plan = self.inference.call("plan", instruction, {**args, "topics": topics}, plan_type, deadline, calls)
             if conversation is not None:
                 facts = conversation.apply(plan)
                 request = request.model_copy(update={"facts": facts})
@@ -478,7 +506,12 @@ class AnswerPipeline:
             if plan.kind == "greeting":
                 return packet("answered", MESSAGES[language][4])
             if plan.kind in ("other_scope", "outside"):
-                return packet("abstained", SCOPE[language][plan.kind == "outside"])
+                outside = plan.kind == "outside"
+                if self.proof_contract and not outside:
+                    other = request.jurisdiction != "International"
+                    outside = not any((topic in INTERNATIONAL) == other for topic in named_domains(request.question))
+                trace["scope"] = "outside" if outside else "other_scope"
+                return packet("abstained", SCOPE[language][outside])
             if not issues:
                 return unresolved()
             trace["planner"] = {"language": plan.language, "language_hint": hint,

@@ -186,6 +186,14 @@ class Repository:
                 where h.name=%(channel)s and s.jurisdiction='India' and rule->>'route'=%(route)s
                 and {predicate} order by v.id,rule::text''',dict(params,route=route)).fetchall()
 
+    def proof_corpus(self):
+        predicate, params = evidence_scope(self)
+        with self.pool.connection() as conn:
+            return conn.execute(f'''select c.id,s.title,c.locator,c.content as text,s.url,s.jurisdiction,
+                s.version,s.checked_on::text,s.review_status,s.topic,c.embedding::text as vector
+                from ipshakti.chunks c join ipshakti.sources s on s.id=c.source_id
+                where {predicate} and c.embedding is not null order by c.id''', params).fetchall()
+
     def search_parts(self, as_of):
         predicate, params = evidence_scope(self, as_of)
         manifest = ('(select digest from ipshakti.review_channels where name=%(channel)s)'

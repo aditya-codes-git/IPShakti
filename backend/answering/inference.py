@@ -9,6 +9,8 @@ from pydantic import ValidationError
 from backend.generation import completion_content, ProviderRefusal
 from backend.telemetry import quota_details
 
+SUPER_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+
 
 class InferenceUnavailable(Exception):
     pass
@@ -109,6 +111,6 @@ class ProofInference(Inference):
         if phase == "plan":
             return super().provider_choices(phase)
         nvidia, groq = super().provider_choices("draft")
-        super_model = (nvidia[0], nvidia[1], "nvidia/nemotron-3.5-super-vl-120b-a12b", nvidia[3])
+        super_model = (nvidia[0], nvidia[1], SUPER_MODEL, nvidia[3])
         return (super_model, groq) if phase == "audit" else (super_model,)
 

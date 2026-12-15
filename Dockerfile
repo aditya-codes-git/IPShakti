@@ -27,9 +27,14 @@ COPY backend/ backend/
 COPY deployment/corpus.json data/processed/corpus.json
 COPY deployment/phase1-corpus.json deployment/phase1-corpus.json
 COPY deployment/review-sources.json deployment/review-sources.json
-COPY deployment/staging-answer-rebuild.npz deployment/staging-answer-rebuild.npz
 COPY --from=frontend /web/dist frontend/dist/
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
 USER appuser
 EXPOSE 10000
 CMD ["sh", "-c", "exec python -m uvicorn backend.main:app --host 0.0.0.0 --port \"${PORT:-10000}\" --workers 1"]
+
+FROM runtime AS staging
+COPY deployment/staging-answer-rebuild.npz deployment/staging-answer-rebuild.npz
+
+FROM runtime AS production
+ENV PRODUCTION_ANSWER_PROOF=true

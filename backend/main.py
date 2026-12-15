@@ -32,6 +32,7 @@ def create_app(service=None):
     repository = Repository(settings)
     operations = Operations(repository)
     development_service = None
+    production_service = None
     if service is None and settings.staging_answer_rebuild:
         from .answering.staging import StagingAnswerService
         development_service = StagingAnswerService.load(settings)
@@ -48,6 +49,8 @@ def create_app(service=None):
         finally:
             if development_service is not None:
                 development_service.close()
+            if production_service is not None:
+                production_service.close()
             repository.close()
 
     app = FastAPI(title='IPShakti', version='0.1.0', lifespan=lifespan)
@@ -60,6 +63,10 @@ def create_app(service=None):
         settings, repository, create_embedder(settings), Generator(settings),
         fallback_generator=Generator(settings, provider='nvidia') if settings.nvidia_api_key else None,
         fallback_only_capacity=True)
+    if service is None and settings.production_answer_proof:
+        from .answering.production import ProductionProofService
+        production_service = ProductionProofService(settings, repository, app.state.chat_service)
+        app.state.chat_service = production_service
     @app.middleware('http')
     async def request_measurements(request, call_next):
         with trace_request(sink=operations.record) as trace:
@@ -128,6 +135,10 @@ def create_app(service=None):
                         corpus_release=settings.answer_corpus_release, knowledge_extra_release=None,
                         dialogue_routing='answer_rebuild', retrieval_policy='archive_hybrid',
                         model_routing='answer_rebuild')
+        if production_service is not None:
+            info.update(production_service.metadata, answer_version=production_service.answer_version,
+                        dialogue_routing='answer_proof', retrieval_policy='eligible_hybrid',
+                        model_routing='answer_proof')
         return info
 
     @app.get('/api/readiness')
@@ -138,6 +149,12 @@ def create_app(service=None):
                 return {**development_service.metadata, 'ready': count > 0, 'indexed_chunks': count,
                         'generation_live_tested': bool(development_service.last_successful_answer_at),
                         'last_successful_answer_at': development_service.last_successful_answer_at}
+            if production_service is not None:
+                count = operations.inventory()['eligible_passages']
+                tested = bool(production_service.last_successful_answer_at)
+                return {**production_service.metadata, 'ready': bool(count and tested), 'indexed_chunks': count,
+                        'generation_live_tested': tested,
+                        'last_successful_answer_at': production_service.last_successful_answer_at}
             snapshot = operations.inventory()
             count = snapshot['eligible_passages']
             service = app.state.chat_service

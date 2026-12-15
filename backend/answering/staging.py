@@ -30,17 +30,21 @@ def source_document_id(passage):
 
 class StagingAnswerService:
     answer_version = "answer_rebuild_context_v1"
+    release = STAGING_DEVELOPMENT_RELEASE
+    pipeline = PIPELINE
+    knowledge_scope = "unverified_development"
+    evidence_notice = WARNING
 
     def __init__(self, engine, digest):
         self.engine = engine
         self.embedder = engine.index.embedder
         self.last_successful_answer_at = None
         counts = Counter(p.topic for p in engine.index.passages)
-        self.metadata = {"answer_pipeline": PIPELINE, "pipeline_revision": PIPELINE_REVISION,
-                         "answer_corpus_release": STAGING_DEVELOPMENT_RELEASE,
+        self.metadata = {"answer_pipeline": self.pipeline, "pipeline_revision": PIPELINE_REVISION,
+                         "answer_corpus_release": self.release,
                          "indexed_passages": sum(counts.values()), "domain_count": len(counts),
                          "passages_by_domain": dict(sorted(counts.items())),
-                         "corpus_sha256": digest, "evidence_scope": "unverified_development"}
+                         "corpus_sha256": digest, "evidence_scope": self.knowledge_scope}
 
     @classmethod
     def load(cls, settings):
@@ -98,7 +102,7 @@ class StagingAnswerService:
             recent.append(row)
         previous = (recent[0].get("answer") or {}) if recent else {}
         pending = (previous.get("clarification_questions") or [None])[0] if (
-            previous.get("corpus_release") == STAGING_DEVELOPMENT_RELEASE) else None
+            previous.get("corpus_release") == self.release) else None
         root = None
         if reply := request.clarification_reply:
             if (not recent or reply.turn_id != recent[0]["id"] or not pending
@@ -122,16 +126,19 @@ class StagingAnswerService:
         if conversation.same and root is None:
             root = conversation.product_id
         answer.facts_used = ProductFacts.model_validate(conversation.facts)
-        answer.corpus_release = STAGING_DEVELOPMENT_RELEASE
-        answer.routing.update(pipeline=PIPELINE, pipeline_revision=PIPELINE_REVISION)
-        answer.retrieval.update(knowledge_scope="unverified_development")
-        answer.limitations.append(WARNING)
+        answer.corpus_release = self.release
+        answer.routing.update(pipeline=self.pipeline, pipeline_revision=PIPELINE_REVISION)
+        answer.retrieval.update(knowledge_scope=self.knowledge_scope)
+        if self.evidence_notice:
+            answer.limitations.append(self.evidence_notice)
         if answer.claims:
-            answer.evidence_status = "Unverified development evidence"
-            self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
+            answer.evidence_status = ("Unverified development evidence" if self.evidence_notice
+                                      else "Production-eligible evidence")
+            if self.evidence_notice:
+                self.last_successful_answer_at = datetime.now(timezone.utc).isoformat()
         trace = current_trace.get()
         if trace is not None:
-            trace.context.update(answer_pipeline=PIPELINE, knowledge_scope="unverified_development")
+            trace.context.update(answer_pipeline=self.pipeline, knowledge_scope=self.knowledge_scope)
             for call in diagnostics.get("calls", []):
                 trace.providers.append({**{key: call[key] for key in ("provider", "model", "phase", "http", "seconds",
                                                                        "error", "quota") if key in call},
@@ -140,7 +147,7 @@ class StagingAnswerService:
         snapshot = {"version": CONTEXT_VERSION, "answer_version": self.answer_version,
                     **conversation.snapshot(),
                     "source_turn_ids": [str(row["id"]) for row in recent] if conversation.same else [],
-                    "root_turn_id": root, "source_release": STAGING_DEVELOPMENT_RELEASE,
+                    "root_turn_id": root, "source_release": self.release,
                     "intent": "followup" if root else "independent_question",
                     "resolution": "resolved" if root else "standalone"}
         return answer, request, snapshot

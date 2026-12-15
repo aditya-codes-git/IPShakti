@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     staging_project_ref: str = ''
     staging_require_access_code: bool = True
     staging_answer_rebuild: bool = False
+    production_answer_proof: bool = False
     staging_access_token: str = ''
     staging_local_http: bool = False
     feature_voice_input: bool = True
@@ -62,6 +63,11 @@ class Settings(BaseSettings):
     def isolated_staging(self):
         if self.knowledge_channel and not self.knowledge_enabled:
             raise ValueError('A reviewed channel requires knowledge eligibility checks.')
+        if self.production_answer_proof and (
+                self.app_env != 'production' or not self.knowledge_enabled or not self.database_url
+                or self.embedding_backend != 'cloudflare' or not self.groq_language_api_key
+                or not self.nvidia_api_key):
+            raise ValueError('Production proof requires the eligible corpus, Cloudflare, and both inference providers.')
         if self.app_env != 'staging':
             if self.staging_answer_rebuild:
                 raise ValueError('The development answer pipeline can only run in isolated staging.')

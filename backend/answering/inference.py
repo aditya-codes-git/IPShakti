@@ -25,19 +25,21 @@ class Inference:
     def close(self):
         self.client.close()
 
-    def call(self, phase, instruction, data, schema, deadline, records):
+    def provider_choices(self, phase):
         s = self.settings
         nvidia = ("nvidia", s.nvidia_api_key, s.nvidia_model,
                   "https://integrate.api.nvidia.com/v1/chat/completions")
         groq = ("groq", s.groq_api_key, s.groq_model,
                 "https://api.groq.com/openai/v1/chat/completions")
         planner = ("groq", s.groq_language_api_key, s.groq_language_model, groq[3])
-        choices = (planner, nvidia) if phase == "plan" else (nvidia, groq)
         if phase == "audit" and self.independent_audit:
-            choices = (groq, nvidia)
+            return groq, nvidia
+        return (planner, nvidia) if phase == "plan" else (nvidia, groq)
+
+    def call(self, phase, instruction, data, schema, deadline, records):
         user = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         system = instruction + "\nReturn JSON matching this schema: " + json.dumps(schema.model_json_schema(), separators=(",", ":"))
-        for name, key, model, url in choices:
+        for name, key, model, url in self.provider_choices(phase):
             started = monotonic()
             remaining = deadline - started
             if not key or remaining <= 0 or self.resume.get((name, model), 0) > started:
@@ -98,4 +100,15 @@ class Inference:
             finally:
                 record["seconds"] = round(monotonic() - started, 3)
         raise InferenceUnavailable(phase)
+
+
+class ProofInference(Inference):
+    """Keep audit standby separate from the draft path."""
+
+    def provider_choices(self, phase):
+        if phase == "plan":
+            return super().provider_choices(phase)
+        nvidia, groq = super().provider_choices("draft")
+        super_model = (nvidia[0], nvidia[1], "nvidia/nemotron-3.5-super-vl-120b-a12b", nvidia[3])
+        return (super_model, groq) if phase == "audit" else (super_model,)
 

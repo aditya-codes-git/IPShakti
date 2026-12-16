@@ -1,0 +1,1458 @@
+{
+  "environment": "local code, committed public FSSAI corpus and real providers",
+  "writes": "none; no database connection; synthetic turns exist only in process memory",
+  "scope": "Engineering and answer-relevance checks, not independent legal review.",
+  "results": [
+    {
+      "case": "definition",
+      "question": "1. “What is Ayurveda Aahara?”",
+      "status": "answered",
+      "checks": {
+        "no_repeated_question": true,
+        "checked_answer_present": true,
+        "no_unrelated_medicine_definition": true,
+        "fresh_retrieval": true
+      },
+      "resolved_question": "What is Ayurveda Aahara?\nCurrent user message (verbatim): 1. “What is Ayurveda Aahara?”",
+      "facts": {
+        "intended_use": "unknown",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {
+          "version": "conversation_v5",
+          "answer_version": "checked_issues_v7",
+          "product_id": "87023763-5284-4d9d-b48b-568a44022232",
+          "root_turn_id": null,
+          "source_turn_ids": [],
+          "fact_provenance": {},
+          "corrections": [],
+          "facts": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "jurisdiction": "India",
+          "legal_as_of": null,
+          "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+          "intent": "independent_question",
+          "resolution": "standalone",
+          "resolved_focus": "What is Ayurveda Aahara?",
+          "dialogue_kind": "legal",
+          "memory": {
+            "version": 1,
+            "subject": "1. “What is Ayurveda Aahara?”",
+            "focus": "What is Ayurveda Aahara?",
+            "user_statements": [
+              "1. “What is Ayurveda Aahara?”"
+            ],
+            "answered": [],
+            "facts": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "basis": "user_statements_only_not_legal_evidence"
+          },
+          "facts_used": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "evidence_basis": [
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 2 · PDF pages 15–15",
+              "provenance": {}
+            }
+          ],
+          "resolved_question_sha256": "4433de087ece98388025f2f7b133789a79d45967641c865925ff2157ed7766b0",
+          "basis_hash": "f98af4deae825efddb25768692db90b1d5d55509162a2014fc15d15edaf35eba"
+        },
+        "coverage": [
+          {
+            "id": "food_category",
+            "title": "Product category and recipe requirements",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              0
+            ],
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ]
+          }
+        ],
+        "facts_used": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "complex",
+          "preferred_provider": "groq",
+          "reasons": [
+            "multi_part_or_long_question"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "groq",
+          "capacity_fallback": false,
+          "question_intent": "legal_explanation",
+          "attempts": [
+            {
+              "provider": "groq",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "accepted"
+            },
+            {
+              "provider": "nvidia",
+              "stage": "support_check",
+              "attempt": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "model": "openai/gpt-oss-120b",
+          "quality_escalation": false,
+          "verification_provider": "nvidia",
+          "answer_completeness": "not_independently_assessed",
+          "input_language": "en",
+          "requested_language": "en",
+          "dialogue": {
+            "provider": "server",
+            "policy": "explicit_definition_v1",
+            "kind": "legal"
+          },
+          "context_policy": "conversation_v5",
+          "answer_version": "checked_issues_v7"
+        },
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara is defined as a food prepared in accordance with the recipes, ingredients, or processes described in the authoritative books of Ayurveda listed under ‘Schedule A’, including products with other botanical ingredients that follow the concept of Ayurveda Aahara, but it does not include Ayurvedic drugs, proprietary Ayurvedic medicines, cosmetics, narcotic or psychotropic substances, certain herbs, metal‑based Ayurvedic drugs, bhasma, pishti, or any other ingredients notified by the Authority.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 2 · PDF pages 15–15",
+            "text": "2. Definitions.- (a) “Act” means the Food Safety and Standards Act, 2006 (34 of 2006); (b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time. Explanation 1.- Food is defined under the Food Safety and Standards Act, 2006 (34 of 2006) and regulations made thereunder. Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations. Explanation 2.- Adoption of processes for cooking or preparation of Ayurveda Aahara specified or described in the Schedule A authoritative books for industrial scale manufacture and packing are permitted. Such adoptions shall be aimed to produce Ayurveda Aahara with quality and characteristics closely similar as specified in the books mentioned under Schedule A of th ese regulations. Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations. Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations. (c) “Food Authority” means the Food Safety and Standards Authority of In dia established under section 4 of the Act; (d) “Schedule” mean a schedule to these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          }
+        ],
+        "limitations": [
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "4ba21c72-a4aa-4525-97ff-5f1b2e9daa34",
+        "retrieval": {
+          "mode": "text_only",
+          "embedding_model": null,
+          "dimensions": null,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 0,
+          "topics": [
+            "food"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": false,
+          "knowledge_scope": "dated_snapshot",
+          "legal_as_of": null,
+          "policy": "issues_v1",
+          "issues": [
+            {
+              "id": "food_category",
+              "title": "Product category and recipe requirements",
+              "topic": "food",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+              ],
+              "missing_anchors": []
+            }
+          ],
+          "context_characters": 5767,
+          "context_limit": 18000,
+          "passage_limit": 8,
+          "deferred_issues": 0
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "provider_usage": [
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 999.0,
+          "x-ratelimit-remaining-tokens": 3422.0
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4202,
+          "output_tokens": 202,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1409,
+          "output_tokens": 19,
+          "characters": null
+        }
+      ],
+      "seconds": 2.3,
+      "passed": true
+    },
+    {
+      "case": "significance",
+      "question": "2. “What is the significance of it?”",
+      "status": "answered",
+      "checks": {
+        "no_repeated_question": true,
+        "checked_answer_present": true,
+        "no_unrelated_medicine_definition": true,
+        "fresh_retrieval": true
+      },
+      "resolved_question": "What aspect of Ayurveda Aahara are you interested in?\nCurrent user message (verbatim): 2. “What is the significance of it?”\nUser-supplied subject (not legal evidence; current facts supersede older details): 1. “What is Ayurveda Aahara?”",
+      "facts": {
+        "intended_use": "unknown",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {
+          "version": "conversation_v5",
+          "answer_version": "checked_issues_v7",
+          "product_id": "87023763-5284-4d9d-b48b-568a44022232",
+          "root_turn_id": "87023763-5284-4d9d-b48b-568a44022232",
+          "source_turn_ids": [
+            "87023763-5284-4d9d-b48b-568a44022232"
+          ],
+          "fact_provenance": {},
+          "corrections": [],
+          "facts": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "jurisdiction": "India",
+          "legal_as_of": null,
+          "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+          "intent": "followup",
+          "resolution": "resolved",
+          "resolved_focus": "What aspect of Ayurveda Aahara are you interested in?",
+          "dialogue_kind": "legal",
+          "memory": {
+            "version": 1,
+            "subject": "1. “What is Ayurveda Aahara?”",
+            "focus": "What aspect of Ayurveda Aahara are you interested in?",
+            "user_statements": [
+              "1. “What is Ayurveda Aahara?”",
+              "2. “What is the significance of it?”"
+            ],
+            "answered": [],
+            "facts": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "basis": "user_statements_only_not_legal_evidence"
+          },
+          "facts_used": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "evidence_basis": [
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 2 · PDF pages 15–15",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 3 · PDF pages 15–16",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 6 · PDF pages 16–16",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 7 · PDF pages 16–16",
+              "provenance": {}
+            }
+          ],
+          "resolved_question_sha256": "3e988fb7b00101d4e0e5a377f8825daaebad16f332a7c5d9831f50cfc070ea2a",
+          "basis_hash": "c78b37cfa9d817534cf2c81ab772bda1ca82b1b726ffb4d21ad5ca85f7ef7061"
+        },
+        "coverage": [
+          {
+            "id": "food",
+            "title": "Food requirements",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1"
+            ]
+          }
+        ],
+        "facts_used": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "normal",
+          "preferred_provider": "nvidia",
+          "reasons": [
+            "single_topic_explanation"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "question_intent": "legal_explanation",
+          "attempts": [
+            {
+              "provider": "nvidia",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "accepted"
+            },
+            {
+              "provider": "nvidia",
+              "stage": "support_check",
+              "attempt": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "quality_escalation": false,
+          "verification_provider": "nvidia",
+          "answer_completeness": "not_independently_assessed",
+          "input_language": "en",
+          "requested_language": "en",
+          "dialogue": {
+            "provider": "groq",
+            "attempts": [
+              {
+                "provider": "groq",
+                "outcome": "accepted"
+              }
+            ],
+            "kind": "legal"
+          },
+          "context_policy": "conversation_v5",
+          "answer_version": "checked_issues_v7"
+        },
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara is defined as a food prepared according to recipes, ingredients, or processes from authoritative Ayurveda books listed in Schedule A, including products with other botanical ingredients per the Aahara concept, but it excludes Ayurvedic drugs, proprietary Ayurvedic medicines, cosmetics, narcotic or psychotropic substances, herbs under Schedule E-1 of the Drug and Cosmetics Act, metals-based Ayurvedic drugs, bhasma or pishti, and any ingredients notified by the Authority.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          },
+          {
+            "text": "Food Business Operators must formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of the regulations.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+          },
+          {
+            "text": "No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "supporting_quote": "(2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months."
+          },
+          {
+            "text": "Vitamins, minerals, and amino acids may not be added to Ayurveda Aahara; however, natural vitamins and minerals present in the product may be declared on the label.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "supporting_quote": "(4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label."
+          },
+          {
+            "text": "Ayurveda Aahara must conform to the Food Safety and Standards (Packaging) Regulations, 2018.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1"
+            ],
+            "supporting_quote": "6. Packaging.- Ayurveda Aahara shall conform to the Food Safety and Standards (Packaging) Regulations, 2018."
+          },
+          {
+            "text": "No person shall manufacture, pack, sell, offer for sale, market, distribute, or import Ayurveda Aahara unless the product complies with all requirements laid down in these regulations.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1"
+            ],
+            "supporting_quote": "of Aurveda Ahara. - No person shall manufacture, pack, sell, offer for sale, market or otherwise distribute or import Ayurveda Aahara unless the product complies with the requirements laid down in these regulations."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 2 · PDF pages 15–15",
+            "text": "2. Definitions.- (a) “Act” means the Food Safety and Standards Act, 2006 (34 of 2006); (b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time. Explanation 1.- Food is defined under the Food Safety and Standards Act, 2006 (34 of 2006) and regulations made thereunder. Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations. Explanation 2.- Adoption of processes for cooking or preparation of Ayurveda Aahara specified or described in the Schedule A authoritative books for industrial scale manufacture and packing are permitted. Such adoptions shall be aimed to produce Ayurveda Aahara with quality and characteristics closely similar as specified in the books mentioned under Schedule A of th ese regulations. Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations. Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations. (c) “Food Authority” means the Food Safety and Standards Authority of In dia established under section 4 of the Act; (d) “Schedule” mean a schedule to these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 3 · PDF pages 15–16",
+            "text": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations. (2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months. (3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011. (4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label. (5) Food Business Operator may adopt the purity criteria for the ingredients as per the Food Safety and Standards Regulations or generally accepted by pharmacopoeias (namely, Indian Pharmacopoeia, Ayurvedic Pharmacopoeia of India, British Pharmacopoeia, United States Pharmacopoeia), or relevant BIS Specifications, or Quality Standards of Indian Medicinal Plants as published by Indian Council of Medical Research. The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 6 · PDF pages 16–16",
+            "text": "6. Packaging.- Ayurveda Aahara shall conform to the Food Safety and Standards (Packaging) Regulations, 2018.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 7 · PDF pages 16–16",
+            "text": "7. Restriction on sale, manufacture, et c. of Aurveda Ahara. - No person shall manufacture, pack, sell, offer for sale, market or otherwise distribute or import Ayurveda Aahara unless the product complies with the requirements laid down in these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          }
+        ],
+        "limitations": [
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "d394bf56-adde-4989-b0d4-5b6c600c7e8f",
+        "retrieval": {
+          "mode": "text_only",
+          "embedding_model": null,
+          "dimensions": null,
+          "passages": 6,
+          "fallback_reason": null,
+          "latency_ms": 0,
+          "topics": [
+            "food"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true,
+          "knowledge_scope": "dated_snapshot",
+          "legal_as_of": null,
+          "policy": "issues_v1",
+          "issues": [
+            {
+              "id": "food",
+              "title": "Food requirements",
+              "topic": "food",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                "fssai-aahara-b-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-1-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-7-1-phase1-v1"
+              ],
+              "missing_anchors": []
+            }
+          ],
+          "context_characters": 4733,
+          "context_limit": 18000,
+          "passage_limit": 8,
+          "deferred_issues": 0
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "provider_usage": [
+        {
+          "provider": "groq_language",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 986.0,
+          "x-ratelimit-remaining-tokens": 5755.0
+        },
+        {
+          "provider": "groq_language",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1873,
+          "output_tokens": 205,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4309,
+          "output_tokens": 434,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 2733,
+          "output_tokens": 34,
+          "characters": null
+        }
+      ],
+      "seconds": 10.29,
+      "passed": true
+    },
+    {
+      "case": "comparison",
+      "question": "3. “How is it different from Ayurvedic medicine?”",
+      "status": "answered",
+      "checks": {
+        "no_repeated_question": true,
+        "checked_answer_present": true,
+        "no_unrelated_medicine_definition": true,
+        "fresh_retrieval": true,
+        "both_frameworks_retrieved": true,
+        "both_frameworks_explained": true
+      },
+      "resolved_question": "What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”\nCurrent user message (verbatim): 3. “How is it different from Ayurvedic medicine?”\nUser-supplied subject (not legal evidence; current facts supersede older details): 1. “What is Ayurveda Aahara?”",
+      "facts": {
+        "intended_use": "unknown",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {
+          "version": "conversation_v5",
+          "answer_version": "checked_issues_v7",
+          "product_id": "87023763-5284-4d9d-b48b-568a44022232",
+          "root_turn_id": "8eda736b-4776-4dfb-ab0e-d158833f4622",
+          "source_turn_ids": [
+            "8eda736b-4776-4dfb-ab0e-d158833f4622"
+          ],
+          "fact_provenance": {},
+          "corrections": [],
+          "facts": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "jurisdiction": "India",
+          "legal_as_of": null,
+          "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+          "intent": "followup",
+          "resolution": "resolved",
+          "resolved_focus": "What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”",
+          "dialogue_kind": "legal",
+          "memory": {
+            "version": 1,
+            "subject": "1. “What is Ayurveda Aahara?”",
+            "focus": "What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”",
+            "user_statements": [
+              "1. “What is Ayurveda Aahara?”",
+              "2. “What is the significance of it?”",
+              "3. “How is it different from Ayurvedic medicine?”"
+            ],
+            "answered": [],
+            "facts": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "basis": "user_statements_only_not_legal_evidence"
+          },
+          "facts_used": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "evidence_basis": [
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 2 · PDF pages 15–15",
+              "provenance": {}
+            },
+            {
+              "id": "ayush-3-a-phase1-v1",
+              "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+              "locator": "Section 3(a) · PDF page 6",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 3 · PDF pages 15–16",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 9 · PDF pages 16–16",
+              "provenance": {}
+            },
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 6 · PDF pages 16–16",
+              "provenance": {}
+            }
+          ],
+          "resolved_question_sha256": "a02608b9ed07cc062b3f4cd0d84a564107b20214cfbdbb5f477945c5856fb964",
+          "basis_hash": "48eef5d28bdc517e375bf5634f97d6d6637ff4e738d060bf6009e865520fb463"
+        },
+        "coverage": [
+          {
+            "id": "food",
+            "title": "Food requirements",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+              "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1"
+            ]
+          },
+          {
+            "id": "ayush",
+            "title": "Medicine definitions",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              1
+            ],
+            "evidence_ids": [
+              "ayush-3-a-phase1-v1"
+            ]
+          }
+        ],
+        "facts_used": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "complex",
+          "preferred_provider": "groq",
+          "reasons": [
+            "multiple_legal_topics",
+            "multi_part_or_long_question"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": false,
+          "question_intent": "legal_explanation",
+          "attempts": [
+            {
+              "provider": "groq",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "verification_failed"
+            },
+            {
+              "provider": "nvidia",
+              "stage": "support_check",
+              "attempt": 1,
+              "outcome": "verification_failed"
+            },
+            {
+              "provider": "nvidia",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "accepted"
+            },
+            {
+              "provider": "nvidia",
+              "stage": "support_check",
+              "attempt": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "quality_escalation": true,
+          "verification_provider": "nvidia",
+          "answer_completeness": "not_independently_assessed",
+          "input_language": "en",
+          "requested_language": "en",
+          "dialogue": {
+            "provider": "groq",
+            "attempts": [
+              {
+                "provider": "groq",
+                "outcome": "accepted"
+              }
+            ],
+            "kind": "legal"
+          },
+          "context_policy": "conversation_v5",
+          "answer_version": "checked_issues_v7"
+        },
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara is defined as a food prepared according to Ayurveda authoritative books and does not include Ayurvedic drugs or proprietary Ayurvedic medicines, cosmetics, narcotic or psychotropic substances, herbs under Schedule E-1, metals-based Ayurvedic drugs, bhasma or pishti, or any other ingredients notified by the Authority.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          },
+          {
+            "text": "Ayurvedic drugs are defined as medicines intended for diagnosis, treatment, mitigation or prevention of disease, manufactured exclusively in accordance with authoritative Ayurveda formulae.",
+            "evidence_ids": [
+              "ayush-3-a-phase1-v1"
+            ],
+            "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+          },
+          {
+            "text": "The Ayurveda Aahara regulations exclude Ayurvedic drugs and proprietary Ayurvedic medicines and medicinal products from the Aahara category.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          },
+          {
+            "text": "Ayurveda Aahara may include other botanical ingredients in accordance with the concept of Ayurveda Aahara, but such products must not contain metals-based Ayurvedic drugs, bhasma, pishti, or herbs listed under Schedule E-1 of the Drug and Cosmetics Act.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          },
+          {
+            "text": "Health claims and disease risk reduction claims for Ayurveda Aahara categories must follow the requirements in Schedule B of the regulations and the Advertising and Claims Regulations, 2018.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1"
+            ],
+            "supporting_quote": "(2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations."
+          },
+          {
+            "text": "Food Business Operators must formulate Ayurveda Aahara according to categories and requirements in Schedule B and must not manufacture or sell Aahara intended for infants up to twenty-four months.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1"
+            ],
+            "supporting_quote": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations."
+          },
+          {
+            "text": "Ayurveda Aahara must conform to the Food Safety and Standards (Packaging) Regulations, 2018.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1"
+            ],
+            "supporting_quote": "6. Packaging.- Ayurveda Aahara shall conform to the Food Safety and Standards (Packaging) Regulations, 2018."
+          },
+          {
+            "text": "Ayurveda Aahara recipes and ingredients are specified in Schedule A of the authoritative books for promoting health or meeting physiological needs, including foods for consumption during or post specified diseases (pathya).",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations."
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 2 · PDF pages 15–15",
+            "text": "2. Definitions.- (a) “Act” means the Food Safety and Standards Act, 2006 (34 of 2006); (b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time. Explanation 1.- Food is defined under the Food Safety and Standards Act, 2006 (34 of 2006) and regulations made thereunder. Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations. Explanation 2.- Adoption of processes for cooking or preparation of Ayurveda Aahara specified or described in the Schedule A authoritative books for industrial scale manufacture and packing are permitted. Such adoptions shall be aimed to produce Ayurveda Aahara with quality and characteristics closely similar as specified in the books mentioned under Schedule A of th ese regulations. Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations. Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations. (c) “Food Authority” means the Food Safety and Standards Authority of In dia established under section 4 of the Act; (d) “Schedule” mean a schedule to these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "ayush-3-a-phase1-v1",
+            "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+            "locator": "Section 3(a) · PDF page 6",
+            "text": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;",
+            "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+            "jurisdiction": "India",
+            "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 3 · PDF pages 15–16",
+            "text": "3. General requirements.- (1) Food Business Operators shall formulate Ayurveda Aahara in accordance with the categories and requirements specified in Schedule B of these regulations. (2) No person shall manufacture or sell Ayurveda Aahara intended for administration to infants up to the age of twenty-four months. (3) The Food Business Operator shall manufacture Ayurveda Aahara in accordance with the Schedule 4 of th e Food Safety and Standards (Licensing and Registration of Food Businesses) Regulation, 2011. (4) No person shall add vitamins, minerals and amino acids to Ayurveda Aahara: Provided that natural vitamins and minerals if present in the Ayurveda Aahara may be declared on the label. (5) Food Business Operator may adopt the purity criteria for the ingredients as per the Food Safety and Standards Regulations or generally accepted by pharmacopoeias (namely, Indian Pharmacopoeia, Ayurvedic Pharmacopoeia of India, British Pharmacopoeia, United States Pharmacopoeia), or relevant BIS Specifications, or Quality Standards of Indian Medicinal Plants as published by Indian Council of Medical Research. The Food Business Operator shall provide information on the purity criteria adopted for ingredients at the time of licensing and any subsequent changes.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 9 · PDF pages 16–16",
+            "text": "9. Claim by Food Business Operator.- (1) Food Business Operator shall make claims in accordance with the Food Safety and Standards (Advertising and Claims) Regulations, 2018. (2) Health claims and Disease risk reduction claims for the different categories of Ayurveda Aahara and their approval process shall be in accordance with the requirements specified in Schedule B of these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 6 · PDF pages 16–16",
+            "text": "6. Packaging.- Ayurveda Aahara shall conform to the Food Safety and Standards (Packaging) Regulations, 2018.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          }
+        ],
+        "limitations": [
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          },
+          {
+            "label": "Ministry of Ayush · official portal",
+            "url": "https://ayush.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "9c2df3d7-54c5-403a-a726-7b7942c04121",
+        "retrieval": {
+          "mode": "text_only",
+          "embedding_model": null,
+          "dimensions": null,
+          "passages": 8,
+          "fallback_reason": null,
+          "latency_ms": 0,
+          "topics": [
+            "food",
+            "ayush"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true,
+          "knowledge_scope": "dated_snapshot",
+          "legal_as_of": null,
+          "policy": "issues_v1",
+          "issues": [
+            {
+              "id": "food",
+              "title": "Food requirements",
+              "topic": "food",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+                "fssai-aahara-b-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-3-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-9-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-1-1-phase1-v1",
+                "phase1-5f5de99bea8321a5f45a-screened-v1-6-1-phase1-v1"
+              ],
+              "missing_anchors": []
+            },
+            {
+              "id": "ayush",
+              "title": "Medicine definitions",
+              "topic": "ayush",
+              "evidence_ids": [
+                "ayush-3-h-phase1-v1",
+                "ayush-3-a-phase1-v1"
+              ],
+              "missing_anchors": []
+            }
+          ],
+          "context_characters": 5742,
+          "context_limit": 18000,
+          "passage_limit": 8,
+          "deferred_issues": 0
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "provider_usage": [
+        {
+          "provider": "groq_language",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 985.0,
+          "x-ratelimit-remaining-tokens": 5348.0
+        },
+        {
+          "provider": "groq_language",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 2016,
+          "output_tokens": 430,
+          "characters": null
+        },
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 998.0,
+          "x-ratelimit-remaining-tokens": 691.0
+        },
+        {
+          "provider": "groq",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4411,
+          "output_tokens": 228,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1695,
+          "output_tokens": 20,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 4855,
+          "output_tokens": 631,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 3483,
+          "output_tokens": 40,
+          "characters": null
+        }
+      ],
+      "seconds": 10.17,
+      "passed": true
+    },
+    {
+      "case": "simplification",
+      "question": "4. “Explain that in simple words.”",
+      "status": "answered",
+      "checks": {
+        "no_repeated_question": true,
+        "checked_answer_present": true,
+        "no_unrelated_medicine_definition": true,
+        "fresh_retrieval": true,
+        "both_frameworks_retrieved": true,
+        "both_frameworks_explained": true
+      },
+      "resolved_question": "Explain in simple everyday terms: What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”\nCurrent request: 4. “Explain that in simple words.”\nCurrent user message (verbatim): 4. “Explain that in simple words.”\nUser-supplied subject (not legal evidence; current facts supersede older details): 1. “What is Ayurveda Aahara?”",
+      "facts": {
+        "intended_use": "unknown",
+        "formulation_basis": "unknown",
+        "therapeutic_claims": "unknown"
+      },
+      "answer": {
+        "clarification_questions": [],
+        "context": {
+          "version": "conversation_v5",
+          "answer_version": "checked_issues_v7",
+          "product_id": "87023763-5284-4d9d-b48b-568a44022232",
+          "root_turn_id": "e976f314-7dc8-45a8-9579-678c90a50b46",
+          "source_turn_ids": [
+            "e976f314-7dc8-45a8-9579-678c90a50b46"
+          ],
+          "fact_provenance": {},
+          "corrections": [],
+          "facts": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "jurisdiction": "India",
+          "legal_as_of": null,
+          "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+          "intent": "followup",
+          "resolution": "resolved",
+          "resolved_focus": "Explain in simple everyday terms: What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”\nCurrent request: 4. “Explain that in simple words.”",
+          "dialogue_kind": "legal",
+          "memory": {
+            "version": 1,
+            "subject": "1. “What is Ayurveda Aahara?”",
+            "focus": "Explain in simple everyday terms: What aspect of Ayurveda Aahara are you interested in?\nCurrent request: 3. “How is it different from Ayurvedic medicine?”\nCurrent request: 4. “Explain that in simple words.”",
+            "user_statements": [
+              "2. “What is the significance of it?”",
+              "3. “How is it different from Ayurvedic medicine?”",
+              "4. “Explain that in simple words.”"
+            ],
+            "answered": [],
+            "facts": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "basis": "user_statements_only_not_legal_evidence"
+          },
+          "facts_used": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "evidence_basis": [
+            {
+              "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+              "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+              "locator": "Regulation 2 · PDF pages 15–15",
+              "provenance": {}
+            },
+            {
+              "id": "ayush-3-a-phase1-v1",
+              "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+              "locator": "Section 3(a) · PDF page 6",
+              "provenance": {}
+            }
+          ],
+          "resolved_question_sha256": "fdca5d391015423450d79e345290d422d45d1e529ff68faf8b2fc0a5e15fc206",
+          "basis_hash": "fd72723c443e962e8e9841c95ab42821e2d9d4d836aa6198fc96fa8c47b245ff"
+        },
+        "coverage": [
+          {
+            "id": "food_scope",
+            "title": "Purpose and scope of Ayurveda Aahara",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              0
+            ],
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ]
+          },
+          {
+            "id": "ayush",
+            "title": "Medicine definitions",
+            "status": "supported_points",
+            "note": "Verified points address this issue; exhaustive coverage and individual legal applicability are not certified.",
+            "claim_indices": [
+              1,
+              2
+            ],
+            "evidence_ids": [
+              "ayush-3-a-phase1-v1"
+            ]
+          }
+        ],
+        "facts_used": {
+          "intended_use": "unknown",
+          "formulation_basis": "unknown",
+          "therapeutic_claims": "unknown"
+        },
+        "fact_notes": [],
+        "review": null,
+        "language": "en",
+        "language_status": "original",
+        "routing": {
+          "difficulty": "complex",
+          "preferred_provider": "groq",
+          "reasons": [
+            "multiple_legal_topics",
+            "multi_part_or_long_question"
+          ],
+          "policy": "difficulty_rules_v1",
+          "used_provider": "nvidia",
+          "capacity_fallback": true,
+          "question_intent": "legal_explanation",
+          "attempts": [
+            {
+              "provider": "groq",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "capacity",
+              "http_status": 429
+            },
+            {
+              "provider": "nvidia",
+              "attempt": 1,
+              "stage": "generation",
+              "outcome": "accepted"
+            },
+            {
+              "provider": "nvidia",
+              "stage": "support_check",
+              "attempt": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "quality_escalation": false,
+          "verification_provider": "nvidia",
+          "answer_completeness": "not_independently_assessed",
+          "input_language": "en",
+          "requested_language": "en",
+          "dialogue": {
+            "provider": "groq",
+            "attempts": [
+              {
+                "provider": "groq",
+                "outcome": "accepted"
+              }
+            ],
+            "kind": "legal"
+          },
+          "context_policy": "conversation_v5",
+          "answer_version": "checked_issues_v7"
+        },
+        "status": "answered",
+        "message": "Source-backed orientation for your selected jurisdiction.",
+        "jurisdiction": "India",
+        "classification": {
+          "category": "Not yet classified",
+          "provisional": true,
+          "rationale": "Intended use is needed before selecting a product route.",
+          "missing_fields": [
+            "intended_use"
+          ]
+        },
+        "claims": [
+          {
+            "text": "Ayurveda Aahara is a food category that follows Ayurveda recipes and ingredients from authoritative books, but it is not an Ayurvedic drug or proprietary medicine, and it excludes items like bhasma, metals, and herbs listed under Schedule E-1 of the Drug and Cosmetics Act.",
+            "evidence_ids": [
+              "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+            ],
+            "supporting_quote": "(b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time."
+          },
+          {
+            "text": "Ayurvedic drugs are defined as medicines intended for diagnosing, treating, mitigating or preventing disease, manufactured exclusively according to formulae in authoritative Ayurveda books specified in the First Schedule of the Drugs and Cosmetics Act.",
+            "evidence_ids": [
+              "ayush-3-a-phase1-v1"
+            ],
+            "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+          },
+          {
+            "text": "The key difference is that Ayurveda Aahara is a food for dietary or physiological needs, while Ayurvedic drugs are intended for disease diagnosis, treatment, mitigation or prevention and are regulated as medicines under the Drugs and Cosmetics Act.",
+            "evidence_ids": [
+              "ayush-3-a-phase1-v1"
+            ],
+            "supporting_quote": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1",
+            "title": "FSSAI · Ayurveda Aahara Regulations, 2022 · regulations 1–14",
+            "locator": "Regulation 2 · PDF pages 15–15",
+            "text": "2. Definitions.- (a) “Act” means the Food Safety and Standards Act, 2006 (34 of 2006); (b) “Ayurveda Aahara” means a food prepared in accordance with the recipes or ingredients or processes as per method described in the authoritative books of Ayurveda listed under ‘Schedule A’ of these regulati ons including products which have other botanical ingredients in accordance with the concept of Ayurveda Aahar a but does not include Ayurvedic drugs or proprietary Ayurvedic medicines and medicinal products, cosmetics, narcotic or psychotropic substances, herbs listed under Schedule E-1 of Drug and Cosmetics Act, 1940 and the Drug and Cosmetics Rules, 1945, metals based Ayurvedic drugs or medicines, bhasma or pishti and any other ingredients notified by the Authority from time to time. Explanation 1.- Food is defined under the Food Safety and Standards Act, 2006 (34 of 2006) and regulations made thereunder. Recipes and ingredients specified in the Schedule A authoritative books for promoting health or to meet specific physiological needs, including those foods specified for consumption during or post specified diseases, disorders referred as pathya in Ayurveda are covered under these regulations. Explanation 2.- Adoption of processes for cooking or preparation of Ayurveda Aahara specified or described in the Schedule A authoritative books for industrial scale manufacture and packing are permitted. Such adoptions shall be aimed to produce Ayurveda Aahara with quality and characteristics closely similar as specified in the books mentioned under Schedule A of th ese regulations. Explanation 3.- Any packed food item used in day to day life for dietary purpose such as pulses, rice, flour, vegetable including other foods specified under Food Safety and Standards Regulations shall not be covered under these regulations unless otherwise they meet the provisions of these regulations. Minimally processed food items involving cleaning, polishing, dehusking, grading shall not fall under these regulations. (c) “Food Authority” means the Food Safety and Standards Authority of In dia established under section 4 of the Act; (d) “Schedule” mean a schedule to these regulations.",
+            "url": "https://stg-old.fssai.gov.in/upload/notifications/2022/05/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf",
+            "jurisdiction": "India",
+            "version": "Original notification 5 May 2022; English text; schedule tables excluded. Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+            "checked_on": "2026-12-07",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          },
+          {
+            "id": "ayush-3-a-phase1-v1",
+            "title": "AYUSH · Drugs and Cosmetics Act, 1940 · selected definitions",
+            "locator": "Section 3(a) · PDF page 6",
+            "text": "(a) \"Ayurvedic, Siddha or Unani drug\" includes all medicines intended for internal or external use for or in the diagnosis, treatment, mitigation or prevention of disease or disorder in human beings or animals, and manufactured exclusively in accordance with the formulae described in, the authoritative books of Ayurvedic, Siddha and Unani Tibb systems of medicine, specified in the First Schedule;",
+            "url": "https://ayush.gov.in/assets/pdf/quality_standards/Drugs-and-Cosmetics-Act-Rules.pdf",
+            "jurisdiction": "India",
+            "version": "Compilation through 31 December 2016; definitions only, not current licensing guidance",
+            "checked_on": "2026-12-03",
+            "review_status": "technical_checked",
+            "score": 0.0,
+            "provenance": {}
+          }
+        ],
+        "limitations": [
+          "Selected Ayurveda Aahara Regulations as notified 5 May 2022 and the separately cited September 2025 definition. Later amendments and actual product eligibility need separate checks. Schedule tables are not indexed.",
+          "Selected provisions from the AYUSH compilation through December 2016 are historical. Do not use them as current licensing requirements.",
+          "Citation IDs and quoted passages were checked automatically, followed by a fallible model-assisted support check. Legal interpretation and completeness still require independent review."
+        ],
+        "next_steps": [
+          {
+            "label": "FSSAI · official portal",
+            "url": "https://www.fssai.gov.in/"
+          },
+          {
+            "label": "Ministry of Ayush · official portal",
+            "url": "https://ayush.gov.in/"
+          }
+        ],
+        "evidence_status": "Partial · dated source snapshots",
+        "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+        "request_id": "dba563ec-419c-4787-81cb-0317c9e9db04",
+        "retrieval": {
+          "mode": "text_only",
+          "embedding_model": null,
+          "dimensions": null,
+          "passages": 3,
+          "fallback_reason": null,
+          "latency_ms": 0,
+          "topics": [
+            "food",
+            "ayush"
+          ],
+          "keyword_language": "en",
+          "cross_language_query": true,
+          "knowledge_scope": "dated_snapshot",
+          "legal_as_of": null,
+          "policy": "issues_v1",
+          "issues": [
+            {
+              "id": "food_scope",
+              "title": "Purpose and scope of Ayurveda Aahara",
+              "topic": "food",
+              "evidence_ids": [
+                "phase1-5f5de99bea8321a5f45a-screened-v1-2-1-phase1-v1"
+              ],
+              "missing_anchors": []
+            },
+            {
+              "id": "ayush",
+              "title": "Medicine definitions",
+              "topic": "ayush",
+              "evidence_ids": [
+                "ayush-3-h-phase1-v1",
+                "ayush-3-a-phase1-v1"
+              ],
+              "missing_anchors": []
+            }
+          ],
+          "context_characters": 3065,
+          "context_limit": 18000,
+          "passage_limit": 8,
+          "deferred_issues": 0
+        },
+        "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+      },
+      "provider_usage": [
+        {
+          "provider": "groq_language",
+          "operation": "response_headers",
+          "http_status": 200,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 984.0,
+          "x-ratelimit-remaining-tokens": 4116.0
+        },
+        {
+          "provider": "groq_language",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 2175,
+          "output_tokens": 245,
+          "characters": null
+        },
+        {
+          "provider": "groq",
+          "operation": "response_headers",
+          "http_status": 429,
+          "x-ratelimit-limit-requests": 1000.0,
+          "x-ratelimit-limit-tokens": 8000.0,
+          "x-ratelimit-remaining-requests": 998.0,
+          "x-ratelimit-remaining-tokens": 2135.0,
+          "retry-after": 9.0
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 3261,
+          "output_tokens": 283,
+          "characters": null
+        },
+        {
+          "provider": "nvidia",
+          "operation": "response_headers",
+          "http_status": 200
+        },
+        {
+          "provider": "nvidia",
+          "operation": "generation",
+          "http_status": 200,
+          "input_tokens": 1907,
+          "output_tokens": 25,
+          "characters": null
+        }
+      ],
+      "seconds": 4.92,
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

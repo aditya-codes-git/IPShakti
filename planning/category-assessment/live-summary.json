@@ -1,0 +1,146 @@
+{
+  "scope": "Latest completed scenario results across focused local development runs and revisions; not a single final-release holdout or independent legal review.",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "case": "unfamiliar-food",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "checked_at": "2026-12-12T10:48:21.062230+00:00",
+      "code_sha256": "155a0782176b1808492f6e024b2b1e74429ff1760f2576db932a6ef0090fa743",
+      "source_report": "live-unfamiliar-food.json",
+      "turn_statuses": [
+        "answered",
+        "answered"
+      ],
+      "language_statuses": [
+        "original",
+        "original"
+      ]
+    },
+    {
+      "case": "unfamiliar-cosmetic",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "checked_at": "2026-12-12T10:49:50.052267+00:00",
+      "code_sha256": "155a0782176b1808492f6e024b2b1e74429ff1760f2576db932a6ef0090fa743",
+      "source_report": "live-unfamiliar-cosmetic-new-formulation-purified-material-nutraceutical-unfamiliar-hinglish.json",
+      "turn_statuses": [
+        "abstained",
+        "abstained"
+      ],
+      "language_statuses": [
+        "original",
+        "original"
+      ]
+    },
+    {
+      "case": "nutraceutical",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "checked_at": "2026-12-12T10:55:18.885091+00:00",
+      "code_sha256": "58d9cb7bf36468440b8deaa445cff66219aafff4f235c5f06ed235a7166059a4",
+      "source_report": "live-nutraceutical-unfamiliar-hinglish.json",
+      "turn_statuses": [
+        "abstained",
+        "abstained"
+      ],
+      "language_statuses": [
+        "original",
+        "original"
+      ]
+    },
+    {
+      "case": "unfamiliar-hinglish",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true,
+        "hinglish_preserved": true
+      },
+      "checked_at": "2026-12-12T10:58:32.662641+00:00",
+      "code_sha256": "ced1bfd52733fdfa4881a3f426e0aa02876fa5529a6537099d47efd2b72bdede",
+      "source_report": "live-unfamiliar-hinglish.json",
+      "turn_statuses": [
+        "answered",
+        "answered"
+      ],
+      "language_statuses": [
+        "translation_unavailable",
+        "translated_checked"
+      ]
+    },
+    {
+      "case": "new-formulation",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "checked_at": "2026-12-12T10:49:50.052267+00:00",
+      "code_sha256": "155a0782176b1808492f6e024b2b1e74429ff1760f2576db932a6ef0090fa743",
+      "source_report": "live-unfamiliar-cosmetic-new-formulation-purified-material-nutraceutical-unfamiliar-hinglish.json",
+      "turn_statuses": [
+        "answered",
+        "answered"
+      ],
+      "language_statuses": [
+        "original",
+        "original"
+      ]
+    },
+    {
+      "case": "purified-material",
+      "passed": true,
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "checked_at": "2026-12-12T10:49:50.052267+00:00",
+      "code_sha256": "155a0782176b1808492f6e024b2b1e74429ff1760f2576db932a6ef0090fa743",
+      "source_report": "live-unfamiliar-cosmetic-new-formulation-purified-material-nutraceutical-unfamiliar-hinglish.json",
+      "turn_statuses": [
+        "answered",
+        "answered"
+      ],
+      "language_statuses": [
+        "original",
+        "original"
+      ]
+    }
+  ],
+  "active_new_source_passages": 0,
+  "limitations": [
+    "Some categories correctly abstain for missing active evidence.",
+    "A checked-English translation fallback remains in a Hinglish turn.",
+    "Earlier connection stalls and provider failures remain in raw reports."
+  ]
+}

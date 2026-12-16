@@ -1,0 +1,604 @@
+{
+  "checked_at": "2026-12-12T10:55:18.885091+00:00",
+  "code_sha256": "58d9cb7bf36468440b8deaa445cff66219aafff4f235c5f06ed235a7166059a4",
+  "scope": "Local code, real configured providers and read-only active staging evidence; synthetic conversations only.",
+  "review": "Development contract checks, not independent legal review or untouched holdout results.",
+  "expected_cases": 2,
+  "results": [
+    {
+      "case": "nutraceutical",
+      "checks": {
+        "no_unnecessary_intake": true,
+        "context_retained": true,
+        "use_retained": true,
+        "basis_retained": true,
+        "no_provider_outage": true
+      },
+      "passed": true,
+      "turns": [
+        {
+          "question": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+          "status": "abstained",
+          "resolved_question": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?\nCurrent user message (verbatim): I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+          "facts": {
+            "intended_use": "food",
+            "formulation_basis": "new",
+            "therapeutic_claims": "no"
+          },
+          "answer": {
+            "clarification_questions": [],
+            "context": {
+              "version": "conversation_v5",
+              "answer_version": "checked_issues_v9",
+              "product_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {
+                "intended_use": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                },
+                "formulation_basis": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                },
+                "therapeutic_claims": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                }
+              },
+              "corrections": [],
+              "facts": {
+                "intended_use": "food",
+                "formulation_basis": "new",
+                "therapeutic_claims": "no"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "resolved_focus": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+              "dialogue_kind": "legal",
+              "memory": {
+                "version": 1,
+                "subject": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+                "focus": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+                "user_statements": [
+                  "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?"
+                ],
+                "answered": [],
+                "facts": {
+                  "intended_use": "food",
+                  "formulation_basis": "new",
+                  "therapeutic_claims": "no"
+                },
+                "basis": "user_statements_only_not_legal_evidence"
+              },
+              "facts_used": {
+                "intended_use": "food",
+                "formulation_basis": "new",
+                "therapeutic_claims": "no"
+              },
+              "evidence_basis": [],
+              "resolved_question_sha256": "bb8b5e1735b02a4531e4abb223c24c991eb543f047a80c0ff75813429118b94e",
+              "basis_hash": "3345ef149aa504687161b0055baf96f678250d12813b56efbf9a98e18b3e63d6"
+            },
+            "coverage": [
+              {
+                "id": "food_nutraceutical",
+                "title": "Nutraceutical category requirements",
+                "status": "coverage_gap",
+                "note": "No suitable passage for this issue was selected within the current source and context limits.",
+                "claim_indices": [],
+                "evidence_ids": []
+              }
+            ],
+            "facts_used": {
+              "intended_use": "food",
+              "formulation_basis": "new",
+              "therapeutic_claims": "no"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "product_specific_application",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": null,
+              "capacity_fallback": false,
+              "assessment": {
+                "task": "provisional_product_assessment",
+                "research_path": "nutraceutical",
+                "user_reported_facts": {
+                  "intended_use": "food",
+                  "formulation_basis": "new",
+                  "therapeutic_claims": "no"
+                },
+                "requirements": [
+                  "Explain the governing criteria only from supplied issue evidence.",
+                  "Separate the user statement from proof that every legal criterion is met.",
+                  "Preserve intended use, formulation method, exceptions and missing evidence.",
+                  "Do not equate a new Ayurvedic formulation with a new-drug category in another regime without evidence establishing applicability.",
+                  "Identify unresolved requirements and relevant official next steps.",
+                  "Do not infer a category from the product name, botanical ingredients or a similar recipe."
+                ],
+                "unknown_facts": [],
+                "decision_boundary": "No approval, eligibility, licence or patentability determination."
+              },
+              "question_intent": "legal_explanation",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "clarification_gate": "decisive_facts_complete_v1",
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v5",
+              "answer_version": "checked_issues_v9"
+            },
+            "status": "abstained",
+            "message": "No suitable evidence was retrieved for this question.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Ayurveda Aahara / food candidate",
+              "provisional": true,
+              "rationale": "Food use requires a separate check of Ayurveda Aahara eligibility versus other food or nutraceutical requirements; this corpus does not establish that eligibility.",
+              "missing_fields": []
+            },
+            "claims": [],
+            "evidence": [],
+            "limitations": [
+              "The limited corpus cannot support an answer. A missing reviewed version does not mean no legal rule exists."
+            ],
+            "next_steps": [],
+            "evidence_status": "Insufficient",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "c7c96682-74c1-4266-91fc-2ed8b99cd342",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 0,
+              "fallback_reason": null,
+              "latency_ms": 4203,
+              "topics": [
+                "food"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": false,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "food_nutraceutical",
+                  "title": "Nutraceutical category requirements",
+                  "topic": "food",
+                  "evidence_ids": [],
+                  "required_concepts": [
+                    "nutraceutical"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 0,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "seconds": 6.27,
+          "provider_usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 946.0,
+              "x-ratelimit-remaining-tokens": 5415.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2041,
+              "output_tokens": 461,
+              "characters": null
+            }
+          ]
+        },
+        {
+          "question": "Which source criteria are missing?",
+          "status": "abstained",
+          "resolved_question": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?\nCurrent request: Which source criteria are missing?\nCurrent user message (verbatim): Which source criteria are missing?",
+          "facts": {
+            "intended_use": "food",
+            "formulation_basis": "new",
+            "therapeutic_claims": "no"
+          },
+          "answer": {
+            "clarification_questions": [],
+            "context": {
+              "version": "conversation_v5",
+              "answer_version": "checked_issues_v9",
+              "product_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+              "root_turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+              "source_turn_ids": [
+                "268c6540-d4b9-4662-8777-c5e0361dd6b4"
+              ],
+              "fact_provenance": {
+                "intended_use": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                },
+                "formulation_basis": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                },
+                "therapeutic_claims": {
+                  "turn_id": "268c6540-d4b9-4662-8777-c5e0361dd6b4",
+                  "source": "explicit_question",
+                  "uncertainty": "interpreted_not_confirmed"
+                }
+              },
+              "corrections": [],
+              "facts": {
+                "intended_use": "food",
+                "formulation_basis": "new",
+                "therapeutic_claims": "no"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "followup",
+              "resolution": "resolved",
+              "resolved_focus": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?\nCurrent request: Which source criteria are missing?",
+              "dialogue_kind": "legal",
+              "memory": {
+                "version": 1,
+                "subject": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+                "focus": "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?\nCurrent request: Which source criteria are missing?",
+                "user_statements": [
+                  "I make Study-610969 as food using a new formulation, with no health claims. Which nutraceutical category requirements should I check?",
+                  "Which source criteria are missing?"
+                ],
+                "answered": [],
+                "facts": {
+                  "intended_use": "food",
+                  "formulation_basis": "new",
+                  "therapeutic_claims": "no"
+                },
+                "basis": "user_statements_only_not_legal_evidence"
+              },
+              "facts_used": {
+                "intended_use": "food",
+                "formulation_basis": "new",
+                "therapeutic_claims": "no"
+              },
+              "evidence_basis": [],
+              "resolved_question_sha256": "e889027472f2df69ef3f03a5c74898364b424dc5e28211066462e061db8e5187",
+              "basis_hash": "0612d348acdc3ed6dfd94f828d0fad2cd3da9b284f68290a9951781c42a83c03"
+            },
+            "coverage": [
+              {
+                "id": "food_nutraceutical",
+                "title": "Nutraceutical category requirements",
+                "status": "coverage_gap",
+                "note": "No suitable passage for this issue was selected within the current source and context limits.",
+                "claim_indices": [],
+                "evidence_ids": []
+              }
+            ],
+            "facts_used": {
+              "intended_use": "food",
+              "formulation_basis": "new",
+              "therapeutic_claims": "no"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "en",
+            "language_status": "original",
+            "routing": {
+              "difficulty": "complex",
+              "preferred_provider": "groq",
+              "reasons": [
+                "product_specific_application",
+                "multi_part_or_long_question"
+              ],
+              "policy": "difficulty_rules_v1",
+              "used_provider": null,
+              "capacity_fallback": false,
+              "assessment": {
+                "task": "provisional_product_assessment",
+                "research_path": "nutraceutical",
+                "user_reported_facts": {
+                  "intended_use": "food",
+                  "formulation_basis": "new",
+                  "therapeutic_claims": "no"
+                },
+                "requirements": [
+                  "Explain the governing criteria only from supplied issue evidence.",
+                  "Separate the user statement from proof that every legal criterion is met.",
+                  "Preserve intended use, formulation method, exceptions and missing evidence.",
+                  "Do not equate a new Ayurvedic formulation with a new-drug category in another regime without evidence establishing applicability.",
+                  "Identify unresolved requirements and relevant official next steps.",
+                  "Do not infer a category from the product name, botanical ingredients or a similar recipe."
+                ],
+                "unknown_facts": [],
+                "decision_boundary": "No approval, eligibility, licence or patentability determination."
+              },
+              "question_intent": "legal_explanation",
+              "input_language": "en",
+              "requested_language": "en",
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "legal"
+              },
+              "context_policy": "conversation_v5",
+              "answer_version": "checked_issues_v9"
+            },
+            "status": "abstained",
+            "message": "No suitable evidence was retrieved for this question.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Ayurveda Aahara / food candidate",
+              "provisional": true,
+              "rationale": "Food use requires a separate check of Ayurveda Aahara eligibility versus other food or nutraceutical requirements; this corpus does not establish that eligibility.",
+              "missing_fields": []
+            },
+            "claims": [],
+            "evidence": [],
+            "limitations": [
+              "The limited corpus cannot support an answer. A missing reviewed version does not mean no legal rule exists."
+            ],
+            "next_steps": [],
+            "evidence_status": "Insufficient",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "6419571f-5509-4d81-b5da-4f4a1427dbaa",
+            "retrieval": {
+              "mode": "cloudflare_hybrid",
+              "embedding_model": "@cf/baai/bge-m3",
+              "dimensions": 1024,
+              "passages": 0,
+              "fallback_reason": null,
+              "latency_ms": 2156,
+              "topics": [
+                "food"
+              ],
+              "keyword_language": "en",
+              "cross_language_query": true,
+              "knowledge_scope": "dated_snapshot",
+              "legal_as_of": null,
+              "policy": "issues_v1",
+              "issues": [
+                {
+                  "id": "food_nutraceutical",
+                  "title": "Nutraceutical category requirements",
+                  "topic": "food",
+                  "evidence_ids": [],
+                  "required_concepts": [
+                    "nutraceutical"
+                  ],
+                  "missing_anchors": []
+                }
+              ],
+              "context_characters": 0,
+              "context_limit": 18000,
+              "passage_limit": 8,
+              "deferred_issues": 0
+            },
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "seconds": 3.82,
+          "provider_usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 945.0,
+              "x-ratelimit-remaining-tokens": 3538.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2221,
+              "output_tokens": 200,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unfamiliar-hinglish",
+      "checks": {
+        "no_unnecessary_intake": false,
+        "hinglish_preserved": true
+      },
+      "passed": false,
+      "turns": [
+        {
+          "question": "Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?",
+          "status": "clarification",
+          "resolved_question": "What is the regulatory definition of Ayurveda Aahara?\nCurrent user message (verbatim): Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?",
+          "facts": {
+            "intended_use": "unknown",
+            "formulation_basis": "unknown",
+            "therapeutic_claims": "unknown"
+          },
+          "answer": {
+            "clarification_questions": [
+              {
+                "id": "q1",
+                "question": "Product Study-896611 ka roop kya hai? (e.g., powder, liquid, tablet, etc.)",
+                "options": [
+                  "Powder",
+                  "Liquid",
+                  "Tablet",
+                  "Other"
+                ]
+              },
+              {
+                "id": "q2",
+                "question": "Is product ka intended use kya hai? (e.g., food, medicine, cosmetic, research)",
+                "options": [
+                  "Food",
+                  "Medicine",
+                  "Cosmetic",
+                  "Research"
+                ]
+              },
+              {
+                "id": "q3",
+                "question": "Kya aapko pata hai ki recipe kis Ayurvedic kitab se li gayi hai?",
+                "options": [
+                  "Yes",
+                  "No"
+                ]
+              }
+            ],
+            "context": {
+              "version": "conversation_v5",
+              "answer_version": "checked_issues_v9",
+              "product_id": "31154696-8140-48f8-bcd8-e700ec03735f",
+              "root_turn_id": null,
+              "source_turn_ids": [],
+              "fact_provenance": {},
+              "corrections": [],
+              "facts": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "jurisdiction": "India",
+              "legal_as_of": null,
+              "source_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+              "intent": "independent_question",
+              "resolution": "standalone",
+              "dialogue_kind": "clarify",
+              "subject_question": "Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?",
+              "memory": {
+                "version": 1,
+                "subject": "Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?",
+                "focus": "Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?",
+                "user_statements": [
+                  "Mera product Study-896611 hai. Main ise food ke taur par bechna chahta hoon, koi health claim nahi hai. Recipe kis kitab se hai pata nahi. Ayurveda Aahara bolne se pehle kya check karun?"
+                ],
+                "answered": [],
+                "facts": {
+                  "intended_use": "unknown",
+                  "formulation_basis": "unknown",
+                  "therapeutic_claims": "unknown"
+                },
+                "basis": "user_statements_only_not_legal_evidence"
+              },
+              "facts_used": {
+                "intended_use": "unknown",
+                "formulation_basis": "unknown",
+                "therapeutic_claims": "unknown"
+              },
+              "evidence_basis": [],
+              "resolved_question_sha256": "614e7a59db17c44b5678682481b5ce8e34d66f1380f7bfc26fb793408c567426",
+              "basis_hash": "62def28380dbfe2299031cb32cd2dd9c664ecaeefa295f9aaee70e3c7c888bdc"
+            },
+            "coverage": [],
+            "facts_used": {
+              "intended_use": "unknown",
+              "formulation_basis": "unknown",
+              "therapeutic_claims": "unknown"
+            },
+            "fact_notes": [],
+            "review": null,
+            "language": "hi-Latn",
+            "language_status": "original",
+            "routing": {
+              "dialogue": {
+                "provider": "groq",
+                "attempts": [
+                  {
+                    "provider": "groq",
+                    "outcome": "accepted"
+                  }
+                ],
+                "kind": "clarify"
+              },
+              "context_policy": "conversation_v5",
+              "answer_version": "checked_issues_v9"
+            },
+            "status": "clarification",
+            "message": "Aage jawab dene ke liye product ki thodi aur details chahiye. Neeche diye sawalon ka jawab dein.",
+            "jurisdiction": "India",
+            "classification": {
+              "category": "Not yet classified",
+              "provisional": true,
+              "rationale": "Intended use is needed before selecting a product route.",
+              "missing_fields": [
+                "intended_use"
+              ]
+            },
+            "claims": [],
+            "evidence": [],
+            "limitations": [],
+            "next_steps": [],
+            "evidence_status": "Not applicable — awaiting user details",
+            "corpus_release": "ipshakti-phase1-2026-12-07-cloudflare-v1",
+            "request_id": "b75a5155-00eb-4540-98cc-554e2096b9b3",
+            "retrieval": {},
+            "disclaimer": "Information for orientation, not legal advice. Classification is provisional; the indexed sources are limited and have not received independent legal review."
+          },
+          "seconds": 1.96,
+          "provider_usage": [
+            {
+              "provider": "groq_language",
+              "operation": "response_headers",
+              "http_status": 200,
+              "x-ratelimit-limit-requests": 1000.0,
+              "x-ratelimit-limit-tokens": 8000.0,
+              "x-ratelimit-remaining-requests": 944.0,
+              "x-ratelimit-remaining-tokens": 1825.0
+            },
+            {
+              "provider": "groq_language",
+              "operation": "generation",
+              "http_status": 200,
+              "input_tokens": 2087,
+              "output_tokens": 242,
+              "characters": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "passed": 1
+}

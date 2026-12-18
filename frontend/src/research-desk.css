@@ -361,3 +361,28 @@ aside.evidence-reader { flex: none; max-width: 54%; }
 .reader-zoom { display: flex; align-items: center; justify-content: end; margin-bottom: 6px; font-size: 13px; }
 .reader-body .reader-zoom h3 { margin: 0 auto 0 6px; }
 .reader-zoom button { min-width: 40px; height: 38px; }
+
+/* Home gives the question priority; subjects remain lightweight entry points. */
+.native-app .native-home .native-hero { padding-bottom: 26px; }
+.native-app .native-home .native-hero>.intelligence-symbol { width: 50px; height: 50px; margin-bottom: 18px; }
+.native-app .native-home .native-hero p { font-size: 15px; }
+.native-app .native-home .native-entry-points {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 26px 0 0;
+}
+.native-app .native-home .native-entry-points>button {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted-foreground); font-size: 13px; line-height: 1.5;
+}
+.native-app .native-home .native-entry-points>button svg { flex: none; }
+.native-app .native-home .native-entry-points>button:hover { background: var(--hover); color: var(--foreground); }
+.native-app .native-home .native-continue { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--border); }
+.native-app .home-composer-notes { gap: 4px 18px; padding-top: 12px; }
+@media(max-width:600px) {
+  .native-app .native-home .native-hero { padding-bottom: 22px; }
+  .native-app .native-home .native-hero>.intelligence-symbol { width: 38px; height: 38px; margin-bottom: 12px; }
+  .native-app .native-home .native-entry-points { gap: 4px 8px; margin-top: 20px; }
+  .native-app .native-home .native-entry-points>button { min-height: 44px; padding: 8px; font-size: 12px; }
+  .native-app .native-home .native-continue { margin-top: 26px; padding-top: 20px; }
+}

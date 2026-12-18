@@ -77,12 +77,31 @@
 .conversation-view>.desk-surface { background: var(--native-conversation); }
 .desk-toolbar { --toolbar-control-border: var(--control-border); display: flex; align-items: center; flex: 0 0 44px; min-width: 0; gap: 12px; background: var(--sidebar); }
 .desk-toolbar .desk-tabs { flex: 1; min-width: 0; align-self: stretch; }
-.native-app .desk-toolbar .topbar-actions { flex-shrink: 0; gap: 8px; padding-right: 12px; }
-.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.native-app .desk-toolbar .topbar-actions>button { border: 1px solid var(--toolbar-control-border); background: var(--surface-elevated); color: var(--foreground); border-radius: 10px; height: 32px; min-height: 32px; }
-.native-app .desk-toolbar .topbar-actions>button { width: 34px; }
-.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger]:hover,.native-app .desk-toolbar .topbar-actions>button:hover { background: var(--hover); }
-.dark .desk-toolbar { --toolbar-control-border: color-mix(in srgb,var(--muted-foreground) 65%,var(--border)); }
-.dark .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.dark .native-app .desk-toolbar .topbar-actions>button { background: var(--muted); }
+.native-app .desk-toolbar .topbar-actions {
+  flex-shrink: 0; gap: 2px; margin-right: 12px; padding: 3px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: color-mix(in srgb, var(--native-canvas) 75%, var(--sidebar));
+}
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],
+.native-app .desk-toolbar .topbar-actions>button {
+  border: 0; background: transparent; box-shadow: none; color: var(--foreground);
+  border-radius: 8px; height: 36px !important; min-height: 36px;
+  font-size: 12px; font-weight: 500; gap: 7px;
+}
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger] {
+  width: auto; max-width: 164px; min-width: 0; padding-inline: 10px;
+}
+.native-app .desk-toolbar .topbar-actions [data-slot=select-value] { flex: 1; }
+.native-app .desk-toolbar .topbar-actions>button {
+  width: 38px; margin-left: 4px; position: relative;
+}
+.native-app .desk-toolbar .topbar-actions>button::before {
+  content: ''; position: absolute; left: -4px; height: 18px; width: 1px; background: var(--border);
+}
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger]:hover,
+.native-app .desk-toolbar .topbar-actions>button:hover { background: var(--hover); }
+.native-app .desk-toolbar .topbar-actions [data-state=open] { background: var(--native-selected); }
+.research-control-icon { color: var(--muted-foreground); }
 .desk-tabs { display: flex; align-items: end; flex: 0 0 38px; gap: 4px; overflow-x: auto; padding: 5px 14px 0; background: var(--sidebar); scrollbar-width: none; }
 .desk-tabs::-webkit-scrollbar { display: none; }
 .desk-tab { display: flex; flex: 0 0 auto; align-items: center; border-radius: 8px 8px 0 0; color: var(--muted-foreground); max-width: 210px; min-height: 33px; }
@@ -161,9 +180,9 @@
 @media(max-width:600px) {
   .desk-toolbar { min-height: 48px; gap: 4px; }
   .desk-toolbar .desk-tabs { padding-left: 8px; padding-right: 0; }
-  .native-app .desk-toolbar .topbar-actions { gap: 6px; padding-right: 8px; }
-  .native-app .desk-toolbar .answer-language-select { width: 94px; max-width: 94px; }
-  .native-app .desk-toolbar .jurisdiction-select { width: 100px; }
+  .native-app .desk-toolbar .topbar-actions { margin-right: 8px; }
+
+
   .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],.native-app .desk-toolbar .topbar-actions>button { height: 40px; min-height: 40px; }
   .native-app .chat-header { --native-header-height: 56px; }
   .native-app .topbar,.native-app.chat-started .topbar { display: flex; height: 56px; min-height: 56px; padding-block: 8px; }
@@ -262,8 +281,6 @@
   border-radius: 14px;
 }
 .native-app .native-entry-points > button:hover { border-color: var(--ring); }
-.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger],
-.native-app .desk-toolbar .topbar-actions > button { border-radius: 10px; height: 34px; }
 .native-app .assistant-body > .notice:not([role]) {
   font-size: 13px;
   line-height: 1.5;

@@ -150,7 +150,11 @@ try {
   assert.ok(tools.x<button.x&&tools.y+tools.height<=composer.y+composer.height&&button.x+button.width<=composer.x+composer.width);
   assert.ok(button.y+button.height<=composer.y+composer.height,'Start Research fits unchanged composer');
   assert.equal(await page.locator('.home-composer .native-start-research [data-glass-drop]').evaluate(e=>getComputedStyle(e).borderRadius),'50%');
-  await screenshot(page,width+'-light.png');await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await page.waitForTimeout(900);await screenshot(page,width+'-dark.png');
+  await screenshot(page,width+'-light.png');
+  if(width<=600) await page.getByRole('button',{name:'Research settings'}).click();
+  await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();
+  if(width<=600) await page.keyboard.press('Escape');
+  await page.waitForTimeout(900);await screenshot(page,width+'-dark.png');
   const dark=await page.locator('.composer').evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {width:r.width,height:r.height,padding:s.padding,radius:s.borderRadius}});assert.equal(before.width,dark.width);assert.equal(before.height,dark.height);assert.equal(before.padding,dark.padding);assert.equal(before.radius,dark.radius);
   if(width===1440){await page.locator('#question').fill('What is Ayurveda Aahara?');const submitted=submissions.length;await page.getByRole('button',{name:'Start Research',exact:true}).click();await page.waitForTimeout(250);assert.equal(submissions.length,submitted);
    await page.waitForFunction(()=>document.documentElement.hasAttribute('data-sweep'),{},{timeout:15000});await screenshot(page,'wave.png');await page.locator('.claim').first().waitFor();await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-sweep'),{},{timeout:15000});assert.equal(submissions.length,submitted+1);await screenshot(page,'conversation.png');}

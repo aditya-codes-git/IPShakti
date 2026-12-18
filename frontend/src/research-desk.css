@@ -29,7 +29,25 @@
 .home-composer-notes { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; padding: 11px 7px 0; }
 .home-composer-notes .privacy-hint { flex-shrink: 0; font-size: 11px; line-height: 1.7; }
 .home-composer-notes .disclaimer { padding: 0; }
-@media(max-width:600px) { .native-home .home-composer { min-height: 194px; } }
+@media(max-width:600px) {
+  .native-home .home-composer { min-height: 138px; height: auto !important; }
+  .native-home .home-composer .composer-actions { flex-wrap: wrap; gap: 6px; }
+  .native-home .home-composer-tools > button { width: 44px; height: 44px; }
+  .native-home .native-hero { padding-bottom: 16px; }
+  .native-home .native-hero p { line-height: 1.45; }
+  .native-home .native-hero h1 { font-size: clamp(26px, 8vw, 32px); }
+  .native-app .native-home { padding: 10px 14px 24px; }
+  .native-app .disclaimer { font-size: 11px; line-height: 1.4; }
+  .native-app .native-entry-points small { font-size: 12px; }
+  .native-app .native-entry-points strong { font-size: 14px; }
+  .native-app .native-entry-points > button { padding: 12px; overflow-wrap: anywhere; }
+  .native-inspector[data-slot=sheet-content] { top: 0; height: 100dvh; border-radius: 0; }
+}
+@media(max-width:370px) {
+  .native-home .home-composer .composer-actions { justify-content: center; }
+  .native-home .home-composer-tools { width: 100%; }
+  .native-home .native-hero .intelligence-symbol { width: 38px; height: 38px; margin-bottom: 6px; }
+}
 .native-search-trigger { margin: 10px 0 12px; min-height: 40px; padding: 9px 12px; font-size: 14px; }
 .native-navigation { gap: 3px; }
 .native-navigation>button { min-height: 40px; padding: 9px 12px; gap: 12px; font-size: 14px; line-height: 1.5; font-weight: 450; }
@@ -161,3 +179,66 @@
   .mobile-sidebar .desk-session-heading>button,.mobile-sidebar .desk-session-children>button,.mobile-sidebar .desk-sessions .desk-recent-chat { min-height: 44px; font-size: 13px; }
   .mobile-sidebar .native-navigation>button { min-height: 44px; font-size: 14px; }
 }
+
+@media (max-width:600px) {
+  .native-app .desk-toolbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+    min-height: 60px;
+    padding: 4px 10px;
+    gap: 4px;
+    background: var(--native-canvas);
+    border-bottom: 1px solid var(--border);
+  }
+  .phone-action, .desk-toolbar .account-trigger-compact {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+  }
+  .phone-switcher { flex: 1; min-width: 0; text-align: left; padding: 4px; }
+  .phone-switcher span { display: flex; align-items: center; gap: 5px; }
+  .phone-switcher strong, .phone-switcher small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .phone-switcher strong { font-size: 15px; font-weight: 600; }
+  .phone-switcher svg { flex: none; color: var(--muted-foreground); }
+  .phone-switcher small { font-size: 12px; color: var(--native-blue); }
+  .phone-action:active, .phone-switcher:active { background: var(--muted); }
+}
+.phone-sheet[data-slot=sheet-content] {
+  border-radius: 22px 22px 0 0;
+  max-height: 80dvh;
+  padding: 6px 16px max(20px, env(safe-area-inset-bottom));
+  gap: 0;
+  overflow-y: auto;
+}
+.phone-sheet [data-slot=sheet-header] { padding: 16px 40px 16px 4px; }
+.phone-sheet > button.absolute { display: grid; place-items: center; width: 44px; height: 44px; top: 8px; right: 8px; }
+.phone-sheet .desk-tabs { flex: auto; flex-direction: column; align-items: stretch; background: transparent; padding: 0; overflow-y: auto; }
+.phone-sheet .desk-tab { max-width: none; border-radius: 12px; }
+.phone-sheet .desk-tab[data-active=true] { background: var(--muted); color: var(--primary); }
+.phone-sheet .desk-tab > button:first-child { flex: 1; min-height: 50px; font-size: 15px; gap: 12px; }
+.phone-sheet .desk-tab > button:first-child span { white-space: normal; overflow-wrap: anywhere; }
+.phone-sheet .desk-tab svg { width: 18px; height: 18px; }
+.phone-sheet .desk-tab-close { width: 44px; height: 44px; }
+.phone-sheet .topbar-actions { flex-direction: column; align-items: stretch; gap: 0; }
+.phone-sheet .topbar-actions > div, .phone-sheet .topbar-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  padding: 4px;
+  border-top: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 14px;
+}
+.phone-sheet .topbar-actions label { display: block; }
+.phone-sheet .jurisdiction-control > svg { display: none; }
+.phone-sheet .topbar-actions [data-slot=select-trigger] { width: 50%; max-width: 160px; min-height: 44px; }

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResearchContext } from '@/components/research-workspace';
 import { useResearchPlatform, type Destination, type WorkspaceDetail } from '@/lib/research-platform';
@@ -14,7 +14,7 @@ import { NativeHome, PlatformNavigation, WorkspaceCreate, WorkspaceView, MyResea
 import { useSidebarResize } from '@/lib/use-sidebar-resize';
 import { ResearchDesk, ResearchSessions, ResearchTabs, type ResearchTab } from '@/components/research-desk';
 import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
-import { ChevronDown, Check } from 'lucide-react';
+import { ChevronDown, Check, SlidersHorizontal } from 'lucide-react';
 import { ChatTools } from '@/components/chat-tools';
 import { IntelligenceSymbol, IntelligenceSymbolProvider } from '@/components/intelligence-symbol';
 import { ChatAnswer } from '@/components/chat-answer';
@@ -71,6 +71,13 @@ export default function App() {
   const [spotlightOpen,setSpotlightOpen]=useState(false);
   const [composerFocused,setComposerFocused]=useState(false);
   const [inspectorWidth,setInspectorWidth]=useState(420);
+  const [phone, setPhone] = useState(() => matchMedia('(max-width:600px)').matches);
+  useEffect(() => {
+    const query = matchMedia('(max-width:600px)');
+    const update = () => setPhone(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const [wide,setWide]=useState(()=>matchMedia('(min-width:1101px)').matches);
   useEffect(()=>{const query=matchMedia('(min-width:1101px)');const update=()=>setWide(query.matches);query.addEventListener('change',update);return()=>query.removeEventListener('change',update);},[]);
   useEffect(()=>{const shortcut=(event:KeyboardEvent)=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();setSpotlightOpen(value=>!value);}};document.addEventListener('keydown',shortcut);return()=>document.removeEventListener('keydown',shortcut);},[]);
@@ -512,7 +519,7 @@ export default function App() {
     if(!compact)inputRef.current?.form?.querySelector<HTMLButtonElement>('.native-start-research')?.click();
     else void ask(input);
   }
-  const researchControls = (<div className="topbar-actions">{legalAsOf && <Badge variant="outline">As of {legalAsOf}</Badge>}<div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy||startingResearch} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue>{answerLanguage === 'auto' ? 'Auto' : languageOptions.find(option => option.value === answerLanguage)?.label}</SelectValue></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy||startingResearch} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>);
+  const researchControls = (<div className="topbar-actions">{legalAsOf && <Badge variant="outline">As of {legalAsOf}</Badge>}<div className="answer-language-control"><label id="answer-language-label">Answer language</label><Select value={answerLanguage} disabled={busy||startingResearch} onValueChange={value => setAnswerLanguage(value as AnswerLanguage)}><SelectTrigger className="answer-language-select" aria-label="Answer language"><SelectValue>{answerLanguage === 'auto' ? 'Auto' : languageOptions.find(option => option.value === answerLanguage)?.label}</SelectValue></SelectTrigger><SelectContent>{languageOptions.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></div><div className="jurisdiction-control"><Globe2 size={16}/><label id="jurisdiction-label">Jurisdiction</label><Select value={jurisdiction} disabled={busy||startingResearch} onValueChange={value => reset(value as Jurisdiction)}><SelectTrigger aria-label="Jurisdiction" className="jurisdiction-select"><SelectValue/></SelectTrigger><SelectContent position="popper"><SelectItem value="India">India</SelectItem><SelectItem value="International">International</SelectItem></SelectContent></Select></div><IconButton label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={event => void toggleTheme(event)}>{phone && <span>Switch to {theme === 'light' ? 'dark' : 'light'} theme</span>}{theme === 'light' ? <Moon size={19}/> : <Sun size={19}/>}</IconButton></div>);
 
   const homeComposer=platform.destination==='home';
   const composerTools=(<><IconButton label="Review a product label" disabled={busy || mediaBusy || resumePending} onClick={() => { if(health?.features?.label_review===false){setMediaNote('Packaging review is disabled on this deployment. You can still ask a text question.');return;}recorder.cancel(); speech.stop(); setQuestionsOpen(false); setLabelOpen(true); }}><ImagePlus size={19}/></IconButton><IconButton label={recorder.state === 'recording' ? 'Stop recording' : mediaBusy ? 'Cancel voice input' : recorder.supported ? 'Record a voice question' : 'Voice recording is unavailable in this browser'} disabled={busy || resumePending} onClick={() => { setMediaNote(''); if (recorder.state === 'recording') recorder.stop(); else if (mediaBusy) recorder.cancel(); else if (!recorder.supported) setMediaNote('Recording is unavailable in this browser. Use a recent browser over HTTPS, or type your question.'); else if(health?.features?.voice_input===false)setMediaNote('Voice input is disabled on this deployment. Text chat is available.');else void recorder.start(voice.input_language); }}>{recorder.state === 'recording' ? <Square size={17}/> : mediaBusy ? <LoaderCircle size={18} className="spin"/> : <Mic size={19}/>}</IconButton></>);
@@ -548,15 +555,31 @@ export default function App() {
       <div className="sidebar-resize-handle" {...sidebar.handle}/>
     </aside>
     <main className={`main-panel ${platform.destination==='conversation'?'conversation-view':''}`} style={{marginRight:sourceOpen&&wide?inspectorWidth:0}}>
-      <div className="desk-toolbar"><ResearchTabs changes={viewChanges} current={researchTab} onOpen={openResearchTab} busy={busy}/>{researchControls}</div>
+      <div className="desk-toolbar">
+        {phone && <button className="phone-action" aria-label="Open navigation" onClick={() => setMobileMenuOpen(true)}><Menu size={21}/></button>}
+        <ResearchTabs changes={viewChanges} current={researchTab} onOpen={openResearchTab} busy={busy}
+          phoneSummary={phone ? [jurisdiction, languageOptions.find(option => option.value === answerLanguage)?.label || 'Auto', legalAsOf].filter(Boolean).join(' \u00b7 ') : undefined}/>
+        {phone ? <>
+          <Sheet>
+            <SheetTrigger className="phone-action" aria-label="Research settings"><SlidersHorizontal size={20}/></SheetTrigger>
+            <SheetContent side="bottom" className="phone-sheet">
+              <SheetHeader><SheetTitle>Research settings</SheetTitle>
+                <SheetDescription>Changing jurisdiction starts a new conversation.</SheetDescription>
+              </SheetHeader>
+              {researchControls}
+            </SheetContent>
+          </Sheet>
+          <AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/>
+        </> : researchControls}
+      </div>
       <div className="desk-surface">
-      <motion.header className="chat-header" initial={false} animate={{ height: 'var(--native-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
+      {!phone && <motion.header className="chat-header" initial={false} animate={{ height: 'var(--native-header-height)' }} transition={chromeTransition} onAnimationComplete={settleChrome}>
       <div className="topbar">
         <div className="topbar-title">{platform.destination==='conversation'&&<IntelligenceSymbol small activityKey={input} state={busy||resumePending?'researching':pendingTurn?.error||['service_unavailable','service_failure','unavailable','error'].includes(pendingTurn?.answer?.status??'')?'unavailable':researchComplete?'complete':composerFocused?'focused':'idle'}/>}<IconButton label="Open navigation" className="mobile-menu-button" onClick={() => setMobileMenuOpen(true)}><Menu size={20}/></IconButton><div><h1 title={compact ? activeTitle : undefined}><span className="workspace-mobile-brand"><BrandMark/></span><span className="workspace-title-text">{platform.destination==='conversation'?activeTitle:platform.destination==='workspace'?platform.detail?.title:destinations.find(item=>item.id===platform.destination)?.label||'IPShakti'}</span></h1></div></div><div className="workspace-mobile-account"><AccountMenu compact user={session.user} onSettings={() => setSettingsOpen(true)} onSignOut={signOut}/></div>
 
       </div>
 
-      </motion.header>
+      </motion.header>}
       {(platform.error||platform.notice)&&<div className="native-platform-notice" role={platform.error?'alert':'status'}><span>{platform.error||platform.notice}</span>{platform.error?<button onClick={()=>void platform.refresh()}>Retry</button>:<button aria-label="Dismiss research notice" onClick={()=>platform.setNotice('')}><X size={14}/></button>}</div>}
       <div className="desk-layout"><div className="desk-thread">
       <div ref={viewport} className="conversation-scroll" data-testid="conversation-scroll" role="region" aria-label="Conversation" onScroll={handleScroll} onWheel={event => { if (event.deltaY < 0) pauseFollowing(); }} onTouchMove={pauseFollowing} onPointerDown={event => { if (event.target === event.currentTarget) pauseFollowing(); }} onKeyDown={event => { if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) pauseFollowing(); }} tabIndex={0}>

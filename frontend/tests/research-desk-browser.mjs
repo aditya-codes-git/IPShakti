@@ -196,7 +196,21 @@ try {
   for(const [width,height,label] of [[1120,810,'compact-desktop'],[834,1112,'tablet'],[390,844,'mobile']]) {
     const device=await setup(width,height);const p=device.page;
     await p.goto(base);await p.getByRole('heading',{name:/Give your ideas/}).waitFor();await fits(p,label+' home');
-    const controlBounds=await p.getByRole('combobox',{name:'Answer language',exact:true}).boundingBox(),rowBounds=await p.locator('.desk-toolbar').boundingBox();assert.ok(controlBounds.y>=rowBounds.y&&controlBounds.y+controlBounds.height<=rowBounds.y+rowBounds.height);
+    if (width <= 600) {
+      const switcher = p.getByRole('button', {name: /Switch views/});
+      assert.ok((await switcher.boundingBox()).width > 110);
+      await switcher.click();
+      await p.getByRole('dialog', {name:'Open views'}).waitFor();
+      await p.keyboard.press('Escape');
+      await p.getByRole('button', {name:'Research settings'}).click();
+      for (const name of ['Answer language', 'Jurisdiction']) {
+        const bounds = await p.getByRole('combobox', {name, exact:true}).boundingBox();
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width && bounds.height >= 44);
+      }
+      await p.keyboard.press('Escape');
+    } else {
+      const controlBounds=await p.getByRole('combobox',{name:'Answer language',exact:true}).boundingBox(),rowBounds=await p.locator('.desk-toolbar').boundingBox();assert.ok(controlBounds.y>=rowBounds.y&&controlBounds.y+controlBounds.height<=rowBounds.y+rowBounds.height);
+    }
 
     await p.locator('.conversation-scroll').evaluate(el=>el.dispatchEvent(new WheelEvent('wheel',{deltaY:-100,bubbles:true})));
     await p.waitForTimeout(100);assert.equal(await p.getByRole('button',{name:'Latest message',exact:true}).count(),0,'Home must never show a conversation jump control');
@@ -207,7 +221,10 @@ try {
     if(await p.locator('.conversation-scroll').evaluate(el=>el.scrollHeight-el.clientHeight>4)){await p.locator('.conversation-scroll').evaluate(el=>{el.scrollTop=0;el.dispatchEvent(new WheelEvent('wheel',{deltaY:-100,bubbles:true}));});await p.getByRole('button',{name:'Latest message',exact:true}).waitFor();await p.getByRole('button',{name:'Latest message',exact:true}).click();await p.waitForFunction(()=>{const el=document.querySelector('.conversation-scroll');return el.scrollHeight-el.scrollTop-el.clientHeight<5;});}
     await inspectMessages(p);await auditContrast(p);await screenshot(p,label+'-conversation.png');
     await p.getByRole('button',{name:/View source 1:/}).click();await p.locator('.native-inspector').waitFor();await screenshot(p,label+'-inspector.png');await p.keyboard.press('Escape');
-    await p.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await screenshot(p,label+'-dark.png');
+    if (width <= 600) await p.getByRole('button', {name:'Research settings'}).click();
+    await p.getByRole('button',{name:'Switch to dark theme',exact:true}).click();
+    if (width <= 600) await p.keyboard.press('Escape');
+    await screenshot(p,label+'-dark.png');
     await device.context.close();
   }
   const questions=await setup(390,844),q=questions.page;await q.goto(base);await q.getByRole('heading',{name:/Give your ideas/}).waitFor();

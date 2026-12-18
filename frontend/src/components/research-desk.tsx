@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronRight, CircleHelp, FileText, Folder, Home, MessageSquare, X } from 'lucide-react';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { Destination, ResearchPlatform, WorkspaceDetail } from '@/lib/research-platform';
 import type { SavedChat } from '@/lib/chat-history';
 import type { Evidence, Turn } from '@/types';
@@ -8,8 +9,10 @@ export type ResearchTab = { key: string; title: string; destination: Destination
 export type ResearchViewChanges = { deletedChats: string[]; clearedChats: number; deletedWorkspaces: string[] };
 
 /** Open views belong to this browser session. Closing a view never deletes research. */
-export function ResearchTabs({current, onOpen, busy, changes}: {current: ResearchTab; onOpen: (tab: ResearchTab) => void; busy: boolean; changes: ResearchViewChanges}) {
+export function ResearchTabs({current, onOpen, busy, changes, phoneSummary}: {phoneSummary?: string; current: ResearchTab; onOpen: (tab: ResearchTab) => void; busy: boolean; changes: ResearchViewChanges}) {
   const [tabs, setTabs] = useState<ResearchTab[]>([{key:'home',title:'Home',destination:'home'}]);
+  const [switching, setSwitching] = useState(false);
+  useEffect(() => { if (!phoneSummary) setSwitching(false); }, [phoneSummary]);
   const selected = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
   useEffect(() => {
@@ -32,11 +35,24 @@ export function ResearchTabs({current, onOpen, busy, changes}: {current: Researc
     setTabs(previous => previous.filter(item => item.key !== tab.key));
     if (tab.key === current.key) onOpen(tabs[Math.max(0,index - 1)]);
   }
-  return <nav className="desk-tabs" aria-label="Open research views">{tabs.map(tab => <div className="desk-tab" key={tab.key} data-active={tab.key === current.key}>
-    <button ref={tab.key===current.key?selected:undefined} aria-current={tab.key===current.key?'page':undefined} disabled={busy} onClick={()=>onOpen(tab)} title={tab.title}>
+  const views = <nav className="desk-tabs" aria-label="Open research views">{tabs.map(tab => <div className="desk-tab" key={tab.key} data-active={tab.key === current.key}>
+    <button ref={tab.key===current.key?selected:undefined} aria-current={tab.key===current.key?'page':undefined} disabled={busy} onClick={() => { setSwitching(false); onOpen(tab); }} title={tab.title}>
       {tab.destination==='home'?<Home size={13}/>:tab.chatId?<MessageSquare size={13}/>:<Folder size={13}/>}<span>{tab.title}</span>
     </button>{tab.key!=='home'&&<button className="desk-tab-close" aria-label={`Close view: ${tab.title}`} disabled={busy} onClick={()=>close(tab)}><X size={12}/></button>}
   </div>)}</nav>;
+  if (!phoneSummary) return views;
+  return <Sheet open={switching} onOpenChange={setSwitching}>
+    <SheetTrigger className="phone-switcher" aria-label={`Switch views: ${current.title}, ${phoneSummary}`}>
+      <span><strong>{current.title}</strong><ChevronDown size={15}/></span>
+      <small>{phoneSummary}</small>
+    </SheetTrigger>
+    <SheetContent side="bottom" className="phone-sheet">
+      <SheetHeader><SheetTitle>Open views</SheetTitle>
+        <SheetDescription>Closing a view keeps your saved research.</SheetDescription>
+      </SheetHeader>
+      {views}
+    </SheetContent>
+  </Sheet>;
 }
 
 /** Expand workspace conversations on demand, using the existing owner-scoped API. */

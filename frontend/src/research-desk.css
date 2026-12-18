@@ -78,7 +78,7 @@
 .desk-toolbar { --toolbar-control-border: var(--control-border); display: flex; align-items: center; flex: 0 0 44px; min-width: 0; gap: 12px; background: var(--sidebar); }
 .desk-toolbar .desk-tabs { flex: 1; min-width: 0; align-self: stretch; }
 .native-app .desk-toolbar .topbar-actions {
-  flex-shrink: 0; gap: 2px; margin-right: 12px; padding: 3px;
+  flex-shrink: 0; gap: 8px; margin: 4px 12px 4px 0; padding: 4px;
   border: 1px solid var(--border); border-radius: 12px;
   background: color-mix(in srgb, var(--native-canvas) 75%, var(--sidebar));
 }
@@ -89,14 +89,16 @@
   font-size: 12px; font-weight: 500; gap: 7px;
 }
 .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger] {
-  width: auto; max-width: 164px; min-width: 0; padding-inline: 10px;
+  width: max-content; max-width: none; min-width: 0; flex: none; padding-inline: 12px;
 }
-.native-app .desk-toolbar .topbar-actions [data-slot=select-value] { flex: 1; }
+.native-app .desk-toolbar .topbar-actions [data-slot=select-value] { flex: none; }
+.native-app .desk-toolbar .topbar-actions>div { flex: none; }
+.native-app .desk-toolbar .topbar-actions [data-slot=select-trigger]>svg { flex: none; }
 .native-app .desk-toolbar .topbar-actions>button {
-  width: 38px; margin-left: 4px; position: relative;
+  width: 40px; flex: none; margin-left: 6px; position: relative;
 }
 .native-app .desk-toolbar .topbar-actions>button::before {
-  content: ''; position: absolute; left: -4px; height: 18px; width: 1px; background: var(--border);
+  content: ''; position: absolute; left: -7px; height: 18px; width: 1px; background: var(--border);
 }
 .native-app .desk-toolbar .topbar-actions [data-slot=select-trigger]:hover,
 .native-app .desk-toolbar .topbar-actions>button:hover { background: var(--hover); }
@@ -260,7 +262,14 @@
 }
 .phone-sheet .topbar-actions label { display: block; }
 .phone-sheet .jurisdiction-control > svg { display: none; }
-.phone-sheet .topbar-actions [data-slot=select-trigger] { width: 50%; max-width: 160px; min-height: 44px; }
+.phone-sheet .topbar-actions [data-slot=select-trigger] {
+  width: 60%; max-width: 200px; min-width: 0; min-height: 44px; gap: 8px; padding-inline: 12px;
+}
+.phone-sheet .topbar-actions [data-slot=select-value] {
+  display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.phone-sheet .topbar-actions>div { gap: 16px; }
+.phone-sheet .topbar-actions label { flex: 1; min-width: 0; }
 
 /* Keep reading, typing and navigation aligned with the existing desk. */
 .native-app .inline-citations {

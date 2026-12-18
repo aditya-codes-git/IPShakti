@@ -14,7 +14,7 @@ from backend.models import Evidence, ProductFacts
 from backend.telemetry import current_trace
 
 from .corpus import ArchiveIndex, Passage, WARNING
-from .context import ConversationContext
+from .context import ConversationContext, recent_dialogue
 from .inference import Inference
 from .pipeline import AnswerPipeline
 
@@ -121,6 +121,7 @@ class StagingAnswerService:
         if recent and pending and not saved.get("product_id"):
             saved = {"product_id": str(recent[0]["id"])}
         conversation = ConversationContext(request, saved, pending, root is not None)
+        conversation.dialogue = recent_dialogue(recent)
         history = []
         for row in reversed(recent):
             context = row.get("input_context") or {}

@@ -124,6 +124,8 @@ def test_saved_context_survives_reload_and_preserves_grounding():
         "answers": [{"question_id": first.clarification_questions[0].id, "answer": "A third party will make it."}]})
     assert stub.plans[-1]["question"] == "A third party will make it."
     assert stub.plans[-1]["previous_clarification"] == "Who will make the oil?"
+    assert stub.plans[-1]['recent_dialogue_for_reference_only'][0]['user_question'] == rows[1]['question']
+    assert stub.drafts[-1]['recent_dialogue_for_reference_only'][0]['assistant_status'] == first.status
     assert second.context["product_id"] == first.context["product_id"]
     assert second.context["user_statements"]["manufacturing"]["quote"] == "A third party will make it."
     assert not second.clarification_questions
@@ -141,6 +143,7 @@ def test_saved_context_survives_reload_and_preserves_grounding():
     assert fresh.context["product_id"] != first.context["product_id"]
     assert fresh.context["user_statements"] == {}
     assert stub.drafts[-1]["prior_user_messages_in_order"] == []
+    assert 'recent_dialogue_for_reference_only' not in stub.drafts[-1]
     assert len(stub.plans) == len(stub.drafts) == len(rows)
 
 

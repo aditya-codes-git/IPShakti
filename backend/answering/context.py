@@ -92,6 +92,20 @@ def stated_proposals(message):
                 yield UserStatement(field=field, quote=sentence, kind="explicit")
 
 
+def recent_dialogue(rows):
+    """Bound prior answers for reference resolution, never as legal authority or facts."""
+    turns = []
+    for row in reversed(rows[:4]):
+        answer = row.get("answer") or {}
+        turns.append({
+            "user_question": row["question"][:1500],
+            "assistant_status": answer.get("status"),
+            "assistant_claims": [claim["text"][:750] for claim in (answer.get("claims") or [])[:6]
+                                 if isinstance(claim, dict) and isinstance(claim.get("text"), str)],
+        })
+    return turns
+
+
 class ConversationContext:
     def __init__(self, request, previous, pending, reply):
         self.request = request
@@ -104,6 +118,7 @@ class ConversationContext:
         self.facts = request.facts.model_dump()
         self.fact_provenance = {}
         self.new_subject = new_product(request.question)
+        self.dialogue = []
 
     def planner_context(self):
         if self.new_subject or not self.previous.get("product_id"):

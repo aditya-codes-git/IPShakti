@@ -37,8 +37,8 @@ export function SourcePdf({ source, quotes }: { source: Evidence; quotes: string
     return () => controller.abort();
   }, [id, url, version, checked_on]);
 
-  if (state === 'missing') return <p role="status">No preview is available for this source version. Use the official source link below.</p>;
-  if (state === 'error') return <p role="status">PDF preview unavailable. Use the official source link below.</p>;
+  if (state === 'missing') return <p role="status">No preview is available for this source version. Use the official source link.</p>;
+  if (state === 'error') return <p role="status">PDF preview unavailable. Use the official source link.</p>;
   if (state === 'loading') return <p role="status">Checking for an archived PDF…</p>;
   return <state.Viewer url={state.url} pages={citedPages(source, state.pages)} quotes={quotes}/>;
 }

@@ -86,13 +86,13 @@ export function ResearchSessions({platform,chats,activeChat,onChat,changes}: {pl
   </div>;
 }
 
-export function ResearchDesk({turns,platform,onSource}: {turns:Turn[];platform:ResearchPlatform;onSource:(source:Evidence,notes?:string[])=>void}) {
+export function ResearchDesk({turns,platform,onSource}: {turns:Turn[];platform:ResearchPlatform;onSource:(source:Evidence,notes?:string[],quotes?:string[])=>void}) {
   const answer=turns.at(-1)?.answer;
   const sources=answer?.evidence??[];
   const unresolved=answer?.coverage?.filter(item=>item.status!=='supported_points')??[];
   return <aside className="desk-materials" aria-label="Research materials">
     <section className="desk-material"><header><BookOpen size={15}/><h2>Supporting evidence</h2><span>{sources.length}</span></header>
-      {sources.length?<><div className="desk-source-list">{sources.map(source=><button key={source.id} onClick={()=>onSource(source,answer?.limitations)}><FileText size={17}/><span><strong>{source.locator}</strong><small>{source.title}</small></span><ChevronRight size={14}/></button>)}</div><p className="desk-material-note">Selected passages, not a complete review of current law.</p></>:<p className="desk-material-empty">Sources appear here when a response retrieves evidence.</p>}
+      {sources.length?<><div className="desk-source-list">{sources.map(source=><button key={source.id} onClick={()=>onSource(source,answer?.limitations,answer?.claims.filter(claim=>claim.evidence_ids.includes(source.id)).flatMap(claim=>claim.citation_spans?.[source.id] ?? [claim.supporting_quote]))}><FileText size={17}/><span><strong>{source.locator}</strong><small>{source.title}</small></span><ChevronRight size={14}/></button>)}</div><p className="desk-material-note">Selected passages, not a complete review of current law.</p></>:<p className="desk-material-empty">Sources appear here when a response retrieves evidence.</p>}
     </section>
     {unresolved.length>0&&<section className="desk-material desk-open-points"><header><CircleHelp size={15}/><h2>Still to check</h2></header>
       {unresolved.map((item,index)=><details key={`${item.id}-${index}`}><summary>{item.title}</summary><p>{item.note}</p></details>)}

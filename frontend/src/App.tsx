@@ -120,6 +120,14 @@ export default function App() {
   const [jurisdiction, setJurisdiction] = useState<Jurisdiction>(session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India');
   const [facts, setFacts] = useState<Facts>(emptyFacts);
   const [input, setInput] = useState('');
+  // Keep unfinished text in this signed-in session only, scoped to its conversation.
+  const drafts = useRef(new Map<string, {text:string; scope:Jurisdiction; language:AnswerLanguage}>());
+  const restorePosition = useRef(false);
+  useEffect(() => {
+    const key = activeChat ?? 'home';
+    if (input) drafts.current.set(key, {text:input, scope:jurisdiction, language:answerLanguage});
+    else drafts.current.delete(key);
+  }, [activeChat, input, jurisdiction, answerLanguage]);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [health, setHealth] = useState<Health | null>(null);
@@ -181,7 +189,7 @@ export default function App() {
     try {
       await history.api('/api/conversations', { method: 'DELETE', body: JSON.stringify({ confirmation: 'DELETE ALL CHATS' }) });
       setClearedChatViews(value=>value+1);
-      history.clear(); firstMessages.current.clear(); createdChats.current.clear(); reset();
+      history.clear(); firstMessages.current.clear(); createdChats.current.clear(); drafts.current.clear(); reset();
     } finally { setBusy(false); }
   }
 
@@ -218,9 +226,13 @@ export default function App() {
       if (version !== chatLoadVersion.current) return;
       platform.setDetail(context?.conversations.some(chat=>chat.id===id)?context:null);
       platform.setDestination('conversation');setSourceOpen(false);
-      pauseFollowing(); selectChat(id); createdChats.current.add(id); setInput(''); restoreChat(detail);
-      setShowJump(false); followLatest.current = false;
-      requestAnimationFrame(() => viewport.current?.scrollTo({ top: 0 }));
+      pauseFollowing(); selectChat(id); createdChats.current.add(id);
+      const draft = drafts.current.get(id);
+      setInput(draft?.text ?? '');
+      restorePosition.current = true;
+      restoreChat(detail);
+      if (draft) setAnswerLanguage(draft.language);
+      setShowJump(false);
     } catch (error) { platform.setNotice(error instanceof Error ? error.message : 'Could not open this chat.'); }
     finally { if (version === chatLoadVersion.current) setBusy(false); }
   }
@@ -250,6 +262,7 @@ export default function App() {
     try {
       await history.api(`/api/conversations/${chat.id}`, { method: 'DELETE' });
       setDeletedChatViews(previous=>[...previous,chat.id]);
+      drafts.current.delete(chat.id);
       history.remove(chat.id); if (activeChatRef.current === chat.id) reset();
       setPendingDelete(null);
     } catch (error) { setDeleteError(error instanceof Error ? error.message : 'Could not delete this chat. Please retry.'); }
@@ -287,6 +300,18 @@ export default function App() {
     } finally { themeTransitionRunning.current = false; }
   }
   useLayoutEffect(() => {
+    if (restorePosition.current && viewport.current) {
+      restorePosition.current = false;
+      const region = viewport.current;
+      const latest = conversationContent.current?.querySelector('.turn:last-child');
+      region.scrollTop = latest && turns.length > 1
+        ? region.scrollTop + latest.getBoundingClientRect().top - region.getBoundingClientRect().top - 16
+        : 0;
+      previousScrollTop.current = region.scrollTop;
+      followLatest.current = region.scrollHeight - region.clientHeight - region.scrollTop < 2;
+      setShowJump(region.scrollHeight - region.clientHeight - region.scrollTop > 80);
+      return;
+    }
     if (compact) queueFollow();
   }, [turns, busy]);
   useEffect(() => {
@@ -300,6 +325,7 @@ export default function App() {
       }
     });
     observer.observe(content);
+    if (viewport.current) observer.observe(viewport.current);
     return () => {
       observer.disconnect();
       if (followFrame.current !== null) cancelAnimationFrame(followFrame.current);
@@ -315,7 +341,7 @@ export default function App() {
       element.style.height = `${height}px`;
       setComposerTextHeight(height);
     }
-  }, [input, compact]);
+  }, [input, compact, phone, platform.destination]);
 
   function settleChrome() {
     if (compact && followLatest.current) queueFollow();
@@ -361,6 +387,7 @@ export default function App() {
   }
 
   function reset(next: Jurisdiction = session.user.user_metadata.preferences?.jurisdiction === 'International' ? 'International' : 'India', keepWorkspace = false) {
+    setLegalAsOf('');
     platform.setDestination('home');
     if(!keepWorkspace)platform.setDetail(null);
     history.setQuery('');
@@ -403,6 +430,7 @@ export default function App() {
     const id = existingTurnId ?? crypto.randomUUID();
     const conversationId = activeChatRef.current ?? crypto.randomUUID();
     if (!activeChatRef.current) {
+      drafts.current.delete('home');
       selectChat(conversationId);
       firstMessages.current.set(conversationId, { conversation_id: conversationId, id, question: trimmed, jurisdiction: selectedJurisdiction, facts: selectedFacts, language: selectedLanguage, ...context });
       history.upsert({ id: conversationId, title: trimmed.replace(/\s+/g, ' ').slice(0, 80), title_status: 'pending', updated_at: new Date().toISOString(), local: true });
@@ -448,7 +476,32 @@ export default function App() {
     } finally { clearTimeout(timer); requestController.current = null; setBusy(false); }
   }
 
-  function openSource(source: Evidence, notes: string[] = [], quotes: string[] = []) {
+  const [showPdf, setShowPdf] = useState(false);
+  const readerBody = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const body = readerBody.current;
+    if (!sourceOpen || !body) return;
+    body.scrollTop = 0;
+    const mark = body.querySelector('mark');
+    if (mark && mark.getBoundingClientRect().top > body.getBoundingClientRect().bottom - 70)
+      body.scrollTop = mark.getBoundingClientRect().top - body.getBoundingClientRect().top - 70;
+  }, [drawer, sourceOpen, showPdf, sourceQuotes, wide]);
+
+  function closeReader() {
+    setSourceOpen(false);
+    sourceFocus.current?.focus({preventScroll:true});
+  }
+  useEffect(() => {
+    if (!wide || !sourceOpen) return;
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('[role="dialog"][data-state="open"]')) closeReader();
+    }
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [wide, sourceOpen]);
+
+  function openSource(source: Evidence, notes: string[] = [], quotes: string[] = [], pdf = false) {
+    setShowPdf(pdf);
     sourceFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setDrawer(source);
     setSourceNotes(notes);
@@ -474,7 +527,12 @@ export default function App() {
   const activeTitle = history.chats.find(chat => chat.id === activeChat)?.title || turns[0]?.question || 'Research workspace';
   function navigate(destination:Destination){
     setMobileMenuOpen(false);setSpotlightOpen(false);setSourceOpen(false);
-    if(destination==='home'){reset();return;}
+    if(destination==='home'){
+      const draft = drafts.current.get('home');
+      reset(draft?.scope);
+      if(draft) { setInput(draft.text); setAnswerLanguage(draft.language); }
+      return;
+    }
     platform.setDestination(destination);
   }
   function startWorkspaceQuestion(){
@@ -500,7 +558,7 @@ export default function App() {
     ? {key:'home',title:'Home',destination:'home'}
     : {key:platform.destination,title:destinations.find(item=>item.id===platform.destination)?.label||'Research',destination:platform.destination};
   function openResearchTab(tab:ResearchTab) {
-    if(busy)return;
+    if(busy || tab.key === researchTab.key)return;
     if(tab.chatId)void openChat(tab.chatId,undefined,tab.workspaceId);
     else if(tab.workspaceId)void platform.openWorkspace(tab.workspaceId);
     else navigate(tab.destination);
@@ -541,6 +599,34 @@ export default function App() {
       </footer>
   );
 
+  const reader = drawer && <>
+    <header className="reader-header">
+      <div><BookOpen size={16}/> Supporting evidence
+        <button type="button" aria-label="Close evidence" onClick={closeReader}><X size={18}/></button>
+      </div>
+      <h2>{drawer.title}</h2>
+      <p>{drawer.jurisdiction} &middot; {drawer.locator}</p>
+    </header>
+    <div className="reader-actions">
+      <button type="button" aria-pressed={!showPdf} onClick={()=>setShowPdf(false)}>Passage</button>
+      {/\.pdf(?:[?#]|$)/i.test(drawer.url) &&
+        <button type="button" aria-pressed={showPdf} onClick={()=>setShowPdf(true)}>PDF</button>}
+      <a href={drawer.url} target="_blank" rel="noopener noreferrer">Official source <ExternalLink size={14}/></a>
+    </div>
+    <div ref={readerBody} className="reader-body" tabIndex={0}>
+      {showPdf ? <SourcePdf key={JSON.stringify([drawer.id, drawer.url, drawer.version, drawer.checked_on])} source={drawer} quotes={sourceQuotes}/> :
+        <>
+          <blockquote><SourcePassage text={drawer.text} quotes={sourceQuotes}/></blockquote>
+          {sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}
+          <details key={drawer.id}><summary>Source details</summary>
+            <dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div>{drawer.provenance?.snapshot_id && <><div><dt>Effective-date review</dt><dd>{drawer.provenance.dates_verified ? `${drawer.provenance.effective_from} to ${drawer.provenance.effective_until || 'open-ended in this reviewed record'}` : 'Unreviewed dates · dated snapshot only'}</dd></div><div><dt>Archived snapshot</dt><dd>{drawer.provenance.snapshot_id.slice(0, 16)}…</dd></div></>}</dl>
+            <p className="source-id">Evidence ID: {drawer.id}</p>
+          </details>
+          <div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div>
+        </>}
+    </div>
+  </>;
+
   return <IntelligenceSymbolProvider><div className={`app-shell native-app ${sourceOpen&&wide ? 'native-inspector-open' : ''} ${sidebarOpen ? '' : 'sidebar-collapsed'} ${compact ? 'chat-started' : ''}`}>
     <aside ref={sidebar.element} id="research-sidebar" className="sidebar" aria-label="Workspace navigation" style={sidebar.style} data-dragging={sidebar.dragging} data-snapping={sidebar.snapping}>
       <motion.div className="sidebar-inner" aria-hidden={!sidebarOpen} inert={!sidebarOpen} initial={false} animate={{ opacity: sidebarOpen ? 1 : 0, x: sidebarOpen ? 0 : -12 }} transition={sidebar.dragging?{duration:0}:chromeTransition}>{navigation}</motion.div>
@@ -554,7 +640,7 @@ export default function App() {
       <span id="sidebar-resize-help" className="sr-only">Drag to resize. Use Left and Right arrows to resize, Shift for larger steps, Home for minimum width, End for maximum width, and Enter to collapse or expand.</span>
       <div className="sidebar-resize-handle" {...sidebar.handle}/>
     </aside>
-    <main className={`main-panel ${platform.destination==='conversation'?'conversation-view':''}`} style={{marginRight:sourceOpen&&wide?inspectorWidth:0}}>
+    <main className={`main-panel ${platform.destination==='conversation'?'conversation-view':''}`}>
       <div className="desk-toolbar">
         {phone && <button className="phone-action" aria-label="Open navigation" onClick={() => setMobileMenuOpen(true)}><Menu size={21}/></button>}
         <ResearchTabs changes={viewChanges} current={researchTab} onOpen={openResearchTab} busy={busy}
@@ -586,7 +672,12 @@ export default function App() {
         {platform.destination==='home' ? <NativeHome platform={platform} composer={composerArea} activityKey={input} state={busy?'researching':composerFocused?'focused':researchComplete?'complete':'idle'} onAsk={(question,next)=>{reset(next);void ask(question,emptyFacts,next);}}/> : platform.destination==='research' ? <MyResearch platform={platform} chats={history.chats} onOpenChat={id=>void openChat(id)} chatTools={chat=><ChatTools chat={chat} disabled={busy} onUpdate={change=>history.update(chat.id,change)} onDelete={element=>{deleteFocus.current=element;setPendingDelete(chat);}}/>}/> : platform.destination==='workspace' ? <WorkspaceView platform={platform} onStart={startWorkspaceQuestion} onOpenChat={id=>void openChat(id)} onSource={openSource}/> : platform.destination==='library' ? <SourceLibrary platform={platform} onSource={openSource}/> : platform.destination==='findings' ? <section className="native-page"><PageHeading title="Saved Findings" description="The excerpts you saved, with their original sources and limitations."/><FindingsList platform={platform} findings={platform.findings} onSource={openSource}/></section> : platform.destination==='reports' ? <ReportsView platform={platform}/> : <div ref={conversationContent} className="turn-list"><ResearchContext facts={facts}/>{turns.map((turn, index) => <ChatAnswer key={turn.id} turn={turn} onSaveFinding={index=>void platform.saveFinding(turn.id,index)} savedIndices={platform.findings.filter(item=>item.turn_id===turn.id).map(item=>item.claim_index)} onRevealComplete={index === turns.length - 1 ? onRevealComplete : undefined} onQuestions={() => setQuestionsOpen(true)} onSource={openSource} onRetry={() => void ask(turn.question, turn.facts ?? facts, turn.jurisdiction ?? jurisdiction, turn.id, turn.language ?? answerLanguage, {clarification_reply:turn.clarification_reply,input_type:turn.input_type,label:turn.label,legal_as_of:turn.legal_as_of ?? null})} needsFacts={pendingQuestion === turn.question && index === turns.length - 1} busy={busy || resumePending} speaking={speech.activeId === turn.id} onSpeak={index => { if(health?.features?.tts===false){setMediaNote('English voice playback is disabled on this deployment.');return;}if (speech.activeId === turn.id&&(index===undefined||index===speech.paragraph)) speech.stop(); else if (turn.answer) speech.speak(turn.answer,turn.id,index); }}/>)}</div>}
       </div>
       {platform.destination==='conversation' && composerArea}
-      </div>{platform.destination==='conversation'&&<ResearchDesk turns={turns} platform={platform} onSource={openSource}/>}</div>
+      </div>
+      {wide && sourceOpen ? <aside className="native-inspector evidence-reader" aria-label="Supporting evidence" style={{width:inspectorWidth}}>
+        <div className="native-inspector-resize" role="separator" aria-label="Resize evidence inspector" aria-orientation="vertical" aria-valuenow={inspectorWidth} aria-valuemin={320} aria-valuemax={620} tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();setInspectorWidth(value=>Math.min(620,value+20));}if(event.key==='ArrowRight'){event.preventDefault();setInspectorWidth(value=>Math.max(320,value-20));}}} onPointerDown={event=>event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setInspectorWidth(Math.max(320,Math.min(620,window.innerWidth-event.clientX)));}} onPointerUp={event=>event.currentTarget.releasePointerCapture(event.pointerId)}/>
+        {reader}
+      </aside> : platform.destination==='conversation' && <ResearchDesk turns={turns} platform={platform} onSource={openSource}/>}
+      </div>
       </div>
     </main>
     <WorkspaceCreate platform={platform}/>
@@ -597,7 +688,14 @@ export default function App() {
 
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}><SheetContent side="left" className="mobile-sidebar" showCloseButton={false}><SheetHeader className="sr-only"><SheetTitle>Workspace navigation</SheetTitle><SheetDescription>Start a conversation or inspect coverage.</SheetDescription></SheetHeader><div className="mobile-nav-close"><SheetClose asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X size={19}/></Button></SheetClose></div>{navigation}</SheetContent></Sheet>
     <Sheet open={coverageOpen} onOpenChange={setCoverageOpen}><SheetContent className="information-sheet"><SheetHeader><span className="sheet-eyebrow"><BookOpen size={16}/>Know your sources</span><SheetTitle>Sources & coverage</SheetTitle><SheetDescription>IPShakti explains provisions from its indexed official sources. It does not cover the entire legal or regulatory landscape.</SheetDescription></SheetHeader><div className="sheet-body">{knowledgeAccess.enabled && <section className="knowledge-date"><label>Evidence reviewed as of<input type="date" value={legalAsOf} disabled={busy} onChange={event => setLegalAsOf(event.target.value)}/></label><Button variant="outline" disabled={busy} onClick={() => setLegalAsOf('')}>Use dated snapshots</Button><p>Blank uses the limited dated corpus. Choosing a date requires independently reviewed effective dates; an answer may be withheld where these are missing.</p></section>}<SourceCoverage busy={busy} onAsk={(question, next) => { setCoverageOpen(false); reset(next); void ask(question, emptyFacts, next); }}/><details className="connection-details"><summary>Connection configuration</summary><p>Configuration flags do not certify live readiness.</p><dl><div><dt>Database</dt><dd>{health?.database_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Answer model</dt><dd>{health?.generation_configured ? 'Configured' : 'Not configured'}</dd></div><div><dt>Embedding revision</dt><dd>{health?.embedding_pinned ? 'Pinned' : 'Not pinned'}</dd></div></dl></details></div></SheetContent></Sheet>
-    <Sheet modal={!wide} open={sourceOpen} onOpenChange={setSourceOpen}><SheetContent className="information-sheet source-sheet native-inspector" style={wide?{width:inspectorWidth}:undefined} onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}><div className="native-inspector-resize" role="separator" aria-label="Resize evidence inspector" aria-orientation="vertical" tabIndex={0} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();setInspectorWidth(value=>Math.min(620,value+20));}if(event.key==='ArrowRight'){event.preventDefault();setInspectorWidth(value=>Math.max(320,value-20));}}} onPointerDown={event=>event.currentTarget.setPointerCapture(event.pointerId)} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setInspectorWidth(Math.max(320,Math.min(620,window.innerWidth-event.clientX)));}} onPointerUp={event=>event.currentTarget.releasePointerCapture(event.pointerId)}/><SheetHeader><SheetTitle>{drawer?.title ?? 'Supporting source'}</SheetTitle><SheetDescription>Review the original passage and its source before relying on the interpretation.</SheetDescription></SheetHeader>{drawer && <div className="sheet-body"><div className="source-badges"><Badge variant="secondary">{drawer.jurisdiction}</Badge><Badge variant="outline">{drawer.locator}</Badge></div><dl className="source-meta"><div><dt>Version</dt><dd>{drawer.version}</dd></div><div><dt>Source checked</dt><dd>{drawer.checked_on}</dd></div>{drawer.provenance?.snapshot_id && <><div><dt>Effective-date review</dt><dd>{drawer.provenance.dates_verified ? `${drawer.provenance.effective_from} to ${drawer.provenance.effective_until || 'open-ended in this reviewed record'}` : 'Unreviewed dates · dated snapshot only'}</dd></div><div><dt>Archived snapshot</dt><dd>{drawer.provenance.snapshot_id.slice(0, 16)}…</dd></div></>}</dl>{sourceNotes.length > 0 && <div className="source-answer-notes"><h3>About this answer</h3><ul>{sourceNotes.map((note, index) => <li key={index}>{note}</li>)}</ul></div>}{sourceOpen && /\.pdf(?:[?#]|$)/i.test(drawer.url) && <SourcePdf key={JSON.stringify([drawer.id, drawer.url, drawer.version, drawer.checked_on])} source={drawer} quotes={sourceQuotes}/>}<h3>Retrieved passage</h3><blockquote><SourcePassage text={drawer.text} quotes={sourceQuotes}/></blockquote><div className="notice"><ShieldCheck size={18}/><p>Citation checks establish provenance. Interpretation and complete current-law coverage still require independent review.</p></div><Button asChild className="official-source-button"><a href={drawer.url} target="_blank" rel="noopener noreferrer">Open official source<ExternalLink size={16}/></a></Button><p className="source-id">Evidence ID: {drawer.id}</p></div>}</SheetContent></Sheet>
+    {!wide && <Sheet open={sourceOpen} onOpenChange={setSourceOpen}>
+      <SheetContent className="native-inspector evidence-reader" showCloseButton={false}
+        onCloseAutoFocus={event => { event.preventDefault(); sourceFocus.current?.focus({ preventScroll: true }); }}>
+        <SheetTitle className="sr-only">Supporting evidence</SheetTitle>
+        <SheetDescription className="sr-only">Review the cited passage and source details.</SheetDescription>
+        {reader}
+      </SheetContent>
+    </Sheet>}
   </div></IntelligenceSymbolProvider>;
 }
 

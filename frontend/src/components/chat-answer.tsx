@@ -9,7 +9,7 @@ import type { Evidence, Turn } from '@/types';
 
 export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, busy, speaking = false, onSpeak, onRevealComplete, onSaveFinding, savedIndices=[] }: {
   turn: Turn; onQuestions: () => void;
-  onSource: (source: Evidence, notes?: string[], quotes?: string[]) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
+  onSource: (source: Evidence, notes?: string[], quotes?: string[], pdf?: boolean) => void; onRetry: () => void; needsFacts: boolean; busy: boolean;
   speaking?: boolean; onSpeak?: (claimIndex?:number) => void;
   onRevealComplete?: (turnId: string) => void;
   onSaveFinding?: (index:number)=>void; savedIndices?:number[];
@@ -25,7 +25,10 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
   const shortReply = replies?.length === 1 && replies[0].question_id.startsWith('review_')
     ? replies[0].answer : undefined;
   // Hide only the generic success preamble, never partial-answer or failure notices.
-  const intro = answer?.status === 'answered' && answer.message === 'Source-backed orientation for your selected jurisdiction.' ? '' : answer?.message ?? '';
+  const intro = answer?.status === 'answered' && answer.claims.length &&
+    ['Source-backed orientation for your selected jurisdiction.', 'Information from the available sources.'].includes(answer.message)
+    ? '' : answer?.message ?? '';
+  const hasClassification = answer && !['Not yet classified', 'Unspecified'].includes(answer.classification.category);
   const { count, finished } = useAnswerReveal(answer, turn.restored ? true : reducedMotion, intro);
   useEffect(() => { if (finished && answer) onRevealComplete?.(turn.id); }, [finished, answer, turn.id, onRevealComplete]);
   const sectionReveal = {
@@ -33,6 +36,7 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
     visible: { height: 'auto', opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : .25 } },
   };
   // One full-document link per URL, even when several retrieved clauses cite it.
+  const quotesFor = (source: Evidence) => (answer?.claims ?? []).filter(claim => claim.evidence_ids.includes(source.id)).flatMap(claim => claim.citation_spans?.[source.id] ?? [claim.supporting_quote]);
   const documents = [...new Map((answer?.evidence ?? []).map(source => [source.url, source])).values()];
   const remaining = answer?.coverage?.filter(issue => issue.status !== 'supported_points') ?? [];
 
@@ -68,15 +72,24 @@ export function ChatAnswer({ turn, onQuestions, onSource, onRetry, needsFacts, b
               })}{onSpeak&&(answer.language??'en')==='en'&&<button type="button" className="paragraph-speech" aria-label={`Read paragraph ${index+1} aloud`} onClick={()=>onSpeak(index)}><Volume2 size={14}/></button>}{onSaveFinding&&<button type="button" className="native-save-finding" aria-label={savedIndices.includes(index)?`Finding ${index+1} saved`:`Save finding ${index+1}`} disabled={busy||savedIndices.includes(index)} onClick={()=>onSaveFinding(index)}>{savedIndices.includes(index)?<Check size={14}/>:<Bookmark size={14}/>}</button>}</motion.span>}</p>
             </div>;
           })}
-          {finished && <motion.div className="response-extras" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : .08 } } }}>
+          {finished && <motion.div className="response-extras" initial={turn.restored || reducedMotion ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : .08 } } }}>
             {remaining.length > 0 && <motion.section className="answer-remaining response-reveal-section" variants={sectionReveal} aria-label="Unresolved checks"><h3>Still to check</h3><ul>{remaining.map(issue => <li key={issue.id}><strong>{issue.title}</strong><p>{issue.note}</p></li>)}</ul></motion.section>}
             {answer.review && <motion.section className="label-review-result response-reveal-section" variants={sectionReveal}><h3>Packaging review</h3><p className="review-scope">{answer.review.scope}</p>{answer.review.rule_pack_status==='source_guidance'&&<p className="settings-help">Source guidance only. No independently approved checklist has been applied.</p>}{answer.review.findings.map((finding, index) => <div className="review-finding" key={index}><span className="review-finding-status">{({potential_issue:'Potential issue',needs_information:'Check details',observed:'Observed',not_checked:'Not checked'} as Record<string,string>)[finding.status] ?? 'Review note'}</span><strong>{finding.observation}</strong><p>{finding.explanation}</p>{finding.observed_text&&<blockquote><small>Confirmed label text</small><p>{finding.observed_text}</p></blockquote>}{finding.observation_source==='user_reported_facts'&&<p className="settings-help">Based on product details you supplied; exact printed wording was not established.</p>}{!!finding.region_ids?.length&&<p className="settings-help">Photo references: {finding.region_ids.join(', ')}. Photos were not retained.</p>}{!!finding.missing_evidence?.length&&<ul>{finding.missing_evidence.map((item,i)=><li key={i}>{item}</li>)}</ul>}<div className="citation-chips">{finding.evidence_ids.map(id => { const source = answer.evidence.find(item => item.id === id); return source && <Button key={id} size="sm" variant="secondary" onClick={() => onSource(source, answer.limitations)}><BookOpen size={13}/>{source.locator}</Button>; })}</div></div>)}</motion.section>}
-            {(answer.classification.category !== 'Not yet classified' || !!answer.fact_notes?.length) && <motion.details className="answer-context response-reveal-section" open={!answer.coverage?.length} variants={sectionReveal}><summary>Product context<ChevronDown size={14}/></summary>{answer.classification.category !== 'Not yet classified' && <><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></>}{answer.fact_notes?.map((note, index) => <p key={index}>{note}</p>)}</motion.details>}
+            {(hasClassification || !!answer.fact_notes?.length) && <motion.details className="answer-context response-reveal-section" open={!answer.coverage?.length} variants={sectionReveal}><summary>Product context<ChevronDown size={14}/></summary>{hasClassification && <><strong>{answer.classification.category}</strong><p>{answer.classification.rationale}</p></>}{answer.fact_notes?.map((note, index) => <p key={index}>{note}</p>)}</motion.details>}
             {answer.evidence.length > 0 && <motion.div className="answer-reference-area response-reveal-section" variants={sectionReveal}>
               <div className="answer-reference-bar"><Button variant="ghost" size="sm" className="sources-toggle" aria-expanded={sourcesOpen} aria-controls={sourcePanelId} onClick={() => setSourcesOpen(value => !value)}><BookOpen size={15}/>{answer.status === 'answered' ? 'Sources' : 'Retrieved sources'} · {answer.evidence.length}<ChevronDown size={14} className={sourcesOpen ? 'chevron-open' : ''}/></Button>
-                {documents.map(source => { const pdf = /\.pdf(?:[?#]|$)/i.test(source.url); return <a className="answer-document-link" key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" title={source.title} aria-label={`${pdf ? 'Open full PDF' : 'Open original page'}: ${source.title} (opens in a new tab)`}><FileText size={14}/>{pdf ? 'Open full PDF' : 'Original page'}{documents.length > 1 && <span className="document-short-title"> · {source.title}</span>}<ExternalLink size={12}/></a>; })}
+                {documents.map(source => {
+                  const label = documents.length > 1 && <span className="document-short-title"> &middot; {source.title}</span>;
+                  return /\.pdf(?:[?#]|$)/i.test(source.url)
+                    ? <button type="button" className="answer-document-link" key={source.url} title={source.title}
+                        aria-label={`Open full PDF: ${source.title}`} onClick={() => onSource(source, answer.limitations, quotesFor(source), true)}>
+                        <FileText size={14}/>Open full PDF{label}</button>
+                    : <a className="answer-document-link" key={source.url} href={source.url} target="_blank" rel="noopener noreferrer"
+                        title={source.title} aria-label={`Open original page: ${source.title} (opens in a new tab)`}>
+                        <FileText size={14}/>Original page{label}<ExternalLink size={12}/></a>;
+                })}
               </div>
-              <AnimatePresence initial={false}>{sourcesOpen && <motion.section id={sourcePanelId} className="compact-source-panel" aria-label="Source passages and official links" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .25 }} style={{ overflow: 'hidden' }}><div className="compact-source-list">{answer.evidence.map((source, index) => <button key={source.id} className="compact-source" onClick={() => onSource(source, answer.limitations, answer.claims.filter(claim => claim.evidence_ids.includes(source.id)).flatMap(claim => claim.citation_spans?.[source.id] ?? [claim.supporting_quote]))}><span className="source-number">{index + 1}</span><span><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={14}/></button>)}</div></motion.section>}</AnimatePresence>
+              <AnimatePresence initial={false}>{sourcesOpen && <motion.section id={sourcePanelId} className="compact-source-panel" aria-label="Source passages and official links" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .25 }} style={{ overflow: 'hidden' }}><div className="compact-source-list">{answer.evidence.map((source, index) => <button key={source.id} className="compact-source" onClick={() => onSource(source, answer.limitations, quotesFor(source))}><span className="source-number">{index + 1}</span><span><strong>{source.locator}</strong><small>{source.title}</small></span><ArrowRight size={14}/></button>)}</div></motion.section>}</AnimatePresence>
             </motion.div>}
             {answer.next_steps.length > 0 && <motion.div className="compact-official-links response-reveal-section" variants={sectionReveal}>{answer.next_steps.map(step => <a key={step.url} href={step.url} target="_blank" rel="noopener noreferrer">{step.label}<ExternalLink size={13}/></a>)}</motion.div>}
             {needsFacts && <motion.div className="response-reveal-section" variants={sectionReveal}><Button variant="outline" disabled={busy} onClick={onQuestions}>Answer product questions<ArrowRight size={16}/></Button></motion.div>}
